@@ -118,3 +118,6 @@
   .carte-indice p { margin: 0; font-size: 14px; color: var(--texte-2); }
   .carte-indice .chiffre { font-size: 36px; font-weight: 700; margin: 10px 0 2px; color: var(--texte); }
   .carte-indice.a-venir { background: var(--fond-2); border-style: dashed; }
+
+  /* Sous-sections (Après la défaillance) */
+  h3.sous-section { font-size: 17px; margin: 34px 0 4px; }

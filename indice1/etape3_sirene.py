@@ -20,6 +20,9 @@ Règles de méthode (voir CLAUDE.md et secteurs.py) :
   - Entreprises « en sommeil » : actives dans Sirene mais sans code NAF 2025
     (l'Insee ne les a pas reclassées). Elles sont EXCLUES du stock actif,
     car ce sont surtout des entreprises mortes jamais radiées.
+  - Forme juridique : « entreprise_individuelle » (catégorie 1000),
+    « societe_commerciale » (catégories 5xxx : SARL, SAS, SA…) ou « autre »
+    (sociétés civiles, associations…). Sert au taux « sociétés ».
   - Une entreprise est active au jour J si une période de l'historique
     Sirene marquée « A » couvre ce jour (la date de fin est incluse).
 
@@ -199,6 +202,9 @@ def calculer_stock(con, chemins: dict, mois: list) -> pd.DataFrame:
                coalesce(e.departement, 'inconnu')      AS departement,
                coalesce(e.secteur, 'autres')           AS secteur,
                coalesce(e.sous_secteur, 'autres')      AS sous_secteur,
+               CASE WHEN e.categorie_juridique = '1000' THEN 'entreprise_individuelle'
+                    WHEN e.categorie_juridique LIKE '5%' THEN 'societe_commerciale'
+                    ELSE 'autre' END                AS forme,
                count(*)                                AS nb_actives_debut_mois
         FROM actives a
         JOIN entreprises e USING (siren)
@@ -218,6 +224,9 @@ def calculer_creations(con, mois: list) -> pd.DataFrame:
                coalesce(departement, 'inconnu')   AS departement,
                coalesce(secteur, 'autres')        AS secteur,
                coalesce(sous_secteur, 'autres')   AS sous_secteur,
+               CASE WHEN categorie_juridique = '1000' THEN 'entreprise_individuelle'
+                    WHEN categorie_juridique LIKE '5%' THEN 'societe_commerciale'
+                    ELSE 'autre' END                AS forme,
                count(*)                           AS nb_creations
         FROM entreprises
         WHERE date_creation >= DATE '{mois[0]}' AND date_creation < date_trunc('month', current_date)

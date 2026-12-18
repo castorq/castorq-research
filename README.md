@@ -1,26 +1,161 @@
 # CastorQ Research
 
-Laboratoire indépendant qui publie des indicateurs avancés du risque de crédit sur les actifs servant de garantie (fonds de commerce, propriété intellectuelle, catalogues de droits), à partir de données ouvertes.
+Laboratoire indépendant qui publie des indicateurs avancés du risque de crédit sur les actifs servant de garantie (fonds de commerce, propriété intellectuelle, catalogues de droits), à partir de données ouvertes. Une seule question guide tout : **combien vaut une garantie quand l'emprunteur va mal ?**
 
-> Ce fichier sera complété à l'étape 8 (méthode, sources, limites).
+Ce dépôt contient le code complet et les résultats publiés. Chaque chiffre peut être recalculé à partir des sources publiques en lançant les scripts.
+
+---
+
+# Indice 1 — Défaillances et survie des entreprises (France)
+
+**Méthode version 1.1 — décembre 2026.** Publication mensuelle automatique, le 3 de chaque mois.
+
+## ⚠️ À lire avant d'utiliser les chiffres
+
+1. **La survie publiée est une survie ADMINISTRATIVE.** Une entreprise qui a cessé toute activité mais n'a jamais été radiée est comptée vivante. Les taux de survie sont donc un **plafond** : la survie économique réelle est plus faible. À titre de repère, nous trouvons 77 % de sociétés encore en vie 5 ans après leur création en 2018 ; l'Insee, qui interroge directement les entreprises, publie environ 71 % pour la même génération.
+2. **Deux taux de défaillance, qui ne disent pas la même chose.** Le taux « toutes entreprises » est très bas dans les secteurs remplis de micro-entrepreneurs, qui s'arrêtent sans procédure collective. Pour un prêteur, le taux « sociétés » est généralement le plus pertinent.
+3. **Le dernier mois est provisoire.** Des jugements arrivent encore au BODACC jusqu'à 7 semaines après avoir été rendus.
+
+## Définitions, en clair
+
+| Terme | Définition |
+|---|---|
+| **Entreprise** | Une unité légale, identifiée par son numéro SIREN. Une chaîne de 40 boulangeries détenue par une seule société compte pour **une** entreprise. |
+| **Procédure de sauvegarde** | L'entreprise a des difficultés mais peut encore payer ses dettes ; elle demande la protection du tribunal pour se réorganiser. |
+| **Redressement judiciaire** | L'entreprise ne peut plus payer ses dettes exigibles (cessation des paiements), mais un redressement paraît possible. Le tribunal ouvre une période d'observation, qui débouche sur un plan ou sur une liquidation. |
+| **Liquidation judiciaire** | L'entreprise est en cessation des paiements et son redressement est manifestement impossible. L'activité s'arrête et ses biens sont vendus pour payer les créanciers. |
+| **Défaillance** | L'ouverture de l'une de ces trois procédures. Une entreprise ne compte qu'une fois sur 12 mois : un redressement suivi d'une liquidation quatre mois plus tard reste **une** défaillance. |
+| **Taux de défaillance** | Sur 100 entreprises actives, combien ont été placées en procédure collective (sauvegarde, redressement ou liquidation judiciaire) au cours des 12 derniers mois. |
+| **Taux « sociétés »** | Le même calcul, limité aux sociétés commerciales (SARL, SAS, SA…), sans les entrepreneurs individuels ni les micro-entrepreneurs. |
+| **Taux de survie à N mois** | Sur 100 entreprises créées une année donnée, combien sont encore en vie N mois après leur création. |
+| **Génération** | L'ensemble des entreprises créées la même année, suivies dans le temps (même logique que les courbes de défaut par génération en crédit structuré). |
+
+## Sources
+
+| Source | Producteur | Ce qu'on en utilise | Accès | Licence |
+|---|---|---|---|---|
+| BODACC — annonces commerciales | DILA | Jugements d'ouverture de procédures collectives, depuis janvier 2015 | API OpenDataSoft, sans clé | Licence Ouverte |
+| Base Sirene — fichiers stock | Insee | Entreprises : dates de création et de cessation, activité (NAF 2025), forme juridique, département du siège | Fichiers Parquet sur data.gouv.fr, sans clé | Licence Ouverte 2.0 |
+| Table de correspondance NAF rév. 2 → NAF 2025 | Insee | Choix des codes des secteurs suivis | insee.fr | — |
+| Défaillances d'entreprises | Banque de France | Contrôle de cohérence uniquement (non republié) | Webstat | — |
+
+L'adresse et la date exactes des fichiers Sirene utilisés chaque mois sont enregistrées dans [`data/indice1/sources_sirene.json`](data/indice1/sources_sirene.json).
+
+## Méthode
+
+### 1. Défaillances (numérateur) — `indice1/etape2_bodacc.py`
+- On télécharge les annonces BODACC de la famille « procédures collectives » et l'on garde les jugements d'ouverture de sauvegarde, de redressement et de liquidation. Les conversions (redressement → liquidation), résolutions de plan, extensions et clôtures ne sont pas comptées.
+- Depuis mi-2025, les tribunaux judiciaires (Alsace-Moselle, non-commerçants) publient leurs ouvertures sous l'étiquette générique « Autre jugement et ordonnance » : le script les retrouve en lisant le début du texte de l'annonce. Chaque ligne indique si elle a été classée par l'étiquette officielle ou par le texte.
+- Les défaillances sont datées par le **jour du jugement**, pas par la date de publication.
+
+### 2. Entreprises actives (dénominateur) — `indice1/etape3_sirene.py`
+- Une entreprise est active au 1er du mois si l'historique Sirene la marque « active » ce jour-là.
+- **Entreprises en sommeil exclues** : 1,5 million d'unités légales sont « actives » dans Sirene mais n'ont reçu aucun code NAF 2025, car l'Insee ne reclasse pas les unités en sommeil. Ce sont surtout des entreprises mortes jamais radiées ; les garder ferait baisser artificiellement les taux.
+- Département = celui de l'établissement siège.
+
+### 3. Taux — `indice1/etape4_taux.py`
+- Secteur, département et forme juridique viennent de Sirene, via le SIREN — jamais du texte du BODACC.
+- Taux 12 mois = défaillances des 12 derniers mois ÷ moyenne des entreprises actives sur ces 12 mois. C'est le taux principal ; le taux mensuel annualisé est aussi publié mais il est très saisonnier (creux d'août, vacations judiciaires).
+- Secteur × département : publié uniquement en 12 mois glissants, et masqué si le secteur compte moins de 1 000 entreprises dans le département.
+
+### 4. Survie — `indice1/etape5_survie.py`
+- Une entreprise est morte à la **première** de ces deux dates : sa radiation dans Sirene, ou son jugement de **liquidation** au BODACC (Sirene radie en moyenne 8 mois après le jugement). Un redressement ou une sauvegarde ne valent pas décès.
+- Une génération n'est publiée à N mois que si toutes ses entreprises ont atteint cet âge.
+
+### 5. Secteurs suivis (nomenclature NAF 2025) — `indice1/secteurs.py`
+
+| Secteur | Codes NAF 2025 | Remarque |
+|---|---|---|
+| Restauration rapide | 56.11J (fixe) + 56.12Y (mobile : camions, étals) | Sous-indice « restauration mobile » |
+| Boulangerie-pâtisserie | 10.71H + 10.71J | |
+| Coiffure et barbiers | 96.21G (en salon) + 96.21H (hors salon) | Détail salon / hors salon publié |
+| Instituts de beauté | 96.22Y | |
+| Tabac-presse | 47.26Y + 47.92H | Deux tiers des buralistes sont classés en 47.92H (intermédiation) en NAF 2025 |
+| ↳ Presse et papeterie | 47.62Y | Sous-indice ; mélange marchands de journaux et papeteries |
+| Auto-écoles | 85.53Y | |
+| Construction | divisions 41, 42, 43 | La promotion immobilière (ex-41.10) quitte la construction en NAF 2025 |
+| Holdings (série complémentaire) | 64.21Y | Ex-64.20Z |
+
+Les entreprises **cessées** n'ont jamais de code NAF 2025 : elles sont classées avec leur ancien code NAF rév. 2. Sans cette règle, une génération ne contiendrait que ses survivantes et la survie afficherait 100 %.
+
+## Limites connues
+
+- **Survie administrative** (voir en tête) : les taux de survie sont un plafond.
+- **Écart avec la Banque de France** : notre série « redressements + liquidations » représente environ 96 % de celle de la Banque de France (cumul 12 mois, 2026), de façon stable. L'écart restant vient probablement des autres canaux d'alimentation de la base FIBEN et de sa méthode de révision.
+- **Construction** : environ 85 % du chiffre de la Banque de France, en partie parce que la NAF 2025 sort la promotion immobilière du secteur.
+- **Sous-secteurs** (coiffure salon / hors salon, restauration mobile, presse) légèrement sous-estimés : une entreprise radiée perd son code NAF 2025 et ne peut plus être rattachée à son sous-secteur. Elle reste comptée dans le total du secteur. Ce biais disparaît pour les entreprises fermées après janvier 2027.
+- **Radiations de fin d'année** : environ 400 000 entreprises, surtout des micro-entrepreneurs, sont radiées d'un coup chaque 31 décembre. Elles gonflent le dénominateur « toutes entreprises » pendant l'année.
+- **Entreprises en sommeil** : environ 1 % des défaillances visent des entreprises en sommeil, comptées au numérateur mais pas au dénominateur (léger biais à la hausse).
+- **Mayotte** : couverture incertaine (14 défaillances par an pour près de 32 000 entreprises, dix fois moins que la moyenne), probablement une sous-publication au BODACC.
+- **Collectivités d'outre-mer** (Polynésie, Nouvelle-Calédonie, Saint-Pierre-et-Miquelon…) exclues : elles ne publient pas au BODACC.
+- **Rupture de nomenclature** : le passage à la NAF 2025 (fichiers Sirene des 5 et 6 janvier 2027) rend les secteurs non directement comparables aux séries publiées en NAF rév. 2.
+
+## Contrôles automatiques
+
+Avant chaque publication, `indice1/etape7_controles.py` vérifie la série. **Si un contrôle bloquant échoue, rien n'est publié.** Le résultat est publié dans [`data/indice1/controles.json`](data/indice1/controles.json).
+
+| Contrôle | Alarme si… |
+|---|---|
+| Volume | le cumul 12 mois des défaillances bouge de plus de 5 % en un mois |
+| Mois isolé | le dernier mois s'écarte de plus de 40 % du même mois un an avant |
+| Tribunal disparu | un tribunal habituellement actif (≥ 20 ouvertures par mois) tombe à zéro |
+| SIREN | plus de 10 % des défaillances n'ont pas de SIREN |
+| Stock Sirene | le nombre d'entreprises actives bouge de plus de 5 % en un mois |
+| Banque de France | le rapport CastorQ / Banque de France sort de la fourchette 93–99 % |
+
+## Fichiers publiés (`data/indice1/`)
+
+| Fichier | Contenu |
+|---|---|
+| `taux_secteurs.csv` | Taux par secteur et sous-secteur, France, deux périmètres, par mois |
+| `taux_departements.csv` | Taux par département, tous secteurs, deux périmètres, par mois |
+| `taux_secteurs_departements_12m.csv` | Taux secteur × département, 12 mois glissants, avec masquage |
+| `survie_cohortes.csv` | Survie à 12, 24, 36 et 60 mois par génération et secteur |
+| `bodacc_ouvertures_mensuelles.csv` | Défaillances par mois, département (BODACC) et type, depuis 2015 |
+| `sirene_stock_actif.csv` | Entreprises actives au 1er du mois, par département, secteur, forme juridique |
+| `sirene_creations_mensuelles.csv` | Créations d'entreprises par mois (dont holdings) |
+| `sources_sirene.json` | Fichiers Sirene utilisés (adresse, date) |
+| `controles.json` | Résultat des contrôles du mois |
+
+Seuls des agrégats sont publiés. Les données individuelles téléchargées restent dans `cache/`, qui n'est jamais versionné. Les graphiques du mois sont dans `graphiques/indice1/`.
+
+## Refaire les calculs
+
+```bash
+pip install -r requirements.txt
+python indice1/etape2_bodacc.py      # environ 7 min la première fois (historique depuis 2015)
+python indice1/etape3_sirene.py      # télécharge environ 4 Go de fichiers Sirene
+python indice1/etape4_taux.py
+python indice1/etape5_survie.py
+python indice1/etape6_graphiques.py
+python indice1/etape7_controles.py
+```
+
+L'automatisation mensuelle est décrite dans [`.github/workflows/indice1_mensuel.yml`](.github/workflows/indice1_mensuel.yml).
+
+## Historique de la méthode
+
+| Version | Date | Changement | Effet sur la série |
+|---|---|---|---|
+| 1.0 | 17/12/2026 | Note méthodologique initiale | — |
+| 1.1 | 18/12/2026 | Unité de compte = entreprise (SIREN) et non établissement ; ajout du taux « sociétés » ; sous-indices restauration mobile, coiffure salon / hors salon, presse et papeterie ; tabac-presse = 47.26Y + 47.92H ; exclusion des entreprises en sommeil ; ouvertures des tribunaux judiciaires retrouvées par le texte | Écart avec la Banque de France ramené de 12,6 % à 4 % ; taux plus élevés qu'avec un dénominateur en établissements |
 
 ## Organisation du dépôt
 
 | Dossier | Contenu |
 |---|---|
-| `commun/` | Code partagé par tous les indices (accès BODACC, charte graphique) |
-| `indice1/` | Scripts de l'Indice 1 — Défaillances et survie des entreprises (France) |
-| `data/indice1/` | Résultats publiés de l'Indice 1 (CSV agrégés uniquement) |
-| `graphiques/indice1/` | Graphiques PNG de l'Indice 1 |
-| `.github/workflows/` | Calendriers d'exécution automatique (un par indice) |
+| `commun/` | Code partagé par tous les indices (charte graphique, polices) |
+| `indice1/` | Scripts de l'Indice 1, un par étape, commentés en français |
+| `data/indice1/` | Résultats publiés (CSV agrégés) |
+| `graphiques/indice1/` | Graphiques PNG mensuels |
+| `.github/workflows/` | Calendriers d'exécution automatique |
 
-Les fichiers bruts téléchargés (BODACC, Sirene) sont stockés dans `cache/`, qui n'est jamais versionné : seuls les agrégats sont publiés.
+## Principes
 
-## Sources
-
-- BODACC (DILA) — Licence Ouverte
-- Base Sirene (Insee) — Licence Ouverte 2.0
+- Sources officielles ou ouvertes, sous licence compatible.
+- Code public et résultats reproductibles : chaque chiffre renvoie à sa source.
+- **Pas d'insinuation** : on publie des taux, jamais de lien suggéré entre un secteur et une activité illégale.
 
 ## Licence
 
-Code sous licence MIT. Les données sources restent sous leur licence d'origine.
+Code sous licence MIT. Polices Inter et IBM Plex Mono sous licence SIL Open Font License (voir `commun/polices/`). Les données sources restent sous leur licence d'origine ; les résultats publiés ici citent leurs sources.

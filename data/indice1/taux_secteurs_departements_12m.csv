@@ -5966,7 +5966,7 @@ mois,departement,secteur,perimetre,stock_moyen_12m,nb_ouvertures_12m,taux_12m,ta
 2026-09,57,coiffure_barbiers,toutes_entreprises,1831.0,18.0,0.983,0.983,False,definitif
 2026-10,57,coiffure_barbiers,toutes_entreprises,1834.0,17.0,0.927,0.927,False,definitif
 2026-11,57,coiffure_barbiers,toutes_entreprises,1837.0,18.0,0.98,0.98,False,provisoire
-2025-11,57,construction,toutes_entreprises,11106.0,101.0,0.909,0.909,False,definitif
+2025-11,57,construction,toutes_entreprises,11106.0,100.0,0.9,0.9,False,definitif
 2025-12,57,construction,toutes_entreprises,11111.0,99.0,0.891,0.891,False,definitif
 2026-01,57,construction,toutes_entreprises,11120.0,109.0,0.98,0.98,False,definitif
 2026-02,57,construction,toutes_entreprises,11126.0,108.0,0.971,0.971,False,definitif
@@ -7630,9 +7630,9 @@ mois,departement,secteur,perimetre,stock_moyen_12m,nb_ouvertures_12m,taux_12m,ta
 2026-09,73,coiffure_barbiers,toutes_entreprises,716.0,,,,True,definitif
 2026-10,73,coiffure_barbiers,toutes_entreprises,716.0,,,,True,definitif
 2026-11,73,coiffure_barbiers,toutes_entreprises,716.0,,,,True,provisoire
-2025-11,73,construction,toutes_entreprises,7389.0,107.0,1.448,1.435,False,definitif
-2025-12,73,construction,toutes_entreprises,7388.0,111.0,1.503,1.489,False,definitif
-2026-01,73,construction,toutes_entreprises,7396.0,122.0,1.649,1.636,False,definitif
+2025-11,73,construction,toutes_entreprises,7389.0,106.0,1.435,1.421,False,definitif
+2025-12,73,construction,toutes_entreprises,7388.0,110.0,1.489,1.475,False,definitif
+2026-01,73,construction,toutes_entreprises,7396.0,121.0,1.636,1.622,False,definitif
 2026-02,73,construction,toutes_entreprises,7406.0,116.0,1.566,1.553,False,definitif
 2026-03,73,construction,toutes_entreprises,7415.0,120.0,1.618,1.605,False,definitif
 2026-04,73,construction,toutes_entreprises,7425.0,114.0,1.535,1.522,False,definitif
@@ -8046,7 +8046,7 @@ mois,departement,secteur,perimetre,stock_moyen_12m,nb_ouvertures_12m,taux_12m,ta
 2026-09,77,coiffure_barbiers,toutes_entreprises,1905.0,35.0,1.838,1.838,False,definitif
 2026-10,77,coiffure_barbiers,toutes_entreprises,1907.0,35.0,1.835,1.835,False,definitif
 2026-11,77,coiffure_barbiers,toutes_entreprises,1910.0,38.0,1.99,1.99,False,provisoire
-2025-11,77,construction,toutes_entreprises,19182.0,545.0,2.841,2.836,False,definitif
+2025-11,77,construction,toutes_entreprises,19182.0,543.0,2.831,2.826,False,definitif
 2025-12,77,construction,toutes_entreprises,19183.0,543.0,2.831,2.825,False,definitif
 2026-01,77,construction,toutes_entreprises,19195.0,545.0,2.839,2.834,False,definitif
 2026-02,77,construction,toutes_entreprises,19205.0,536.0,2.791,2.786,False,definitif
@@ -8072,7 +8072,7 @@ mois,departement,secteur,perimetre,stock_moyen_12m,nb_ouvertures_12m,taux_12m,ta
 2026-09,77,holdings,toutes_entreprises,2152.0,24.0,1.115,1.115,False,definitif
 2026-10,77,holdings,toutes_entreprises,2148.0,23.0,1.071,1.071,False,definitif
 2026-11,77,holdings,toutes_entreprises,2144.0,24.0,1.12,1.12,False,provisoire
-2025-11,77,instituts_beaute,toutes_entreprises,2390.0,20.0,0.837,0.837,False,definitif
+2025-11,77,instituts_beaute,toutes_entreprises,2390.0,19.0,0.795,0.795,False,definitif
 2025-12,77,instituts_beaute,toutes_entreprises,2395.0,18.0,0.752,0.752,False,definitif
 2026-01,77,instituts_beaute,toutes_entreprises,2405.0,19.0,0.79,0.79,False,definitif
 2026-02,77,instituts_beaute,toutes_entreprises,2415.0,17.0,0.704,0.704,False,definitif
@@ -16470,7 +16470,7 @@ mois,departement,secteur,perimetre,stock_moyen_12m,nb_ouvertures_12m,taux_12m,ta
 2026-09,57,coiffure_barbiers,societes_commerciales,827.0,,,,True,definitif
 2026-10,57,coiffure_barbiers,societes_commerciales,830.0,,,,True,definitif
 2026-11,57,coiffure_barbiers,societes_commerciales,832.0,,,,True,provisoire
-2025-11,57,construction,societes_commerciales,5269.0,95.0,1.803,1.803,False,definitif
+2025-11,57,construction,societes_commerciales,5269.0,94.0,1.784,1.784,False,definitif
 2025-12,57,construction,societes_commerciales,5280.0,93.0,1.761,1.761,False,definitif
 2026-01,57,construction,societes_commerciales,5290.0,103.0,1.947,1.947,False,definitif
 2026-02,57,construction,societes_commerciales,5299.0,103.0,1.944,1.944,False,definitif
@@ -18134,9 +18134,9 @@ mois,departement,secteur,perimetre,stock_moyen_12m,nb_ouvertures_12m,taux_12m,ta
 2026-09,73,coiffure_barbiers,societes_commerciales,239.0,,,,True,definitif
 2026-10,73,coiffure_barbiers,societes_commerciales,239.0,,,,True,definitif
 2026-11,73,coiffure_barbiers,societes_commerciales,239.0,,,,True,provisoire
-2025-11,73,construction,societes_commerciales,3074.0,73.0,2.375,2.342,False,definitif
-2025-12,73,construction,societes_commerciales,3078.0,75.0,2.437,2.404,False,definitif
-2026-01,73,construction,societes_commerciales,3083.0,78.0,2.53,2.497,False,definitif
+2025-11,73,construction,societes_commerciales,3074.0,72.0,2.342,2.31,False,definitif
+2025-12,73,construction,societes_commerciales,3078.0,74.0,2.404,2.372,False,definitif
+2026-01,73,construction,societes_commerciales,3083.0,77.0,2.497,2.465,False,definitif
 2026-02,73,construction,societes_commerciales,3090.0,77.0,2.492,2.46,False,definitif
 2026-03,73,construction,societes_commerciales,3096.0,77.0,2.487,2.454,False,definitif
 2026-04,73,construction,societes_commerciales,3104.0,73.0,2.352,2.32,False,definitif
@@ -18550,7 +18550,7 @@ mois,departement,secteur,perimetre,stock_moyen_12m,nb_ouvertures_12m,taux_12m,ta
 2026-09,77,coiffure_barbiers,societes_commerciales,887.0,,,,True,definitif
 2026-10,77,coiffure_barbiers,societes_commerciales,889.0,,,,True,definitif
 2026-11,77,coiffure_barbiers,societes_commerciales,890.0,,,,True,provisoire
-2025-11,77,construction,societes_commerciales,10538.0,520.0,4.934,4.925,False,definitif
+2025-11,77,construction,societes_commerciales,10538.0,518.0,4.915,4.906,False,definitif
 2025-12,77,construction,societes_commerciales,10542.0,517.0,4.904,4.895,False,definitif
 2026-01,77,construction,societes_commerciales,10545.0,514.0,4.874,4.865,False,definitif
 2026-02,77,construction,societes_commerciales,10548.0,503.0,4.769,4.759,False,definitif

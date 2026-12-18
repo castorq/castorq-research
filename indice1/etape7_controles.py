@@ -23,8 +23,10 @@ Contrôles BLOQUANTS
      5 % d'un mois sur l'autre.
   5. Banque de France : le rapport CastorQ / Banque de France (redressements
      + liquidations, cumul 12 mois) doit rester entre 93 % et 99 %.
-     Si la page de la Banque de France est inaccessible, ce contrôle est
-     signalé mais ne bloque pas.
+     Le chiffre officiel vient de l'API Webstat de la Banque de France (clé
+     rangée dans les Secrets GitHub sous le nom WEBSTAT_CLE, jamais dans le
+     code). À défaut, on essaie la page web de la Banque de France. Si aucune
+     des deux ne répond, ce contrôle est signalé mais ne bloque pas.
 
 Sortie : data/indice1/controles.json (publié : chacun peut voir les contrôles)
 Lancement : python indice1/etape7_controles.py
@@ -50,6 +52,14 @@ SEUIL_TRIBUNAL = 20
 SEUIL_SANS_SIREN = 0.10
 SEUIL_VARIATION_STOCK = 0.05
 FOURCHETTE_BDF = (0.93, 0.99)
+
+# API Webstat : série « défaillances d'entreprises, France, cumul 12 mois,
+# toutes tailles, tous secteurs » du jeu de données DIREN (Observatoire des
+# entreprises). Si l'identifiant exact ne répond pas, le script cherche la
+# série dans le jeu de données et l'indique dans le résultat du contrôle.
+URL_WEBSTAT = ("https://webstat.banque-france.fr/api/explore/v2.1/catalog/datasets/"
+               "observations/exports/json")
+SERIE_WEBSTAT = "DIREN.M.FR.DE.UL.DF.03.Y.ZZ.TT"
 
 URLS_BDF = [
     "https://www.banque-france.fr/fr/statistiques/entreprises/defaillances-dentreprises-{mois}",
@@ -137,24 +147,79 @@ def chiffre_bdf(mois):
     return None
 
 
+def serie_webstat():
+    """Renvoie (dictionnaire mois -> cumul 12 mois, clé de série utilisée), ou (None, raison)."""
+    cle = os.environ.get("WEBSTAT_CLE")
+    if not cle:
+        return None, "clé WEBSTAT_CLE absente"
+    entetes = {"Authorization": f"Apikey {cle}"}
+
+    def interroger(filtre):
+        reponse = requests.get(URL_WEBSTAT, params={"where": filtre}, headers=entetes, timeout=60)
+        reponse.raise_for_status()
+        return reponse.json()
+
+    try:
+        lignes = interroger(f'series_key="{SERIE_WEBSTAT}"')
+        serie_utilisee = SERIE_WEBSTAT
+        if not lignes:
+            # Recherche de secours : séries mensuelles France « cumul 12 mois »,
+            # toutes tailles (se terminant par .TT), tous secteurs (.ZZ.)
+            candidates = interroger('series_key like "DIREN.M.FR.DE.UL.DF.03*"')
+            cles = sorted({l.get("series_key") for l in candidates
+                           if str(l.get("series_key", "")).endswith(".ZZ.TT")})
+            if not cles:
+                return None, "série introuvable dans Webstat"
+            serie_utilisee = cles[0]
+            lignes = [l for l in candidates if l.get("series_key") == serie_utilisee]
+    except (requests.RequestException, ValueError) as erreur:
+        return None, f"API Webstat en erreur ({type(erreur).__name__})"
+
+    valeurs = {}
+    for l in lignes:
+        periode = str(l.get("time_period") or l.get("time_period_start") or "")[:7]
+        valeur = l.get("obs_value")
+        if periode and valeur not in (None, ""):
+            valeurs[periode] = float(valeur)
+    if not valeurs:
+        return None, f"série {serie_utilisee} sans valeur lisible (champs : {sorted(lignes[0])})"
+    return valeurs, serie_utilisee
+
+
 def controle_bdf(mensuel, mois):
     rjlj = (mensuel[mensuel["type"].isin(["redressement", "liquidation"])]
             .groupby("mois")["nb_ouvertures"].sum().sort_index().rolling(12).sum())
-    # La Banque de France publie avec environ 5 semaines de retard :
-    # on prend le mois le plus récent qu'elle a publié.
+    bas, haut = FOURCHETTE_BDF
+    nom = "5. Rapport CastorQ / Banque de France"
+
+    # 1er essai : l'API Webstat. La Banque de France publie avec environ
+    # 5 semaines de retard : on prend son mois le plus récent, au plus tard
+    # notre dernier mois définitif.
+    valeurs, info = serie_webstat()
+    if valeurs:
+        disponibles = [m for m in sorted(valeurs) if m <= mois and m in rjlj.dropna().index]
+        if disponibles:
+            m = disponibles[-1]
+            rapport = rjlj[m] / valeurs[m]
+            return resultat(nom, bas <= rapport <= haut, round(float(rapport), 4),
+                            f"fin {m} : CastorQ {int(rjlj[m])} / Banque de France "
+                            f"{int(valeurs[m])} = {rapport:.1%} (fourchette {bas:.0%}–{haut:.0%}) "
+                            f"— source : API Webstat, série {info}")
+        info = f"aucun mois commun avec la série {info}"
+
+    # 2e essai : la page web de la Banque de France
     for recul in range(0, 4):
         m = str(pd.Period(mois, "M") - recul)
         officiel = chiffre_bdf(m)
         if officiel:
             rapport = rjlj[m] / officiel
-            bas, haut = FOURCHETTE_BDF
-            return resultat("5. Rapport CastorQ / Banque de France", bas <= rapport <= haut,
-                            round(float(rapport), 4),
+            return resultat(nom, bas <= rapport <= haut, round(float(rapport), 4),
                             f"fin {m} : CastorQ {int(rjlj[m])} / Banque de France {officiel} "
-                            f"= {rapport:.1%} (fourchette {bas:.0%}–{haut:.0%})")
-    return resultat("5. Rapport CastorQ / Banque de France", False, None,
-                    "page de la Banque de France inaccessible : contrôle non fait, à vérifier "
-                    "à la main", bloquant=False)
+                            f"= {rapport:.1%} (fourchette {bas:.0%}–{haut:.0%}) "
+                            f"— source : page web de la Banque de France")
+    return resultat(nom, False, None,
+                    f"Banque de France inaccessible (API : {info} ; page web : pas de réponse "
+                    "lisible) — contrôle non fait, à vérifier à la main", bloquant=False)
 
 
 def main():

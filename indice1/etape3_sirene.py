@@ -69,8 +69,8 @@ FICHIERS = {
     "etablissements": "Sirene : Fichier StockEtablissement - ",
 }
 
-# Nombre de mois couverts (même fenêtre que le BODACC), plus le mois en cours
-NB_MOIS = 24
+# Nombre de mois couverts, plus le mois en cours
+NB_MOIS = 36  # 3 ans : 24 mois de taux sur 12 mois glissants, donc une comparaison sur un an
 
 
 # ---------------------------------------------------------------------------
@@ -182,36 +182,43 @@ def construire_entreprises(con, chemins: dict):
 # ---------------------------------------------------------------------------
 
 def calculer_stock(con, chemins: dict, mois: list) -> pd.DataFrame:
+    """Compte les entreprises actives au 1er de chaque mois.
+
+    Les périodes « actives » d'une même entreprise ne se chevauchent pas dans
+    l'historique Sirene : on peut donc compter sans dédoublonner. On traite un
+    mois à la fois pour que la mémoire utilisée reste faible.
+    """
     histo = chemins["historique"]
-    liste_mois = ", ".join(f"DATE '{m}'" for m in mois)
-    return con.sql(f"""
-        WITH jours AS (SELECT unnest([{liste_mois}]) AS jour),
-        periodes_actives AS (
-            SELECT siren, coalesce(dateDebut, DATE '1900-01-01') AS debut, dateFin AS fin
-            FROM '{histo}'
-            WHERE etatAdministratifUniteLegale = 'A'
-              AND (dateFin IS NULL OR dateFin >= DATE '{mois[0]}')
-        ),
-        actives AS (
-            SELECT DISTINCT j.jour, p.siren
-            FROM jours j
-            JOIN periodes_actives p
-              ON p.debut <= j.jour AND (p.fin IS NULL OR p.fin >= j.jour)
-        )
-        SELECT strftime(a.jour, '%Y-%m')               AS mois,
+    con.sql(f"""
+        CREATE OR REPLACE TEMP TABLE periodes_actives AS
+        SELECT p.debut, p.fin,
                coalesce(e.departement, 'inconnu')      AS departement,
                coalesce(e.secteur, 'autres')           AS secteur,
                coalesce(e.sous_secteur, 'autres')      AS sous_secteur,
                CASE WHEN e.categorie_juridique = '1000' THEN 'entreprise_individuelle'
                     WHEN e.categorie_juridique LIKE '5%' THEN 'societe_commerciale'
-                    ELSE 'autre' END                AS forme,
-               count(*)                                AS nb_actives_debut_mois
-        FROM actives a
+                    ELSE 'autre' END                AS forme
+        FROM (
+            SELECT siren, coalesce(dateDebut, DATE '1900-01-01') AS debut, dateFin AS fin
+            FROM '{histo}'
+            WHERE etatAdministratifUniteLegale = 'A'
+              AND (dateFin IS NULL OR dateFin >= DATE '{mois[0]}')
+        ) p
         JOIN entreprises e USING (siren)
         WHERE NOT e.en_sommeil
-        GROUP BY ALL
-        ORDER BY ALL
-    """).df()
+    """)
+    morceaux = []
+    for jour in mois:
+        morceaux.append(con.sql(f"""
+            SELECT '{jour:%Y-%m}' AS mois, departement, secteur, sous_secteur, forme,
+                   count(*) AS nb_actives_debut_mois
+            FROM periodes_actives
+            WHERE debut <= DATE '{jour}' AND (fin IS NULL OR fin >= DATE '{jour}')
+            GROUP BY ALL
+        """).df())
+    return (pd.concat(morceaux, ignore_index=True)
+            .sort_values(["mois", "departement", "secteur", "sous_secteur", "forme"])
+            .reset_index(drop=True))
 
 
 # ---------------------------------------------------------------------------

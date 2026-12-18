@@ -7,7 +7,9 @@
 #   3. lance les scripts des étapes 2 à 6 ;
 #   4. lance les contrôles (étape 7) : en cas d'échec, RIEN n'est publié et
 #      GitHub t'envoie un e-mail ;
-#   5. sinon, enregistre les CSV et les graphiques du mois dans le dépôt.
+#   5. sinon, prépare les données du site public (étape 8) et enregistre les CSV,
+#      les graphiques et le site du mois dans le dépôt (le site est publié par
+#      GitHub Pages depuis le dossier docs/).
 #
 # Lancement manuel : onglet « Actions » > « Indice 1 — publication mensuelle »
 # > « Run workflow ».
@@ -77,11 +79,14 @@ jobs:
           WEBSTAT_CLE: ${{ secrets.WEBSTAT_CLE }}   # clé API Banque de France (Secrets GitHub)
         run: python indice1/etape7_controles.py
 
+      - name: Étape 8 — Données du site public
+        run: python indice1/etape8_site.py
+
       - name: Publier les résultats dans le dépôt
         run: |
           git config user.name "castorq-bot"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/indice1 graphiques/indice1
+          git add data/indice1 graphiques/indice1 docs
           if git diff --cached --quiet; then
             echo "Aucun changement à publier."
           else

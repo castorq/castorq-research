@@ -37,6 +37,7 @@ Sorties :  data/indice1/taux_secteurs.csv
            data/indice1/taux_secteurs_departements_12m.csv
            data/indice1/taux_grands_secteurs.csv (22 grands secteurs NAF 2025)
            data/indice1/taux_grands_secteurs_departements_12m.csv
+           data/indice1/taux_anciennete.csv (par classe d'ancienneté)
 
 Lancement :  python indice1/etape4_taux.py
 """
@@ -65,6 +66,9 @@ GROUPES = [
     ("hebergement_restauration", "restauration_rapide",
      ["restauration_rapide_fixe", "restauration_mobile"]),
 ]
+
+CLASSES_AGE = ["1_moins_1_an", "2_1_2_ans", "3_2_3_ans", "4_3_5_ans", "5_5_10_ans",
+               "6_10_ans_et_plus"]
 
 DEPARTEMENTS = ([f"{i:02d}" for i in range(1, 96) if i != 20]
                 + ["2A", "2B", "971", "972", "973", "974", "976"])
@@ -97,7 +101,7 @@ def charger_ouvertures() -> pd.DataFrame:
     ouv = un_par_episode(ouv)
 
     sirene = duckdb.sql(f"""
-        SELECT siren, secteur, sous_secteur, departement, grand_secteur,
+        SELECT siren, secteur, sous_secteur, departement, grand_secteur, date_creation,
                CASE WHEN categorie_juridique = '1000' THEN 'entreprise_individuelle'
                     WHEN categorie_juridique LIKE '5%' THEN 'societe_commerciale'
                     ELSE 'autre' END AS forme
@@ -113,6 +117,10 @@ def charger_ouvertures() -> pd.DataFrame:
     ouv["sous_secteur"] = ouv["sous_secteur"].fillna("autres")
     ouv["forme"] = ouv["forme"].fillna("autre")
     ouv["grand_secteur"] = ouv["grand_secteur"].fillna("inconnu")
+    # Ancienneté au jour du jugement (mêmes classes qu'à l'étape 3)
+    mois_age = ((ouv["date_jugement"] - pd.to_datetime(ouv["date_creation"])).dt.days / 30.4375)
+    ouv["anciennete"] = pd.cut(mois_age, [-1e9, 12, 24, 36, 60, 120, 1e9], right=False,
+                               labels=CLASSES_AGE).astype(str).replace("nan", "inconnue")
     ouv["rj_lj"] = ouv["type"].isin(["redressement", "liquidation"]).astype(int)
     ouv["mois"] = ouv["date_jugement"].dt.strftime("%Y-%m")
     return ouv[ouv["departement"].isin(DEPARTEMENTS)]
@@ -234,6 +242,17 @@ def main():
     g_dep[["mois", "departement", "grand_secteur", "perimetre", "stock_moyen_12m",
            "nb_ouvertures_12m", "taux_12m", "taux_12m_rj_lj", "masque", "statut"]].to_csv(
         DOSSIER / "taux_grands_secteurs_departements_12m.csv", index=False)
+
+    print("6. Taux par ancienneté de l'entreprise (France, ensemble et secteurs suivis)")
+    stock_a = pd.read_csv(DOSSIER / "sirene_stock_anciennete.csv")
+    stock_a["secteur"] = stock_a["secteur"].replace("autres", "autres_secteurs")
+    o = ouv[ouv["anciennete"] != "inconnue"]
+    sa = stock_a[stock_a["anciennete"] != "inconnue"]
+    age_ens = pour_les_deux_perimetres(o, sa, ["anciennete"]).assign(secteur="ensemble")
+    age_sect = pour_les_deux_perimetres(o, sa, ["secteur", "anciennete"])
+    ages = ajouter_statut(pd.concat([age_ens, age_sect], ignore_index=True))
+    ages[["mois", "secteur", "anciennete"] + colonnes[3:]].to_csv(
+        DOSSIER / "taux_anciennete.csv", index=False)
 
     # Résumé lisible : dernier mois définitif
     dernier_def = secteurs.loc[secteurs["statut"] == "definitif", "mois"].max()

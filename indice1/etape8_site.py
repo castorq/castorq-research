@@ -167,6 +167,26 @@ def main():
             entree[PERIMETRES[r["perimetre"]]] = bloc(r)
         liste.append(entree)
 
+    # 3 bis. Taux par ancienneté (ensemble et secteurs suivis, niveau secteur)
+    LIBELLES_AGE = {"1_moins_1_an": "Moins d'1 an", "2_1_2_ans": "1 à 2 ans",
+                    "3_2_3_ans": "2 à 3 ans", "4_3_5_ans": "3 à 5 ans",
+                    "5_5_10_ans": "5 à 10 ans", "6_10_ans_et_plus": "10 ans et plus"}
+    ta = pd.read_csv(DONNEES / "taux_anciennete.csv")
+    ta = ta[ta["mois"] == mois]
+    noms_age = {"ensemble": "Toutes activités"}
+    noms_age.update({sec: nom for sec, sous, nom in SECTEURS_AFFICHES if sous == "total"})
+    anciennete = []
+    for sec, nom in noms_age.items():
+        groupe = ta[ta["secteur"] == sec]
+        if groupe.empty:
+            continue
+        entree = {"secteur": sec, "nom": nom}
+        for perimetre, cle in PERIMETRES.items():
+            g = groupe[groupe["perimetre"] == perimetre].set_index("anciennete")
+            entree[cle] = [{"classe": LIBELLES_AGE[c], **bloc(g.loc[c])}
+                           for c in LIBELLES_AGE if c in g.index]
+        anciennete.append(entree)
+
     # 4. Survie par génération (sociétés commerciales et toutes entreprises)
     gen = {}
     s = survie[survie["secteur"] == "ensemble"]
@@ -185,6 +205,7 @@ def main():
         "departements": carte,
         "secteurs": liste,
         "grands_secteurs": grands,
+        "anciennete": anciennete,
         "survie": gen,
         "controles": {"publication_autorisee": controles["publication_autorisee"],
                       "liste": [{"nom": c["controle"], "ok": c["ok"], "bloquant": c["bloquant"],

@@ -119,6 +119,8 @@ Avant chaque publication, `indice1/etape7_controles.py` vérifie la série. **Si
 | `bodacc_ouvertures_mensuelles.csv` | Défaillances par mois, département (BODACC) et type, depuis 2015 |
 | `sirene_stock_actif.csv` | Entreprises actives au 1er du mois, par département, secteur, forme juridique |
 | `sirene_creations_mensuelles.csv` | Créations d'entreprises par mois (dont holdings) |
+| `taux_anciennete.csv` | Taux par ancienneté de l'entreprise au jugement (moins d'1 an, 1-2, 2-3, 3-5, 5-10, 10 ans et plus), ensemble et secteurs suivis |
+| `sirene_stock_anciennete.csv` | Entreprises actives au 1er du mois, par secteur, forme juridique et ancienneté |
 | `taux_grands_secteurs.csv` | Taux par grand secteur (22 sections NAF 2025), France, deux périmètres, par mois |
 | `taux_grands_secteurs_departements_12m.csv` | Grand secteur × département, 12 mois glissants (nombre toujours publié ; taux masqué sous 1 000 entreprises) |
 | `sirene_stock_grands_secteurs.csv` | Entreprises actives au 1er du mois, par département, grand secteur, forme juridique |
@@ -153,6 +155,7 @@ L'automatisation mensuelle est décrite dans [`.github/workflows/indice1_mensuel
 | Version | Date | Changement | Effet sur la série |
 |---|---|---|---|
 | 1.0 | 17/12/2026 | Note méthodologique initiale | — |
+| 1.3 | 18/12/2026 | Ajout des taux par ancienneté de l'entreprise | Aucun sur les séries existantes |
 | 1.2 | 18/12/2026 | Ajout des taux par grand secteur (22 sections NAF 2025), France et départements ; famille « hébergement et restauration » détaillée (la restauration rapide en devient un sous-indice, inchangé) | Aucun sur les séries existantes |
 | 1.1 | 18/12/2026 | Unité de compte = entreprise (SIREN) et non établissement ; ajout du taux « sociétés » ; sous-indices restauration mobile, coiffure salon / hors salon, presse et papeterie ; tabac-presse = 47.26Y + 47.92H ; exclusion des entreprises en sommeil ; ouvertures des tribunaux judiciaires retrouvées par le texte | Écart avec la Banque de France ramené de 12,6 % à 4 % ; taux plus élevés qu'avec un dénominateur en établissements |
 

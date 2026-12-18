@@ -1,0 +1,5 @@
+version,calcul,nb_mois,ecart_moyen_pct,ecart_absolu_moyen_pct,ecart_max_pct,bon_sens_sur_1_mois_pct,bon_sens_mouvements_sup_0_5pct,nb_mouvements_sup_0_5pct,bon_sens_sur_1_an_pct,erreur_glissement_annuel_pts
+provisoire,brut,71,-2.84,2.84,4.51,40.8,38.5,39,95.8,2.95
+provisoire,corrige,71,0.16,0.75,3.08,67.6,82.1,39,100.0,0.76
+definitif,brut,71,-0.31,0.31,1.54,83.1,100.0,39,98.6,0.32
+definitif,corrige,71,0.23,0.47,4.7,84.5,87.2,39,100.0,0.45

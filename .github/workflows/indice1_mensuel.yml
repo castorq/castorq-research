@@ -74,6 +74,9 @@ jobs:
       - name: Étape 4 bis — Issues des redressements (rebond, rechute)
         run: python indice1/etape4b_rebond.py
 
+      - name: Étape 4 ter — Liquidations (durée, répartition)
+        run: python indice1/etape4c_liquidations.py
+
       - name: Étape 5 — Courbes de survie
         run: python indice1/etape5_survie.py
 

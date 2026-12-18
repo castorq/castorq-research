@@ -91,6 +91,94 @@ def bloc(ligne):
             "entreprises": entier(ligne["stock_moyen_12m"])}
 
 
+def nom_groupe(niveau, groupe):
+    """Nom affiché d'un secteur suivi ou d'un grand secteur (None si on ne l'affiche pas)."""
+    if niveau == "grand_secteur":
+        if groupe == "N":                       # nom raccourci pour tenir dans les graphiques
+            return "Activités spécialisées et techniques"
+        return GRANDS_SECTEURS.get(groupe)
+    noms = {sec: nom for sec, sous, nom in SECTEURS_AFFICHES if sous == "total"}
+    return noms.get(groupe)
+
+
+def apres_la_defaillance():
+    """Ce que deviennent les entreprises défaillantes (étapes 4 bis, 4 ter et 4 quater)."""
+    resultat = {"redressements": {}, "rechute": {}, "liquidations": {}}
+
+    # Redressements : issue 18 mois après l'ouverture, par génération, puis par secteur
+    # (générations 2019 à 2022 regroupées, au moins 200 procédures)
+    r = pd.read_csv(DONNEES / "rebond_redressements.csv")
+    r = r[(r["procedure"] == "redressement") & (r["horizon_mois"] == 18)]
+    for perimetre, cle in PERIMETRES.items():
+        rp = r[r["perimetre"] == perimetre]
+        gens = [{"generation": int(x["generation"]), "nb": int(x["nb_procedures"]),
+                 "plan": arrondi(x["part_plan"], 1), "cession": arrondi(x["part_cession"], 1),
+                 "liquidation": arrondi(x["part_liquidation"], 1),
+                 "en_cours": arrondi(x["part_en_cours"] + x["part_fin_procedure"], 1)}
+                for _, x in rp[rp["niveau"] == "ensemble"].sort_values("generation").iterrows()]
+        sec = []
+        recentes = rp[(rp["niveau"] != "ensemble") & rp["generation"].between(2019, 2022)]
+        for (niveau, groupe), g in recentes.groupby(["niveau", "groupe"]):
+            nom, n = nom_groupe(niveau, groupe), g["nb_procedures"].sum()
+            if nom is None or n < 200:
+                continue
+            sec.append({"nom": nom, "niveau": niveau, "nb": int(n),
+                        **{k: arrondi(100 * g[k].sum() / n, 1) for k in ("plan", "cession", "liquidation")}})
+        resultat["redressements"][cle] = {"generations": gens, "secteurs": sec}
+
+    rc = pd.read_csv(DONNEES / "rechute_apres_plan.csv")
+    for perimetre, cle in PERIMETRES.items():
+        resultat["rechute"][cle] = [{"generation": int(x["generation"]), "nb": int(x["nb_plans"]),
+                                     "part": arrondi(x["part_rechute_36m"], 1)}
+                                    for _, x in rc[rc["perimetre"] == perimetre]
+                                    .sort_values("generation").iterrows()]
+
+    # Liquidations : rythme de clôture par génération ; répartition par secteur
+    # (liquidations ouvertes de 2016 à 2019, suivies 36 mois)
+    li = pd.read_csv(DONNEES / "issues_liquidations.csv")
+    for perimetre, cle in PERIMETRES.items():
+        lp = li[li["perimetre"] == perimetre]
+        ens = lp[lp["niveau"] == "ensemble"]
+        gens = []
+        for gen_, g in ens.groupby("generation"):
+            g = g.set_index("horizon_mois")
+            gens.append({"generation": int(gen_), "nb": int(g["nb_liquidations"].iloc[0]),
+                         **{f"clot_{h}m": arrondi(g.loc[h, "part_cloturees"], 1) if h in g.index else None
+                            for h in (12, 24, 36)},
+                         "repartition_36m": arrondi(g.loc[36, "part_avec_repartition"], 1)
+                         if 36 in g.index else None})
+        base = lp[(lp["horizon_mois"] == 36) & lp["generation"].between(2016, 2019)]
+        sec = []
+        for (niveau, groupe), g in base.groupby(["niveau", "groupe"]):
+            nom = "Ensemble" if niveau == "ensemble" else nom_groupe(niveau, groupe)
+            n = g["nb_liquidations"].sum()
+            if nom is None or n < 300:
+                continue
+            sec.append({"nom": nom, "niveau": niveau, "nb": int(n),
+                        "clot_36m": arrondi(100 * g["nb_cloturees"].sum() / n, 1),
+                        "repartition_36m": arrondi(100 * g["nb_avec_repartition"].sum() / n, 1)})
+        resultat["liquidations"][cle] = {"generations": gens, "secteurs": sec}
+
+    # Décote de cession : un seul périmètre (le vendeur est une entreprise en liquidation)
+    d = pd.read_csv(DONNEES / "decote_cession.csv")
+    periodes = [{"periode": x["periode"], "nb": int(x["nb_ventes_procedure"]),
+                 "decote": arrondi(x["decote_pct"], 1)}
+                for _, x in d[d["niveau"] == "ensemble"].iterrows()]
+    tout = d[d["periode"] == "2015-2026"]
+    sec = []
+    for _, x in tout.iterrows():
+        nom = "Ensemble" if x["niveau"] == "ensemble" else nom_groupe(x["niveau"], x["groupe"])
+        if nom is None or x["nb_ventes_procedure"] < 100:      # moins de 100 ventes : non publié seul
+            continue
+        sec.append({"nom": nom, "niveau": x["niveau"], "nb": int(x["nb_ventes_procedure"]),
+                    "prix_procedure": int(x["prix_median_procedure"]),
+                    "prix_hors_procedure": int(x["prix_median_hors_procedure"]),
+                    "decote": arrondi(x["decote_pct"], 1),
+                    "decote_meme_departement": arrondi(x["decote_meme_departement_pct"], 1)})
+    resultat["decote"] = {"periodes": periodes, "secteurs": sec}
+    return resultat
+
+
 def main():
     secteurs = pd.read_csv(DONNEES / "taux_secteurs.csv")
     deps = pd.read_csv(DONNEES / "taux_departements.csv", dtype={"departement": str})
@@ -196,6 +284,9 @@ def main():
             "creations": int(r["nb_creations"]),
             **{f"{n}m": arrondi(r[f"survie_{n}m"], 2) for n in (12, 24, 36, 60)}}
 
+    # 5. Après la défaillance : redressements, rechutes, liquidations, décote de cession
+    apres = apres_la_defaillance()
+
     resultat = {
         "mise_a_jour": date.today().isoformat(),
         "mois_definitif": mois,
@@ -207,6 +298,7 @@ def main():
         "grands_secteurs": grands,
         "anciennete": anciennete,
         "survie": gen,
+        "apres": apres,
         "controles": {"publication_autorisee": controles["publication_autorisee"],
                       "liste": [{"nom": c["controle"], "ok": c["ok"], "bloquant": c["bloquant"],
                                  "detail": c["detail"]} for c in controles["controles"]]},

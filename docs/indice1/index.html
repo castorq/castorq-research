@@ -107,6 +107,37 @@
     <div class="graphique" id="graph-survie"></div>
   </section>
 
+  <section id="apres">
+    <h2>Après la défaillance</h2>
+    <p class="chapeau">Ce que deviennent les entreprises une fois le jugement prononcé : combien se redressent, combien de temps dure une liquidation, s'il reste de l'argent pour les créanciers, et à quel prix se vendent les fonds de commerce.</p>
+
+    <h3 class="sous-section">Que deviennent les redressements judiciaires ?</h3>
+    <p class="chapeau">Situation 18 mois après l'ouverture d'un redressement judiciaire, par année d'ouverture. <b>Plan</b> : le tribunal a adopté un plan de redressement, l'entreprise continue. <b>Cession</b> : l'entreprise a été vendue à un repreneur. <b>Liquidation</b> : le redressement a échoué.</p>
+    <div class="graphique" id="graph-redressements"></div>
+    <div class="legende" id="legende-redressements"></div>
+    <p class="chapeau" style="margin-top:22px">Par secteur (redressements ouverts de 2019 à 2022), part terminée par un plan, 18 mois après l'ouverture :</p>
+    <div class="bascule" id="bascule-redr" role="group" aria-label="Niveau de secteur"><button data-niveau="grand_secteur" aria-pressed="true">Grands secteurs</button><button data-niveau="secteur" aria-pressed="false">Secteurs suivis</button></div>
+    <div class="graphique" id="graph-redr-secteurs" style="margin-top:10px"></div>
+    <p class="chapeau" style="margin-top:22px" id="texte-rechute"></p>
+    <div class="graphique" id="graph-rechute"></div>
+
+    <h3 class="sous-section">Combien de temps dure une liquidation ?</h3>
+    <p class="chapeau">Part des liquidations judiciaires clôturées 1, 2 et 3 ans après leur ouverture, par année d'ouverture. Une liquidation ouverte doit attendre que le liquidateur ait vendu les biens, vérifié les créances et payé ce qui pouvait l'être.</p>
+    <div class="tableau-defile" style="max-height:none"><table id="table-liquidations"></table></div>
+
+    <h3 class="sous-section">Reste-t-il de l'argent pour les créanciers ?</h3>
+    <p class="chapeau">Part des liquidations pour lesquelles un <b>projet de répartition</b> a été déposé dans les 3 ans (liquidations ouvertes de 2016 à 2019). Le projet de répartition est le document du liquidateur qui indique combien chaque créancier va toucher, une fois les biens vendus et les frais payés. Son dépôt prouve qu'il restait de l'argent à distribuer ; il ne dit pas combien.</p>
+    <div class="bascule" id="bascule-liq" role="group" aria-label="Niveau de secteur"><button data-niveau="grand_secteur" aria-pressed="true">Grands secteurs</button><button data-niveau="secteur" aria-pressed="false">Secteurs suivis</button></div>
+    <div class="graphique" id="graph-liq-secteurs" style="margin-top:10px"></div>
+
+    <h3 class="sous-section">La décote des fonds de commerce vendus en liquidation</h3>
+    <p class="chapeau">Écart entre le prix médian d'un fonds de commerce vendu par une entreprise en liquidation et celui des fonds vendus hors procédure, dans le même secteur, de 2015 à 2026. Ventes publiées au BODACC avec leur prix. Ce graphique ne suit pas le sélecteur de périmètre.</p>
+    <p class="avertissement"><b>Un plafond, pas la décote « pure ».</b> Le BODACC donne le prix mais ni le chiffre d'affaires ni la taille du fonds. Les fonds vendus en liquidation sont souvent plus petits ou moins rentables, et ne comprennent parfois que le bail ou le matériel : une partie de l'écart vient de là. Seuls les fonds qui ont trouvé un acheteur sont comptés.</p>
+    <div class="bascule" id="bascule-decote" role="group" aria-label="Niveau de secteur"><button data-niveau="grand_secteur" aria-pressed="true">Grands secteurs</button><button data-niveau="secteur" aria-pressed="false">Secteurs suivis</button></div>
+    <div class="graphique" id="graph-decote" style="margin-top:10px"></div>
+    <p class="chapeau" id="texte-decote" style="margin-top:10px"></p>
+  </section>
+
   <section id="controles">
     <h2>Contrôles du mois</h2>
     <p class="chapeau">Avant chaque publication, la série passe des contrôles automatiques. Si un contrôle bloquant échoue, rien n'est publié.</p>
@@ -500,9 +531,112 @@ function dessinerControles() {
 }
 
 // ---------------------------------------------------------------------------
+// Après la défaillance
+// ---------------------------------------------------------------------------
+const niveaux = { redr: "grand_secteur", liq: "grand_secteur", decote: "grand_secteur" };
+const ISSUES = [
+  { cle: "plan", nom: "Plan de redressement", couleur: "var(--accent)" },
+  { cle: "cession", nom: "Cession à un repreneur", couleur: "var(--accent-clair)" },
+  { cle: "en_cours", nom: "Encore en cours", couleur: "#dfe4ea" },
+  { cle: "liquidation", nom: "Liquidation", couleur: "#5f6b7a" },
+];
+
+function empile(zone, lignes, parts) {
+  zone.innerHTML = "";
+  const L = 900, pas = 34, haut = 30, g = 70, d = 20, H = haut + lignes.length * pas + 6;
+  const svg = el("svg", { viewBox: `0 0 ${L} ${H}`, role: "img" }, zone);
+  const X = v => g + (L - g - d) * v / 100;
+  [0, 25, 50, 75, 100].forEach(v => el("text", { x: X(v), y: haut - 10, "text-anchor": "middle" }, svg).textContent = v + " %");
+  lignes.forEach((l, i) => {
+    const y = haut + i * pas; let cumul = 0;
+    el("text", { x: g - 10, y: y + pas / 2 + 4, "text-anchor": "end", class: "lib" }, svg).textContent = l.generation;
+    parts.forEach(p => {
+      const v = l[p.cle] || 0;
+      const r = el("rect", { x: X(cumul) + 1, y: y + 5, width: Math.max(0, X(cumul + v) - X(cumul) - 2), height: pas - 10, rx: 3, fill: p.couleur }, svg);
+      if (v >= 7) el("text", { x: X(cumul + v / 2), y: y + pas / 2 + 4, "text-anchor": "middle", class: "val",
+        style: `fill:${p.cle === "plan" || p.cle === "liquidation" ? "#fff" : "var(--texte)"}` }, svg).textContent = nf(v, 0) + " %";
+      r.addEventListener("mousemove", ev => montrer(`<b>Ouverts en ${l.generation}</b> (${ent(l.nb)} redressements)<br>` +
+        parts.map(q => `${q.nom} : ${nf(l[q.cle], 1)} %`).join("<br>"), ev));
+      r.addEventListener("mouseleave", cacher);
+      cumul += v;
+    });
+  });
+}
+
+function bascules() {
+  for (const [id, cle, dessin] of [["bascule-redr", "redr", dessinerRedrSecteurs], ["bascule-liq", "liq", dessinerLiqSecteurs], ["bascule-decote", "decote", dessinerDecote]]) {
+    document.querySelectorAll(`#${id} button`).forEach(b => b.addEventListener("click", () => {
+      niveaux[cle] = b.dataset.niveau;
+      document.querySelectorAll(`#${id} button`).forEach(x => x.setAttribute("aria-pressed", x === b));
+      dessin();
+    }));
+  }
+}
+
+function dessinerRedressements() {
+  const a = etat.donnees.apres.redressements[etat.perimetre];
+  empile(document.getElementById("graph-redressements"), a.generations, ISSUES);
+  document.getElementById("legende-redressements").innerHTML =
+    ISSUES.map(p => `<span><i style="background:${p.couleur}"></i>${p.nom}</span>`).join("");
+  const rc = etat.donnees.apres.rechute[etat.perimetre];
+  document.getElementById("texte-rechute").innerHTML = "<b>Et après un plan ?</b> Part des entreprises placées en liquidation dans les 3 ans qui suivent l'adoption de leur plan de redressement ou de sauvegarde, par année d'adoption :";
+  barres(document.getElementById("graph-rechute"), rc.map(r => ({ ...r, nom: `Plans adoptés en ${r.generation}`, niveau: "secteur" })), {
+    valeur: r => r.part, etiquette: (v, d) => nf(v, d === undefined ? 1 : d) + " %",
+    bulleHtml: r => `<b>Plans adoptés en ${r.generation}</b><br>${nf(r.part, 1)} % en liquidation dans les 3 ans<br>${ent(r.nb)} plans suivis`,
+  });
+}
+
+function dessinerRedrSecteurs() {
+  const a = etat.donnees.apres.redressements[etat.perimetre];
+  const lignes = a.secteurs.filter(s => s.niveau === niveaux.redr).map(s => ({ ...s, niveau: "secteur" })).sort((x, y) => y.plan - x.plan);
+  const ens = a.generations.filter(g => g.generation >= 2019 && g.generation <= 2022);
+  const moy = ens.reduce((t, g) => t + g.plan * g.nb, 0) / ens.reduce((t, g) => t + g.nb, 0);
+  barres(document.getElementById("graph-redr-secteurs"), lignes, {
+    valeur: s => s.plan, etiquette: (v, d) => nf(v, d === undefined ? 1 : d) + " %",
+    bulleHtml: s => `<b>${s.nom}</b> (${ent(s.nb)} redressements)<br>Plan : ${nf(s.plan, 1)} %<br>Cession : ${nf(s.cession, 1)} %<br>Liquidation : ${nf(s.liquidation, 1)} %`,
+    reference: { valeur: moy, texte: `Ensemble ${nf(moy, 1)} %` },
+  });
+}
+
+function dessinerLiquidations() {
+  const gens = etat.donnees.apres.liquidations[etat.perimetre].generations;
+  const c = v => v == null ? '<td class="chiffres" style="color:var(--texte-3)">pas encore</td>' : `<td class="chiffres">${nf(v, 0)} %</td>`;
+  document.getElementById("table-liquidations").innerHTML =
+    "<thead><tr><th>Ouverte en</th><th>Liquidations</th><th>Clôturées en 1 an</th><th>en 2 ans</th><th>en 3 ans</th><th>Avec répartition (3 ans)</th></tr></thead><tbody>" +
+    gens.map(g => `<tr><td>${g.generation}</td><td class="chiffres">${ent(g.nb)}</td>${c(g.clot_12m)}${c(g.clot_24m)}${c(g.clot_36m)}${c(g.repartition_36m)}</tr>`).join("") + "</tbody>";
+}
+
+function dessinerLiqSecteurs() {
+  const s = etat.donnees.apres.liquidations[etat.perimetre].secteurs;
+  const ens = s.find(x => x.niveau === "ensemble");
+  const lignes = s.filter(x => x.niveau === niveaux.liq).map(x => ({ ...x, niveau: "secteur" })).sort((a, b) => b.repartition_36m - a.repartition_36m);
+  barres(document.getElementById("graph-liq-secteurs"), lignes, {
+    valeur: x => x.repartition_36m, etiquette: (v, d) => nf(v, d === undefined ? 1 : d) + " %",
+    bulleHtml: x => `<b>${x.nom}</b> (${ent(x.nb)} liquidations)<br>Avec répartition : ${nf(x.repartition_36m, 1)} %<br>Clôturées en 3 ans : ${nf(x.clot_36m, 1)} %`,
+    reference: ens ? { valeur: ens.repartition_36m, texte: `Ensemble ${nf(ens.repartition_36m, 1)} %` } : null,
+  });
+}
+
+function dessinerDecote() {
+  const d = etat.donnees.apres.decote, ens = d.secteurs.find(x => x.niveau === "ensemble");
+  const lignes = d.secteurs.filter(x => x.niveau === niveaux.decote).map(x => ({ ...x, niveau: "secteur" })).sort((a, b) => b.decote - a.decote);
+  const euros = v => ent(Math.round(v / 500) * 500) + " €";
+  barres(document.getElementById("graph-decote"), lignes, {
+    valeur: x => x.decote, etiquette: (v, dd) => "−" + nf(v, dd === undefined ? 0 : dd) + " %",
+    bulleHtml: x => `<b>${x.nom}</b> (${ent(x.nb)} ventes en liquidation)<br>Prix médian en liquidation : ${euros(x.prix_procedure)}<br>Prix médian hors procédure : ${euros(x.prix_hors_procedure)}<br>À département égal : −${nf(x.decote_meme_departement, 0)} %`,
+    reference: { valeur: ens.decote, texte: `Ensemble −${nf(ens.decote, 0)} %` },
+  });
+  const p = d.periodes.filter(x => x.periode !== "2015-2026");
+  document.getElementById("texte-decote").textContent =
+    `Ensemble : prix médian de ${euros(ens.prix_procedure)} en liquidation contre ${euros(ens.prix_hors_procedure)} hors procédure, sur ${ent(ens.nb)} ventes en liquidation. ` +
+    `La décote est stable dans le temps : ` + p.map(x => `−${nf(x.decote, 0)} % en ${x.periode}`).join(", ") + ". Secteurs de moins de 100 ventes en liquidation non affichés.";
+}
+
+// ---------------------------------------------------------------------------
 function toutDessiner() {
   document.getElementById("aide-perimetre").textContent = AIDE[etat.perimetre];
   dessinerUne(); dessinerCarte(); tableDeps(); dessinerGrandsSecteurs(); dessinerSecteurs(); dessinerAnciennete(); dessinerSurvie();
+  dessinerRedressements(); dessinerRedrSecteurs(); dessinerLiquidations(); dessinerLiqSecteurs();
 }
 
 document.querySelectorAll("#bascule-critere button").forEach(b => b.addEventListener("click", () => {
@@ -523,7 +657,7 @@ Promise.all([fetch("../donnees/indice1.json").then(r => r.json()), fetch("../ass
     const maj = new Date(donnees.mise_a_jour).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" });
     document.getElementById("meta").textContent =
       `Données à fin ${moisFr(donnees.mois_definitif)} · ${moisFr(donnees.mois_provisoire)} provisoire · mis à jour le ${maj}`;
-    toutDessiner(); dessinerControles();
+    bascules(); toutDessiner(); dessinerControles(); dessinerDecote();
   })
   .catch(() => { document.getElementById("meta").textContent = "Les données n'ont pas pu être chargées."; });
 </script>

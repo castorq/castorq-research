@@ -40,10 +40,10 @@
     },
     {
       "controle": "5. Rapport CastorQ / Banque de France",
-      "ok": false,
-      "bloquant": false,
-      "valeur": null,
-      "detail": "page de la Banque de France inaccessible : contrôle non fait, à vérifier à la main"
+      "ok": true,
+      "bloquant": true,
+      "valeur": 0.9611,
+      "detail": "fin 2026-10 : CastorQ 68386 / Banque de France 71153 = 96.1% (fourchette 93%–99%) — source : API Webstat, série DIREN.M.FR.DE.UL.DF.03.N.ZZ.TT"
     }
   ]
 }

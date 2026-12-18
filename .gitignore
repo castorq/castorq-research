@@ -221,3 +221,6 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# CastorQ : fichiers bruts téléchargés (BODACC, Sirene), jamais versionnés
+cache/

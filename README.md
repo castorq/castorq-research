@@ -123,6 +123,7 @@ Avant chaque publication, `indice1/etape7_controles.py` vérifie la série. **Si
 | `sirene_stock_anciennete.csv` | Entreprises actives au 1er du mois, par secteur, forme juridique et ancienneté |
 | `rebond_redressements.csv` | Issue des redressements (et sauvegardes) à 12 et 18 mois, par année d'ouverture : plan, cession, liquidation, en cours ; ensemble, secteurs suivis, grands secteurs |
 | `rechute_apres_plan.csv` | Part des plans de redressement suivis d'une liquidation dans les 36 mois, par année du plan |
+| `issues_liquidations.csv` | Liquidations par année de début : part clôturée à 12, 24 et 36 mois, part avec dépôt d'un projet de répartition (il restait de l'argent à distribuer), part clôturée pour extinction du passif |
 | `bodacc_suites_mensuelles.csv` | Suites des procédures publiées au BODACC (plans, conversions, clôtures, répartitions), par mois |
 | `taux_grands_secteurs.csv` | Taux par grand secteur (22 sections NAF 2025), France, deux périmètres, par mois |
 | `taux_grands_secteurs_departements_12m.csv` | Grand secteur × département, 12 mois glissants (nombre toujours publié ; taux masqué sous 1 000 entreprises) |

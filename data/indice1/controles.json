@@ -1,0 +1,49 @@
+{
+  "date_controle": "2026-12-18",
+  "mois_definitif": "2026-10",
+  "publication_autorisee": true,
+  "controles": [
+    {
+      "controle": "1. Volume (cumul 12 mois)",
+      "ok": true,
+      "bloquant": true,
+      "valeur": -0.0006,
+      "detail": "cumul 12 mois à fin 2026-10 : 69754, variation sur un mois -0.1% (limite ±5%)"
+    },
+    {
+      "controle": "1 bis. Mois isolé (vs un an avant)",
+      "ok": true,
+      "bloquant": true,
+      "valeur": -0.006,
+      "detail": "6418 ouvertures en 2026-10 contre 6457 en 2025-10, écart -0.6% (limite ±40%)"
+    },
+    {
+      "controle": "2. Tribunaux disparus",
+      "ok": true,
+      "bloquant": true,
+      "valeur": 0,
+      "detail": "aucun"
+    },
+    {
+      "controle": "3. Ouvertures sans SIREN",
+      "ok": true,
+      "bloquant": true,
+      "valeur": 0.05,
+      "detail": "5.0% le mois 2026-10 (limite 10%)"
+    },
+    {
+      "controle": "4. Stock Sirene",
+      "ok": true,
+      "bloquant": true,
+      "valeur": 0.0034,
+      "detail": "15382041 entreprises actives au 2026-12-01, variation +0.3% (limite ±5%)"
+    },
+    {
+      "controle": "5. Rapport CastorQ / Banque de France",
+      "ok": false,
+      "bloquant": false,
+      "valeur": null,
+      "detail": "page de la Banque de France inaccessible : contrôle non fait, à vérifier à la main"
+    }
+  ]
+}

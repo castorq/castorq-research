@@ -1,0 +1,88 @@
+# Indice 1 — Défaillances et survie des entreprises (France)
+# Publication automatique le 3 de chaque mois.
+#
+# Ce que fait ce fichier, dans l'ordre :
+#   1. prépare une machine Linux avec Python ;
+#   2. récupère le BODACC déjà téléchargé les mois précédents (mémoire cache) ;
+#   3. lance les scripts des étapes 2 à 6 ;
+#   4. lance les contrôles (étape 7) : en cas d'échec, RIEN n'est publié et
+#      GitHub t'envoie un e-mail ;
+#   5. sinon, enregistre les CSV et les graphiques du mois dans le dépôt.
+#
+# Lancement manuel : onglet « Actions » > « Indice 1 — publication mensuelle »
+# > « Run workflow ».
+
+name: Indice 1 — publication mensuelle
+
+on:
+  schedule:
+    - cron: "0 5 3 * *"   # le 3 de chaque mois à 5 h UTC (6 h à Paris en hiver)
+  workflow_dispatch:
+    inputs:
+      forcer_publication:
+        description: "Publier même si un contrôle échoue (après vérification à la main)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write   # pour enregistrer les résultats dans le dépôt
+
+concurrency:
+  group: indice1
+  cancel-in-progress: false
+
+jobs:
+  publication:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - name: Récupérer le code du dépôt
+        uses: actions/checkout@v4
+
+      - name: Installer Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Installer les bibliothèques
+        run: pip install -r requirements.txt
+
+      - name: Récupérer le BODACC des mois précédents (cache)
+        uses: actions/cache@v4
+        with:
+          path: cache/bodacc
+          key: bodacc-${{ github.run_id }}
+          restore-keys: bodacc-
+
+      - name: Étape 2 — BODACC (jugements d'ouverture)
+        run: python indice1/etape2_bodacc.py
+
+      - name: Étape 3 — Sirene (stock actif et créations)
+        run: python indice1/etape3_sirene.py
+
+      - name: Étape 4 — Taux de défaillance
+        run: python indice1/etape4_taux.py
+
+      - name: Étape 5 — Courbes de survie
+        run: python indice1/etape5_survie.py
+
+      - name: Étape 6 — Graphiques
+        run: python indice1/etape6_graphiques.py
+
+      - name: Étape 7 — Contrôles (alarme)
+        id: controles
+        continue-on-error: ${{ inputs.forcer_publication == true }}
+        run: python indice1/etape7_controles.py
+
+      - name: Publier les résultats dans le dépôt
+        run: |
+          git config user.name "castorq-bot"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/indice1 graphiques/indice1
+          if git diff --cached --quiet; then
+            echo "Aucun changement à publier."
+          else
+            git commit -m "Indice 1 : publication automatique du $(date +%Y-%m-%d)"
+            git push
+          fi

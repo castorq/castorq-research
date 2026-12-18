@@ -1,0 +1,4 @@
+# Bibliothèques Python utilisées par les scripts
+requests     # téléchargement depuis les API (BODACC, Sirene)
+pandas       # tableaux de données et calculs
+matplotlib   # graphiques PNG

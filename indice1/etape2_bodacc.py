@@ -10,6 +10,8 @@ Ce que fait ce script, dans l'ordre :
      redressement judiciaire (RJ), liquidation judiciaire (LJ).
      Les conversions (RJ -> LJ), résolutions de plan, extensions, clôtures
      ne sont PAS comptées : ce ne sont pas de nouvelles défaillances.
+     Les ouvertures publiées sous la nature générique « Autre jugement et
+     ordonnance » (tribunaux judiciaires) sont retrouvées en lisant le texte.
   3. Retrouve le SIREN de chaque entreprise (pour la jointure Sirene).
   4. Supprime les doublons (même SIREN, même type, même date de jugement).
   5. Compte les ouvertures par mois de JUGEMENT, département et type,
@@ -28,6 +30,7 @@ Lancement :  python indice1/etape2_bodacc.py
 """
 
 import json
+import re
 import sys
 import time
 from datetime import date
@@ -65,6 +68,37 @@ NATURES_OUVERTURE = {
     "Jugement d'ouverture de liquidation judiciaire": "liquidation",
 }
 
+# ATTENTION — découverte du 18/12/2026 :
+# depuis mi-2025, les greffes des tribunaux judiciaires (Alsace-Moselle,
+# chambres commerciales, non-commerçants) publient de plus en plus leurs
+# ouvertures sous la nature générique « Autre jugement et ordonnance »,
+# avec la vraie nature écrite en texte libre (ex. « Ouvre les opérations de
+# la liquidation judiciaire - Liquidateur : … »). Depuis décembre 2025, c'est
+# 100 % de leurs ouvertures. Sans cette reclassification, on perd environ
+# 500 ouvertures par mois et la série baisse alors que la Banque de France
+# monte. On lit donc le début du texte (avant le premier « - ») pour les
+# retrouver.
+NATURE_GENERIQUE = "Autre jugement et ordonnance"
+
+# Textes à écarter : ce ne sont pas de nouvelles ouvertures
+MOTIFS_EXCLUS = re.compile(
+    r"(conversion|résolution|créances|clôtur|plan de|interdiction|faillite personnelle"
+    r"|extension|reprise|modifi|rectif|mettant fin|désignation|remplacement"
+    r"|ordonnance du juge|juge[- ]commissaire)"
+)
+MOTIFS_OUVERTURE = [
+    ("liquidation", re.compile(
+        r"(ouvr\w*\s+(les opérations de\s+)?(la\s+|une\s+)?(procédure de\s+)?liquidation"
+        r"|ouverture\s+(de la\s+|d'une\s+)?(procédure de\s+)?liquidation"
+        r"|jugement d.ouverture de liquidation"
+        r"|prononc\w* (la |l')?(ouverture de la )?liquidation judiciaire)")),
+    ("redressement", re.compile(
+        r"(ouvr\w*\s+(une\s+|la\s+)?(procédure de\s+)?redressement"
+        r"|ouverture\s+(d'une\s+|de la\s+|du\s+)?(procédure de\s+)?redressement)")),
+    ("sauvegarde", re.compile(
+        r"ouv\w*\s+(d'une\s+|de la\s+|une\s+)?(procédure de\s+)?sauvegarde")),
+]
+
 
 # ---------------------------------------------------------------------------
 # 1. Téléchargement
@@ -92,12 +126,16 @@ def telecharger_mois_publication(annee: int, mois: int, forcer: bool = False) ->
     if fichier.exists() and mois_termine and not forcer:
         return json.loads(fichier.read_text(encoding="utf-8"))
 
+    # On demande au serveur les annonces qui mentionnent un jugement
+    # d'ouverture OU qui ont la nature générique (voir NATURE_GENERIQUE).
+    # Le tri exact se fait ensuite dans extraire_ouvertures().
     filtre = (
         'familleavis="collective"'
         f" and dateparution>=date'{debut}' and dateparution<date'{fin}'"
-        ' and search(jugement, "Jugement d\'ouverture")'
+        ' and (search(jugement, "Jugement d\'ouverture")'
+        f' or search(jugement, "{NATURE_GENERIQUE}"))'
     )
-    champs = "id,dateparution,typeavis,numerodepartement,registre,listepersonnes,jugement"
+    champs = "id,dateparution,typeavis,numerodepartement,tribunal,registre,listepersonnes,jugement"
 
     for essai in range(1, 4):
         try:
@@ -162,7 +200,7 @@ def extraire_ouvertures(annonces: list) -> list:
         if annonce.get("typeavis") != "annonce":
             continue
         jugement = lire_json(annonce.get("jugement"))
-        type_court = NATURES_OUVERTURE.get(jugement.get("nature"))
+        type_court, classement = classer_jugement(jugement)
         if type_court is None:
             continue  # pas une ouverture de sauvegarde / RJ / LJ
         lignes.append({
@@ -172,8 +210,27 @@ def extraire_ouvertures(annonces: list) -> list:
             "date_jugement": jugement.get("date"),
             "date_parution": annonce.get("dateparution"),
             "departement_bodacc": annonce.get("numerodepartement"),
+            "tribunal": annonce.get("tribunal"),
+            "classement": classement,  # « nature » (officielle) ou « texte » (relue)
         })
     return lignes
+
+
+def classer_jugement(jugement: dict):
+    """Renvoie (type, mode de classement) ou (None, None) si ce n'est pas une ouverture."""
+    nature = jugement.get("nature")
+    if nature in NATURES_OUVERTURE:
+        return NATURES_OUVERTURE[nature], "nature"
+    if nature == NATURE_GENERIQUE:
+        # Seul le début du texte décrit la décision ; la suite (liquidateur,
+        # déclaration des créances…) contient des mots trompeurs.
+        debut = (jugement.get("complementJugement") or "").lower().split(" - ")[0][:120]
+        if MOTIFS_EXCLUS.search(debut):
+            return None, None
+        for type_court, motif in MOTIFS_OUVERTURE:
+            if motif.search(debut):
+                return type_court, "texte"
+    return None, None
 
 
 # ---------------------------------------------------------------------------
@@ -222,7 +279,8 @@ def main():
 
     print()
     print(f"Ouvertures retenues : {len(detail)}  (doublons retirés : {nb_doublons},"
-          f" sans SIREN : {detail['siren'].isna().sum()})")
+          f" sans SIREN : {detail['siren'].isna().sum()},"
+          f" retrouvées par le texte : {(detail['classement'] == 'texte').sum()})")
     print(f"Fichier publié : {FICHIER_SORTIE.relative_to(RACINE)}  ({len(agregat)} lignes)")
 
 

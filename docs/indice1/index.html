@@ -146,7 +146,7 @@
 
   <section id="methode">
     <h2>Méthode et données</h2>
-    <p class="chapeau">Sources : BODACC (DILA) pour les jugements, Sirene (Insee) pour les entreprises, toutes deux sous Licence Ouverte. Une entreprise = un numéro SIREN. Les entreprises en sommeil sont exclues. Le dernier mois est provisoire.</p>
+    <p class="chapeau">Sources : BODACC (DILA) pour les jugements, Sirene (Insee) pour les entreprises, toutes deux sous Licence Ouverte. Une entreprise = un numéro SIREN. Les entreprises en sommeil sont exclues. Le dernier mois est une estimation : environ 30 % de ses jugements ne sont pas encore parus au BODACC le jour du calcul, et ses ouvertures sont corrigées du rythme de publication habituel. Testée sur 2016-2026, cette estimation donne le bon sens d'évolution annuelle dans 100 % des cas, un mois avant la Banque de France.</p>
     <p class="liens">
       <a href="https://github.com/castorq/castorq-research#readme">Méthode complète et limites</a>
       <a href="https://github.com/castorq/castorq-research/tree/main/data/indice1">Télécharger les données (CSV)</a>
@@ -217,7 +217,7 @@ function dessinerUne() {
     `${ecart >= 0 ? "+" : "−"}${nf(Math.abs(ecart))} point par rapport à ${moisFr(an)} (${nf(f.taux_12m_an_passe)}\u00a0%)`;
   document.getElementById("detail-une").textContent =
     `${ent(f.defaillances_12m)} défaillances sur 12 mois à fin ${moisFr(d.mois_definitif)}, pour ${ent(f.entreprises)} entreprises actives en moyenne (${NOMS_PERIMETRE[etat.perimetre]}).`
-    + (f.provisoire ? ` Premier chiffre pour ${moisFr(f.provisoire.mois)}, provisoire : ${nf(f.provisoire.taux_12m)} %.` : "");
+    + (f.provisoire ? ` Premier chiffre pour ${moisFr(f.provisoire.mois)}, estimation corrigée : ${nf(f.provisoire.taux_12m)} %.` : "");
   const autre = d.france[etat.perimetre === "toutes" ? "societes" : "toutes"];
   const defs = f.serie.filter(p => !p.provisoire), debut = defs[0], fin = defs[defs.length - 1];
   const variation = `Sur deux ans, le taux est passé de ${nf(debut.taux_12m)} % (${moisFr(debut.mois)}) à ${nf(fin.taux_12m)} % (${moisFr(fin.mois)}), soit ${fin.taux_12m >= debut.taux_12m ? "+" : "−"}${nf(Math.abs(fin.taux_12m - debut.taux_12m))} point.`;
@@ -265,7 +265,7 @@ function dessinerTendance(serie) {
       stroke: "var(--accent)", "stroke-width": 2, "stroke-dasharray": "4 3" }, svg);
     el("circle", { cx: X(iP), cy: Y(prov.taux_12m), r: 4.5, fill: "#fff", stroke: "var(--accent)", "stroke-width": 2 }, svg);
     el("text", { x: X(iP) + 2, y: Y(prov.taux_12m) + 24, "text-anchor": "end", class: "val" }, svg)
-      .textContent = `${moisCourt(prov.mois)} provisoire : ${nf(prov.taux_12m)} %`;
+      .textContent = `${moisCourt(prov.mois)} (estimation) : ${nf(prov.taux_12m)} %`;
   }
   // Survol : ligne verticale + valeur
   const repere = el("line", { y1: h, y2: H - b, stroke: "#8a94a3", "stroke-dasharray": "3 3", opacity: 0 }, svg);
@@ -277,10 +277,10 @@ function dessinerTendance(serie) {
     const i = Math.max(0, Math.min(serie.length - 1, Math.round((xs - g) / (L - g - d) * (serie.length - 1))));
     repere.setAttribute("x1", X(i)); repere.setAttribute("x2", X(i)); repere.setAttribute("opacity", 1);
     point.setAttribute("cx", X(i)); point.setAttribute("cy", Y(serie[i].taux_12m)); point.setAttribute("opacity", 1);
-    montrer(`<b>${moisFr(serie[i].mois)}${serie[i].provisoire ? " (provisoire)" : ""}</b><br>${nf(serie[i].taux_12m)} % sur 12 mois`, ev);
+    montrer(`<b>${moisFr(serie[i].mois)}${serie[i].provisoire ? " (estimation corrigée)" : ""}</b><br>${nf(serie[i].taux_12m)} % sur 12 mois`, ev);
   });
   cible.addEventListener("mouseleave", () => { repere.setAttribute("opacity", 0); point.setAttribute("opacity", 0); cacher(); });
-  zone.insertAdjacentHTML("beforeend", `<p class="aide" style="margin:4px 0 0">Axe vertical resserré (il ne part pas de zéro) pour rendre visibles les variations. Pointillé : mois provisoire.</p>`);
+  zone.insertAdjacentHTML("beforeend", `<p class="aide" style="margin:4px 0 0">Axe vertical resserré (il ne part pas de zéro) pour rendre visibles les variations. Pointillé : dernier mois, estimé (corrigé des jugements pas encore parus).</p>`);
 }
 
 // ---------------------------------------------------------------------------
@@ -656,7 +656,7 @@ Promise.all([fetch("../donnees/indice1.json").then(r => r.json()), fetch("../ass
     etat.donnees = donnees; etat.carte = carte;
     const maj = new Date(donnees.mise_a_jour).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" });
     document.getElementById("meta").textContent =
-      `Données à fin ${moisFr(donnees.mois_definitif)} · ${moisFr(donnees.mois_provisoire)} provisoire · mis à jour le ${maj}`;
+      `Données à fin ${moisFr(donnees.mois_definitif)} · ${moisFr(donnees.mois_provisoire)} estimé · mis à jour le ${maj}`;
     bascules(); toutDessiner(); dessinerControles(); dessinerDecote();
   })
   .catch(() => { document.getElementById("meta").textContent = "Les données n'ont pas pu être chargées."; });

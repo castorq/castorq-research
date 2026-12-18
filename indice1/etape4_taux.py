@@ -60,6 +60,12 @@ DUREE_EPISODE_JOURS = 365  # deux ouvertures à moins d'un an d'écart = un seul
 # Les collectivités d'outre-mer (Polynésie, Nouvelle-Calédonie, Saint-Pierre-
 # et-Miquelon…) ont leur propre droit commercial et ne publient pas au BODACC :
 # elles sont exclues du numérateur ET du dénominateur.
+# Regroupements de sous-secteurs publiés en plus (secteur, nom, sous-secteurs réunis)
+GROUPES = [
+    ("hebergement_restauration", "restauration_rapide",
+     ["restauration_rapide_fixe", "restauration_mobile"]),
+]
+
 DEPARTEMENTS = ([f"{i:02d}" for i in range(1, 96) if i != 20]
                 + ["2A", "2B", "971", "972", "973", "974", "976"])
 
@@ -183,6 +189,12 @@ def main():
     # cette ligne technique n'est pas publiée. Conséquence : les taux salon et
     # hors salon sont légèrement sous-estimés (environ 4 % des ouvertures).
     par_sous = par_sous[par_sous["sous_secteur"] != "coiffure_non_ventile"]
+    # Regroupements (ex. restauration rapide = fixe + mobile)
+    for secteur, nom, membres in GROUPES:
+        o = ouv[ouv["sous_secteur"].isin(membres)].assign(sous_secteur=nom)
+        st = stock[stock["sous_secteur"].isin(membres)].assign(sous_secteur=nom)
+        par_sous = pd.concat([par_sous, pour_les_deux_perimetres(o, st, ["secteur", "sous_secteur"])],
+                             ignore_index=True)
     ensemble = pour_les_deux_perimetres(ouv, stock, []).assign(secteur="ensemble",
                                                                sous_secteur="total")
     secteurs = ajouter_statut(pd.concat([ensemble, par_secteur, par_sous], ignore_index=True))

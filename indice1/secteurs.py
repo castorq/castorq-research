@@ -1,5 +1,5 @@
 """
-Indice 1 — Définition des secteurs suivis (liste figée V1, méthode V1.1)
+Indice 1 — Définition des secteurs suivis (liste figée V1, méthode V1.2)
 =======================================================================
 
 C'est le SEUL endroit où les secteurs sont définis. Tous les scripts
@@ -22,17 +22,50 @@ Codes NAF 2025 : table officielle Insee « Correspondances NAF rév. 2 → NAF 2
 
 SECTEURS = [
     # secteur, sous-secteur, codes NAF 2025, codes NAF rév. 2 (pour les cessées)
+    # Famille « hébergement et restauration » (division 55 et 56 de la NAF 2025).
+    # La restauration rapide (sous-indice de la liste figée V1) = fixe + mobile :
+    # elle est recalculée comme regroupement dans etape4_taux.py (GROUPES).
     {
-        "secteur": "restauration_rapide",
+        "secteur": "hebergement_restauration",
+        "sous_secteur": "hotels",
+        "naf25": ["55.10Y"],
+        "rev2": ["55.10Z"],
+    },
+    {
+        "secteur": "hebergement_restauration",
+        "sous_secteur": "autres_hebergements",   # locations de courte durée, campings…
+        "naf25": ["55.20Y", "55.30Y", "55.40Y", "55.90Y"],
+        "rev2": ["55.20Z", "55.30Z", "55.90Z"],
+    },
+    {
+        "secteur": "hebergement_restauration",
+        "sous_secteur": "restauration_traditionnelle",   # dont cafétérias
+        "naf25": ["56.11G", "56.11H"],
+        "rev2": ["56.10A", "56.10B"],
+    },
+    {
+        "secteur": "hebergement_restauration",
         "sous_secteur": "restauration_rapide_fixe",
         "naf25": ["56.11J"],
         "rev2": ["56.10C"],  # fidélité 95 % (le reste : surtout restauration mobile)
     },
     {
-        "secteur": "restauration_rapide",
+        "secteur": "hebergement_restauration",
         "sous_secteur": "restauration_mobile",   # camions, étals, vendeurs ambulants
         "naf25": ["56.12Y"],
         "rev2": [],  # n'existait pas en NAF rév. 2 : pas d'historique des cessées avant 2027
+    },
+    {
+        "secteur": "hebergement_restauration",
+        "sous_secteur": "traiteurs_restauration_collective",
+        "naf25": ["56.21Y", "56.22Y", "56.40Y"],
+        "rev2": ["56.21Z", "56.29A", "56.29B"],
+    },
+    {
+        "secteur": "hebergement_restauration",
+        "sous_secteur": "debits_de_boissons",   # bars, cafés
+        "naf25": ["56.30Y"],
+        "rev2": ["56.30Z"],
     },
     {
         "secteur": "boulangerie_patisserie",

@@ -75,6 +75,7 @@ def main():
             SELECT e.siren, e.date_creation,
                    year(e.date_creation) AS generation,
                    coalesce(e.secteur, 'autres_secteurs') AS secteur,
+                   e.sous_secteur,
                    CASE WHEN e.categorie_juridique LIKE '5%' THEN TRUE ELSE FALSE END AS societe,
                    -- décès = la première des deux dates (cessation Sirene, liquidation BODACC)
                    least(e.date_cessation, l.date_liquidation) AS date_deces,
@@ -95,6 +96,11 @@ def main():
             SELECT * FROM deux_perimetres
             UNION ALL
             SELECT * REPLACE ('ensemble' AS secteur) FROM deux_perimetres
+            UNION ALL
+            -- Sous-indice restauration rapide (fixe + mobile ; les cessées sont toutes
+            -- classées en fixe, faute de code mobile en NAF rév. 2)
+            SELECT * REPLACE ('restauration_rapide' AS secteur) FROM deux_perimetres
+            WHERE sous_secteur IN ('restauration_rapide_fixe', 'restauration_mobile')
         )
         SELECT generation, secteur, perimetre,
                count(*) AS nb_creations,

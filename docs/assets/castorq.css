@@ -1,0 +1,120 @@
+/* Feuille de style commune du site CastorQ Research (style neutre provisoire,
+   en attendant la nouvelle identité de marque). */
+  :root {
+    --texte: #1f2933; --texte-2: #5f6b7a; --texte-3: #8a94a3;
+    --fond: #ffffff; --fond-2: #f5f7fa; --trait: #e4e8ee; --trait-2: #cfd6df;
+    --accent: #0052cc; --accent-clair: #4c9aff; --reference: #8a94a3;
+    --c1: #e3edfc; --c2: #b2cdf5; --c3: #6fa1ea; --c4: #2c6fd6; --c5: #0b3d91;
+    --ok: #1f7a4d; --alerte: #b45309; --ko: #b42318;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+         color: var(--texte); background: var(--fond); }
+  .page { max-width: 1040px; margin: 0 auto; padding: 32px 20px 64px; }
+  header { border-bottom: 1px solid var(--trait); padding-bottom: 20px; margin-bottom: 28px; }
+  .marque { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--texte-2); font-weight: 600; }
+  h1 { font-size: 30px; line-height: 1.2; margin: 6px 0 8px; }
+  h2 { font-size: 21px; margin: 0 0 4px; }
+  .sous-titre, .meta { color: var(--texte-2); margin: 0; }
+  .meta { font-size: 14px; margin-top: 10px; }
+  section { margin: 44px 0; }
+  .chapeau { color: var(--texte-2); margin: 0 0 18px; max-width: 70ch; }
+  .chiffres { font-variant-numeric: tabular-nums; }
+
+  /* Sélecteur de périmètre */
+  .barre { position: sticky; top: 0; z-index: 5; background: var(--fond); padding: 10px 0;
+           border-bottom: 1px solid var(--trait); display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+  .barre .etiquette { font-size: 14px; color: var(--texte-2); }
+  .bascule { display: inline-flex; border: 1px solid var(--trait-2); border-radius: 8px; overflow: hidden; }
+  .bascule button { font: inherit; font-size: 14px; border: 0; background: var(--fond); color: var(--texte);
+                    padding: 7px 14px; cursor: pointer; }
+  .bascule button + button { border-left: 1px solid var(--trait-2); }
+  .bascule button[aria-pressed="true"] { background: var(--texte); color: #fff; }
+  .aide { font-size: 13px; color: var(--texte-2); }
+
+  /* Chiffre du mois */
+  .une { display: grid; grid-template-columns: minmax(240px, 1fr) 2fr; gap: 28px; align-items: center; }
+  .grand { font-size: 64px; font-weight: 700; line-height: 1; letter-spacing: -.02em; }
+  .grand small { font-size: 28px; font-weight: 600; }
+  .evolution { margin-top: 10px; font-size: 15px; }
+  .detail-une { margin-top: 12px; font-size: 14px; color: var(--texte-2); }
+
+  /* Carte */
+  .carte-bloc { display: grid; grid-template-columns: 1.4fr 1fr; gap: 24px; align-items: start; }
+  svg.carte path { stroke: #fff; stroke-width: .6; cursor: pointer; }
+  svg.carte path:hover, svg.carte path.actif { stroke: var(--texte); stroke-width: 1.6; }
+  .legende { display: flex; gap: 2px; margin-top: 8px; font-size: 12px; color: var(--texte-2); flex-wrap: wrap; }
+  .legende span { display: inline-flex; align-items: center; gap: 4px; margin-right: 10px; }
+  .legende i { width: 14px; height: 14px; border-radius: 3px; display: inline-block; }
+  .fiche { background: var(--fond-2); border-radius: 10px; padding: 18px; min-height: 180px; }
+  .fiche h3 { margin: 0 0 6px; font-size: 18px; }
+  .fiche .valeur { font-size: 34px; font-weight: 700; }
+  .fiche p { margin: 6px 0; font-size: 14px; color: var(--texte-2); }
+  .note { color: var(--alerte); font-size: 13px; }
+
+  /* Graphiques */
+  .graphique svg { width: 100%; height: auto; display: block; overflow: visible; }
+  .graphique text { font-size: 12px; fill: var(--texte-2); }
+  .graphique .lib { font-size: 13px; fill: var(--texte); }
+  .graphique .lib.detail { fill: var(--texte-2); }
+  .graphique .val { font-size: 12px; fill: var(--texte); font-variant-numeric: tabular-nums; }
+  .avertissement { border-left: 3px solid var(--alerte); background: #fff8eb; padding: 12px 14px;
+                   border-radius: 0 8px 8px 0; font-size: 14px; margin: 0 0 18px; max-width: 80ch; }
+
+  /* Infobulle */
+  .bulle { position: fixed; pointer-events: none; background: var(--texte); color: #fff; font-size: 13px;
+           padding: 8px 10px; border-radius: 6px; line-height: 1.4; max-width: 280px; opacity: 0;
+           transition: opacity .08s; z-index: 20; }
+  .bulle b { font-weight: 600; }
+
+  /* Tableaux */
+  details { margin-top: 14px; }
+  summary { cursor: pointer; color: var(--accent); font-size: 14px; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; margin-top: 10px; }
+  th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--trait); }
+  td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
+  th { color: var(--texte-2); font-weight: 600; cursor: pointer; white-space: nowrap; }
+  .tableau-defile { max-height: 420px; overflow: auto; }
+
+  /* Contrôles */
+  ul.controles { list-style: none; padding: 0; margin: 0; }
+  ul.controles li { padding: 8px 0; border-bottom: 1px solid var(--trait); font-size: 14px; display: flex; gap: 10px; }
+  .pastille { flex: none; font-weight: 700; width: 74px; }
+  .pastille.ok { color: var(--ok); } .pastille.ko { color: var(--ko); } .pastille.alerte { color: var(--alerte); }
+
+  .explication { background: var(--fond-2); border-radius: 10px; padding: 14px 16px; font-size: 14px;
+                 margin-top: 22px; max-width: 90ch; }
+  .explication b { color: var(--texte); }
+  .top3 { margin: 12px 0 0; padding: 0; list-style: none; font-size: 14px; }
+  .top3 li { display: flex; justify-content: space-between; gap: 10px; padding: 5px 0; border-top: 1px solid var(--trait); }
+  .top3 .n { color: var(--texte-2); white-space: nowrap; }
+  .sous-titre-bloc { font-size: 16px; margin: 26px 0 4px; }
+  .definitions { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+  .definitions div { border: 1px solid var(--trait); border-radius: 10px; padding: 14px 16px; }
+  .definitions h3 { margin: 0 0 6px; font-size: 15px; }
+  .definitions p { margin: 0; font-size: 14px; color: var(--texte-2); }
+  .graphique .ouvrable { cursor: pointer; }
+  .graphique .ouvrable:hover .lib { text-decoration: underline; }
+  footer { border-top: 1px solid var(--trait); padding-top: 20px; font-size: 13px; color: var(--texte-2); }
+  a { color: var(--accent); }
+  .liens a { margin-right: 16px; }
+  @media (max-width: 760px) {
+    .une, .carte-bloc { grid-template-columns: 1fr; }
+    .grand { font-size: 52px; }
+    h1 { font-size: 24px; }
+  }
+
+  /* En-tête de navigation commun à toutes les pages */
+  .nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+         padding: 14px 0; border-bottom: 1px solid var(--trait); margin-bottom: 28px; }
+  .nav .logo { font-weight: 700; color: var(--texte); text-decoration: none; letter-spacing: -.01em; }
+  .nav nav a { color: var(--texte-2); text-decoration: none; font-size: 14px; margin-left: 18px; }
+  .nav nav a:hover, .nav nav a[aria-current="page"] { color: var(--texte); }
+  .cartes { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+  .carte-indice { border: 1px solid var(--trait); border-radius: 12px; padding: 20px; text-decoration: none; color: inherit; display: block; }
+  a.carte-indice:hover { border-color: var(--texte-3); }
+  .carte-indice .etiquette { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--texte-2); }
+  .carte-indice h3 { margin: 6px 0 8px; font-size: 19px; }
+  .carte-indice p { margin: 0; font-size: 14px; color: var(--texte-2); }
+  .carte-indice .chiffre { font-size: 36px; font-weight: 700; margin: 10px 0 2px; color: var(--texte); }
+  .carte-indice.a-venir { background: var(--fond-2); border-style: dashed; }

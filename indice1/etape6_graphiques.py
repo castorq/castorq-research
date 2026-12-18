@@ -49,8 +49,11 @@ NOMS_SECTEURS = {
 def graphique_taux():
     t = pd.read_csv(DONNEES / "taux_secteurs.csv")
     mois = t.loc[t["statut"] == "definitif", "mois"].max()
-    t = t[(t["mois"] == mois) & (t["sous_secteur"] == "total")]
-    vue = t.pivot_table(index="secteur", columns="perimetre", values="taux_12m")
+    t = t[t["mois"] == mois].copy()
+    # Clé d'affichage : le secteur, ou le sous-secteur pour la restauration rapide
+    t["cle"] = t["secteur"].where(t["sous_secteur"] == "total", t["sous_secteur"])
+    t = t[(t["sous_secteur"] == "total") | (t["sous_secteur"] == "restauration_rapide")]
+    vue = t.pivot_table(index="cle", columns="perimetre", values="taux_12m")
     ensemble = vue.loc["ensemble"]
     vue = vue.loc[list(NOMS_SECTEURS)].sort_values("societes_commerciales")
 

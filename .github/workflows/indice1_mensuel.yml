@@ -73,6 +73,8 @@ jobs:
       - name: Étape 7 — Contrôles (alarme)
         id: controles
         continue-on-error: ${{ inputs.forcer_publication == true }}
+        env:
+          WEBSTAT_CLE: ${{ secrets.WEBSTAT_CLE }}   # clé API Banque de France (Secrets GitHub)
         run: python indice1/etape7_controles.py
 
       - name: Publier les résultats dans le dépôt

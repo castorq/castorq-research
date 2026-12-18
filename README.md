@@ -37,7 +37,7 @@ Ce dépôt contient le code complet et les résultats publiés. Chaque chiffre p
 | BODACC — annonces commerciales | DILA | Jugements d'ouverture de procédures collectives, depuis janvier 2015 | API OpenDataSoft, sans clé | Licence Ouverte |
 | Base Sirene — fichiers stock | Insee | Entreprises : dates de création et de cessation, activité (NAF 2025), forme juridique, département du siège | Fichiers Parquet sur data.gouv.fr, sans clé | Licence Ouverte 2.0 |
 | Table de correspondance NAF rév. 2 → NAF 2025 | Insee | Choix des codes des secteurs suivis | insee.fr | — |
-| Défaillances d'entreprises | Banque de France | Contrôle de cohérence uniquement (non republié) | Webstat | — |
+| Défaillances d'entreprises | Banque de France | Contrôle de cohérence uniquement (non republié) | API Webstat (clé gratuite, rangée dans les Secrets GitHub) | — |
 
 L'adresse et la date exactes des fichiers Sirene utilisés chaque mois sont enregistrées dans [`data/indice1/sources_sirene.json`](data/indice1/sources_sirene.json).
 

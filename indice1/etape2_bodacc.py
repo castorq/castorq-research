@@ -3,7 +3,7 @@ Indice 1 — Étape 2 : jugements d'ouverture de procédures collectives (BODACC
 ============================================================================
 
 Ce que fait ce script, dans l'ordre :
-  1. Télécharge, mois de publication par mois de publication, les annonces
+  1. Télécharge, mois de publication par mois de publication (depuis 2015), les annonces
      BODACC de la famille « Procédures collectives » qui parlent d'un
      jugement d'ouverture (API OpenDataSoft de la DILA, sans clé).
   2. Ne garde que les vrais jugements d'ouverture : sauvegarde,
@@ -56,8 +56,11 @@ URL_EXPORT = (
     "catalog/datasets/annonces-commerciales/exports/json"
 )
 
-# Nombre de mois complets de jugements à couvrir
-NB_MOIS = 24
+# Premier mois de jugements couvert. On remonte à 2015 pour que les courbes
+# de survie (étape 5) datent les liquidations de la même façon pour toutes
+# les générations d'entreprises. Les taux (étape 4) n'utilisent, eux, que
+# les 24 derniers mois.
+DEBUT_HISTORIQUE = date(2015, 1, 1)
 
 # Les seules natures de jugement comptées comme une défaillance,
 # avec le libellé court utilisé dans les CSV.
@@ -107,11 +110,9 @@ MOTIFS_OUVERTURE = [
 def bornes_periode(aujourdhui: date):
     """Renvoie (premier jour du 1er mois de jugement, premier jour du mois en cours).
 
-    Exemple au 18/12/2026 avec 24 mois : jugements du 01/12/2024 au 30/11/2026.
+    Exemple au 18/12/2026 : jugements du 01/01/2015 au 30/11/2026.
     """
-    debut_mois_courant = aujourdhui.replace(day=1)
-    debut = (pd.Timestamp(debut_mois_courant) - pd.DateOffset(months=NB_MOIS)).date()
-    return debut, debut_mois_courant
+    return DEBUT_HISTORIQUE, aujourdhui.replace(day=1)
 
 
 def telecharger_mois_publication(annee: int, mois: int, forcer: bool = False) -> list:
@@ -192,6 +193,26 @@ def trouver_siren(annonce: dict):
     return candidat if (len(candidat) == 9 and candidat.isdigit()) else None
 
 
+MOIS_FR = {"janvier": 1, "février": 2, "fevrier": 2, "mars": 3, "avril": 4, "mai": 5,
+           "juin": 6, "juillet": 7, "août": 8, "aout": 8, "septembre": 9,
+           "octobre": 10, "novembre": 11, "décembre": 12, "decembre": 12}
+
+
+def lire_date(texte):
+    """Lit une date de jugement. Format standard « 2026-12-09 », ou, dans les
+    annonces anciennes (avant fin 2016), en toutes lettres : « 24 octobre 2016 »."""
+    if not texte:
+        return None
+    texte = str(texte).strip()
+    if re.fullmatch(r"\d{4}-\d{2}-\d{2}", texte):
+        return texte
+    morceaux = re.fullmatch(r"(\d{1,2})(?:er)?\s+([a-zéûô]+)\s+(\d{4})", texte.lower())
+    if morceaux and morceaux.group(2) in MOIS_FR:
+        jour, mois, annee = int(morceaux.group(1)), MOIS_FR[morceaux.group(2)], int(morceaux.group(3))
+        return f"{annee:04d}-{mois:02d}-{jour:02d}"
+    return None
+
+
 def extraire_ouvertures(annonces: list) -> list:
     """Transforme les annonces brutes en lignes « une ouverture »."""
     lignes = []
@@ -207,7 +228,7 @@ def extraire_ouvertures(annonces: list) -> list:
             "id_annonce": annonce.get("id"),
             "siren": trouver_siren(annonce),
             "type": type_court,
-            "date_jugement": jugement.get("date"),
+            "date_jugement": lire_date(jugement.get("date")),
             "date_parution": annonce.get("dateparution"),
             "departement_bodacc": annonce.get("numerodepartement"),
             "tribunal": annonce.get("tribunal"),
@@ -263,7 +284,7 @@ def main():
     nb_doublons = len(detail) - len(avec_siren) - len(sans_siren)
     detail = pd.concat([avec_siren, sans_siren], ignore_index=True)
 
-    # On garde uniquement les jugements rendus pendant les 24 mois complets
+    # On garde uniquement les jugements rendus pendant les mois complets couverts
     detail = detail[(detail["date_jugement"] >= pd.Timestamp(debut))
                     & (detail["date_jugement"] < pd.Timestamp(fin))].copy()
     detail["mois"] = detail["date_jugement"].dt.strftime("%Y-%m")

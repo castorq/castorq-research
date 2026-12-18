@@ -78,6 +78,8 @@ L'adresse et la date exactes des fichiers Sirene utilisés chaque mois sont enre
 | Construction | divisions 41, 42, 43 | La promotion immobilière (ex-41.10) quitte la construction en NAF 2025 |
 | Holdings (série complémentaire) | 64.21Y | Ex-64.20Z |
 
+En plus de ces secteurs suivis, les taux sont publiés pour les **22 grands secteurs** de la NAF 2025 (sections A à V), qui couvrent toute l'économie. Les tables de passage utilisées sont dans `indice1/referentiels/` (Insee, Licence Ouverte) : division → section, et code NAF rév. 2 → code NAF 2025 principal pour les entreprises cessées.
+
 Les entreprises **cessées** n'ont jamais de code NAF 2025 : elles sont classées avec leur ancien code NAF rév. 2. Sans cette règle, une génération ne contiendrait que ses survivantes et la survie afficherait 100 %.
 
 ## Limites connues
@@ -116,6 +118,9 @@ Avant chaque publication, `indice1/etape7_controles.py` vérifie la série. **Si
 | `bodacc_ouvertures_mensuelles.csv` | Défaillances par mois, département (BODACC) et type, depuis 2015 |
 | `sirene_stock_actif.csv` | Entreprises actives au 1er du mois, par département, secteur, forme juridique |
 | `sirene_creations_mensuelles.csv` | Créations d'entreprises par mois (dont holdings) |
+| `taux_grands_secteurs.csv` | Taux par grand secteur (22 sections NAF 2025), France, deux périmètres, par mois |
+| `taux_grands_secteurs_departements_12m.csv` | Grand secteur × département, 12 mois glissants (nombre toujours publié ; taux masqué sous 1 000 entreprises) |
+| `sirene_stock_grands_secteurs.csv` | Entreprises actives au 1er du mois, par département, grand secteur, forme juridique |
 | `sources_sirene.json` | Fichiers Sirene utilisés (adresse, date) |
 | `controles.json` | Résultat des contrôles du mois |
 
@@ -147,6 +152,7 @@ L'automatisation mensuelle est décrite dans [`.github/workflows/indice1_mensuel
 | Version | Date | Changement | Effet sur la série |
 |---|---|---|---|
 | 1.0 | 17/12/2026 | Note méthodologique initiale | — |
+| 1.2 | 18/12/2026 | Ajout des taux par grand secteur (22 sections NAF 2025), France et départements | Aucun sur les séries existantes |
 | 1.1 | 18/12/2026 | Unité de compte = entreprise (SIREN) et non établissement ; ajout du taux « sociétés » ; sous-indices restauration mobile, coiffure salon / hors salon, presse et papeterie ; tabac-presse = 47.26Y + 47.92H ; exclusion des entreprises en sommeil ; ouvertures des tribunaux judiciaires retrouvées par le texte | Écart avec la Banque de France ramené de 12,6 % à 4 % ; taux plus élevés qu'avec un dénominateur en établissements |
 
 ## Organisation du dépôt

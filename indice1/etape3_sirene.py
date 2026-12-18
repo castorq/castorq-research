@@ -29,7 +29,8 @@ Règles de méthode (voir CLAUDE.md et secteurs.py) :
 Fichiers produits :
   - cache/sirene/AAAA-MM-JJ/*.parquet              fichiers bruts (jamais publiés)
   - cache/sirene_unites_legales.parquet            une ligne par entreprise (jamais publié)
-  - data/indice1/sirene_stock_actif.csv            agrégats publiés
+  - data/indice1/sirene_stock_actif.csv            agrégats publiés (secteurs suivis)
+  - data/indice1/sirene_stock_grands_secteurs.csv  agrégats publiés (22 grands secteurs NAF 2025)
   - data/indice1/sirene_creations_mensuelles.csv   agrégats publiés
   - data/indice1/sources_sirene.json               adresse et date exactes des fichiers utilisés
 
@@ -68,6 +69,11 @@ FICHIERS = {
     "historique": "Sirene : Fichier StockUniteLegaleHistorique - ",
     "etablissements": "Sirene : Fichier StockEtablissement - ",
 }
+
+# Référentiels Insee (Licence Ouverte), extraits une fois des fichiers de l'Insee :
+#  - division NAF 2025 (2 chiffres) -> grand secteur (section A à V) ;
+#  - code NAF rév. 2 -> code NAF 2025 principal (pour les entreprises cessées).
+REFERENTIELS = Path(__file__).resolve().parent / "referentiels"
 
 # Nombre de mois couverts, plus le mois en cours
 NB_MOIS = 36  # 3 ans : 24 mois de taux sur 12 mois glissants, donc une comparaison sur un an
@@ -170,9 +176,17 @@ def construire_entreprises(con, chemins: dict):
                  WHEN ul.code_rev2  IS NOT NULL THEN 'rev2' END  AS classe_par,
             {case_sql('ul.code_naf25', 'ul.code_rev2', 'secteur')}      AS secteur,
             {case_sql('ul.code_naf25', 'ul.code_rev2', 'sous_secteur')} AS sous_secteur,
-            sieges.departement
+            sieges.departement,
+            -- Grand secteur (section NAF 2025) : par le code NAF 2025, ou pour les
+            -- entreprises cessées par le code NAF 2025 principal de leur ancien code
+            coalesce(s.section, 'inconnu')                       AS grand_secteur
         FROM ul
         LEFT JOIN sieges ON sieges.siren = ul.siren AND sieges.nic = ul.nic_siege
+        LEFT JOIN read_csv('{REFERENTIELS / "naf_rev2_vers_naf2025_principal.csv"}') r
+               ON r.rev2 = ul.code_rev2
+        LEFT JOIN read_csv('{REFERENTIELS / "naf2025_divisions_sections.csv"}',
+                           types={{'division': 'VARCHAR'}}) s
+               ON s.division = substr(coalesce(ul.code_naf25, r.naf25), 1, 2)
     """)
     con.sql(f"COPY entreprises TO '{FICHIER_ENTREPRISES}' (FORMAT PARQUET)")
 
@@ -195,6 +209,7 @@ def calculer_stock(con, chemins: dict, mois: list) -> pd.DataFrame:
                coalesce(e.departement, 'inconnu')      AS departement,
                coalesce(e.secteur, 'autres')           AS secteur,
                coalesce(e.sous_secteur, 'autres')      AS sous_secteur,
+               e.grand_secteur,
                CASE WHEN e.categorie_juridique = '1000' THEN 'entreprise_individuelle'
                     WHEN e.categorie_juridique LIKE '5%' THEN 'societe_commerciale'
                     ELSE 'autre' END                AS forme
@@ -207,18 +222,25 @@ def calculer_stock(con, chemins: dict, mois: list) -> pd.DataFrame:
         JOIN entreprises e USING (siren)
         WHERE NOT e.en_sommeil
     """)
-    morceaux = []
+    morceaux, grands = [], []
     for jour in mois:
+        actives = f"""FROM periodes_actives
+            WHERE debut <= DATE '{jour}' AND (fin IS NULL OR fin >= DATE '{jour}')"""
         morceaux.append(con.sql(f"""
             SELECT '{jour:%Y-%m}' AS mois, departement, secteur, sous_secteur, forme,
                    count(*) AS nb_actives_debut_mois
-            FROM periodes_actives
-            WHERE debut <= DATE '{jour}' AND (fin IS NULL OR fin >= DATE '{jour}')
-            GROUP BY ALL
-        """).df())
-    return (pd.concat(morceaux, ignore_index=True)
-            .sort_values(["mois", "departement", "secteur", "sous_secteur", "forme"])
-            .reset_index(drop=True))
+            {actives} GROUP BY ALL""").df())
+        grands.append(con.sql(f"""
+            SELECT '{jour:%Y-%m}' AS mois, departement, grand_secteur, forme,
+                   count(*) AS nb_actives_debut_mois
+            {actives} GROUP BY ALL""").df())
+    stock = (pd.concat(morceaux, ignore_index=True)
+             .sort_values(["mois", "departement", "secteur", "sous_secteur", "forme"])
+             .reset_index(drop=True))
+    stock_grands = (pd.concat(grands, ignore_index=True)
+                    .sort_values(["mois", "departement", "grand_secteur", "forme"])
+                    .reset_index(drop=True))
+    return stock, stock_grands
 
 
 # ---------------------------------------------------------------------------
@@ -265,8 +287,9 @@ def main():
         debut_mois_courant, freq="MS")]
 
     print("3. Stock actif au 1er de chaque mois")
-    stock = calculer_stock(con, chemins, mois)
+    stock, stock_grands = calculer_stock(con, chemins, mois)
     stock.to_csv(DOSSIER_SORTIE / "sirene_stock_actif.csv", index=False)
+    stock_grands.to_csv(DOSSIER_SORTIE / "sirene_stock_grands_secteurs.csv", index=False)
 
     print("4. Créations mensuelles")
     creations = calculer_creations(con, mois)

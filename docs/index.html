@@ -88,6 +88,19 @@
   .pastille { flex: none; font-weight: 700; width: 74px; }
   .pastille.ok { color: var(--ok); } .pastille.ko { color: var(--ko); } .pastille.alerte { color: var(--alerte); }
 
+  .explication { background: var(--fond-2); border-radius: 10px; padding: 14px 16px; font-size: 14px;
+                 margin-top: 22px; max-width: 90ch; }
+  .explication b { color: var(--texte); }
+  .top3 { margin: 12px 0 0; padding: 0; list-style: none; font-size: 14px; }
+  .top3 li { display: flex; justify-content: space-between; gap: 10px; padding: 5px 0; border-top: 1px solid var(--trait); }
+  .top3 .n { color: var(--texte-2); white-space: nowrap; }
+  .sous-titre-bloc { font-size: 16px; margin: 26px 0 4px; }
+  .definitions { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+  .definitions div { border: 1px solid var(--trait); border-radius: 10px; padding: 14px 16px; }
+  .definitions h3 { margin: 0 0 6px; font-size: 15px; }
+  .definitions p { margin: 0; font-size: 14px; color: var(--texte-2); }
+  .graphique .ouvrable { cursor: pointer; }
+  .graphique .ouvrable:hover .lib { text-decoration: underline; }
   footer { border-top: 1px solid var(--trait); padding-top: 20px; font-size: 13px; color: var(--texte-2); }
   a { color: var(--accent); }
   .liens a { margin-right: 16px; }
@@ -127,6 +140,20 @@
       </div>
       <div class="graphique" id="tendance"></div>
     </div>
+    <div class="explication" id="explication"></div>
+  </section>
+
+  <section id="definitions">
+    <h2>Définitions</h2>
+    <p class="chapeau">Une défaillance est l'ouverture, par un tribunal, de l'une des trois procédures collectives ci-dessous.</p>
+    <div class="definitions">
+      <div><h3>Procédure de sauvegarde</h3><p>L'entreprise a des difficultés mais peut encore payer ses dettes. Elle demande la protection du tribunal pour se réorganiser : ses dettes sont gelées pendant qu'elle prépare un plan.</p></div>
+      <div><h3>Redressement judiciaire</h3><p>L'entreprise ne peut plus payer ses dettes exigibles (cessation des paiements), mais un redressement paraît possible. Une période d'observation débouche sur un plan de redressement ou sur une liquidation.</p></div>
+      <div><h3>Liquidation judiciaire</h3><p>L'entreprise est en cessation des paiements et son redressement est manifestement impossible. L'activité s'arrête et ses biens sont vendus pour payer les créanciers.</p></div>
+      <div><h3>Taux de défaillance</h3><p>Sur 100 entreprises actives, combien ont été placées en procédure collective au cours des 12 derniers mois. Une entreprise ne compte qu'une fois : un redressement suivi d'une liquidation reste une défaillance.</p></div>
+      <div><h3>Toutes entreprises ou sociétés commerciales</h3><p>« Toutes entreprises » inclut les entrepreneurs individuels et micro-entrepreneurs. « Sociétés commerciales » se limite aux SARL, SAS, SA… : c'est là que se trouvent l'essentiel des fonds de commerce et des crédits.</p></div>
+      <div><h3>Entreprise</h3><p>Une unité légale, identifiée par son numéro SIREN. Une chaîne de 40 boulangeries détenue par une seule société compte pour une entreprise. Département = celui du siège.</p></div>
+    </div>
   </section>
 
   <section id="carte">
@@ -147,7 +174,16 @@
 
   <section id="secteurs">
     <h2>Par secteur</h2>
-    <p class="chapeau">Taux de défaillance sur 12 mois. Le trait gris indique l'ensemble de l'économie pour le même périmètre. Secteurs en nomenclature NAF 2025.</p>
+    <h3 class="sous-titre-bloc">Tous les secteurs de l'économie</h3>
+    <p class="chapeau">Les grands secteurs de la nomenclature NAF 2025, sur 12 mois. Classez-les par taux (le risque) ou par nombre de défaillances (le volume).</p>
+    <div class="barre-locale bascule" id="bascule-critere" role="group" aria-label="Classement">
+      <button type="button" data-critere="taux" aria-pressed="true">Par taux</button>
+      <button type="button" data-critere="nombre" aria-pressed="false">Par nombre de défaillances</button>
+    </div>
+    <div class="graphique" id="graph-grands" style="margin-top:12px"></div>
+
+    <h3 class="sous-titre-bloc">Zoom : commerces et services de proximité</h3>
+    <p class="chapeau">Les sept secteurs suivis par CastorQ, où le fonds de commerce sert souvent de garantie. Cliquez sur un secteur marqué ▸ pour voir son détail. Le trait gris indique l'ensemble de l'économie.</p>
     <div class="graphique" id="graph-secteurs"></div>
   </section>
 
@@ -186,7 +222,7 @@
 // Tout est calculé à l'avance (indice1/etape8_site.py) : la page ne fait
 // qu'afficher le fichier donnees/indice1.json.
 // ---------------------------------------------------------------------------
-const etat = { perimetre: "toutes", donnees: null, carte: null, depActif: null };
+const etat = { perimetre: "toutes", critere: "taux", ouverts: new Set(), donnees: null, carte: null, depActif: null };
 const NOMS_PERIMETRE = { toutes: "toutes entreprises", societes: "sociétés commerciales (SARL, SAS, SA…)" };
 const AIDE = {
   toutes: "Inclut les entrepreneurs individuels et micro-entrepreneurs.",
@@ -215,6 +251,15 @@ function montrer(html, ev) {
 }
 function cacher() { bulle.style.opacity = 0; }
 
+// Graduations rondes : un pas de 1, 2 ou 5 × 10^n, 4 à 6 graduations
+function graduations(maxBrut) {
+  const brut = maxBrut / 4, p = Math.pow(10, Math.floor(Math.log10(brut)));
+  const pasAxe = [1, 2, 2.5, 5, 10].map(m => m * p).find(x => x >= brut);
+  const max = Math.ceil(maxBrut / pasAxe - 1e-9) * pasAxe;
+  const liste = []; for (let v = 0; v <= max + 1e-9; v += pasAxe) liste.push(+v.toFixed(10));
+  return { max, liste, decimales: Math.max(0, -Math.floor(Math.log10(pasAxe) + 1e-9)) };
+}
+
 // ---------------------------------------------------------------------------
 // Chiffre du mois et tendance
 // ---------------------------------------------------------------------------
@@ -227,6 +272,12 @@ function dessinerUne() {
     `${ecart >= 0 ? "+" : "−"}${nf(Math.abs(ecart))} point par rapport à ${moisFr(an)} (${nf(f.taux_12m_an_passe)}\u00a0%)`;
   document.getElementById("detail-une").textContent =
     `${ent(f.defaillances_12m)} défaillances sur 12 mois, pour ${ent(f.entreprises)} entreprises actives en moyenne (${NOMS_PERIMETRE[etat.perimetre]}).`;
+  const autre = d.france[etat.perimetre === "toutes" ? "societes" : "toutes"];
+  const debut = f.serie[0], fin = f.serie[f.serie.length - 1];
+  const variation = `Sur deux ans, le taux est passé de ${nf(debut.taux_12m)} % (${moisFr(debut.mois)}) à ${nf(fin.taux_12m)} % (${moisFr(fin.mois)}), soit ${fin.taux_12m >= debut.taux_12m ? "+" : "−"}${nf(Math.abs(fin.taux_12m - debut.taux_12m))} point.`;
+  document.getElementById("explication").innerHTML = etat.perimetre === "toutes"
+    ? `<b>Comment lire ce chiffre.</b> ${variation} Le taux « toutes entreprises » est bas et bouge peu, car son dénominateur compte des millions d'entrepreneurs individuels et de micro-entrepreneurs, dont beaucoup n'ont plus d'activité : ils s'arrêtent sans passer par le tribunal. Pour mesurer le risque d'un prêteur, regardez plutôt le taux des <b>sociétés commerciales</b> : ${nf(autre.taux_12m)} %, soit près de ${Math.round(autre.taux_12m / f.taux_12m)} fois plus.`
+    : `<b>Comment lire ce chiffre.</b> ${variation} Les sociétés commerciales (SARL, SAS, SA…) portent l'essentiel des fonds de commerce et des crédits aux entreprises. Leur taux est plus élevé que celui de l'ensemble des entreprises (${nf(autre.taux_12m)} %), qui est tiré vers le bas par les micro-entrepreneurs inactifs.`;
   dessinerTendance(f.serie);
 }
 
@@ -235,15 +286,15 @@ function dessinerTendance(serie) {
   const L = 620, H = 200, g = 44, d = 16, h = 12, b = 30;
   const svg = el("svg", { viewBox: `0 0 ${L} ${H}`, role: "img",
     "aria-label": "Évolution du taux de défaillance sur 12 mois" }, zone);
+  // Axe à partir de zéro : une variation de quelques centièmes de point ne doit pas
+  // ressembler à une envolée.
   const vals = serie.map(p => p.taux_12m);
-  let min = Math.min(...vals), max = Math.max(...vals);
-  const marge = (max - min) * 0.25 || 0.05; min -= marge; max += marge;
+  const axe = graduations(Math.max(...vals) * 1.1), min = 0, max = axe.max;
   const X = i => g + (L - g - d) * i / (serie.length - 1);
   const Y = v => h + (H - h - b) * (1 - (v - min) / (max - min));
-  for (let k = 0; k <= 3; k++) {
-    const v = min + (max - min) * k / 3;
+  for (const v of axe.liste) {
     el("line", { x1: g, x2: L - d, y1: Y(v), y2: Y(v), stroke: "#e4e8ee" }, svg);
-    el("text", { x: g - 6, y: Y(v) + 4, "text-anchor": "end" }, svg).textContent = nf(v, 2);
+    el("text", { x: g - 6, y: Y(v) + 4, "text-anchor": "end" }, svg).textContent = nf(v, axe.decimales) + " %";
   }
   [0, Math.floor((serie.length - 1) / 2), serie.length - 1].forEach(i => {
     el("text", { x: X(i), y: H - 8, "text-anchor": i === 0 ? "start" : i === serie.length - 1 ? "end" : "middle" }, svg)
@@ -329,7 +380,10 @@ function fiche(dep, d) {
     <div class="valeur chiffres">${nf(v.taux_12m)} %</div>
     <p class="chiffres">${ent(v.defaillances_12m)} défaillances sur 12 mois, pour ${ent(v.entreprises)} entreprises actives en moyenne.</p>
     <p class="chiffres">France : ${nf(fr.taux_12m)} %.</p>
-    ${d.note ? `<p class="note">${d.note}</p>` : ""}`;
+    ${d.note ? `<p class="note">${d.note}</p>` : ""}
+    ${(d.top3 && d.top3[etat.perimetre] || []).length ? `<p style="margin-top:14px"><b style="color:var(--texte)">Secteurs les plus touchés</b> (nombre de défaillances sur 12 mois)</p>
+    <ul class="top3 chiffres">${d.top3[etat.perimetre].map(t => `<li><span>${t.nom}</span><span class="n">${ent(t.defaillances_12m)}${t.taux_12m != null ? ` · ${nf(t.taux_12m)} %` : ""}</span></li>`).join("")}</ul>
+    <p style="font-size:12px">Le taux n'est indiqué que si le secteur compte au moins 1 000 entreprises dans le département.</p>` : ""}`;
 }
 
 function tableDeps() {
@@ -350,34 +404,74 @@ function tableDeps() {
 }
 
 // ---------------------------------------------------------------------------
-// Secteurs : barres horizontales, avec le repère « ensemble »
+// Barres horizontales (grands secteurs et zoom)
 // ---------------------------------------------------------------------------
-function dessinerSecteurs() {
-  const zone = document.getElementById("graph-secteurs"); zone.innerHTML = "";
-  const lignes = etat.donnees.secteurs.filter(s => s[etat.perimetre] && s[etat.perimetre].taux_12m != null);
-  const ens = etat.donnees.france[etat.perimetre].taux_12m;
-  const L = 900, pas = 30, haut = 44, g = 230, d = 70, H = haut + lignes.length * pas + 10;
-  const svg = el("svg", { viewBox: `0 0 ${L} ${H}`, role: "img", "aria-label": "Taux de défaillance par secteur" }, zone);
-  const brut = Math.max(ens, ...lignes.map(s => s[etat.perimetre].taux_12m)) * 1.05;
-  const pasAxe = brut > 3 ? 1 : 0.5, max = Math.ceil(brut / pasAxe) * pasAxe;   // graduations rondes
-  const X = v => g + (L - g - d) * v / max;
-  for (let v = 0; v <= max + 1e-9; v += pasAxe) {
+function barres(zone, lignes, { valeur, etiquette, bulleHtml, reference, clic }) {
+  zone.innerHTML = "";
+  const L = 900, pas = 30, haut = 44, g = 300, d = 80, H = haut + lignes.length * pas + 10;
+  const svg = el("svg", { viewBox: `0 0 ${L} ${H}`, role: "img" }, zone);
+  const axe = graduations(Math.max(reference ? reference.valeur : 0, ...lignes.map(valeur)) * 1.04);
+  const max = axe.max, X = v => g + (L - g - d) * v / max;
+  for (const v of axe.liste) {
     el("line", { x1: X(v), x2: X(v), y1: haut - 6, y2: H - 6, stroke: "#eef1f5" }, svg);
-    el("text", { x: X(v), y: haut - 12, "text-anchor": "middle" }, svg).textContent = nf(v, 1) + " %";
+    el("text", { x: X(v), y: haut - 12, "text-anchor": "middle" }, svg).textContent = etiquette(v, axe.decimales);
   }
   lignes.forEach((s, i) => {
-    const v = s[etat.perimetre], y = haut + i * pas, detail = s.niveau === "detail";
-    el("text", { x: detail ? g - 10 : g - 10, y: y + pas / 2 + 4, "text-anchor": "end", class: "lib" + (detail ? " detail" : "") }, svg)
-      .textContent = s.nom;
-    const barre = el("rect", { x: g, y: y + (detail ? 9 : 6), width: Math.max(2, X(v.taux_12m) - g), height: detail ? pas - 18 : pas - 12, rx: 3,
-      fill: detail ? "var(--accent-clair)" : "var(--accent)" }, svg);
-    el("text", { x: X(v.taux_12m) + 6, y: y + pas / 2 + 4, class: "val" }, svg).textContent = nf(v.taux_12m) + " %";
-    const cible = el("rect", { x: 0, y, width: L, height: pas, fill: "transparent" }, svg);
-    cible.addEventListener("mousemove", ev => montrer(`<b>${s.nom.replace(/^dont /, "")}</b><br>${nf(v.taux_12m)} % sur 12 mois<br>${ent(v.defaillances_12m)} défaillances · ${ent(v.entreprises)} entreprises`, ev));
+    const y = haut + i * pas, detail = s.niveau === "detail", v = valeur(s);
+    const groupe = el("g", s.ouvrable ? { class: "ouvrable" } : {}, svg);
+    el("text", { x: g - 10, y: y + pas / 2 + 4, "text-anchor": "end", class: "lib" + (detail ? " detail" : "") }, groupe)
+      .textContent = (s.ouvrable ? (s.ouvert ? "▾ " : "▸ ") : "") + s.nom;
+    el("rect", { x: g, y: y + (detail ? 9 : 6), width: Math.max(2, X(v) - g), height: detail ? pas - 18 : pas - 12, rx: 3,
+      fill: detail ? "var(--accent-clair)" : "var(--accent)" }, groupe);
+    el("text", { x: X(v) + 6, y: y + pas / 2 + 4, class: "val" }, groupe).textContent = etiquette(v);
+    const cible = el("rect", { x: 0, y, width: L, height: pas, fill: "transparent" }, groupe);
+    cible.addEventListener("mousemove", ev => montrer(bulleHtml(s), ev));
     cible.addEventListener("mouseleave", cacher);
+    if (s.ouvrable) cible.addEventListener("click", () => { cacher(); clic(s); });
   });
-  el("line", { x1: X(ens), x2: X(ens), y1: haut - 6, y2: H - 6, stroke: "var(--reference)", "stroke-width": 1.5, "stroke-dasharray": "5 4" }, svg);
-  el("text", { x: X(ens) + 4, y: haut - 26, class: "val" }, svg).textContent = `Ensemble ${nf(ens)} %`;
+  if (reference) {
+    el("line", { x1: X(reference.valeur), x2: X(reference.valeur), y1: haut - 6, y2: H - 6,
+      stroke: "var(--reference)", "stroke-width": 1.5, "stroke-dasharray": "5 4" }, svg);
+    el("text", { x: X(reference.valeur) + 4, y: haut - 26, class: "val" }, svg).textContent = reference.texte;
+  }
+}
+
+const pct = (v, decimalesAxe) => nf(v, decimalesAxe === undefined ? 2 : decimalesAxe) + " %";
+const bulleSecteur = (s, per) => `<b>${s.nom.replace(/^dont /, "")}</b><br>${nf(s[per].taux_12m)} % sur 12 mois<br>${ent(s[per].defaillances_12m)} défaillances · ${ent(s[per].entreprises)} entreprises`;
+
+function dessinerGrandsSecteurs() {
+  const per = etat.perimetre, parNombre = etat.critere === "nombre";
+  const lignes = etat.donnees.grands_secteurs.filter(s => s[per] && s[per].taux_12m != null)
+    .map(s => ({ ...s, niveau: "secteur" }));
+  const valeur = s => parNombre ? s[per].defaillances_12m : s[per].taux_12m;
+  lignes.sort((a, b) => valeur(b) - valeur(a));
+  const ens = etat.donnees.france[per].taux_12m;
+  barres(document.getElementById("graph-grands"), lignes, {
+    valeur,
+    etiquette: (v, decimalesAxe) => parNombre ? ent(Math.round(v)) : pct(v, decimalesAxe),
+    bulleHtml: s => bulleSecteur(s, per),
+    reference: parNombre ? null : { valeur: ens, texte: `Ensemble ${nf(ens)} %` },
+  });
+}
+
+function dessinerSecteurs() {
+  const per = etat.perimetre, tous = etat.donnees.secteurs.filter(s => s[per] && s[per].taux_12m != null);
+  const lignes = [];
+  for (const s of tous) {
+    if (s.niveau !== "secteur") continue;
+    const details = tous.filter(x => x.secteur === s.secteur && x.niveau === "detail");
+    const ouvert = etat.ouverts.has(s.secteur);
+    lignes.push({ ...s, ouvrable: details.length > 0, ouvert });
+    if (ouvert) details.forEach(x => lignes.push(x));
+  }
+  const ens = etat.donnees.france[per].taux_12m;
+  barres(document.getElementById("graph-secteurs"), lignes, {
+    valeur: s => s[per].taux_12m,
+    etiquette: pct,
+    bulleHtml: s => bulleSecteur(s, per) + (s.ouvrable ? `<br><i>Cliquez pour ${s.ouvert ? "masquer" : "voir"} le détail</i>` : ""),
+    reference: { valeur: ens, texte: `Ensemble ${nf(ens)} %` },
+    clic: s => { etat.ouverts.has(s.secteur) ? etat.ouverts.delete(s.secteur) : etat.ouverts.add(s.secteur); dessinerSecteurs(); },
+  });
 }
 
 // ---------------------------------------------------------------------------
@@ -444,12 +538,18 @@ function dessinerControles() {
 // ---------------------------------------------------------------------------
 function toutDessiner() {
   document.getElementById("aide-perimetre").textContent = AIDE[etat.perimetre];
-  dessinerUne(); dessinerCarte(); tableDeps(); dessinerSecteurs(); dessinerSurvie();
+  dessinerUne(); dessinerCarte(); tableDeps(); dessinerGrandsSecteurs(); dessinerSecteurs(); dessinerSurvie();
 }
 
-document.querySelectorAll(".bascule button").forEach(b => b.addEventListener("click", () => {
+document.querySelectorAll("#bascule-critere button").forEach(b => b.addEventListener("click", () => {
+  etat.critere = b.dataset.critere;
+  document.querySelectorAll("#bascule-critere button").forEach(x => x.setAttribute("aria-pressed", x === b));
+  dessinerGrandsSecteurs();
+}));
+
+document.querySelectorAll(".barre .bascule button").forEach(b => b.addEventListener("click", () => {
   etat.perimetre = b.dataset.perimetre;
-  document.querySelectorAll(".bascule button").forEach(x => x.setAttribute("aria-pressed", x === b));
+  document.querySelectorAll(".barre .bascule button").forEach(x => x.setAttribute("aria-pressed", x === b));
   toutDessiner();
 }));
 

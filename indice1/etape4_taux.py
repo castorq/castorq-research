@@ -31,10 +31,12 @@ CALCUL
     masqué si le secteur compte moins de 1 000 entreprises dans le département.
 
 Entrées :  cache/bodacc_ouvertures.csv, cache/sirene_unites_legales.parquet,
-           data/indice1/sirene_stock_actif.csv
+           data/indice1/sirene_stock_actif.csv, data/indice1/sirene_stock_grands_secteurs.csv
 Sorties :  data/indice1/taux_secteurs.csv
            data/indice1/taux_departements.csv
            data/indice1/taux_secteurs_departements_12m.csv
+           data/indice1/taux_grands_secteurs.csv (22 grands secteurs NAF 2025)
+           data/indice1/taux_grands_secteurs_departements_12m.csv
 
 Lancement :  python indice1/etape4_taux.py
 """
@@ -89,7 +91,7 @@ def charger_ouvertures() -> pd.DataFrame:
     ouv = un_par_episode(ouv)
 
     sirene = duckdb.sql(f"""
-        SELECT siren, secteur, sous_secteur, departement,
+        SELECT siren, secteur, sous_secteur, departement, grand_secteur,
                CASE WHEN categorie_juridique = '1000' THEN 'entreprise_individuelle'
                     WHEN categorie_juridique LIKE '5%' THEN 'societe_commerciale'
                     ELSE 'autre' END AS forme
@@ -104,6 +106,7 @@ def charger_ouvertures() -> pd.DataFrame:
     ouv["secteur"] = ouv["secteur"].fillna("autres_secteurs")
     ouv["sous_secteur"] = ouv["sous_secteur"].fillna("autres")
     ouv["forme"] = ouv["forme"].fillna("autre")
+    ouv["grand_secteur"] = ouv["grand_secteur"].fillna("inconnu")
     ouv["rj_lj"] = ouv["type"].isin(["redressement", "liquidation"]).astype(int)
     ouv["mois"] = ouv["date_jugement"].dt.strftime("%Y-%m")
     return ouv[ouv["departement"].isin(DEPARTEMENTS)]
@@ -204,6 +207,21 @@ def main():
     croise[["mois", "departement", "secteur", "perimetre", "stock_moyen_12m",
             "nb_ouvertures_12m", "taux_12m", "taux_12m_rj_lj", "masque", "statut"]].to_csv(
         DOSSIER / "taux_secteurs_departements_12m.csv", index=False)
+
+    print("5. Taux par grand secteur (22 sections NAF 2025), France et départements")
+    stock_g = pd.read_csv(DOSSIER / "sirene_stock_grands_secteurs.csv", dtype={"departement": str})
+    stock_g = stock_g[stock_g["departement"].isin(DEPARTEMENTS)]
+    grands = ajouter_statut(pour_les_deux_perimetres(ouv, stock_g, ["grand_secteur"]))
+    grands[["mois", "grand_secteur"] + colonnes[3:]].to_csv(
+        DOSSIER / "taux_grands_secteurs.csv", index=False)
+    g_dep = ajouter_statut(pour_les_deux_perimetres(ouv, stock_g, ["departement", "grand_secteur"]))
+    g_dep = g_dep.dropna(subset=["taux_12m"])
+    petit = g_dep["stock_moyen_12m"] < SEUIL_MASQUAGE
+    g_dep["masque"] = petit
+    g_dep.loc[petit, ["taux_12m", "taux_12m_rj_lj"]] = np.nan   # le nombre reste publié
+    g_dep[["mois", "departement", "grand_secteur", "perimetre", "stock_moyen_12m",
+           "nb_ouvertures_12m", "taux_12m", "taux_12m_rj_lj", "masque", "statut"]].to_csv(
+        DOSSIER / "taux_grands_secteurs_departements_12m.csv", index=False)
 
     # Résumé lisible : dernier mois définitif
     dernier_def = secteurs.loc[secteurs["statut"] == "definitif", "mois"].max()

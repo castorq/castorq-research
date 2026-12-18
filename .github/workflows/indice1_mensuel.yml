@@ -53,12 +53,17 @@ jobs:
       - name: Récupérer le BODACC des mois précédents (cache)
         uses: actions/cache@v5
         with:
-          path: cache/bodacc
+          path: |
+            cache/bodacc
+            cache/bodacc_suites
           key: bodacc-${{ github.run_id }}
           restore-keys: bodacc-
 
       - name: Étape 2 — BODACC (jugements d'ouverture)
         run: python indice1/etape2_bodacc.py
+
+      - name: Étape 2 bis — BODACC (suites des procédures)
+        run: python indice1/etape2b_suites.py
 
       - name: Étape 3 — Sirene (stock actif et créations)
         run: python indice1/etape3_sirene.py

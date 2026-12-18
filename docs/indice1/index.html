@@ -92,6 +92,14 @@
     <div class="graphique" id="graph-secteurs"></div>
   </section>
 
+  <section id="anciennete">
+    <h2>Selon l'âge de l'entreprise</h2>
+    <p class="chapeau">Taux de défaillance sur 12 mois selon l'ancienneté de l'entreprise au moment du jugement. Le risque est faible la première année, culmine entre 2 et 5 ans, puis redescend.</p>
+    <label class="aide" for="choix-age">Secteur : </label>
+    <select id="choix-age" style="font:inherit;font-size:14px;padding:5px 8px;border:1px solid var(--trait-2);border-radius:6px"></select>
+    <div class="graphique" id="graph-age" style="margin-top:12px"></div>
+  </section>
+
   <section id="survie">
     <h2>Survie par année de création</h2>
     <p class="chapeau">Part des <b>sociétés commerciales</b> encore en vie 1, 2, 3 et 5 ans après leur création. En gris, les générations 2016 à 2021 ; en pointillé, la moyenne d'avant 2020 (2016-2019). Ce graphique ne suit pas le sélecteur : pour l'ensemble des entreprises, la survie est faussée par les radiations massives de micro-entrepreneurs chaque fin d'année.</p>
@@ -400,6 +408,37 @@ function dessinerSecteurs() {
 }
 
 // ---------------------------------------------------------------------------
+// Ancienneté : barres verticales, une par classe d'âge
+// ---------------------------------------------------------------------------
+function dessinerAnciennete() {
+  const choix = document.getElementById("choix-age");
+  if (!choix.options.length) {
+    etat.donnees.anciennete.forEach(a => choix.add(new Option(a.nom, a.secteur)));
+    choix.addEventListener("change", dessinerAnciennete);
+  }
+  const serie = etat.donnees.anciennete.find(a => a.secteur === choix.value)[etat.perimetre];
+  const zone = document.getElementById("graph-age"); zone.innerHTML = "";
+  const L = 900, H = 300, g = 50, d = 10, h = 24, b = 34;
+  const svg = el("svg", { viewBox: `0 0 ${L} ${H}`, role: "img", "aria-label": "Taux de défaillance par ancienneté" }, zone);
+  const axe = graduations(Math.max(...serie.map(c => c.taux_12m)) * 1.08);
+  const Y = v => h + (H - h - b) * (1 - v / axe.max), larg = (L - g - d) / serie.length;
+  for (const v of axe.liste) {
+    el("line", { x1: g, x2: L - d, y1: Y(v), y2: Y(v), stroke: "#eef1f5" }, svg);
+    el("text", { x: g - 6, y: Y(v) + 4, "text-anchor": "end" }, svg).textContent = nf(v, axe.decimales) + " %";
+  }
+  const pic = Math.max(...serie.map(c => c.taux_12m));
+  serie.forEach((c, i) => {
+    const x = g + i * larg + larg * 0.2, w = larg * 0.6;
+    const rect = el("rect", { x, y: Y(c.taux_12m), width: w, height: Y(0) - Y(c.taux_12m), rx: 3,
+      fill: c.taux_12m === pic ? "var(--accent)" : "var(--accent-clair)" }, svg);
+    el("text", { x: x + w / 2, y: Y(c.taux_12m) - 6, "text-anchor": "middle", class: "val" }, svg).textContent = nf(c.taux_12m) + " %";
+    el("text", { x: x + w / 2, y: H - 12, "text-anchor": "middle", class: "lib" }, svg).textContent = c.classe;
+    rect.addEventListener("mousemove", ev => montrer(`<b>${c.classe}</b><br>${nf(c.taux_12m)} % sur 12 mois<br>${ent(c.defaillances_12m)} défaillances · ${ent(c.entreprises)} entreprises`, ev));
+    rect.addEventListener("mouseleave", cacher);
+  });
+}
+
+// ---------------------------------------------------------------------------
 // Survie par génération
 // ---------------------------------------------------------------------------
 function dessinerSurvie() {
@@ -463,7 +502,7 @@ function dessinerControles() {
 // ---------------------------------------------------------------------------
 function toutDessiner() {
   document.getElementById("aide-perimetre").textContent = AIDE[etat.perimetre];
-  dessinerUne(); dessinerCarte(); tableDeps(); dessinerGrandsSecteurs(); dessinerSecteurs(); dessinerSurvie();
+  dessinerUne(); dessinerCarte(); tableDeps(); dessinerGrandsSecteurs(); dessinerSecteurs(); dessinerAnciennete(); dessinerSurvie();
 }
 
 document.querySelectorAll("#bascule-critere button").forEach(b => b.addEventListener("click", () => {

@@ -31,6 +31,7 @@ Fichiers produits :
   - cache/sirene_unites_legales.parquet            une ligne par entreprise (jamais publié)
   - data/indice1/sirene_stock_actif.csv            agrégats publiés (secteurs suivis)
   - data/indice1/sirene_stock_grands_secteurs.csv  agrégats publiés (22 grands secteurs NAF 2025)
+  - data/indice1/sirene_stock_anciennete.csv       agrégats publiés (par classe d'ancienneté)
   - data/indice1/sirene_creations_mensuelles.csv   agrégats publiés
   - data/indice1/sources_sirene.json               adresse et date exactes des fichiers utilisés
 
@@ -74,6 +75,17 @@ FICHIERS = {
 #  - division NAF 2025 (2 chiffres) -> grand secteur (section A à V) ;
 #  - code NAF rév. 2 -> code NAF 2025 principal (pour les entreprises cessées).
 REFERENTIELS = Path(__file__).resolve().parent / "referentiels"
+
+# Classes d'ancienneté (âge de l'entreprise à la date considérée). Mêmes bornes
+# qu'à l'étape 4 (CLASSES_AGE) : moins d'1 an, 1-2 ans, 2-3 ans, 3-5 ans, 5-10 ans, 10 ans et plus.
+CLASSE_AGE_SQL = """CASE
+    WHEN date_creation IS NULL THEN 'inconnue'
+    WHEN date_diff('month', date_creation, DATE '{jour}') < 12 THEN '1_moins_1_an'
+    WHEN date_diff('month', date_creation, DATE '{jour}') < 24 THEN '2_1_2_ans'
+    WHEN date_diff('month', date_creation, DATE '{jour}') < 36 THEN '3_2_3_ans'
+    WHEN date_diff('month', date_creation, DATE '{jour}') < 60 THEN '4_3_5_ans'
+    WHEN date_diff('month', date_creation, DATE '{jour}') < 120 THEN '5_5_10_ans'
+    ELSE '6_10_ans_et_plus' END"""
 
 # Nombre de mois couverts, plus le mois en cours
 NB_MOIS = 36  # 3 ans : 24 mois de taux sur 12 mois glissants, donc une comparaison sur un an
@@ -209,7 +221,7 @@ def calculer_stock(con, chemins: dict, mois: list) -> pd.DataFrame:
                coalesce(e.departement, 'inconnu')      AS departement,
                coalesce(e.secteur, 'autres')           AS secteur,
                coalesce(e.sous_secteur, 'autres')      AS sous_secteur,
-               e.grand_secteur,
+               e.grand_secteur, e.date_creation,
                CASE WHEN e.categorie_juridique = '1000' THEN 'entreprise_individuelle'
                     WHEN e.categorie_juridique LIKE '5%' THEN 'societe_commerciale'
                     ELSE 'autre' END                AS forme
@@ -222,7 +234,7 @@ def calculer_stock(con, chemins: dict, mois: list) -> pd.DataFrame:
         JOIN entreprises e USING (siren)
         WHERE NOT e.en_sommeil
     """)
-    morceaux, grands = [], []
+    morceaux, grands, ages = [], [], []
     for jour in mois:
         actives = f"""FROM periodes_actives
             WHERE debut <= DATE '{jour}' AND (fin IS NULL OR fin >= DATE '{jour}')"""
@@ -234,13 +246,20 @@ def calculer_stock(con, chemins: dict, mois: list) -> pd.DataFrame:
             SELECT '{jour:%Y-%m}' AS mois, departement, grand_secteur, forme,
                    count(*) AS nb_actives_debut_mois
             {actives} GROUP BY ALL""").df())
+        ages.append(con.sql(f"""
+            SELECT '{jour:%Y-%m}' AS mois, secteur, forme,
+                   {CLASSE_AGE_SQL.format(jour=jour)} AS anciennete,
+                   count(*) AS nb_actives_debut_mois
+            {actives} GROUP BY ALL""").df())
     stock = (pd.concat(morceaux, ignore_index=True)
              .sort_values(["mois", "departement", "secteur", "sous_secteur", "forme"])
              .reset_index(drop=True))
     stock_grands = (pd.concat(grands, ignore_index=True)
                     .sort_values(["mois", "departement", "grand_secteur", "forme"])
                     .reset_index(drop=True))
-    return stock, stock_grands
+    stock_ages = (pd.concat(ages, ignore_index=True)
+                  .sort_values(["mois", "secteur", "forme", "anciennete"]).reset_index(drop=True))
+    return stock, stock_grands, stock_ages
 
 
 # ---------------------------------------------------------------------------
@@ -287,7 +306,8 @@ def main():
         debut_mois_courant, freq="MS")]
 
     print("3. Stock actif au 1er de chaque mois")
-    stock, stock_grands = calculer_stock(con, chemins, mois)
+    stock, stock_grands, stock_ages = calculer_stock(con, chemins, mois)
+    stock_ages.to_csv(DOSSIER_SORTIE / "sirene_stock_anciennete.csv", index=False)
     stock.to_csv(DOSSIER_SORTIE / "sirene_stock_actif.csv", index=False)
     stock_grands.to_csv(DOSSIER_SORTIE / "sirene_stock_grands_secteurs.csv", index=False)
 

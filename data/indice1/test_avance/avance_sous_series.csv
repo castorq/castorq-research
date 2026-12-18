@@ -1,0 +1,10 @@
+sous_serie,nb_mois,correlation_avec_total_6_mois_plus_tard,bon_sens_pct
+total (RJ+LJ),37,0.24,62.2
+sauvegardes,37,-0.37,43.2
+redressements,37,-0.14,45.9
+sociétés commerciales,37,0.47,64.9
+hébergement-restauration,37,0.43,62.2
+construction,37,0.45,64.9
+commerce,37,0.41,62.2
+industrie,37,0.1,59.5
+services aux entreprises,37,0.19,54.1

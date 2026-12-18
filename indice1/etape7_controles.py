@@ -59,7 +59,7 @@ FOURCHETTE_BDF = (0.93, 0.99)
 # série dans le jeu de données et l'indique dans le résultat du contrôle.
 URL_WEBSTAT = ("https://webstat.banque-france.fr/api/explore/v2.1/catalog/datasets/"
                "observations/exports/json")
-SERIE_WEBSTAT = "DIREN.M.FR.DE.UL.DF.03.Y.ZZ.TT"
+SERIE_WEBSTAT = "DIREN.M.FR.DE.UL.DF.03.N.ZZ.TT"  # confirmée le 18/12/2026
 
 URLS_BDF = [
     "https://www.banque-france.fr/fr/statistiques/entreprises/defaillances-dentreprises-{mois}",

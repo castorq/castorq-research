@@ -40,8 +40,32 @@ SECTEURS_AFFICHES = [
     ("tabac_presse", "total", "Tabac-presse"),
     ("tabac_presse", "tabac_presse", "dont buralistes"),
     ("tabac_presse", "presse_papeterie", "dont presse et papeterie"),
-    ("holdings", "total", "Holdings (série complémentaire)"),
 ]
+
+# Grands secteurs (sections NAF 2025) affichés, avec un nom court lisible.
+# Non affichés : P (administration publique), U (ménages employeurs),
+# V (organismes extraterritoriaux) — quasiment aucune procédure collective.
+GRANDS_SECTEURS = {
+    "A": "Agriculture, sylviculture et pêche",
+    "B": "Industries extractives",
+    "C": "Industrie manufacturière",
+    "D": "Énergie (électricité, gaz)",
+    "E": "Eau, assainissement, déchets",
+    "F": "Construction",
+    "G": "Commerce",
+    "H": "Transports et entreposage",
+    "I": "Hébergement et restauration",
+    "J": "Édition et audiovisuel",
+    "K": "Télécoms et informatique",
+    "L": "Finance et assurance (dont holdings)",
+    "M": "Immobilier",
+    "N": "Activités spécialisées, scientifiques et techniques",
+    "O": "Services administratifs et de soutien",
+    "Q": "Enseignement",
+    "R": "Santé et action sociale",
+    "S": "Arts, sports et loisirs",
+    "T": "Autres services (dont coiffure, beauté)",
+}
 
 # Couverture incertaine (voir README, « Limites connues »)
 DEPARTEMENTS_INCERTAINS = {"976": "Couverture incertaine : probable sous-publication au BODACC"}
@@ -85,11 +109,39 @@ def main():
                                  for m, r in e.iterrows()
                                  if m <= mois and pd.notna(r["taux_12m"])]}
 
+    # 1 bis. Grands secteurs (France)
+    gs = pd.read_csv(DONNEES / "taux_grands_secteurs.csv")
+    gs = gs[(gs["mois"] == mois) & gs["grand_secteur"].isin(GRANDS_SECTEURS)]
+    grands = []
+    for code, nom in GRANDS_SECTEURS.items():
+        groupe = gs[gs["grand_secteur"] == code]
+        if groupe.empty:
+            continue
+        entree = {"code": code, "nom": nom}
+        for _, r in groupe.iterrows():
+            entree[PERIMETRES[r["perimetre"]]] = bloc(r)
+        grands.append(entree)
+
+    # Top 3 des grands secteurs par nombre de défaillances, dans chaque département
+    gd = pd.read_csv(DONNEES / "taux_grands_secteurs_departements_12m.csv",
+                     dtype={"departement": str})
+    gd = gd[(gd["mois"] == mois) & gd["grand_secteur"].isin(GRANDS_SECTEURS)]
+    top3 = {}
+    for (dep, perimetre), groupe in gd.groupby(["departement", "perimetre"]):
+        meilleurs = groupe.sort_values("nb_ouvertures_12m", ascending=False).head(3)
+        top3.setdefault(dep, {})[PERIMETRES[perimetre]] = [
+            {"nom": GRANDS_SECTEURS[r["grand_secteur"]],
+             "defaillances_12m": entier(r["nb_ouvertures_12m"]),
+             "taux_12m": arrondi(r["taux_12m"])}          # vide si moins de 1 000 entreprises
+            for _, r in meilleurs.iterrows() if r["nb_ouvertures_12m"] > 0]
+
     # 2. Carte des départements
     carte = {}
     for _, r in deps[deps["mois"] == mois].iterrows():
         d = carte.setdefault(r["departement"], {})
         d[PERIMETRES[r["perimetre"]]] = bloc(r)
+    for code, d in carte.items():
+        d["top3"] = top3.get(code, {})
     for code, note in DEPARTEMENTS_INCERTAINS.items():
         if code in carte:
             carte[code]["note"] = note
@@ -124,6 +176,7 @@ def main():
         "france": france,
         "departements": carte,
         "secteurs": liste,
+        "grands_secteurs": grands,
         "survie": gen,
         "controles": {"publication_autorisee": controles["publication_autorisee"],
                       "liste": [{"nom": c["controle"], "ok": c["ok"], "bloquant": c["bloquant"],

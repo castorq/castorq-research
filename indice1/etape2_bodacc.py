@@ -121,10 +121,11 @@ def telecharger_mois_publication(annee: int, mois: int, forcer: bool = False) ->
     debut = date(annee, mois, 1)
     fin = (pd.Timestamp(debut) + pd.DateOffset(months=1)).date()
 
-    # Un mois déjà terminé ne change plus : on réutilise le fichier en cache.
-    # Le mois en cours, lui, est toujours retéléchargé.
-    mois_termine = fin <= date.today()
-    if fichier.exists() and mois_termine and not forcer:
+    # Un mois ancien ne change plus : on réutilise le fichier en cache.
+    # Les 3 derniers mois de publication sont toujours retéléchargés : un fichier
+    # mis en cache en cours de mois serait sinon incomplet pour toujours.
+    recent = fin > (pd.Timestamp(date.today().replace(day=1)) - pd.DateOffset(months=2)).date()
+    if fichier.exists() and not recent and not forcer:
         return json.loads(fichier.read_text(encoding="utf-8"))
 
     # On demande au serveur les annonces qui mentionnent un jugement

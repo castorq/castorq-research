@@ -72,6 +72,18 @@ MOTIF_BDF = re.compile(
     r"(\d{1,3}(?:[\s\u00a0\u202f]\d{3})+)\s+(?:défaillances\s+)?en cumul sur (?:les\s+)?douze")
 
 
+def fr(x, decimales=0, pourcent=False):
+    """Écrit un nombre à la française : 15 382 041 ; −0,1 % ; 96,1 %."""
+    if pourcent:
+        x *= 100
+    texte = f"{x:,.{decimales}f}".replace(",", "\u202f").replace(".", ",").replace("-", "−")
+    return texte + ("\u00a0%" if pourcent else "")
+
+
+def signe(x, decimales=1):
+    return ("+" if x >= 0 else "") + fr(x, decimales, pourcent=True)
+
+
 def resultat(nom, ok, valeur, detail, bloquant=True):
     return {"controle": nom, "ok": bool(ok), "bloquant": bloquant,
             "valeur": valeur, "detail": detail}
@@ -88,8 +100,8 @@ def controle_volume(mensuel, mois):
     variation = cumul[mois] / cumul.shift(1)[mois] - 1
     return resultat("1. Volume (cumul 12 mois)", abs(variation) <= SEUIL_VARIATION_12M,
                     round(float(variation), 4),
-                    f"cumul 12 mois à fin {mois} : {int(cumul[mois])}, "
-                    f"variation sur un mois {variation:+.1%} (limite ±{SEUIL_VARIATION_12M:.0%})")
+                    f"cumul 12 mois à fin {mois} : {fr(cumul[mois])}, "
+                    f"variation sur un mois {signe(variation)} (limite ±{fr(SEUIL_VARIATION_12M, 0, True)})")
 
 
 def controle_mois_isole(mensuel, mois):
@@ -98,8 +110,8 @@ def controle_mois_isole(mensuel, mois):
     ecart = serie[mois] / serie[an_passe] - 1
     return resultat("1 bis. Mois isolé (vs un an avant)", abs(ecart) <= SEUIL_MOIS_ISOLE,
                     round(float(ecart), 4),
-                    f"{int(serie[mois])} ouvertures en {mois} contre {int(serie[an_passe])} "
-                    f"en {an_passe}, écart {ecart:+.1%} (limite ±{SEUIL_MOIS_ISOLE:.0%})")
+                    f"{fr(serie[mois])} ouvertures en {mois} contre {fr(serie[an_passe])} "
+                    f"en {an_passe}, écart {signe(ecart)} (limite ±{fr(SEUIL_MOIS_ISOLE, 0, True)})")
 
 
 def controle_tribunaux(detail, mois):
@@ -118,7 +130,7 @@ def controle_siren(detail, mois):
     du_mois = detail[detail["date_jugement"].str[:7] == mois]
     part = du_mois["siren"].isna().mean()
     return resultat("3. Ouvertures sans SIREN", part <= SEUIL_SANS_SIREN, round(float(part), 4),
-                    f"{part:.1%} le mois {mois} (limite {SEUIL_SANS_SIREN:.0%})")
+                    f"{fr(part, 1, True)} le mois {mois} (limite {fr(SEUIL_SANS_SIREN, 0, True)})")
 
 
 def controle_stock():
@@ -127,8 +139,8 @@ def controle_stock():
     variation = stock.iloc[-1] / stock.iloc[-2] - 1
     return resultat("4. Stock Sirene", abs(variation) <= SEUIL_VARIATION_STOCK,
                     round(float(variation), 4),
-                    f"{int(stock.iloc[-1])} entreprises actives au {stock.index[-1]}-01, "
-                    f"variation {variation:+.1%} (limite ±{SEUIL_VARIATION_STOCK:.0%})")
+                    f"{fr(stock.iloc[-1])} entreprises actives au {stock.index[-1]}-01, "
+                    f"variation {signe(variation)} (limite ±{fr(SEUIL_VARIATION_STOCK, 0, True)})")
 
 
 def chiffre_bdf(mois):
@@ -202,8 +214,8 @@ def controle_bdf(mensuel, mois):
             m = disponibles[-1]
             rapport = rjlj[m] / valeurs[m]
             return resultat(nom, bas <= rapport <= haut, round(float(rapport), 4),
-                            f"fin {m} : CastorQ {int(rjlj[m])} / Banque de France "
-                            f"{int(valeurs[m])} = {rapport:.1%} (fourchette {bas:.0%}–{haut:.0%}) "
+                            f"fin {m} : CastorQ {fr(rjlj[m])} / Banque de France "
+                            f"{fr(valeurs[m])} = {fr(rapport, 1, True)} (fourchette {fr(bas, 0, True)}–{fr(haut, 0, True)}) "
                             f"— source : API Webstat, série {info}")
         info = f"aucun mois commun avec la série {info}"
 
@@ -214,8 +226,8 @@ def controle_bdf(mensuel, mois):
         if officiel:
             rapport = rjlj[m] / officiel
             return resultat(nom, bas <= rapport <= haut, round(float(rapport), 4),
-                            f"fin {m} : CastorQ {int(rjlj[m])} / Banque de France {officiel} "
-                            f"= {rapport:.1%} (fourchette {bas:.0%}–{haut:.0%}) "
+                            f"fin {m} : CastorQ {fr(rjlj[m])} / Banque de France {fr(officiel)} "
+                            f"= {fr(rapport, 1, True)} (fourchette {fr(bas, 0, True)}–{fr(haut, 0, True)}) "
                             f"— source : page web de la Banque de France")
     return resultat(nom, False, None,
                     f"Banque de France inaccessible (API : {info} ; page web : pas de réponse "

@@ -4,6 +4,8 @@ Laboratoire indépendant qui publie des indicateurs avancés du risque de crédi
 
 Ce dépôt contient le code complet et les résultats publiés. Chaque chiffre peut être recalculé à partir des sources publiques en lançant les scripts.
 
+**Site public : https://castorq.github.io/castorq-research/** — mis à jour automatiquement chaque mois.
+
 ---
 
 # Indice 1 — Défaillances et survie des entreprises (France)
@@ -119,6 +121,12 @@ Avant chaque publication, `indice1/etape7_controles.py` vérifie la série. **Si
 
 Seuls des agrégats sont publiés. Les données individuelles téléchargées restent dans `cache/`, qui n'est jamais versionné. Les graphiques du mois sont dans `graphiques/indice1/`.
 
+## Site public (`docs/`)
+
+Le site est une page unique, sans dépendance externe, publiée par GitHub Pages depuis le dossier `docs/`. Il lit deux fichiers préparés à l'avance : `docs/donnees/indice1.json` (écrit chaque mois par `indice1/etape8_site.py`) et `docs/assets/departements.json` (fond de carte, IGN Admin Express, Licence Ouverte, généré une fois par `outils/fond_de_carte.py`). La page ne refait aucun calcul.
+
+Le graphique de survie du site montre toujours les sociétés commerciales : pour l'ensemble des entreprises, la survie est faussée par les radiations massives de micro-entrepreneurs en fin d'année.
+
 ## Refaire les calculs
 
 ```bash
@@ -129,6 +137,7 @@ python indice1/etape4_taux.py
 python indice1/etape5_survie.py
 python indice1/etape6_graphiques.py
 python indice1/etape7_controles.py
+python indice1/etape8_site.py
 ```
 
 L'automatisation mensuelle est décrite dans [`.github/workflows/indice1_mensuel.yml`](.github/workflows/indice1_mensuel.yml).
@@ -148,6 +157,8 @@ L'automatisation mensuelle est décrite dans [`.github/workflows/indice1_mensuel
 | `indice1/` | Scripts de l'Indice 1, un par étape, commentés en français |
 | `data/indice1/` | Résultats publiés (CSV agrégés) |
 | `graphiques/indice1/` | Graphiques PNG mensuels |
+| `docs/` | Site public (GitHub Pages) |
+| `outils/` | Scripts à lancer une seule fois (fond de carte) |
 | `.github/workflows/` | Calendriers d'exécution automatique |
 
 ## Principes

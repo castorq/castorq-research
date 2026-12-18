@@ -25,8 +25,11 @@ CALCUL
   - Taux 12 mois = ouvertures des 12 derniers mois ÷ moyenne des actives
     sur ces 12 mois. C'est le taux principal : le taux mensuel est très
     saisonnier (creux d'août, vacations judiciaires).
-  - Le dernier mois calculé est « provisoire » (des jugements arrivent
-    encore au BODACC jusqu'à 7 semaines plus tard) ; les autres sont « définitifs ».
+  - Le dernier mois calculé est « provisoire » : le jour du calcul, environ
+    30 % de ses jugements ne sont pas encore parus au BODACC. Ses ouvertures
+    (et celles des deux mois précédents dans son cumul 12 mois) sont donc
+    corrigées du taux de complétude habituel (voir correction_provisoire.py).
+    Les autres mois sont « définitifs » et restent bruts.
   - Secteur × département : publié seulement en 12 mois glissants, et
     masqué si le secteur compte moins de 1 000 entreprises dans le département.
 
@@ -49,6 +52,8 @@ import duckdb
 import numpy as np
 import pandas as pd
 
+from correction_provisoire import coefficients
+
 RACINE = Path(__file__).resolve().parent.parent
 FICHIER_OUVERTURES = RACINE / "cache" / "bodacc_ouvertures.csv"
 FICHIER_ENTREPRISES = RACINE / "cache" / "sirene_unites_legales.parquet"
@@ -56,6 +61,7 @@ DOSSIER = RACINE / "data" / "indice1"
 
 SEUIL_MASQUAGE = 1000      # entreprises minimum pour publier un secteur × département
 DUREE_EPISODE_JOURS = 365  # deux ouvertures à moins d'un an d'écart = un seul épisode
+COMPLETUDE = {}            # {mois: taux de complétude}, rempli dans main()
 
 # Territoire couvert : départements de métropole et d'outre-mer (DOM).
 # Les collectivités d'outre-mer (Polynésie, Nouvelle-Calédonie, Saint-Pierre-
@@ -150,6 +156,23 @@ def taux(ouv: pd.DataFrame, stock: pd.DataFrame, cles: list) -> pd.DataFrame:
     t["stock_moyen_12m"] = stock12.round(0)
     t["taux_12m"] = somme12 / stock12 * 100
     t["taux_12m_rj_lj"] = somme12_rjlj / stock12 * 100
+
+    # Mois provisoire : ouvertures corrigées du retard de publication
+    # (divisées par le taux de complétude habituel des 3 derniers mois)
+    if COMPLETUDE:
+        dernier = max(COMPLETUDE)
+        poids = 1 / t["mois"].map(COMPLETUDE).fillna(1.0)
+        corr = t.assign(n=t["nb_ouvertures"] * poids, r=t["nb_rj_lj"] * poids)
+        g2 = corr.groupby(cles, sort=False) if cles else corr.groupby(lambda _: 0)
+        somme12_c = g2["n"].transform(lambda x: x.rolling(12).sum())
+        somme12_rjlj_c = g2["r"].transform(lambda x: x.rolling(12).sum())
+        p = t["mois"] == dernier
+        t.loc[p, "nb_ouvertures"] = corr.loc[p, "n"].round(0)
+        t.loc[p, "nb_rj_lj"] = corr.loc[p, "r"].round(0)
+        t.loc[p, "taux_mensuel_annualise"] = corr.loc[p, "n"] / t.loc[p, "nb_actives_debut_mois"] * 12 * 100
+        t.loc[p, "nb_ouvertures_12m"] = somme12_c[p].round(0)
+        t.loc[p, "taux_12m"] = somme12_c[p] / stock12[p] * 100
+        t.loc[p, "taux_12m_rj_lj"] = somme12_rjlj_c[p] / stock12[p] * 100
     return t
 
 
@@ -185,6 +208,11 @@ def main():
     # Ne garder que les mois complets de jugements (comme l'étape 2)
     mois_courant = date.today().strftime("%Y-%m")
     ouv = ouv[ouv["mois"] < mois_courant]
+
+    # Taux de complétude du mois provisoire et des deux précédents
+    COMPLETUDE.update(coefficients(ouv["mois"].max()))
+    print("   complétude utilisée pour la correction du provisoire : "
+          + ", ".join(f"{m} {c:.0%}" for m, c in sorted(COMPLETUDE.items())))
 
     print("2. Taux par secteur et sous-secteur (France)")
     par_secteur = pour_les_deux_perimetres(ouv, stock, ["secteur"]).assign(sous_secteur="total")

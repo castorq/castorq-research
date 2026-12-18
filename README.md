@@ -16,7 +16,7 @@ Ce dépôt contient le code complet et les résultats publiés. Chaque chiffre p
 
 1. **La survie publiée est une survie ADMINISTRATIVE.** Une entreprise qui a cessé toute activité mais n'a jamais été radiée est comptée vivante. Les taux de survie sont donc un **plafond** : la survie économique réelle est plus faible. À titre de repère, nous trouvons 77 % de sociétés encore en vie 5 ans après leur création en 2018 ; l'Insee, qui interroge directement les entreprises, publie environ 71 % pour la même génération.
 2. **Deux taux de défaillance, qui ne disent pas la même chose.** Le taux « toutes entreprises » est très bas dans les secteurs remplis de micro-entrepreneurs, qui s'arrêtent sans procédure collective. Pour un prêteur, le taux « sociétés » est généralement le plus pertinent.
-3. **Le dernier mois est provisoire.** Des jugements arrivent encore au BODACC jusqu'à 7 semaines après avoir été rendus.
+3. **Le dernier mois est une estimation corrigée.** Le jour du calcul (le 3), environ 30 % de ses jugements ne sont pas encore parus au BODACC. Ses ouvertures sont corrigées du rythme de publication habituel (voir Méthode, § 3). Il devient définitif le mois suivant.
 
 ## Définitions, en clair
 
@@ -59,6 +59,16 @@ L'adresse et la date exactes des fichiers Sirene utilisés chaque mois sont enre
 - Secteur, département et forme juridique viennent de Sirene, via le SIREN — jamais du texte du BODACC.
 - Taux 12 mois = défaillances des 12 derniers mois ÷ moyenne des entreprises actives sur ces 12 mois. C'est le taux principal ; le taux mensuel annualisé est aussi publié mais il est très saisonnier (creux d'août, vacations judiciaires).
 - Secteur × département : publié uniquement en 12 mois glissants, et masqué si le secteur compte moins de 1 000 entreprises dans le département.
+- **Correction du mois provisoire** (`indice1/correction_provisoire.py`). Le délai médian entre un jugement et sa parution au BODACC est de 10 jours : le 3 du mois, on ne connaît qu'environ 70 % des jugements du mois précédent. Sans correction, le cumul 12 mois serait sous-estimé d'environ 3 %, et le sens d'évolution d'un mois sur l'autre serait faux 6 fois sur 10. Pour le mois provisoire et les deux précédents, on mesure le taux de complétude habituel : sur les 24 mois complets antérieurs, la part des jugements déjà parus au même nombre de jours après la fin du mois (médiane). Les ouvertures connues sont divisées par ce taux. La correction n'utilise que le passé ; elle ne s'applique qu'au mois provisoire, les mois définitifs restent bruts. Le taux est national : un tribunal ou un secteur qui publie plus lentement que la moyenne reste un peu sous-estimé.
+- **Test de la correction** (`outils/test_avance.py`, résultats dans `data/indice1/test_avance/`). On reconstitue, pour chaque mois de 2016 à 2026 hors Covid, ce qui aurait été publié le 3 du mois suivant, et on le compare au chiffre final :
+
+  | Version | Écart moyen au cumul 12 mois final | Bon sens d'évolution sur 1 mois (mouvements > 0,5 %) | Bon sens sur 1 an |
+  |---|---|---|---|
+  | Provisoire brut | −2,8 % | 38 % | 96 % |
+  | Provisoire corrigé | ±0,75 % | 82 % | 100 % |
+  | Définitif (le 3 de M+2) | ±0,3 % | 100 % | 99 % |
+
+  La Banque de France publie le mois M vers le 4 à 9 du mois M+2 : l'estimation corrigée de CastorQ la précède d'environ un mois. Les deux séries comptent les mêmes jugements : l'avance est une avance de publication, pas une prévision.
 
 ### 4. Survie — `indice1/etape5_survie.py`
 - Une entreprise est morte à la **première** de ces deux dates : sa radiation dans Sirene, ou son jugement de **liquidation** au BODACC (Sirene radie en moyenne 8 mois après le jugement). Un redressement ou une sauvegarde ne valent pas décès.
@@ -107,6 +117,7 @@ Avant chaque publication, `indice1/etape7_controles.py` vérifie la série. **Si
 | SIREN | plus de 10 % des défaillances n'ont pas de SIREN |
 | Stock Sirene | le nombre d'entreprises actives bouge de plus de 5 % en un mois |
 | Banque de France | le rapport CastorQ / Banque de France sort de la fourchette 93–99 % |
+| Correction du provisoire (non bloquant) | le taux de complétude sort de 50–100 %, ou varie de plus de 40 points sur les 24 mois de référence (l’écart habituel, autour de 30 points, vient des jours fériés et des fins de semaine) |
 
 ## Fichiers publiés (`data/indice1/`)
 
@@ -124,6 +135,8 @@ Avant chaque publication, `indice1/etape7_controles.py` vérifie la série. **Si
 | `rebond_redressements.csv` | Issue des redressements (et sauvegardes) à 12 et 18 mois, par année d'ouverture : plan, cession, liquidation, en cours ; ensemble, secteurs suivis, grands secteurs |
 | `rechute_apres_plan.csv` | Part des plans de redressement suivis d'une liquidation dans les 36 mois, par année du plan |
 | `issues_liquidations.csv` | Liquidations par année de début : part clôturée à 12, 24 et 36 mois, part avec dépôt d'un projet de répartition (il restait de l'argent à distribuer), part clôturée pour extinction du passif |
+| `correction_provisoire.csv` | Taux de complétude utilisés pour corriger le mois provisoire et les deux précédents, avec les extrêmes observés sur les 24 mois de référence |
+| `test_avance/` | Résultats du test de l'avantage : précision du provisoire (brut et corrigé) contre le chiffre final, et test des sous-séries avancées |
 | `decote_cession.csv` | Décote des fonds de commerce vendus par une entreprise en liquidation : prix médian en procédure contre hors procédure, par secteur et période, avec une variante à département égal. **Plafond** de la décote due à la vente forcée : le BODACC ne donne ni le chiffre d'affaires ni la taille du fonds, et les fonds vendus en liquidation sont souvent plus petits ou moins rentables |
 | `bodacc_suites_mensuelles.csv` | Suites des procédures publiées au BODACC (plans, conversions, clôtures, répartitions), par mois |
 | `taux_grands_secteurs.csv` | Taux par grand secteur (22 sections NAF 2025), France, deux périmètres, par mois |
@@ -160,6 +173,7 @@ L'automatisation mensuelle est décrite dans [`.github/workflows/indice1_mensuel
 | Version | Date | Changement | Effet sur la série |
 |---|---|---|---|
 | 1.0 | 17/12/2026 | Note méthodologique initiale | — |
+| 1.4 | 18/12/2026 | Mois provisoire corrigé des jugements pas encore parus au BODACC (taux de complétude habituel) | Dernier mois relevé d'environ 3 % sur le cumul 12 mois le 3 du mois ; mois définitifs inchangés |
 | 1.3 | 18/12/2026 | Ajout des taux par ancienneté de l'entreprise | Aucun sur les séries existantes |
 | 1.2 | 18/12/2026 | Ajout des taux par grand secteur (22 sections NAF 2025), France et départements ; famille « hébergement et restauration » détaillée (la restauration rapide en devient un sous-indice, inchangé) | Aucun sur les séries existantes |
 | 1.1 | 18/12/2026 | Unité de compte = entreprise (SIREN) et non établissement ; ajout du taux « sociétés » ; sous-indices restauration mobile, coiffure salon / hors salon, presse et papeterie ; tabac-presse = 47.26Y + 47.92H ; exclusion des entreprises en sommeil ; ouvertures des tribunaux judiciaires retrouvées par le texte | Écart avec la Banque de France ramené de 12,6 % à 4 % ; taux plus élevés qu'avec un dénominateur en établissements |

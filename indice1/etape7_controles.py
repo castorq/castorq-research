@@ -234,6 +234,22 @@ def controle_bdf(mensuel, mois):
                     "lisible) — contrôle non fait, à vérifier à la main", bloquant=False)
 
 
+def controle_provisoire():
+    """7. Correction du mois provisoire : taux de complétude utilisé et dispersion historique."""
+    nom = "6. Correction du mois provisoire"
+    fichier = DONNEES / "correction_provisoire.csv"
+    if not fichier.exists():
+        return resultat(nom, False, None, "fichier de correction absent", bloquant=False)
+    c = pd.read_csv(fichier).iloc[0]          # première ligne = le mois provisoire
+    ecart = c["max_reference"] - c["min_reference"]
+    ok = 0.5 <= c["taux_completude"] <= 1 and ecart <= 0.40
+    return resultat(nom, bool(ok), round(float(c["taux_completude"]), 4),
+                    f"{c['mois']} : {fr(c['taux_completude'], 0, True)} des jugements déjà parus "
+                    f"au {c['coupure']} (habituel ; extrêmes sur 24 mois {fr(c['min_reference'], 0, True)}"
+                    f"–{fr(c['max_reference'], 0, True)}) ; ouvertures du mois divisées par ce taux"
+                    + ("" if ok else " — dispersion inhabituelle : estimation fragile"), bloquant=False)
+
+
 def main():
     mois = dernier_mois_definitif()
     mensuel = pd.read_csv(DONNEES / "bodacc_ouvertures_mensuelles.csv")
@@ -246,6 +262,7 @@ def main():
         controle_siren(detail, mois),
         controle_stock(),
         controle_bdf(mensuel, mois),
+        controle_provisoire(),
     ]
     echecs = [r for r in resultats if r["bloquant"] and not r["ok"]]
 

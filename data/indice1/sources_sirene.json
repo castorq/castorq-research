@@ -1,0 +1,20 @@
+{
+  "unites_legales": {
+    "titre": "Sirene : Fichier StockUniteLegale - 01 décembre 2026 (format parquet)",
+    "url": "https://static.data.gouv.fr/resources/base-sirene-des-entreprises-et-de-leurs-etablissements-siren-siret/20261201-075253/stock-stockunitelegale-parquet.parquet",
+    "date": "2026-12-01",
+    "taille_octets": 721795292
+  },
+  "historique": {
+    "titre": "Sirene : Fichier StockUniteLegaleHistorique - 01 décembre 2026 (format parquet)",
+    "url": "https://static.data.gouv.fr/resources/base-sirene-des-entreprises-et-de-leurs-etablissements-siren-siret/20261201-075430/stock-stockunitelegalehistorique-parquet.parquet",
+    "date": "2026-12-01",
+    "taille_octets": 871289374
+  },
+  "etablissements": {
+    "titre": "Sirene : Fichier StockEtablissement - 01 décembre 2026 (format parquet)",
+    "url": "https://static.data.gouv.fr/resources/base-sirene-des-entreprises-et-de-leurs-etablissements-siren-siret/20261201-075748/stock-stocketablissement-parquet.parquet",
+    "date": "2026-12-01",
+    "taille_octets": 2241313003
+  }
+}

@@ -1,0 +1,278 @@
+"""
+Indice 1 — Étape 3 : stock d'entreprises actives et créations (Sirene)
+=====================================================================
+
+Ce que fait ce script, dans l'ordre :
+  1. Trouve sur data.gouv.fr les derniers fichiers stock Sirene au format
+     Parquet et les télécharge (unités légales, historique des unités
+     légales, établissements). Aucune clé d'API n'est nécessaire.
+  2. Construit une table « une ligne par entreprise » (unité légale = SIREN) :
+     date de création, date de cessation, code d'activité NAF 2025 (ou
+     NAF rév. 2 si l'entreprise est cessée), secteur suivi, département
+     du siège.
+  3. Compte, au 1er de chaque mois, les entreprises ACTIVES par mois,
+     département, secteur et sous-secteur (dénominateur des taux).
+  4. Compte les créations d'entreprises par mois (dont la série holdings).
+
+Règles de méthode (voir CLAUDE.md et secteurs.py) :
+  - Unité de compte : l'unité légale (SIREN), pas l'établissement.
+  - Département : celui de l'établissement siège.
+  - Entreprises « en sommeil » : actives dans Sirene mais sans code NAF 2025
+    (l'Insee ne les a pas reclassées). Elles sont EXCLUES du stock actif,
+    car ce sont surtout des entreprises mortes jamais radiées.
+  - Une entreprise est active au jour J si une période de l'historique
+    Sirene marquée « A » couvre ce jour (la date de fin est incluse).
+
+Fichiers produits :
+  - cache/sirene/AAAA-MM-JJ/*.parquet              fichiers bruts (jamais publiés)
+  - cache/sirene_unites_legales.parquet            une ligne par entreprise (jamais publié)
+  - data/indice1/sirene_stock_actif.csv            agrégats publiés
+  - data/indice1/sirene_creations_mensuelles.csv   agrégats publiés
+  - data/indice1/sources_sirene.json               adresse et date exactes des fichiers utilisés
+
+Lancement :  python indice1/etape3_sirene.py
+"""
+
+import json
+import sys
+from datetime import date
+from pathlib import Path
+
+import duckdb
+import pandas as pd
+import requests
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from secteurs import case_sql  # noqa: E402
+
+# ---------------------------------------------------------------------------
+# Paramètres
+# ---------------------------------------------------------------------------
+
+RACINE = Path(__file__).resolve().parent.parent
+DOSSIER_CACHE = RACINE / "cache" / "sirene"
+FICHIER_ENTREPRISES = RACINE / "cache" / "sirene_unites_legales.parquet"
+DOSSIER_SORTIE = RACINE / "data" / "indice1"
+
+URL_JEU_DE_DONNEES = (
+    "https://www.data.gouv.fr/api/1/datasets/"
+    "base-sirene-des-entreprises-et-de-leurs-etablissements-siren-siret/"
+)
+
+# Fichiers nécessaires : nom court -> début exact du titre sur data.gouv.fr
+FICHIERS = {
+    "unites_legales": "Sirene : Fichier StockUniteLegale - ",
+    "historique": "Sirene : Fichier StockUniteLegaleHistorique - ",
+    "etablissements": "Sirene : Fichier StockEtablissement - ",
+}
+
+# Nombre de mois couverts (même fenêtre que le BODACC), plus le mois en cours
+NB_MOIS = 24
+
+
+# ---------------------------------------------------------------------------
+# 1. Téléchargement
+# ---------------------------------------------------------------------------
+
+def trouver_fichiers() -> dict:
+    """Interroge data.gouv.fr et renvoie, pour chaque fichier utile, son adresse et sa date."""
+    ressources = requests.get(URL_JEU_DE_DONNEES, timeout=60).json()["resources"]
+    trouves = {}
+    for nom, debut_titre in FICHIERS.items():
+        candidats = [
+            r for r in ressources
+            if r["title"].startswith(debut_titre) and r.get("format") == "parquet"
+        ]
+        if not candidats:
+            sys.exit(f"Fichier introuvable sur data.gouv.fr : {debut_titre}")
+        dernier = max(candidats, key=lambda r: r.get("last_modified", ""))
+        trouves[nom] = {
+            "titre": dernier["title"],
+            "url": dernier["url"],
+            "date": dernier.get("last_modified", "")[:10],
+            "taille_octets": dernier.get("filesize"),
+        }
+    return trouves
+
+
+def telecharger(nom: str, info: dict) -> Path:
+    """Télécharge un fichier (sauf s'il est déjà dans le cache)."""
+    dossier = DOSSIER_CACHE / info["date"]
+    dossier.mkdir(parents=True, exist_ok=True)
+    fichier = dossier / f"{nom}.parquet"
+    if fichier.exists() and fichier.stat().st_size == info.get("taille_octets", -1):
+        print(f"   {nom} : déjà en cache")
+        return fichier
+    print(f"   {nom} : téléchargement ({(info.get('taille_octets') or 0) / 1e9:.2f} Go)…")
+    temporaire = fichier.with_suffix(".tmp")
+    with requests.get(info["url"], stream=True, timeout=1800) as reponse:
+        reponse.raise_for_status()
+        with open(temporaire, "wb") as sortie:
+            for morceau in reponse.iter_content(chunk_size=16 * 1024 * 1024):
+                sortie.write(morceau)
+    temporaire.rename(fichier)
+    return fichier
+
+
+# ---------------------------------------------------------------------------
+# 2. Table « une ligne par entreprise »
+# ---------------------------------------------------------------------------
+
+def construire_entreprises(con, chemins: dict):
+    ul, etab = chemins["unites_legales"], chemins["etablissements"]
+
+    # Avant le 5 janvier 2027, le code NAF 2025 est dans une colonne à part.
+    # Après, il passe dans la colonne principale (nomenclature « NAF25 »).
+    colonnes = {r[0] for r in con.sql(f"DESCRIBE SELECT * FROM '{ul}'").fetchall()}
+    if "activitePrincipaleNAF25UniteLegale" in colonnes:
+        expr_naf25 = "activitePrincipaleNAF25UniteLegale"
+    else:
+        expr_naf25 = ("CASE WHEN nomenclatureActivitePrincipaleUniteLegale = 'NAF25' "
+                      "THEN activitePrincipaleUniteLegale END")
+    expr_rev2 = ("CASE WHEN nomenclatureActivitePrincipaleUniteLegale = 'NAFRev2' "
+                 "THEN activitePrincipaleUniteLegale END")
+
+    con.sql(f"""
+        CREATE OR REPLACE TABLE entreprises AS
+        WITH ul AS (
+            SELECT
+                siren,
+                dateCreationUniteLegale                       AS date_creation,
+                etatAdministratifUniteLegale                  AS etat,
+                CASE WHEN etatAdministratifUniteLegale = 'C'
+                     THEN dateDebut END                       AS date_cessation,
+                CAST(categorieJuridiqueUniteLegale AS VARCHAR) AS categorie_juridique,
+                {expr_naf25}                                  AS code_naf25,
+                {expr_rev2}                                   AS code_rev2,
+                nicSiegeUniteLegale                           AS nic_siege
+            FROM '{ul}'
+        ),
+        sieges AS (
+            -- Département du siège, tiré du code commune Insee :
+            -- 2 caractères en métropole et en Corse (2A, 2B), 3 en outre-mer (97x),
+            -- « etranger » quand le siège est hors de France
+            SELECT siren, nic,
+                   CASE WHEN codePaysEtrangerEtablissement IS NOT NULL THEN 'etranger'
+                        WHEN codeCommuneEtablissement LIKE '97%'
+                        THEN substr(codeCommuneEtablissement, 1, 3)
+                        ELSE substr(codeCommuneEtablissement, 1, 2) END AS departement
+            FROM '{etab}'
+            WHERE etablissementSiege
+        )
+        SELECT
+            ul.siren, ul.date_creation, ul.etat, ul.date_cessation,
+            ul.categorie_juridique, ul.code_naf25, ul.code_rev2,
+            (ul.etat = 'A' AND ul.code_naf25 IS NULL)            AS en_sommeil,
+            CASE WHEN ul.code_naf25 IS NOT NULL THEN 'naf25'
+                 WHEN ul.code_rev2  IS NOT NULL THEN 'rev2' END  AS classe_par,
+            {case_sql('ul.code_naf25', 'ul.code_rev2', 'secteur')}      AS secteur,
+            {case_sql('ul.code_naf25', 'ul.code_rev2', 'sous_secteur')} AS sous_secteur,
+            sieges.departement
+        FROM ul
+        LEFT JOIN sieges ON sieges.siren = ul.siren AND sieges.nic = ul.nic_siege
+    """)
+    con.sql(f"COPY entreprises TO '{FICHIER_ENTREPRISES}' (FORMAT PARQUET)")
+
+
+# ---------------------------------------------------------------------------
+# 3. Stock actif au 1er de chaque mois
+# ---------------------------------------------------------------------------
+
+def calculer_stock(con, chemins: dict, mois: list) -> pd.DataFrame:
+    histo = chemins["historique"]
+    liste_mois = ", ".join(f"DATE '{m}'" for m in mois)
+    return con.sql(f"""
+        WITH jours AS (SELECT unnest([{liste_mois}]) AS jour),
+        periodes_actives AS (
+            SELECT siren, coalesce(dateDebut, DATE '1900-01-01') AS debut, dateFin AS fin
+            FROM '{histo}'
+            WHERE etatAdministratifUniteLegale = 'A'
+              AND (dateFin IS NULL OR dateFin >= DATE '{mois[0]}')
+        ),
+        actives AS (
+            SELECT DISTINCT j.jour, p.siren
+            FROM jours j
+            JOIN periodes_actives p
+              ON p.debut <= j.jour AND (p.fin IS NULL OR p.fin >= j.jour)
+        )
+        SELECT strftime(a.jour, '%Y-%m')               AS mois,
+               coalesce(e.departement, 'inconnu')      AS departement,
+               coalesce(e.secteur, 'autres')           AS secteur,
+               coalesce(e.sous_secteur, 'autres')      AS sous_secteur,
+               count(*)                                AS nb_actives_debut_mois
+        FROM actives a
+        JOIN entreprises e USING (siren)
+        WHERE NOT e.en_sommeil
+        GROUP BY ALL
+        ORDER BY ALL
+    """).df()
+
+
+# ---------------------------------------------------------------------------
+# 4. Créations par mois
+# ---------------------------------------------------------------------------
+
+def calculer_creations(con, mois: list) -> pd.DataFrame:
+    return con.sql(f"""
+        SELECT strftime(date_creation, '%Y-%m')   AS mois,
+               coalesce(departement, 'inconnu')   AS departement,
+               coalesce(secteur, 'autres')        AS secteur,
+               coalesce(sous_secteur, 'autres')   AS sous_secteur,
+               count(*)                           AS nb_creations
+        FROM entreprises
+        WHERE date_creation >= DATE '{mois[0]}' AND date_creation < date_trunc('month', current_date)
+        GROUP BY ALL
+        ORDER BY ALL
+    """).df()
+
+
+# ---------------------------------------------------------------------------
+# Programme principal
+# ---------------------------------------------------------------------------
+
+def main():
+    print("1. Recherche et téléchargement des fichiers Sirene")
+    infos = trouver_fichiers()
+    chemins = {nom: telecharger(nom, info) for nom, info in infos.items()}
+
+    DOSSIER_SORTIE.mkdir(parents=True, exist_ok=True)
+    (DOSSIER_SORTIE / "sources_sirene.json").write_text(
+        json.dumps(infos, ensure_ascii=False, indent=2), encoding="utf-8")
+
+    con = duckdb.connect()
+    print("2. Construction de la table des entreprises")
+    construire_entreprises(con, chemins)
+
+    debut_mois_courant = date.today().replace(day=1)
+    mois = [d.date() for d in pd.date_range(
+        pd.Timestamp(debut_mois_courant) - pd.DateOffset(months=NB_MOIS),
+        debut_mois_courant, freq="MS")]
+
+    print("3. Stock actif au 1er de chaque mois")
+    stock = calculer_stock(con, chemins, mois)
+    stock.to_csv(DOSSIER_SORTIE / "sirene_stock_actif.csv", index=False)
+
+    print("4. Créations mensuelles")
+    creations = calculer_creations(con, mois)
+    creations.to_csv(DOSSIER_SORTIE / "sirene_creations_mensuelles.csv", index=False)
+
+    # Résumé lisible
+    resume = con.sql("""
+        SELECT count(*) AS total, count(*) FILTER (WHERE etat = 'A') AS actives,
+               count(*) FILTER (WHERE en_sommeil) AS en_sommeil,
+               count(*) FILTER (WHERE etat = 'A' AND NOT en_sommeil AND departement IS NULL)
+                   AS actives_sans_departement
+        FROM entreprises""").df().iloc[0]
+    print()
+    print(f"Entreprises dans Sirene : {resume.total:,}".replace(",", " "))
+    print(f"   actives : {resume.actives:,}  dont en sommeil (exclues) : {resume.en_sommeil:,}"
+          .replace(",", " "))
+    print(f"   actives sans département de siège : {resume.actives_sans_departement:,}"
+          .replace(",", " "))
+    dernier = stock[stock["mois"] == stock["mois"].max()]
+    print(f"Stock actif au {stock['mois'].max()}-01 par secteur :")
+    print(dernier.groupby("sous_secteur")["nb_actives_debut_mois"].sum().to_string())
+
+
+if __name__ == "__main__":
+    main()

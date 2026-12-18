@@ -2,3 +2,4 @@
 requests     # téléchargement depuis les API (BODACC, Sirene)
 pandas       # tableaux de données et calculs
 matplotlib   # graphiques PNG
+duckdb       # lecture des fichiers Sirene Parquet sans tout charger en mémoire

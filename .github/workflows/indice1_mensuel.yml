@@ -56,6 +56,7 @@ jobs:
           path: |
             cache/bodacc
             cache/bodacc_suites
+            cache/bodacc_ventes
           key: bodacc-${{ github.run_id }}
           restore-keys: bodacc-
 
@@ -64,6 +65,9 @@ jobs:
 
       - name: Étape 2 bis — BODACC (suites des procédures)
         run: python indice1/etape2b_suites.py
+
+      - name: Étape 2 ter — BODACC (ventes de fonds de commerce)
+        run: python indice1/etape2c_ventes.py
 
       - name: Étape 3 — Sirene (stock actif et créations)
         run: python indice1/etape3_sirene.py
@@ -76,6 +80,9 @@ jobs:
 
       - name: Étape 4 ter — Liquidations (durée, répartition)
         run: python indice1/etape4c_liquidations.py
+
+      - name: Étape 4 quater — Décote de cession en procédure
+        run: python indice1/etape4d_decote.py
 
       - name: Étape 5 — Courbes de survie
         run: python indice1/etape5_survie.py

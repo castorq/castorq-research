@@ -27,9 +27,14 @@ PERIMETRES = {"toutes_entreprises": "toutes", "societes_commerciales": "societes
 
 # Ordre d'affichage : (secteur, sous-secteur, nom affiché). « total » = le secteur entier.
 SECTEURS_AFFICHES = [
-    ("restauration_rapide", "total", "Restauration rapide"),
-    ("restauration_rapide", "restauration_rapide_fixe", "dont restauration fixe"),
-    ("restauration_rapide", "restauration_mobile", "dont restauration mobile"),
+    ("hebergement_restauration", "total", "Hébergement et restauration"),
+    ("hebergement_restauration", "hotels", "dont hôtels"),
+    ("hebergement_restauration", "autres_hebergements", "dont autres hébergements (locations, campings)"),
+    ("hebergement_restauration", "restauration_traditionnelle", "dont restauration traditionnelle"),
+    ("hebergement_restauration", "restauration_rapide", "dont restauration rapide"),
+    ("hebergement_restauration", "restauration_mobile", "dont restauration mobile (camions, étals)"),
+    ("hebergement_restauration", "traiteurs_restauration_collective", "dont traiteurs et restauration collective"),
+    ("hebergement_restauration", "debits_de_boissons", "dont bars et débits de boissons"),
     ("boulangerie_patisserie", "total", "Boulangerie-pâtisserie"),
     ("instituts_beaute", "total", "Instituts de beauté"),
     ("construction", "total", "Construction"),
@@ -105,9 +110,12 @@ def main():
         france[cle] = {**bloc(e.loc[mois]),
                        "taux_12m_an_passe": arrondi(e.loc[mois_an_passe, "taux_12m"])
                        if mois_an_passe in e.index else None,
-                       "serie": [{"mois": m, "taux_12m": arrondi(r["taux_12m"])}
+                       "provisoire": {"mois": provisoire, **bloc(e.loc[provisoire])}
+                       if provisoire in e.index else None,
+                       "serie": [{"mois": m, "taux_12m": arrondi(r["taux_12m"]),
+                                  "provisoire": m == provisoire}
                                  for m, r in e.iterrows()
-                                 if m <= mois and pd.notna(r["taux_12m"])]}
+                                 if m <= provisoire and pd.notna(r["taux_12m"])]}
 
     # 1 bis. Grands secteurs (France)
     gs = pd.read_csv(DONNEES / "taux_grands_secteurs.csv")

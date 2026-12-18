@@ -68,7 +68,8 @@ L'adresse et la date exactes des fichiers Sirene utilisés chaque mois sont enre
 
 | Secteur | Codes NAF 2025 | Remarque |
 |---|---|---|
-| Restauration rapide | 56.11J (fixe) + 56.12Y (mobile : camions, étals) | Sous-indice « restauration mobile » |
+| Hébergement et restauration | 55.xx et 56.xx | Famille complète : hôtels (55.10Y), autres hébergements (55.20Y à 55.90Y), restauration traditionnelle (56.11G, 56.11H), restauration rapide fixe (56.11J), restauration mobile (56.12Y), traiteurs et restauration collective (56.21Y, 56.22Y, 56.40Y), bars et débits de boissons (56.30Y) |
+| ↳ Restauration rapide (sous-indice) | 56.11J + 56.12Y | Regroupement fixe + mobile, recalculé à l'étape 4 |
 | Boulangerie-pâtisserie | 10.71H + 10.71J | |
 | Coiffure et barbiers | 96.21G (en salon) + 96.21H (hors salon) | Détail salon / hors salon publié |
 | Instituts de beauté | 96.22Y | |
@@ -128,7 +129,7 @@ Seuls des agrégats sont publiés. Les données individuelles téléchargées re
 
 ## Site public (`docs/`)
 
-Le site est une page unique, sans dépendance externe, publiée par GitHub Pages depuis le dossier `docs/`. Il lit deux fichiers préparés à l'avance : `docs/donnees/indice1.json` (écrit chaque mois par `indice1/etape8_site.py`) et `docs/assets/departements.json` (fond de carte, IGN Admin Express, Licence Ouverte, généré une fois par `outils/fond_de_carte.py`). La page ne refait aucun calcul.
+Le site est publié par GitHub Pages depuis le dossier `docs/`, sans dépendance externe : une page d'accueil CastorQ Research (`docs/index.html`), une page par indice (`docs/indice1/`), et une feuille de style commune (`docs/assets/castorq.css`) que remplacera la future identité de marque. La page de l'indice 1 lit deux fichiers préparés à l'avance : `docs/donnees/indice1.json` (écrit chaque mois par `indice1/etape8_site.py`) et `docs/assets/departements.json` (fond de carte, IGN Admin Express, Licence Ouverte, généré une fois par `outils/fond_de_carte.py`). La page ne refait aucun calcul.
 
 Le graphique de survie du site montre toujours les sociétés commerciales : pour l'ensemble des entreprises, la survie est faussée par les radiations massives de micro-entrepreneurs en fin d'année.
 
@@ -152,7 +153,7 @@ L'automatisation mensuelle est décrite dans [`.github/workflows/indice1_mensuel
 | Version | Date | Changement | Effet sur la série |
 |---|---|---|---|
 | 1.0 | 17/12/2026 | Note méthodologique initiale | — |
-| 1.2 | 18/12/2026 | Ajout des taux par grand secteur (22 sections NAF 2025), France et départements | Aucun sur les séries existantes |
+| 1.2 | 18/12/2026 | Ajout des taux par grand secteur (22 sections NAF 2025), France et départements ; famille « hébergement et restauration » détaillée (la restauration rapide en devient un sous-indice, inchangé) | Aucun sur les séries existantes |
 | 1.1 | 18/12/2026 | Unité de compte = entreprise (SIREN) et non établissement ; ajout du taux « sociétés » ; sous-indices restauration mobile, coiffure salon / hors salon, presse et papeterie ; tabac-presse = 47.26Y + 47.92H ; exclusion des entreprises en sommeil ; ouvertures des tribunaux judiciaires retrouvées par le texte | Écart avec la Banque de France ramené de 12,6 % à 4 % ; taux plus élevés qu'avec un dénominateur en établissements |
 
 ## Organisation du dépôt

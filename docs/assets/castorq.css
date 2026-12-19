@@ -121,3 +121,34 @@
 
   /* Sous-sections (Après la défaillance) */
   h3.sous-section { font-size: 17px; margin: 34px 0 4px; }
+
+  /* Rubriques (onglets) et barre fixe */
+  .barre { justify-content: space-between; }
+  .onglets { display: flex; gap: 4px; flex-wrap: wrap; }
+  .onglets a { font-size: 14px; color: var(--texte-2); text-decoration: none; padding: 7px 11px; border-radius: 8px; }
+  .onglets a:hover { background: var(--fond-2); color: var(--texte); }
+  .onglets a[aria-current="page"] { background: var(--fond-2); color: var(--texte); font-weight: 600; box-shadow: inset 0 -2px 0 var(--accent); }
+  .perimetre { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .vue[hidden] { display: none; }
+  .vue > section:first-child { margin-top: 28px; }
+  /* Faits marquants */
+  .faits { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+  .fait { background: var(--fond-2); border-radius: 10px; padding: 16px 18px; }
+  .fait h3 { font-size: 16px; margin: 0 0 6px; }
+  .fait p { font-size: 14px; color: var(--texte-2); margin: 0 0 8px; }
+  .fait a, .aller a { font-size: 14px; color: var(--accent); }
+  .aller { font-size: 14px; color: var(--texte-2); margin: 14px 0 0; }
+  .aller button { font: inherit; font-size: 14px; color: var(--accent); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; }
+  @media (max-width: 720px) {
+    .barre { gap: 6px; padding: 6px 0; }
+    .onglets { flex-wrap: nowrap; overflow-x: auto; width: 100%; scrollbar-width: none; }
+    .onglets a { padding: 6px 8px; font-size: 13px; white-space: nowrap; }
+    .perimetre .aide { display: none; }
+    .bascule button { padding: 6px 10px; font-size: 13px; }
+  }
+  /* Hors vue d'ensemble : en-tête réduit */
+  body.vue-detail header .sous-titre { display: none; }
+  body.vue-detail header { padding-bottom: 12px; margin-bottom: 8px; }
+  body.vue-detail h1 { font-size: 24px; }
+  .choix { font-size: 14px; color: var(--texte-2); display: inline-block; margin: 4px 0 10px; }
+  .choix select { font: inherit; font-size: 14px; padding: 5px 8px; border: 1px solid var(--trait-2); border-radius: 6px; margin-left: 6px; max-width: 100%; }

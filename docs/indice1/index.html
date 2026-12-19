@@ -171,14 +171,21 @@
     <h2>Procédures à suivre</h2>
     <p class="chapeau" id="proc-chapeau">Les sociétés d'au moins 20 salariés placées en sauvegarde, en redressement ou en liquidation judiciaire au cours des 12 derniers mois, classées par taille. Uniquement des faits publiés au BODACC et dans Sirene ; le dernier événement est celui publié au BODACC depuis l'ouverture.</p>
     <p class="avertissement"><b>À lire avant d'utiliser cette liste.</b> L'effectif est la tranche déclarée dans Sirene, souvent ancienne de un à deux ans (année indiquée). Le département est celui du siège, pas forcément celui des sites touchés. Une procédure n'est pas un jugement sur la gestion de l'entreprise, ni une issue écrite d'avance : environ un redressement sur cinq débouche sur un plan ou une cession (voir « Après la défaillance »).</p>
-    <h3 class="sous-section">Les plus grandes entreprises en procédure (250 salariés et plus)</h3>
-    <div class="tableau-defile" style="max-height:none"><table id="table-grandes"></table></div>
-    <h3 class="sous-section">Top 5 par secteur</h3>
-    <label class="choix">Secteur : <select id="choix-secteur"></select></label>
-    <div class="tableau-defile" style="max-height:none"><table id="table-top-secteur"></table></div>
-    <h3 class="sous-section">Top 5 par département</h3>
-    <label class="choix">Département : <select id="choix-departement"></select></label>
-    <div class="tableau-defile" style="max-height:none"><table id="table-top-dep"></table></div>
+    <div class="filtres">
+      <label class="choix">Secteur <select id="filtre-secteur"></select></label>
+      <label class="choix">Département <select id="filtre-departement"></select></label>
+      <label class="choix">Taille <select id="filtre-taille">
+        <option value="12">20 salariés et plus</option>
+        <option value="21">50 salariés et plus</option>
+        <option value="22">100 salariés et plus</option>
+        <option value="32" selected>250 salariés et plus</option>
+        <option value="41">500 salariés et plus</option>
+        <option value="42">1 000 salariés et plus</option>
+      </select></label>
+    </div>
+    <p class="aide" id="resultat-filtres"></p>
+    <div class="tableau-defile" style="max-height:none"><table id="table-procedures"></table></div>
+    <p><button type="button" class="bouton-lien" id="voir-tout"></button></p>
     <p class="liens" style="margin-top:16px"><a href="https://github.com/castorq/castorq-research/blob/main/data/indice1/procedures_a_suivre.csv">Liste complète (CSV)</a></p>
   </section>
   </div>
@@ -689,6 +696,7 @@ function afficherVue() {
   const vue = VUES.includes(demandee) ? demandee : "ensemble";
   document.querySelectorAll(".vue").forEach(v => { v.hidden = v.dataset.vue !== vue; });
   document.body.classList.toggle("vue-detail", vue !== "ensemble");
+  document.body.classList.toggle("sans-perimetre", vue === "procedures" || vue === "methode");   // le périmètre n'y joue aucun rôle
   document.querySelectorAll(".onglets a").forEach(a => a.setAttribute("aria-current", a.dataset.vue === vue ? "page" : "false"));
   window.scrollTo(0, 0);
 }
@@ -701,30 +709,43 @@ document.querySelectorAll("[data-cible]").forEach(b => b.addEventListener("click
 
 
 // Procédures à suivre (fichier donnees/procedures.json, faits BODACC et Sirene)
-function lignesProcedures(liste, avecDep) {
-  if (!liste || !liste.length) return "<tbody><tr><td>Aucune entreprise d'au moins 20 salariés sur la période.</td></tr></tbody>";
-  const tete = `<thead><tr><th>Société</th><th>Secteur</th>${avecDep ? "<th>Dép.</th>" : ""}<th>Salariés</th><th>Procédure</th><th>Ouverture</th><th>Dernier événement</th></tr></thead>`;
+// Filtres : secteur, département, taille ; 10 premières entreprises, ou toutes.
+const filtreProc = { tout: false };
+function tableProcedures(liste) {
+  if (!liste.length) return "<tbody><tr><td>Aucune entreprise ne correspond à ces filtres sur la période.</td></tr></tbody>";
   const date = x => x ? new Date(x).toLocaleDateString("fr-FR", { day: "numeric", month: "short", year: "numeric" }) : "";
-  return tete + "<tbody>" + liste.map(p => `<tr>
-    <td><a href="https://annuaire-entreprises.data.gouv.fr/entreprise/${p.siren}" rel="noopener">${p.nom}</a></td>
-    <td>${p.secteur}</td>${avecDep ? `<td>${p.departement || ""}</td>` : ""}
-    <td class="chiffres">${p.effectif} <span class="aide">(${p.annee_effectif || "?"})</span></td>
-    <td>${p.procedure}</td><td class="chiffres">${date(p.date_ouverture)}</td>
-    <td>${p.dernier_evenement ? `${p.dernier_evenement} <span class="aide">(${date(p.date_dernier_evenement)})</span>` : "—"}</td></tr>`).join("") + "</tbody>";
+  return `<thead><tr><th>#</th><th>Entreprise</th><th>Secteur</th><th>Dép.</th><th>Salariés</th><th>Procédure</th><th>Ouverture</th><th>Dernier événement</th></tr></thead><tbody>` +
+    liste.map((p, i) => `<tr><td class="chiffres">${i + 1}</td>
+      <td><a href="https://annuaire-entreprises.data.gouv.fr/entreprise/${p.s}" rel="noopener">${p.n}</a></td>
+      <td>${p.sec}</td><td>${p.dep}</td>
+      <td class="chiffres">${p.eff} <span class="aide">(${p.an || "?"})</span></td>
+      <td>${p.p}</td><td class="chiffres">${date(p.o)}</td>
+      <td>${p.ev ? `${p.ev} <span class="aide">(${date(p.dev)})</span>` : "—"}</td></tr>`).join("") + "</tbody>";
 }
 function dessinerProcedures(pr) {
   const fmt = x => new Date(x).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" });
   document.getElementById("proc-chapeau").textContent =
-    `Les ${ent(pr.nb_entreprises)} entreprises (sociétés et associations) d'au moins 20 salariés (dont ${ent(pr.nb_50_et_plus)} d'au moins 50) placées en sauvegarde, en redressement ou en liquidation judiciaire entre le ${fmt(pr.periode.debut)} et le ${fmt(pr.periode.fin)}, classées par taille. Uniquement des faits publiés au BODACC et dans Sirene.`;
-  document.getElementById("table-grandes").innerHTML = lignesProcedures(pr.grandes, true);
-  const selS = document.getElementById("choix-secteur"), selD = document.getElementById("choix-departement");
-  selS.innerHTML = Object.keys(pr.par_secteur).map(s => `<option>${s}</option>`).join("");
+    `Les ${ent(pr.nb_entreprises)} entreprises (sociétés et associations) d'au moins 20 salariés, dont ${ent(pr.nb_50_et_plus)} d'au moins 50, placées en sauvegarde, en redressement ou en liquidation judiciaire entre le ${fmt(pr.periode.debut)} et le ${fmt(pr.periode.fin)}. Classées par taille, puis de la plus récente à la plus ancienne. Uniquement des faits publiés au BODACC et dans Sirene.`;
+  const selS = document.getElementById("filtre-secteur"), selD = document.getElementById("filtre-departement"),
+        selT = document.getElementById("filtre-taille"), bouton = document.getElementById("voir-tout");
+  const secteurs = [...new Set(pr.liste.map(p => p.sec))].sort((a, b) => a.localeCompare(b, "fr"));
+  selS.innerHTML = `<option value="">Tous les secteurs</option>` + secteurs.map(s => `<option>${s}</option>`).join("");
   const nomDep = code => { const dep = etat.carte.departements.find(x => x.code === code); return dep ? `${code} — ${dep.nom}` : code; };
-  selD.innerHTML = Object.keys(pr.par_departement).map(d => `<option value="${d}">${nomDep(d)}</option>`).join("");
-  selD.value = pr.par_departement["75"] ? "75" : selD.value;
-  const majS = () => { document.getElementById("table-top-secteur").innerHTML = lignesProcedures(pr.par_secteur[selS.value], true); };
-  const majD = () => { document.getElementById("table-top-dep").innerHTML = lignesProcedures(pr.par_departement[selD.value], false); };
-  selS.addEventListener("change", majS); selD.addEventListener("change", majD); majS(); majD();
+  const deps = [...new Set(pr.liste.map(p => p.dep).filter(Boolean))].sort();
+  selD.innerHTML = `<option value="">Toute la France</option>` + deps.map(d => `<option value="${d}">${nomDep(d)}</option>`).join("");
+  const maj = () => {
+    const choisis = pr.liste.filter(p => (!selS.value || p.sec === selS.value) && (!selD.value || p.dep === selD.value) && p.t >= +selT.value);
+    const montres = filtreProc.tout ? choisis : choisis.slice(0, 10);
+    document.getElementById("table-procedures").innerHTML = tableProcedures(montres);
+    document.getElementById("resultat-filtres").textContent =
+      `${ent(choisis.length)} entreprise${choisis.length > 1 ? "s" : ""} correspond${choisis.length > 1 ? "ent" : ""} à ces filtres` +
+      (choisis.length > 10 && !filtreProc.tout ? " : voici les 10 plus grandes." : ".");
+    bouton.hidden = choisis.length <= 10;
+    bouton.textContent = filtreProc.tout ? "Afficher seulement les 10 premières" : `Afficher les ${ent(choisis.length)}`;
+  };
+  [selS, selD, selT].forEach(x => x.addEventListener("change", () => { filtreProc.tout = false; maj(); }));
+  bouton.addEventListener("click", () => { filtreProc.tout = !filtreProc.tout; maj(); });
+  maj();
 }
 
 // Trois faits marquants, calculés à partir des données du mois

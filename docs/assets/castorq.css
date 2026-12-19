@@ -152,3 +152,6 @@
   body.vue-detail h1 { font-size: 24px; }
   .choix { font-size: 14px; color: var(--texte-2); display: inline-block; margin: 4px 0 10px; }
   .choix select { font: inherit; font-size: 14px; padding: 5px 8px; border: 1px solid var(--trait-2); border-radius: 6px; margin-left: 6px; max-width: 100%; }
+  .filtres { display: flex; gap: 6px 18px; flex-wrap: wrap; }
+  .bouton-lien { font: inherit; font-size: 14px; color: var(--accent); background: none; border: 1px solid var(--trait-2); border-radius: 8px; padding: 7px 14px; cursor: pointer; }
+  body.sans-perimetre .perimetre { display: none; }

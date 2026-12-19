@@ -19,8 +19,8 @@ société, secteur, département du siège, tranche d'effectif, procédure, date
 tribunal, dernier événement publié au BODACC. Aucun commentaire.
 
 Classement : par tranche d'effectif (la plus grande d'abord), puis par date
-d'ouverture (la plus récente d'abord). Top 5 par grand secteur et par
-département, et liste des entreprises de 250 salariés et plus.
+d'ouverture (la plus récente d'abord). La page filtre ensuite par secteur,
+département et taille, et affiche les 10 premières (ou toutes).
 
 Entrées :  cache/bodacc_ouvertures.csv, cache/bodacc_suites.csv,
            cache/sirene/<date>/unites_legales.parquet (fichier Sirene brut),
@@ -108,23 +108,23 @@ def main():
                 "procedure", "date_ouverture", "tribunal", "dernier_evenement", "date_dernier_evenement"]
     t[colonnes].to_csv(SORTIE_CSV, index=False)
 
-    def fiches(df):
-        return [{k: (None if pd.isna(v) else v) for k, v in r.items()}
-                for r in df[colonnes].head(5).astype(object).to_dict("records")]
-
+    # Liste complète, compacte, filtrée sur la page (secteur, département, taille)
+    liste = []
+    for r in t.itertuples():
+        liste.append({"s": r.siren, "n": r.nom, "sec": r.secteur, "dep": r.departement or "",
+                      "t": int(r.rang_taille), "eff": r.effectif, "an": None if pd.isna(r.annee_effectif) else int(r.annee_effectif),
+                      "p": r.procedure, "o": r.date_ouverture,
+                      "ev": r.dernier_evenement, "dev": r.date_dernier_evenement})
     resultat = {
         "mise_a_jour": date.today().isoformat(),
         "periode": {"debut": (debut + pd.Timedelta(days=1)).date().isoformat(), "fin": fin.date().isoformat()},
         "nb_entreprises": int(len(t)),
         "nb_50_et_plus": int((t["rang_taille"] >= 21).sum()),
-        "grandes": [{k: (None if pd.isna(v) else v) for k, v in r.items()}
-                    for r in t[t["rang_taille"] >= 32][colonnes].astype(object).to_dict("records")],
-        "par_secteur": {s: fiches(g) for s, g in t.groupby("secteur", sort=True)},
-        "par_departement": {d: fiches(g) for d, g in t.groupby("departement", sort=True)},
+        "liste": liste,
     }
-    SORTIE_JSON.write_text(json.dumps(resultat, ensure_ascii=False, indent=1), encoding="utf-8")
+    SORTIE_JSON.write_text(json.dumps(resultat, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     print(f"{len(t)} entreprises d'au moins 20 salariés en procédure depuis le {resultat['periode']['debut']}, "
-          f"dont {resultat['nb_50_et_plus']} d'au moins 50 et {len(resultat['grandes'])} d'au moins 250")
+          f"dont {resultat['nb_50_et_plus']} d'au moins 50 et {int((t['rang_taille'] >= 32).sum())} d'au moins 250")
 
 
 if __name__ == "__main__":

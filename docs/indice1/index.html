@@ -14,7 +14,6 @@
     <nav>
       <a href="../">Accueil</a>
       <a href="./" aria-current="page">Défaillances et survie</a>
-      <a href="https://github.com/castorq/castorq-research#readme">Méthode</a>
       <a href="https://github.com/castorq/castorq-research/tree/main/data/indice1">Données</a>
     </nav>
   </div>
@@ -25,15 +24,25 @@
     <p class="meta" id="meta">Chargement des données…</p>
   </header>
 
-  <div class="barre" role="group" aria-label="Périmètre">
-    <span class="etiquette">Périmètre :</span>
-    <div class="bascule">
-      <button type="button" data-perimetre="toutes" aria-pressed="true">Toutes entreprises</button>
-      <button type="button" data-perimetre="societes" aria-pressed="false">Sociétés commerciales</button>
+  <div class="barre">
+    <nav class="onglets" aria-label="Rubriques de l'indice">
+      <a href="#ensemble" data-vue="ensemble">Vue d'ensemble</a>
+      <a href="#secteurs" data-vue="secteurs">Secteurs</a>
+      <a href="#territoires" data-vue="territoires">Territoires</a>
+      <a href="#survie" data-vue="survie">Survie</a>
+      <a href="#apres" data-vue="apres">Après la défaillance</a>
+      <a href="#methode" data-vue="methode">Méthode</a>
+    </nav>
+    <div class="perimetre" role="group" aria-label="Périmètre">
+      <div class="bascule" id="bascule-perimetre">
+        <button type="button" data-perimetre="toutes" aria-pressed="true">Toutes entreprises</button>
+        <button type="button" data-perimetre="societes" aria-pressed="false">Sociétés commerciales</button>
+      </div>
+      <span class="aide" id="aide-perimetre"></span>
     </div>
-    <span class="aide" id="aide-perimetre"></span>
   </div>
 
+  <div class="vue" data-vue="ensemble">
   <section id="une">
     <h2>Le chiffre du mois</h2>
     <p class="chapeau">Sur 100 entreprises actives en France, combien ont été placées en sauvegarde, en redressement ou en liquidation judiciaire au cours des 12 derniers mois.</p>
@@ -48,6 +57,13 @@
     <div class="explication" id="explication"></div>
   </section>
 
+  <section id="faits">
+    <h2>Ce qu'il faut retenir</h2>
+    <div class="faits" id="faits-marquants"></div>
+    <p class="aller">Aller plus loin : <a href="#secteurs">par secteur</a> · <a href="#territoires">par département</a> · <a href="#apres">ce que deviennent les entreprises défaillantes</a></p>
+  </section>
+
+
   <section id="definitions">
     <h2>Définitions</h2>
     <p class="chapeau">Une défaillance est l'ouverture, par un tribunal, de l'une des trois procédures collectives ci-dessous.</p>
@@ -60,23 +76,11 @@
       <div><h3>Entreprise</h3><p>Une unité légale, identifiée par son numéro SIREN. Une chaîne de 40 boulangeries détenue par une seule société compte pour une entreprise. Département = celui du siège.</p></div>
     </div>
   </section>
+  </div>
 
-  <section id="carte">
-    <h2>Par département</h2>
-    <p class="chapeau">Taux de défaillance sur 12 mois, tous secteurs. Survolez ou touchez un département. Département du siège de l'entreprise.</p>
-    <div class="carte-bloc">
-      <div>
-        <svg class="carte" id="svg-carte" role="img" aria-label="Carte des taux de défaillance par département"></svg>
-        <div class="legende" id="legende"></div>
-      </div>
-      <div class="fiche" id="fiche"><p>Survolez un département pour voir son détail.</p></div>
-    </div>
-    <details>
-      <summary>Voir le tableau des départements</summary>
-      <div class="tableau-defile"><table id="table-deps"></table></div>
-    </details>
-  </section>
 
+
+  <div class="vue" data-vue="secteurs">
   <section id="secteurs">
     <h2>Par secteur</h2>
     <h3 class="sous-titre-bloc">Tous les secteurs de l'économie</h3>
@@ -99,19 +103,41 @@
     <select id="choix-age" style="font:inherit;font-size:14px;padding:5px 8px;border:1px solid var(--trait-2);border-radius:6px"></select>
     <div class="graphique" id="graph-age" style="margin-top:12px"></div>
   </section>
+  </div>
 
+  <div class="vue" data-vue="territoires">
+  <section id="carte">
+    <h2>Par département</h2>
+    <p class="chapeau">Taux de défaillance sur 12 mois, tous secteurs. Survolez ou touchez un département. Département du siège de l'entreprise.</p>
+    <div class="carte-bloc">
+      <div>
+        <svg class="carte" id="svg-carte" role="img" aria-label="Carte des taux de défaillance par département"></svg>
+        <div class="legende" id="legende"></div>
+      </div>
+      <div class="fiche" id="fiche"><p>Survolez un département pour voir son détail.</p></div>
+    </div>
+    <details>
+      <summary>Voir le tableau des départements</summary>
+      <div class="tableau-defile"><table id="table-deps"></table></div>
+    </details>
+  </section>
+  </div>
+  <div class="vue" data-vue="survie">
   <section id="survie">
     <h2>Survie par année de création</h2>
     <p class="chapeau">Part des <b>sociétés commerciales</b> encore en vie 1, 2, 3 et 5 ans après leur création. En gris, les générations 2016 à 2021 ; en pointillé, la moyenne d'avant 2020 (2016-2019). Ce graphique ne suit pas le sélecteur : pour l'ensemble des entreprises, la survie est faussée par les radiations massives de micro-entrepreneurs chaque fin d'année.</p>
     <p class="avertissement"><b>Survie administrative.</b> Une entreprise qui a cessé son activité mais n'a jamais été radiée est comptée vivante : ces taux sont un plafond. Décès = radiation dans Sirene ou jugement de liquidation au BODACC, au premier des deux.</p>
     <div class="graphique" id="graph-survie"></div>
   </section>
+  </div>
 
+  <div class="vue" data-vue="apres">
   <section id="apres">
     <h2>Après la défaillance</h2>
     <p class="chapeau">Ce que deviennent les entreprises une fois le jugement prononcé : combien se redressent, combien de temps dure une liquidation, s'il reste de l'argent pour les créanciers, et à quel prix se vendent les fonds de commerce.</p>
+    <p class="aller" id="sommaire-apres">Aller à : <button type="button" data-cible="titre-redressements">Redressements</button> · <button type="button" data-cible="titre-liquidations">Durée des liquidations</button> · <button type="button" data-cible="titre-repartition">Argent pour les créanciers</button> · <button type="button" data-cible="titre-decote">Décote des fonds de commerce</button></p>
 
-    <h3 class="sous-section">Que deviennent les redressements judiciaires ?</h3>
+    <h3 class="sous-section" id="titre-redressements">Que deviennent les redressements judiciaires ?</h3>
     <p class="chapeau">Situation 18 mois après l'ouverture d'un redressement judiciaire, par année d'ouverture. <b>Plan</b> : le tribunal a adopté un plan de redressement, l'entreprise continue. <b>Cession</b> : l'entreprise a été vendue à un repreneur. <b>Liquidation</b> : le redressement a échoué.</p>
     <div class="graphique" id="graph-redressements"></div>
     <div class="legende" id="legende-redressements"></div>
@@ -121,23 +147,25 @@
     <p class="chapeau" style="margin-top:22px" id="texte-rechute"></p>
     <div class="graphique" id="graph-rechute"></div>
 
-    <h3 class="sous-section">Combien de temps dure une liquidation ?</h3>
+    <h3 class="sous-section" id="titre-liquidations">Combien de temps dure une liquidation ?</h3>
     <p class="chapeau">Part des liquidations judiciaires clôturées 1, 2 et 3 ans après leur ouverture, par année d'ouverture. Une liquidation ouverte doit attendre que le liquidateur ait vendu les biens, vérifié les créances et payé ce qui pouvait l'être.</p>
     <div class="tableau-defile" style="max-height:none"><table id="table-liquidations"></table></div>
 
-    <h3 class="sous-section">Reste-t-il de l'argent pour les créanciers ?</h3>
+    <h3 class="sous-section" id="titre-repartition">Reste-t-il de l'argent pour les créanciers ?</h3>
     <p class="chapeau">Part des liquidations pour lesquelles un <b>projet de répartition</b> a été déposé dans les 3 ans (liquidations ouvertes de 2016 à 2019). Le projet de répartition est le document du liquidateur qui indique combien chaque créancier va toucher, une fois les biens vendus et les frais payés. Son dépôt prouve qu'il restait de l'argent à distribuer ; il ne dit pas combien.</p>
     <div class="bascule" id="bascule-liq" role="group" aria-label="Niveau de secteur"><button data-niveau="grand_secteur" aria-pressed="true">Grands secteurs</button><button data-niveau="secteur" aria-pressed="false">Secteurs suivis</button></div>
     <div class="graphique" id="graph-liq-secteurs" style="margin-top:10px"></div>
 
-    <h3 class="sous-section">La décote des fonds de commerce vendus en liquidation</h3>
+    <h3 class="sous-section" id="titre-decote">La décote des fonds de commerce vendus en liquidation</h3>
     <p class="chapeau">Écart entre le prix médian d'un fonds de commerce vendu par une entreprise en liquidation et celui des fonds vendus hors procédure, dans le même secteur, de 2015 à 2026. Ventes publiées au BODACC avec leur prix. Ce graphique ne suit pas le sélecteur de périmètre.</p>
     <p class="avertissement"><b>Un plafond, pas la décote « pure ».</b> Le BODACC donne le prix mais ni le chiffre d'affaires ni la taille du fonds. Les fonds vendus en liquidation sont souvent plus petits ou moins rentables, et ne comprennent parfois que le bail ou le matériel : une partie de l'écart vient de là. Seuls les fonds qui ont trouvé un acheteur sont comptés.</p>
     <div class="bascule" id="bascule-decote" role="group" aria-label="Niveau de secteur"><button data-niveau="grand_secteur" aria-pressed="true">Grands secteurs</button><button data-niveau="secteur" aria-pressed="false">Secteurs suivis</button></div>
     <div class="graphique" id="graph-decote" style="margin-top:10px"></div>
     <p class="chapeau" id="texte-decote" style="margin-top:10px"></p>
   </section>
+  </div>
 
+  <div class="vue" data-vue="methode">
   <section id="controles">
     <h2>Contrôles du mois</h2>
     <p class="chapeau">Avant chaque publication, la série passe des contrôles automatiques. Si un contrôle bloquant échoue, rien n'est publié.</p>
@@ -153,6 +181,7 @@
       <a href="https://github.com/castorq/castorq-research">Code source</a>
     </p>
   </section>
+  </div>
 
   <footer>
     <p>CastorQ Research publie des taux, jamais d'interprétation sur un secteur ou un territoire au-delà de ce que disent les chiffres. Fond de carte : IGN Admin Express (Licence Ouverte). Code sous licence MIT.</p>
@@ -223,7 +252,7 @@ function dessinerUne() {
   const variation = `Sur deux ans, le taux est passé de ${nf(debut.taux_12m)} % (${moisFr(debut.mois)}) à ${nf(fin.taux_12m)} % (${moisFr(fin.mois)}), soit ${fin.taux_12m >= debut.taux_12m ? "+" : "−"}${nf(Math.abs(fin.taux_12m - debut.taux_12m))} point.`;
   document.getElementById("explication").innerHTML = etat.perimetre === "toutes"
     ? `<b>Comment lire ce chiffre.</b> ${variation} Le taux « toutes entreprises » est bas et bouge peu, car son dénominateur compte des millions d'entrepreneurs individuels et de micro-entrepreneurs, dont beaucoup n'ont plus d'activité : ils s'arrêtent sans passer par le tribunal. Pour mesurer le risque d'un prêteur, regardez plutôt le taux des <b>sociétés commerciales</b> : ${nf(autre.taux_12m)} %, soit près de ${Math.round(autre.taux_12m / f.taux_12m)} fois plus.`
-    : `<b>Comment lire ce chiffre.</b> ${variation} Les sociétés commerciales (SARL, SAS, SA…) portent l'essentiel des fonds de commerce et des crédits aux entreprises. Leur taux est plus élevé que celui de l'ensemble des entreprises (${nf(autre.taux_12m)} %), qui est tiré vers le bas par les micro-entrepreneurs inactifs.`;
+    : `<b>Comment lire ce chiffre.</b> ${variation} Les sociétés commerciales (SARL, SAS, SA…) portent l'essentiel des fonds de commerce et des crédits aux entreprises. Leur taux est plus élevé que celui de l'ensemble des entreprises (${nf(autre.taux_12m)} %), qui est tiré vers le bas par les entrepreneurs individuels et micro-entrepreneurs : la plupart cessent leur activité par une simple radiation, sans passer par le tribunal.`;
   dessinerTendance(f.serie);
 }
 
@@ -632,10 +661,52 @@ function dessinerDecote() {
     `La décote est stable dans le temps : ` + p.map(x => `−${nf(x.decote, 0)} % en ${x.periode}`).join(", ") + ". Secteurs de moins de 100 ventes en liquidation non affichés.";
 }
 
+
+// ---------------------------------------------------------------------------
+// Rubriques : une seule vue affichée à la fois, choisie par l'adresse (#secteurs…)
+// ---------------------------------------------------------------------------
+const VUES = ["ensemble", "secteurs", "territoires", "survie", "apres", "methode"];
+function afficherVue() {
+  const demandee = location.hash.replace("#", "");
+  const vue = VUES.includes(demandee) ? demandee : "ensemble";
+  document.querySelectorAll(".vue").forEach(v => { v.hidden = v.dataset.vue !== vue; });
+  document.body.classList.toggle("vue-detail", vue !== "ensemble");
+  document.querySelectorAll(".onglets a").forEach(a => a.setAttribute("aria-current", a.dataset.vue === vue ? "page" : "false"));
+  window.scrollTo(0, 0);
+}
+window.addEventListener("hashchange", afficherVue);
+document.querySelectorAll("[data-cible]").forEach(b => b.addEventListener("click", () => {
+  const cible = document.getElementById(b.dataset.cible);
+  const decalage = document.querySelector(".barre").offsetHeight + 12;
+  window.scrollTo({ top: cible.getBoundingClientRect().top + window.scrollY - decalage, behavior: "smooth" });
+}));
+
+// Trois faits marquants, calculés à partir des données du mois
+function dessinerFaits() {
+  const d = etat.donnees, p = etat.perimetre, f = d.france[p];
+  const ecart = f.taux_12m - f.taux_12m_an_passe;
+  const sens = Math.abs(ecart) < 0.005 ? "stable" : (ecart > 0 ? "en hausse" : "en baisse");
+  const grands = d.grands_secteurs.filter(g => g[p] && g[p].entreprises >= 10000).sort((a, b) => b[p].taux_12m - a[p].taux_12m);
+  const deps = Object.entries(d.departements).filter(([, v]) => v[p] && v[p].entreprises >= 10000)
+    .sort((a, b) => b[1][p].taux_12m - a[1][p].taux_12m);
+  const nomDep = code => { const dep = etat.carte.departements.find(x => x.code === code); return dep ? `${dep.nom} (${code})` : code; };
+  const ecartPts = nf(Math.abs(ecart), 2);
+  const faits = [
+    { titre: `${nf(f.taux_12m)} % des ${NOMS_PERIMETRE[p]} en défaillance sur 12 mois`,
+      texte: `Taux ${sens} sur un an (${nf(f.taux_12m_an_passe)} % un an plus tôt${sens === "stable" ? "" : `, soit ${ecart > 0 ? "+" : "−"}${ecartPts} point`}). ${ent(f.defaillances_12m)} défaillances.` },
+    grands.length ? { titre: `Secteur le plus touché : ${grands[0].nom.toLowerCase()}`,
+      texte: `${nf(grands[0][p].taux_12m)} % sur 12 mois, devant ${grands[1].nom.toLowerCase()} à ${nf(grands[1][p].taux_12m)} % et ${grands[2].nom.toLowerCase()} à ${nf(grands[2][p].taux_12m)} %.`, lien: "#secteurs" } : null,
+    deps.length ? { titre: `Département le plus touché : ${nomDep(deps[0][0])}`,
+      texte: `${nf(deps[0][1][p].taux_12m)} % sur 12 mois, contre ${nf(f.taux_12m)} % en France. Départements d'au moins 10 000 entreprises.`, lien: "#territoires" } : null,
+  ].filter(Boolean);
+  document.getElementById("faits-marquants").innerHTML = faits.map(x =>
+    `<div class="fait"><h3>${x.titre}</h3><p>${x.texte}</p>${x.lien ? `<a href="${x.lien}">Voir le détail</a>` : ""}</div>`).join("");
+}
+
 // ---------------------------------------------------------------------------
 function toutDessiner() {
   document.getElementById("aide-perimetre").textContent = AIDE[etat.perimetre];
-  dessinerUne(); dessinerCarte(); tableDeps(); dessinerGrandsSecteurs(); dessinerSecteurs(); dessinerAnciennete(); dessinerSurvie();
+  dessinerUne(); dessinerFaits(); dessinerCarte(); tableDeps(); dessinerGrandsSecteurs(); dessinerSecteurs(); dessinerAnciennete(); dessinerSurvie();
   dessinerRedressements(); dessinerRedrSecteurs(); dessinerLiquidations(); dessinerLiqSecteurs();
 }
 
@@ -657,7 +728,7 @@ Promise.all([fetch("../donnees/indice1.json").then(r => r.json()), fetch("../ass
     const maj = new Date(donnees.mise_a_jour).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" });
     document.getElementById("meta").textContent =
       `Données à fin ${moisFr(donnees.mois_definitif)} · ${moisFr(donnees.mois_provisoire)} estimé · mis à jour le ${maj}`;
-    bascules(); toutDessiner(); dessinerControles(); dessinerDecote();
+    afficherVue(); bascules(); toutDessiner(); dessinerControles(); dessinerDecote();
   })
   .catch(() => { document.getElementById("meta").textContent = "Les données n'ont pas pu être chargées."; });
 </script>

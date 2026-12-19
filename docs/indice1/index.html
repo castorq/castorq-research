@@ -31,6 +31,7 @@
       <a href="#territoires" data-vue="territoires">Territoires</a>
       <a href="#survie" data-vue="survie">Survie</a>
       <a href="#apres" data-vue="apres">Après la défaillance</a>
+      <a href="#procedures" data-vue="procedures">Procédures à suivre</a>
       <a href="#methode" data-vue="methode">Méthode</a>
     </nav>
     <div class="perimetre" role="group" aria-label="Périmètre">
@@ -162,6 +163,23 @@
     <div class="bascule" id="bascule-decote" role="group" aria-label="Niveau de secteur"><button data-niveau="grand_secteur" aria-pressed="true">Grands secteurs</button><button data-niveau="secteur" aria-pressed="false">Secteurs suivis</button></div>
     <div class="graphique" id="graph-decote" style="margin-top:10px"></div>
     <p class="chapeau" id="texte-decote" style="margin-top:10px"></p>
+  </section>
+  </div>
+
+  <div class="vue" data-vue="procedures">
+  <section id="procedures-section">
+    <h2>Procédures à suivre</h2>
+    <p class="chapeau" id="proc-chapeau">Les sociétés d'au moins 20 salariés placées en sauvegarde, en redressement ou en liquidation judiciaire au cours des 12 derniers mois, classées par taille. Uniquement des faits publiés au BODACC et dans Sirene ; le dernier événement est celui publié au BODACC depuis l'ouverture.</p>
+    <p class="avertissement"><b>À lire avant d'utiliser cette liste.</b> L'effectif est la tranche déclarée dans Sirene, souvent ancienne de un à deux ans (année indiquée). Le département est celui du siège, pas forcément celui des sites touchés. Une procédure n'est pas un jugement sur la gestion de l'entreprise, ni une issue écrite d'avance : environ un redressement sur cinq débouche sur un plan ou une cession (voir « Après la défaillance »).</p>
+    <h3 class="sous-section">Les plus grandes entreprises en procédure (250 salariés et plus)</h3>
+    <div class="tableau-defile" style="max-height:none"><table id="table-grandes"></table></div>
+    <h3 class="sous-section">Top 5 par secteur</h3>
+    <label class="choix">Secteur : <select id="choix-secteur"></select></label>
+    <div class="tableau-defile" style="max-height:none"><table id="table-top-secteur"></table></div>
+    <h3 class="sous-section">Top 5 par département</h3>
+    <label class="choix">Département : <select id="choix-departement"></select></label>
+    <div class="tableau-defile" style="max-height:none"><table id="table-top-dep"></table></div>
+    <p class="liens" style="margin-top:16px"><a href="https://github.com/castorq/castorq-research/blob/main/data/indice1/procedures_a_suivre.csv">Liste complète (CSV)</a></p>
   </section>
   </div>
 
@@ -665,7 +683,7 @@ function dessinerDecote() {
 // ---------------------------------------------------------------------------
 // Rubriques : une seule vue affichée à la fois, choisie par l'adresse (#secteurs…)
 // ---------------------------------------------------------------------------
-const VUES = ["ensemble", "secteurs", "territoires", "survie", "apres", "methode"];
+const VUES = ["ensemble", "secteurs", "territoires", "survie", "apres", "procedures", "methode"];
 function afficherVue() {
   const demandee = location.hash.replace("#", "");
   const vue = VUES.includes(demandee) ? demandee : "ensemble";
@@ -680,6 +698,34 @@ document.querySelectorAll("[data-cible]").forEach(b => b.addEventListener("click
   const decalage = document.querySelector(".barre").offsetHeight + 12;
   window.scrollTo({ top: cible.getBoundingClientRect().top + window.scrollY - decalage, behavior: "smooth" });
 }));
+
+
+// Procédures à suivre (fichier donnees/procedures.json, faits BODACC et Sirene)
+function lignesProcedures(liste, avecDep) {
+  if (!liste || !liste.length) return "<tbody><tr><td>Aucune entreprise d'au moins 20 salariés sur la période.</td></tr></tbody>";
+  const tete = `<thead><tr><th>Société</th><th>Secteur</th>${avecDep ? "<th>Dép.</th>" : ""}<th>Salariés</th><th>Procédure</th><th>Ouverture</th><th>Dernier événement</th></tr></thead>`;
+  const date = x => x ? new Date(x).toLocaleDateString("fr-FR", { day: "numeric", month: "short", year: "numeric" }) : "";
+  return tete + "<tbody>" + liste.map(p => `<tr>
+    <td><a href="https://annuaire-entreprises.data.gouv.fr/entreprise/${p.siren}" rel="noopener">${p.nom}</a></td>
+    <td>${p.secteur}</td>${avecDep ? `<td>${p.departement || ""}</td>` : ""}
+    <td class="chiffres">${p.effectif} <span class="aide">(${p.annee_effectif || "?"})</span></td>
+    <td>${p.procedure}</td><td class="chiffres">${date(p.date_ouverture)}</td>
+    <td>${p.dernier_evenement ? `${p.dernier_evenement} <span class="aide">(${date(p.date_dernier_evenement)})</span>` : "—"}</td></tr>`).join("") + "</tbody>";
+}
+function dessinerProcedures(pr) {
+  const fmt = x => new Date(x).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" });
+  document.getElementById("proc-chapeau").textContent =
+    `Les ${ent(pr.nb_entreprises)} entreprises (sociétés et associations) d'au moins 20 salariés (dont ${ent(pr.nb_50_et_plus)} d'au moins 50) placées en sauvegarde, en redressement ou en liquidation judiciaire entre le ${fmt(pr.periode.debut)} et le ${fmt(pr.periode.fin)}, classées par taille. Uniquement des faits publiés au BODACC et dans Sirene.`;
+  document.getElementById("table-grandes").innerHTML = lignesProcedures(pr.grandes, true);
+  const selS = document.getElementById("choix-secteur"), selD = document.getElementById("choix-departement");
+  selS.innerHTML = Object.keys(pr.par_secteur).map(s => `<option>${s}</option>`).join("");
+  const nomDep = code => { const dep = etat.carte.departements.find(x => x.code === code); return dep ? `${code} — ${dep.nom}` : code; };
+  selD.innerHTML = Object.keys(pr.par_departement).map(d => `<option value="${d}">${nomDep(d)}</option>`).join("");
+  selD.value = pr.par_departement["75"] ? "75" : selD.value;
+  const majS = () => { document.getElementById("table-top-secteur").innerHTML = lignesProcedures(pr.par_secteur[selS.value], true); };
+  const majD = () => { document.getElementById("table-top-dep").innerHTML = lignesProcedures(pr.par_departement[selD.value], false); };
+  selS.addEventListener("change", majS); selD.addEventListener("change", majD); majS(); majD();
+}
 
 // Trois faits marquants, calculés à partir des données du mois
 function dessinerFaits() {
@@ -729,6 +775,8 @@ Promise.all([fetch("../donnees/indice1.json").then(r => r.json()), fetch("../ass
     document.getElementById("meta").textContent =
       `Données à fin ${moisFr(donnees.mois_definitif)} · ${moisFr(donnees.mois_provisoire)} estimé · mis à jour le ${maj}`;
     afficherVue(); bascules(); toutDessiner(); dessinerControles(); dessinerDecote();
+    fetch("../donnees/procedures.json").then(r => r.json()).then(dessinerProcedures)
+      .catch(() => { document.getElementById("proc-chapeau").textContent = "La liste n'a pas pu être chargée."; });
   })
   .catch(() => { document.getElementById("meta").textContent = "Les données n'ont pas pu être chargées."; });
 </script>

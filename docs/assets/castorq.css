@@ -150,3 +150,5 @@
   body.vue-detail header .sous-titre { display: none; }
   body.vue-detail header { padding-bottom: 12px; margin-bottom: 8px; }
   body.vue-detail h1 { font-size: 24px; }
+  .choix { font-size: 14px; color: var(--texte-2); display: inline-block; margin: 4px 0 10px; }
+  .choix select { font: inherit; font-size: 14px; padding: 5px 8px; border: 1px solid var(--trait-2); border-radius: 6px; margin-left: 6px; max-width: 100%; }

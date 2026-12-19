@@ -136,7 +136,7 @@
   <section id="apres">
     <h2>Après la défaillance</h2>
     <p class="chapeau">Ce que deviennent les entreprises une fois le jugement prononcé : combien se redressent, combien de temps dure une liquidation, s'il reste de l'argent pour les créanciers, et à quel prix se vendent les fonds de commerce.</p>
-    <p class="aller" id="sommaire-apres">Aller à : <button type="button" data-cible="titre-redressements">Redressements</button> · <button type="button" data-cible="titre-liquidations">Durée des liquidations</button> · <button type="button" data-cible="titre-repartition">Argent pour les créanciers</button> · <button type="button" data-cible="titre-decote">Décote des fonds de commerce</button></p>
+    <p class="aller" id="sommaire-apres">Aller à : <button type="button" data-cible="titre-redressements">Redressements</button> · <button type="button" data-cible="titre-liquidations">Durée des liquidations</button> · <button type="button" data-cible="titre-repartition">Argent pour les créanciers</button> · <button type="button" data-cible="titre-liquidite">Le fonds trouve-t-il un acheteur ?</button> · <button type="button" data-cible="titre-decote">Décote des fonds de commerce</button></p>
 
     <h3 class="sous-section" id="titre-redressements">Que deviennent les redressements judiciaires ?</h3>
     <p class="chapeau">Situation 18 mois après l'ouverture d'un redressement judiciaire, par année d'ouverture. <b>Plan</b> : le tribunal a adopté un plan de redressement, l'entreprise continue. <b>Cession</b> : l'entreprise a été vendue à un repreneur. <b>Liquidation</b> : le redressement a échoué.</p>
@@ -156,6 +156,14 @@
     <p class="chapeau">Part des liquidations pour lesquelles un <b>projet de répartition</b> a été déposé dans les 3 ans (liquidations ouvertes de 2016 à 2019). Le projet de répartition est le document du liquidateur qui indique combien chaque créancier va toucher, une fois les biens vendus et les frais payés. Son dépôt prouve qu'il restait de l'argent à distribuer ; il ne dit pas combien.</p>
     <div class="bascule" id="bascule-liq" role="group" aria-label="Niveau de secteur"><button data-niveau="grand_secteur" aria-pressed="true">Grands secteurs</button><button data-niveau="secteur" aria-pressed="false">Secteurs suivis</button></div>
     <div class="graphique" id="graph-liq-secteurs" style="margin-top:10px"></div>
+
+    <h3 class="sous-section" id="titre-liquidite">Le fonds de commerce trouve-t-il un acheteur ?</h3>
+    <p class="chapeau">Part des entreprises liquidées dont le fonds de commerce est vendu dans les 24 mois, et délai médian jusqu'à la vente. C'est la liquidité d'une garantie quand l'emprunteur fait défaut. Ventes publiées au BODACC, avec ou sans prix.</p>
+    <p class="avertissement"><b>Un plancher.</b> Seules les ventes de fonds de commerce publiées au BODACC sont vues. Le matériel vendu aux enchères, les stocks et les actifs vendus à l'unité (machines, véhicules, marques) n'y apparaissent pas.</p>
+    <div class="tableau-defile" style="max-height:none"><table id="table-liquidite"></table></div>
+    <p class="chapeau" style="margin-top:22px">Par secteur (liquidations ouvertes de 2015 à 2023), part des fonds vendus dans les 24 mois :</p>
+    <div class="bascule" id="bascule-liquidite" role="group" aria-label="Niveau de secteur"><button data-niveau="grand_secteur" aria-pressed="true">Grands secteurs</button><button data-niveau="secteur" aria-pressed="false">Secteurs suivis</button></div>
+    <div class="graphique" id="graph-liquidite" style="margin-top:10px"></div>
 
     <h3 class="sous-section" id="titre-decote">La décote des fonds de commerce vendus en liquidation</h3>
     <p class="chapeau">Écart entre le prix médian d'un fonds de commerce vendu par une entreprise en liquidation et celui des fonds vendus hors procédure, dans le même secteur, de 2015 à 2026. Ventes publiées au BODACC avec leur prix. Ce graphique ne suit pas le sélecteur de périmètre.</p>
@@ -587,7 +595,7 @@ function dessinerControles() {
 // ---------------------------------------------------------------------------
 // Après la défaillance
 // ---------------------------------------------------------------------------
-const niveaux = { redr: "grand_secteur", liq: "grand_secteur", decote: "grand_secteur" };
+const niveaux = { redr: "grand_secteur", liq: "grand_secteur", decote: "grand_secteur", liquidite: "grand_secteur" };
 const ISSUES = [
   { cle: "plan", nom: "Plan de redressement", couleur: "var(--accent)" },
   { cle: "cession", nom: "Cession à un repreneur", couleur: "var(--accent-clair)" },
@@ -618,7 +626,7 @@ function empile(zone, lignes, parts) {
 }
 
 function bascules() {
-  for (const [id, cle, dessin] of [["bascule-redr", "redr", dessinerRedrSecteurs], ["bascule-liq", "liq", dessinerLiqSecteurs], ["bascule-decote", "decote", dessinerDecote]]) {
+  for (const [id, cle, dessin] of [["bascule-redr", "redr", dessinerRedrSecteurs], ["bascule-liq", "liq", dessinerLiqSecteurs], ["bascule-decote", "decote", dessinerDecote], ["bascule-liquidite", "liquidite", dessinerLiquidite]]) {
     document.querySelectorAll(`#${id} button`).forEach(b => b.addEventListener("click", () => {
       niveaux[cle] = b.dataset.niveau;
       document.querySelectorAll(`#${id} button`).forEach(x => x.setAttribute("aria-pressed", x === b));
@@ -668,6 +676,22 @@ function dessinerLiqSecteurs() {
     valeur: x => x.repartition_36m, etiquette: (v, d) => nf(v, d === undefined ? 1 : d) + " %",
     bulleHtml: x => `<b>${x.nom}</b> (${ent(x.nb)} liquidations)<br>Avec répartition : ${nf(x.repartition_36m, 1)} %<br>Clôturées en 3 ans : ${nf(x.clot_36m, 1)} %`,
     reference: ens ? { valeur: ens.repartition_36m, texte: `Ensemble ${nf(ens.repartition_36m, 1)} %` } : null,
+  });
+}
+
+
+function dessinerLiquidite() {
+  const l = etat.donnees.apres.liquidite[etat.perimetre];
+  const jours = d => d == null ? "—" : `${ent(d)} jours`;
+  document.getElementById("table-liquidite").innerHTML =
+    "<thead><tr><th>Liquidations ouvertes en</th><th>Liquidations</th><th>Fonds vendu en 1 an</th><th>en 2 ans</th><th>Délai médian jusqu'à la vente</th></tr></thead><tbody>" +
+    l.generations.map(g => `<tr><td>${g.generation}</td><td class="chiffres">${ent(g.nb)}</td><td class="chiffres">${nf(g.vendu_12m, 1)} %</td><td class="chiffres">${nf(g.vendu_24m, 1)} %</td><td class="chiffres">${jours(g.delai)}</td></tr>`).join("") + "</tbody>";
+  const ens = l.secteurs.find(x => x.niveau === "ensemble");
+  const lignes = l.secteurs.filter(x => x.niveau === niveaux.liquidite).map(x => ({ ...x, niveau: "secteur" })).sort((a, b) => b.vendu_24m - a.vendu_24m);
+  barres(document.getElementById("graph-liquidite"), lignes, {
+    valeur: x => x.vendu_24m, etiquette: (v, d) => nf(v, d === undefined ? 1 : d) + " %",
+    bulleHtml: x => `<b>${x.nom}</b> (${ent(x.nb)} liquidations)<br>Fonds vendu dans les 2 ans : ${nf(x.vendu_24m, 1)} %<br>Délai médian : ${jours(x.delai)}`,
+    reference: ens ? { valeur: ens.vendu_24m, texte: `Ensemble ${nf(ens.vendu_24m, 1)} %` } : null,
   });
 }
 
@@ -774,7 +798,7 @@ function dessinerFaits() {
 function toutDessiner() {
   document.getElementById("aide-perimetre").textContent = AIDE[etat.perimetre];
   dessinerUne(); dessinerFaits(); dessinerCarte(); tableDeps(); dessinerGrandsSecteurs(); dessinerSecteurs(); dessinerAnciennete(); dessinerSurvie();
-  dessinerRedressements(); dessinerRedrSecteurs(); dessinerLiquidations(); dessinerLiqSecteurs();
+  dessinerRedressements(); dessinerRedrSecteurs(); dessinerLiquidations(); dessinerLiqSecteurs(); dessinerLiquidite();
 }
 
 document.querySelectorAll("#bascule-critere button").forEach(b => b.addEventListener("click", () => {

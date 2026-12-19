@@ -84,6 +84,9 @@ jobs:
       - name: Étape 4 quater — Décote de cession en procédure
         run: python indice1/etape4d_decote.py
 
+      - name: Étape 4 quinquies — Liquidité des garanties (le fonds trouve-t-il un acheteur ?)
+        run: python indice1/etape4e_liquidite.py
+
       - name: Étape 9 — Procédures à suivre (faits BODACC et Sirene)
         run: python indice1/etape9_procedures.py
 

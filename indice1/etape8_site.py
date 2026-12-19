@@ -176,6 +176,26 @@ def apres_la_defaillance():
                     "decote": arrondi(x["decote_pct"], 1),
                     "decote_meme_departement": arrondi(x["decote_meme_departement_pct"], 1)})
     resultat["decote"] = {"periodes": periodes, "secteurs": sec}
+
+    # Liquidité des garanties : le fonds de l'entreprise liquidée trouve-t-il un acheteur ?
+    lq = pd.read_csv(DONNEES / "liquidite_garanties.csv", dtype={"generation": str})
+    resultat["liquidite"] = {}
+    for perimetre, cle in PERIMETRES.items():
+        lp = lq[lq["perimetre"] == perimetre]
+        gens = [{"generation": int(x["generation"]), "nb": int(x["nb_liquidations"]),
+                 "vendu_12m": arrondi(x["part_vendue_12m"], 1), "vendu_24m": arrondi(x["part_vendue_24m"], 1),
+                 "delai": None if pd.isna(x["delai_median_jours"]) else int(x["delai_median_jours"])}
+                for _, x in lp[(lp["niveau"] == "ensemble") & (lp["generation"] != "toutes")]
+                .sort_values("generation").iterrows()]
+        sec = []
+        for _, x in lp[lp["generation"] == "toutes"].iterrows():
+            nom = "Ensemble" if x["niveau"] == "ensemble" else nom_groupe(x["niveau"], x["groupe"])
+            if nom is None:
+                continue
+            sec.append({"nom": nom, "niveau": x["niveau"], "nb": int(x["nb_liquidations"]),
+                        "vendu_24m": arrondi(x["part_vendue_24m"], 1),
+                        "delai": None if pd.isna(x["delai_median_jours"]) else int(x["delai_median_jours"])})
+        resultat["liquidite"][cle] = {"generations": gens, "secteurs": sec}
     return resultat
 
 

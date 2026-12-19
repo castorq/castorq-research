@@ -13,7 +13,8 @@ Ce que fait ce script :
 
 Fichiers produits :
   - cache/bodacc_ventes/annonces_AAAA-MM.json   données brutes (jamais publiées)
-  - cache/bodacc_ventes.csv                      une ligne par vente (jamais publié)
+  - cache/bodacc_ventes.csv                      une ligne par vente avec prix (jamais publié)
+  - cache/bodacc_ventes_toutes.csv               toutes les ventes dont le vendeur est identifié (jamais publié)
 
 Lancement :  python indice1/etape2c_ventes.py
 """
@@ -34,6 +35,7 @@ from etape2_bodacc import URL_EXPORT, DEBUT_HISTORIQUE, lire_json, lire_date  # 
 RACINE = Path(__file__).resolve().parent.parent
 DOSSIER_CACHE = RACINE / "cache" / "bodacc_ventes"
 FICHIER_DETAIL = RACINE / "cache" / "bodacc_ventes.csv"
+FICHIER_TOUTES = RACINE / "cache" / "bodacc_ventes_toutes.csv"   # toutes les ventes, vendeur identifié
 
 # Un montant suivi de « euros », « EUR » ou « € » : « 44000,00 euros », « 1 200 000 € »
 MOTIF_PRIX = re.compile(
@@ -87,7 +89,7 @@ def premier_siren(texte: str):
 
 
 def main():
-    lignes = []
+    lignes, toutes = [], []
     for periode in pd.period_range(DEBUT_HISTORIQUE, date.today(), freq="M"):
         annonces = telecharger_mois(periode.year, periode.month)
         n = 0
@@ -98,12 +100,18 @@ def main():
             etab = (etab[0] if isinstance(etab, list) and etab else etab) or {}
             origine = etab.get("origineFonds") or ""
             prix = lire_prix(origine)
-            if prix is None:
-                continue
             acte = lire_json(a.get("acte"))
             vente = acte.get("vente") or {}
             vendeur = (premier_siren(a.get("listeprecedentproprietaire"))
                        or premier_siren(a.get("listeprecedentexploitant")))
+            # Toutes les ventes dont le vendeur est identifié, avec ou sans prix :
+            # elles servent à mesurer la liquidité des garanties (étape 4 quinquies)
+            if vendeur:
+                toutes.append({"siren_vendeur": vendeur, "date_parution": a.get("dateparution"),
+                               "date_vente": lire_date(vente.get("dateEffet")) or a.get("dateparution"),
+                               "avec_prix": prix is not None})
+            if prix is None:
+                continue
             acheteur = premier_siren(" ".join(a.get("registre") or []))
             texte = " ".join([origine, json.dumps(acte, ensure_ascii=False)])
             n += 1
@@ -123,6 +131,7 @@ def main():
     ventes = pd.DataFrame(lignes).drop_duplicates(subset=["siren_acheteur", "siren_vendeur", "prix",
                                                          "date_vente"])
     ventes.to_csv(FICHIER_DETAIL, index=False)
+    pd.DataFrame(toutes).drop_duplicates().to_csv(FICHIER_TOUTES, index=False)
     print(f"\nVentes avec prix : {len(ventes)} ; vendeur identifié : "
           f"{ventes['siren_vendeur'].notna().mean():.0%} ; mention d'une procédure : "
           f"{ventes['mention_procedure'].mean():.1%}")

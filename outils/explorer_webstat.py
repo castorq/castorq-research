@@ -28,23 +28,22 @@ def get(url, **params):
 
 def main():
     out = {}
-    code, cat = get(BASE, limit=100)
-    out["catalogue_code"] = code
-    out["catalogue"] = [{"id": d.get("dataset_id"), "titre": (d.get("metas", {}).get("default", {}) or {}).get("title"),
-                         "licence": (d.get("metas", {}).get("default", {}) or {}).get("license"),
-                         "champs": [f.get("name") for f in d.get("fields", [])]}
-                        for d in (cat.get("results", []) if isinstance(cat, dict) else [])]
-    # Recherche plein texte dans les jeux de métadonnées de séries
-    for jeu in [d["id"] for d in out["catalogue"]]:
-        if jeu in ("observations",):
-            continue
-        for q in ["crédits mobilisés secteur", "crédits aux entreprises secteur d'activité", "encours de crédit hébergement restauration"]:
-            code, res = get(f"{BASE}/{jeu}/records", q=q, limit=60)
-            if code == 200 and isinstance(res, dict) and res.get("results"):
-                out.setdefault("recherches", {}).setdefault(jeu, {})[q] = res["results"]
+    # 1. Recherche dans le catalogue (un jeu de données par série)
+    for q in ["crédits mobilisés", "encours de crédits mobilisés secteur", "crédits mobilisés hébergement",
+              "crédits mobilisés information communication", "crédits aux entreprises par secteur"]:
+        code, res = get(BASE, where=f'"{q}"', limit=100, select="dataset_id,metas.default.title,metas.default.license")
+        out.setdefault("catalogue", {})[q] = {"code": code, "resultats": res.get("results", res) if isinstance(res, dict) else res}
+    # 2. Clés de séries de l'Observatoire des entreprises (DIREN), hors défaillances
+    for motif in ["DIREN.M.FR.CR*", "DIREN.M.FR.*.UL.CR*", "DIREN.M.FR.EN*"]:
+        code, res = get(f"{BASE}/observations/records", select="series_key,title_fr", group_by="series_key,title_fr",
+                        where=f'series_key like "{motif}"', limit=100)
+        out.setdefault("series", {})[motif] = {"code": code, "resultats": res.get("results", res) if isinstance(res, dict) else res}
+    # 3. Champs du jeu « observations »
+    code, res = get(f"{BASE}/observations")
+    out["observations_champs"] = [f.get("name") for f in res.get("fields", [])] if isinstance(res, dict) else res
     SORTIE.parent.mkdir(parents=True, exist_ok=True)
     SORTIE.write_text(json.dumps(out, ensure_ascii=False, indent=1, default=str))
-    print(json.dumps({k: (len(v) if isinstance(v, (list, dict)) else v) for k, v in out.items()}))
+    print("ok")
 
 
 if __name__ == "__main__":

@@ -16,8 +16,8 @@ chiffre d'affaires de l'Insee) :
   - emplois touchés : salariés des sociétés défaillantes du secteur, cumul 12 mois
     comparé aux 12 mois précédents ; concentration = taux en emplois ÷ taux en
     nombre (indice 1, V1.8) ;
-  - constats (règles fixées dans referentiel.py avant tout calcul) : « ce sont les
-    grosses qui tombent », « le secteur se vide », « le secteur attire trop de monde » ;
+  - constats (règles fixées dans referentiel.py avant tout calcul) : « défaillances
+    concentrées sur les grandes entreprises », « contraction du tissu d'entreprises », « afflux de nouveaux entrants » ;
   - état : expansion financée / expansion peu financée / tension / stable,
     selon les seuils de referentiel.py. Les défaillances et le prix relatif sont
     affichés mais ne fixent pas l'état. L'état est un constat, pas une prévision.

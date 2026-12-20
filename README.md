@@ -180,6 +180,10 @@ python indice1/etape8_site.py
 
 L'automatisation mensuelle est décrite dans [`.github/workflows/indice1_mensuel.yml`](.github/workflows/indice1_mensuel.yml).
 
+## Sources et licences
+
+Chaque source interrogée par le code est étiquetée dans [`sources_licences.csv`](sources_licences.csv) : licence, étiquette (Etalab / ODbL / non commerciale / conditions d'utilisation), usage commercial permis ou non, mention obligatoire, date de vérification. Le contrôle n° 8 bloque la publication si le code interroge un domaine absent de ce fichier. Règle : la vitrine n'utilise que des sources compatibles avec un usage commercial ; une source non commerciale reste au labo. À ce jour, les données de la Banque de France sont signalées « à vérifier » : elles ne servent qu'à un contrôle, à une citation et à l'onglet Tendances, et la licence de leur jeu de données est relevée automatiquement chaque mois.
+
 ## Historique de la méthode
 
 | Version | Date | Changement | Effet sur la série |

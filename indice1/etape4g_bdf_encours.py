@@ -45,6 +45,20 @@ def interroger(filtre, cle):
     return r.json()
 
 
+URL_JEU = "https://webstat.banque-france.fr/api/explore/v2.1/catalog/datasets/observations"
+
+
+def licence_du_jeu(cle):
+    """Licence déclarée pour le jeu « observations » (CGU Webstat, art. 2 : une licence par jeu)."""
+    try:
+        r = requests.get(URL_JEU, headers={"Authorization": f"Apikey {cle}"}, timeout=60)
+        r.raise_for_status()
+        metas = r.json().get("metas", {}).get("default", {})
+        return metas.get("license") or "non indiquée"
+    except (requests.RequestException, ValueError) as e:
+        return f"non lue ({type(e).__name__})"
+
+
 def main():
     sortie = {"date": date.today().isoformat(), "lien": LIEN_PUBLICATION,
               "serie": SERIE_ENCOURS, "valeur_pct": None, "mois": None, "etat": ""}
@@ -52,6 +66,7 @@ def main():
     if not cle:
         sortie["etat"] = "clé WEBSTAT_CLE absente : lien seul"
     else:
+        sortie["licence_jeu"] = licence_du_jeu(cle)
         try:
             if SERIE_ENCOURS is None:
                 lignes = interroger('series_key like "DIREN.M.FR.DE*"', cle)

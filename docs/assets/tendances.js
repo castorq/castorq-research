@@ -7,7 +7,7 @@
   const COULEURS = { expansion_financee: "#0052CC", expansion_peu_financee: "#FF8B00", expansion: "#7aa7e6",
                      stable: "#dfe3ea", tension: "#5e6c84" };
   const PERIODES = [["6m", 6], ["1a", 12], ["2a", 24], ["5a", 60], ["10a", 120]];
-  let T = null, periode = 60;
+  let T = null, periode = 24;   // 2 ans par défaut : le rebond mécanique de 2021 écrase l'échelle sur 5 ans
   const $ = id => document.getElementById(id);
   const nb = x => { if (x === null || x === undefined) return "n.d."; if (Math.abs(x) < 0.05) x = 0;
     return (x > 0 ? "+" : "") + x.toLocaleString("fr-FR", { minimumFractionDigits: 1, maximumFractionDigits: 1 }); };

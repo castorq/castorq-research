@@ -191,6 +191,19 @@ L'automatisation mensuelle est décrite dans [`.github/workflows/indice1_mensuel
 
 ---
 
+---
+
+# Indice 1 — onglet « Tendances » (radar sectoriel)
+
+Chaque mois, pour les 10 secteurs suivis par l'indice 1 (holdings exclus) : activité réelle, crédit bancaire, défaillances et créations de sociétés, et un état parmi quatre. **Un constat, pas une prévision** : le banc d'essai du 20 décembre 2026 (labo) a montré qu'une activité en baisse n'annonce pas, à elle seule, une hausse des défaillances.
+
+- **Activité réelle** : variation sur 12 mois de l'indice de chiffre d'affaires de l'Insee (séries brutes, base 2021 ; indice de la division qui pèse le plus dans les défaillances du secteur), moins la hausse du prix du poste IPCH correspondant (ou de l'inflation d'ensemble pour les secteurs qui ne vendent pas aux ménages). Moyenne des 3 derniers mois.
+- **Crédit bancaire** : encours des crédits mobilisés et mobilisables (Banque de France, Webstat, série `DIREN.M.FR.CR.LME.EN.01.N.{section}.TT`) de la section NAF du secteur ; la Banque de France ne publie pas plus fin.
+- **États** (seuils fixés avant tout calcul, `tendances/referentiel.py`) : expansion si activité réelle ≥ +2 %, financée si le crédit progresse au moins aussi vite que le chiffre d'affaires moins 3 points, peu financée sinon ; tension si activité réelle ≤ −2 % ; stable entre les deux. Défaillances et prix relatif sont affichés mais ne fixent pas l'état.
+- **Vérification sur l'historique** : au printemps 2020, 9 secteurs sur 10 en tension (télécoms-informatique stable) ; en 2023, hébergement-restauration en « expansion peu financée », période où la Banque de France décrivait le désendettement du secteur. En 2021, les fortes hausses sont un rebond mécanique par rapport à 2020.
+
+Scripts : `tendances/etape1_sources.py` → `etape2_radar.py` → `etape3_controles.py` (4 contrôles bloquants) → `etape4_site.py`. Automatisation : [`.github/workflows/tendances_mensuel.yml`](.github/workflows/tendances_mensuel.yml), le 22 de chaque mois.
+
 # Série de diffusion — Observatoire des prix détaillés (IPCH)
 
 Chaque mois, à partir de l'indice des prix à la consommation harmonisé (IPCH) d'Eurostat, pour les 27 pays de l'UE, l'Islande, la Norvège et la Suisse : le prix que facturent les secteurs suivis par l'indice 1, des paniers thématiques, et les postes qui bougent le plus. Chaque prix est comparé à l'inflation d'ensemble du même pays, en points. Cette série sert la diffusion ; elle ne porte pas la thèse crédit. Page : `docs/ipch/`.
@@ -232,6 +245,7 @@ Automatisation : [`.github/workflows/ipch_mensuel.yml`](.github/workflows/ipch_m
 | `indice1/` | Scripts de l'Indice 1, un par étape, commentés en français |
 | `data/indice1/` | Résultats publiés (CSV agrégés) |
 | `graphiques/indice1/` | Graphiques PNG mensuels |
+| `tendances/`, `data/tendances/` | Indice 1, onglet Tendances : scripts et résultats |
 | `ipch/`, `data/ipch/`, `graphiques/ipch/` | Série de diffusion IPCH : scripts, résultats, graphiques |
 | `docs/` | Site public (GitHub Pages) |
 | `outils/` | Scripts à lancer une seule fois (fond de carte) |

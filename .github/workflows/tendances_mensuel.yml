@@ -14,9 +14,6 @@ on:
   schedule:
     - cron: "43 6 22 * *"
   workflow_dispatch:
-  push:                          # TEMPORAIRE (essais sur la branche) : à retirer avant la fusion
-    branches: [tendances]
-    paths: ["tendances/**", ".github/workflows/tendances_mensuel.yml"]
 
 permissions:
   contents: write

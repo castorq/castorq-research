@@ -31,7 +31,9 @@ URL_WEBSTAT = ("https://webstat.banque-france.fr/api/explore/v2.1/catalog/datase
 # Choisie le 20/12/2026 parmi les 52 séries « défaillances » de Webstat :
 # PC = pourcentage des encours de crédit, 03 = cumul 12 mois, ZZ = tous secteurs,
 # TT = toutes tailles (0,53 % à fin octobre 2026). Garde-fou : la valeur n'est
-# publiée que si le titre officiel de la série parle bien d'encours.
+# publiée que si le titre officiel parle bien d'encours ou de crédits mobilisés
+# (titre vérifié le 20/12/2026 : « Poids économique des défaillances en termes de
+# crédits mobilisés d'entreprises cumulé sur 12 mois - Tous secteurs - Brut »).
 SERIE_ENCOURS = "DIREN.M.FR.DE.UL.PC.03.N.ZZ.TT"
 LIEN_PUBLICATION = "https://www.banque-france.fr/fr/statistiques/entreprises/defaillances-dentreprises"
 
@@ -70,7 +72,7 @@ def main():
                               l.get("obs_value")) for l in lignes if l.get("obs_value") not in (None, ""))
                 titre = str(lignes[0].get("title_fr") or "") if lignes else ""
                 sortie["titre"] = titre
-                if obs and "encours" in titre.lower():
+                if obs and ("encours" in titre.lower() or "crédits mobilisés" in titre.lower()):
                     sortie["mois"], sortie["valeur_pct"] = obs[-1][0], round(float(obs[-1][1]), 2)
                     sortie["etat"] = "ok"
                 elif obs:

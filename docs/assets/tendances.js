@@ -14,6 +14,9 @@
   const pct = x => x === null || x === undefined ? '<span class="nd">n.d.</span>' : nb(x) + " %";
   const moisTexte = m => { const [a, n] = m.split("-"); return `${MOIS[+n - 1]} ${a}`; };
   const moisCourt = m => { const [a, n] = m.split("-"); return `${MOIS_COURT[+n - 1]} ${a}`; };
+  const legendeEtats = () => '<div class="legende-etats">' + Object.keys(COULEURS)
+    .filter(e => e !== "expansion" || T.secteurs.some(x => x.hist.etat.includes("expansion")))
+    .map(e => pastille(e)).join("") + "</div>";
   const pastille = e => e ? `<span class="pastille-etat" style="--c:${COULEURS[e]}">${T.etats[e]}</span>` : '<span class="nd">n.d.</span>';
 
   // Graphique : choix de période, valeurs au survol
@@ -21,7 +24,8 @@
     conteneur.innerHTML = `<div class="periodes">${PERIODES.map(([l, n]) =>
       `<button type="button" data-n="${n}" aria-pressed="${n === periode}">${l}</button>`).join("")}</div>
       <div class="graphe-t"></div><div class="legende-mini">${series.map(s =>
-      `<i class="${s.tirets ? "tirets" : ""}" style="border-color:${s.couleur}"></i>${s.nom}`).join("")}</div>`;
+      `<i class="${s.tirets ? "tirets" : ""}" style="border-color:${s.couleur}"></i>${s.nom}`).join("")}</div>
+      <div class="legende-bande"><span>Bande sous le graphique : état du secteur chaque mois</span>${legendeEtats()}</div>`;
     const zoneG = conteneur.querySelector(".graphe-t");
     const dessiner = n => {
       const total = T.mois_liste.length, debut = Math.max(0, total - n);
@@ -79,6 +83,16 @@
     dessiner(periode);
   }
 
+  function mini(v) {
+    const s = v.slice(-24), ok = s.filter(x => x !== null);
+    if (!ok.length) return "";
+    let min = Math.min(0, ...ok), max = Math.max(0, ...ok); if (max - min < 1) max = min + 1;
+    const x = i => 1 + i * 88 / (s.length - 1), y = val => 2 + 22 * (1 - (val - min) / (max - min));
+    let d = "", p = false;
+    s.forEach((val, i) => { if (val === null) { p = false; return; } d += (p ? "L" : "M") + x(i).toFixed(1) + "," + y(val).toFixed(1); p = true; });
+    return `<svg viewBox="0 0 90 26" width="90" height="26" aria-hidden="true"><line x1="1" x2="89" y1="${y(0)}" y2="${y(0)}" stroke="#cfd6df"/><path d="${d}" fill="none" stroke="#0052CC" stroke-width="1.6"/></svg>`;
+  }
+
   function zoom(s) {
     $("tend-zoom-titre").textContent = s.libelle;
     $("tend-zoom-quoi").textContent = `Variations sur 12 mois, en %, moyenne des 3 derniers mois. Crédit : section « ${s.credit_libelle} » de la Banque de France. La bande colorée sous le graphique montre l'état de chaque mois.`;
@@ -98,11 +112,13 @@
     $("tend-legende").innerHTML = Object.keys(COULEURS).filter(e => e !== "expansion" || T.secteurs.some(s => s.dernier.etat === "expansion"))
       .map(e => pastille(e)).join(" ");
     let h = `<thead><tr><th>Secteur</th><th>État</th><th class="n">Chiffre<br>d'affaires</th><th class="n">Prix</th>
-      <th class="n">Activité<br>réelle</th><th class="n">Crédit<br>bancaire*</th><th class="n">Défaillances<br>12 mois</th><th class="n">Créations<br>12 mois</th></tr></thead><tbody>`;
+      <th class="n">Activité<br>réelle</th><th class="n">Crédit<br>bancaire*</th><th class="n">Défaillances<br>12 mois</th><th class="n">Créations<br>12 mois</th>
+      <th class="masque-mobile">Historique<br><span class="aide-col">activité réelle, 2 ans</span></th></tr></thead><tbody>`;
     T.secteurs.forEach((s, k) => { const d = s.dernier;
       h += `<tr class="ligne-tend" data-k="${k}" title="Agrandir"><td>${s.libelle}</td><td>${pastille(d.etat)}</td>
         <td class="n">${pct(d.chiffre_affaires)}</td><td class="n">${pct(d.prix)}</td><td class="n"><b>${pct(d.activite_reelle)}</b></td>
-        <td class="n">${pct(d.credit)}</td><td class="n">${pct(d.defaillances_var)}</td><td class="n">${pct(d.creations_var)}</td></tr>`; });
+        <td class="n">${pct(d.credit)}</td><td class="n">${pct(d.defaillances_var)}</td><td class="n">${pct(d.creations_var)}</td>
+        <td class="masque-mobile"><button type="button" class="voir-historique" aria-label="Voir l'historique : ${s.libelle}">${mini(s.hist.activite_reelle)}<span>Voir ›</span></button></td></tr>`; });
     $("tend-table").innerHTML = h + "</tbody>";
     document.querySelectorAll("tr.ligne-tend").forEach(tr => tr.addEventListener("click", () => zoom(T.secteurs[+tr.dataset.k])));
 
@@ -110,9 +126,10 @@
     const n = 36, debut = T.mois_liste.length - n, mois = T.mois_liste.slice(debut);
     let g = `<div class="mosaique" style="grid-template-columns: minmax(150px, 220px) repeat(${n}, 1fr)"><div></div>` +
       mois.map((m, i) => `<div class="mos-mois">${(i % 6 === 0 || i === n - 1) ? moisCourt(m) : ""}</div>`).join("");
-    T.secteurs.forEach(s => { g += `<div class="mos-nom">${s.libelle}</div>` + s.hist.etat.slice(debut).map((e, i) =>
+    T.secteurs.forEach((s, k) => { g += `<button type="button" class="mos-nom" data-k="${k}" title="Voir l'historique">${s.libelle} ›</button>` + s.hist.etat.slice(debut).map((e, i) =>
       `<div class="mos-case" style="background:${e ? COULEURS[e] : "#fff"}" title="${s.libelle} · ${moisTexte(mois[i])} : ${e ? T.etats[e] : "n.d."}"></div>`).join(""); });
-    $("tend-mosaique").innerHTML = g + "</div>";
+    $("tend-mosaique").innerHTML = g + "</div>" + legendeEtats();
+    document.querySelectorAll(".mos-nom").forEach(b => b.addEventListener("click", () => zoom(T.secteurs[+b.dataset.k])));
   }
 
   window.chargerTendances = function () {

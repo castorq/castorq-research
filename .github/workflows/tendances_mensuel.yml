@@ -1,0 +1,58 @@
+# Onglet « Tendances » de l'indice 1 — mise à jour mensuelle
+#
+# Le 22 de chaque mois (l'Insee publie ses indices de chiffre d'affaires vers
+# le 18-20) : téléchargement Insee, Eurostat et Banque de France, calcul du
+# radar, contrôles (en cas d'échec, RIEN n'est publié et GitHub t'envoie un
+# e-mail), puis enregistrement des résultats.
+#
+# Lancement manuel : onglet « Actions » > « Tendances — mise à jour mensuelle »
+# > « Run workflow ».
+
+name: Tendances — mise à jour mensuelle
+
+on:
+  schedule:
+    - cron: "43 6 22 * *"
+  workflow_dispatch:
+  push:                          # TEMPORAIRE (essais sur la branche) : à retirer avant la fusion
+    branches: [tendances]
+    paths: ["tendances/**", ".github/workflows/tendances_mensuel.yml"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: tendances
+  cancel-in-progress: false
+
+jobs:
+  mise-a-jour:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Installer les bibliothèques
+        run: pip install -r requirements.txt
+      - name: Étape 1 — Sources (Insee, Eurostat, Banque de France)
+        run: python tendances/etape1_sources.py
+        env:
+          WEBSTAT_CLE: ${{ secrets.WEBSTAT_CLE }}
+      - name: Étape 2 — Radar
+        run: python tendances/etape2_radar.py
+      - name: Étape 3 — Contrôles (alarme)
+        run: python tendances/etape3_controles.py
+      - name: Étape 4 — Données du site
+        run: python tendances/etape4_site.py
+      - name: Publier les résultats dans le dépôt
+        run: |
+          git config user.name "castorq-bot"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/tendances docs/donnees/tendances.json
+          if git diff --cached --quiet; then echo "Aucun changement."; else
+            git commit -m "Tendances : mise à jour du mois $(python -c "import pandas as pd;print(pd.read_csv('data/tendances/radar.csv').mois.max())")"
+            git pull --rebase && git push
+          fi

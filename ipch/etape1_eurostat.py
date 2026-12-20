@@ -7,7 +7,7 @@ réutilisation avec mention de la source (« Source : Eurostat »).
 
 Trois téléchargements :
   A. l'historique mensuel (indice 2025 = 100) des postes suivis, depuis
-     décembre 2016, pour les 30 pays et l'UE ;
+     décembre 2014, pour les 30 pays et l'UE ;
   B. la variation sur 12 mois de TOUS les postes, pour le dernier mois
      publié (sert au classement des postes qui bougent le plus) ;
   C. les pondérations officielles par poste et par pays (en pour mille).
@@ -109,9 +109,9 @@ def main():
         .to_csv(SORTIE / "libelles.csv", index=False)
     print(f"  {len(variations):,} valeurs")
 
-    # C. Pondérations (pour mille), depuis 2017
+    # C. Pondérations (pour mille), depuis la première année téléchargée
     print("C. Pondérations…")
-    d = telecharger("prc_hicp_iw", [("sinceTimePeriod", "2017")] + zones)
+    d = telecharger("prc_hicp_iw", [("sinceTimePeriod", R.DEBUT[:4])] + zones)
     poids = en_tableau(d).rename(columns={"coicop18": "poste", "geo": "zone",
                                           "time": "annee", "valeur": "poids_pour_mille"})
     poids = poids[["zone", "poste", "annee", "poids_pour_mille"]]

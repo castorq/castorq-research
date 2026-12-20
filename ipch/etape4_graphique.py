@@ -40,7 +40,7 @@ def main():
 
     fig = C.nouvelle_figure()
     annee, mois = dernier.split("-")
-    C.entete(fig, "Ce que coûtent nos petites habitudes",
+    C.entete(fig, "Prix des paniers thématiques",
              f"France, hausse des prix sur 12 mois à fin {MOIS[int(mois) - 1]} {annee},\n"
              f"par panier, comparée à l'inflation d'ensemble ({C.nombre_fr(ensemble, 1)} %)")
     # une ligne par panier : nom au-dessus de la barre, valeur dans une colonne à droite

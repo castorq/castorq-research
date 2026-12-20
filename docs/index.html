@@ -14,7 +14,7 @@
     <nav>
       <a href="./" aria-current="page">Accueil</a>
       <a href="indice1/">Défaillances et survie</a>
-      <a href="ipch/">Prix de niche</a>
+      <a href="ipch/">Prix détaillés</a>
       <a href="https://github.com/castorq/castorq-research#readme">Méthode</a>
       <a href="https://github.com/castorq/castorq-research/tree/main/data">Données</a>
     </nav>
@@ -38,10 +38,10 @@
       </a>
       <a class="carte-indice" href="ipch/">
         <div class="etiquette">Série de diffusion · Europe · mensuel</div>
-        <h3>Prix de niche en Europe</h3>
+        <h3>Observatoire des prix détaillés</h3>
         <div class="chiffre chiffres" id="chiffre-ipch">–</div>
         <p id="legende-ipch">de hausse des prix sur 12 mois en France.</p>
-        <p style="margin-top:10px">Le prix que facturent nos secteurs, des paniers de niche et les postes qui bougent le plus, dans 30 pays.</p>
+        <p style="margin-top:10px">Le prix que facturent nos secteurs, des paniers thématiques et les postes qui bougent le plus, dans 30 pays européens.</p>
       </a>
       <div class="carte-indice a-venir">
         <div class="etiquette">À venir</div>
@@ -76,7 +76,7 @@ fetch("donnees/indice1.json").then(r => r.json()).then(d => {
   document.getElementById("legende-societes").textContent =
     `des sociétés commerciales placées en procédure collective sur 12 mois, à fin ${MOIS[+m - 1]} ${a}.`;
 }).catch(() => {});
-// Le chiffre du mois de la série IPCH
+// Le chiffre du mois de l’Observatoire des prix détaillés
 fetch("donnees/ipch.json").then(r => r.json()).then(d => {
   const v = d.valeurs.FR.ensemble.v, [a, m] = d.mois.split("-");
   document.getElementById("chiffre-ipch").textContent =

@@ -9,7 +9,7 @@ depuis les données de janvier 2026 (jeu prc_hicp_minr, dimension coicop18).
 Trois rubriques :
   1. SECTEURS : le prix que facturent les secteurs suivis par l'indice 1
      (liste V1.5 du 20 décembre 2026) ;
-  2. PANIERS : des paniers de niche, pondérés avec les poids officiels
+  2. PANIERS : des paniers thématiques, pondérés avec les poids officiels
      d'Eurostat (poids figés pour l'année, comme l'IPCH lui-même) ;
   3. le classement des postes qui bougent le plus (calculé dans etape3).
 
@@ -65,12 +65,12 @@ SECTEURS = [
     ("Naval, nautisme, aéronautique", "CP09123", "Bateaux et équipements nautiques"),
 ]
 
-# 2. Paniers de niche (V1, figés pour 2027)
+# 2. Paniers thématiques (V1, figés pour 2027)
 #    Obsèques abandonné : Eurostat ne publie aucun indice des services
 #    funéraires en ECOICOP v2 (vérifié le 20 décembre 2026).
 PANIERS = {
     "reparation": {
-        "nom": "Réparer plutôt que racheter",
+        "nom": "Services de réparation",
         "postes": {
             "CP03142": "Retouche et réparation de vêtements",
             "CP03220": "Cordonnerie",
@@ -81,7 +81,7 @@ PANIERS = {
         },
     },
     "soins": {
-        "nom": "Garder les enfants, accompagner les aînés",
+        "nom": "Garde d'enfants et aide aux aînés",
         "postes": {
             "CP13301": "Garde d'enfants",
             "CP13302": "Maisons de retraite",
@@ -97,7 +97,7 @@ PANIERS = {
         },
     },
     "apero": {
-        "nom": "L'apéro",
+        "nom": "Apéritif",
         "postes": {
             "CP02121": "Vin",
             "CP02130": "Bière",
@@ -107,7 +107,7 @@ PANIERS = {
         },
     },
     "reveillon": {
-        "nom": "Le réveillon",
+        "nom": "Repas de fêtes",
         "saisonnier": True,     # mis en avant en novembre et décembre seulement
         "postes": {
             "CP011224": "Volaille",
@@ -123,7 +123,8 @@ PANIERS = {
 COUVERTURE_MIN_PANIER = 0.80   # part du poids du panier qui doit être publiée
 POIDS_MIN_CLASSEMENT = 1.0     # en pour mille du panier national
 PAYS_MIN_COMPARAISON = 25      # nombre de pays minimal pour une comparaison européenne
-DEBUT = "2016-12"              # premier mois téléchargé (mois de chaînage de 2017)
+DEBUT = "2014-12"              # premier mois téléchargé (mois de chaînage de 2015)
+DEBUT_PUBLICATION = "2016-01"  # premier mois publié (10 ans d'historique sur le site)
 
 
 def codes_suivis():

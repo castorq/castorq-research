@@ -13,7 +13,9 @@ Méthode des paniers (indice de Laspeyres chaîné chaque année) :
     décembre A-1) / somme des poids des postes disponibles ;
   - on enchaîne les années, puis on ramène l'indice à 2025 = 100 ;
   - si les postes publiés représentent moins de 80 % du poids du panier
-    dans un pays et une année, le panier n'est pas calculé (case vide).
+    dans un pays et une année, le panier n'est pas calculé (case vide) ;
+    la chaîne repart ensuite de 100 l'année suivante ;
+  - l'indice n'est ramené à 2025 = 100 que si 2025 est complète.
 
 Sorties dans data/ipch/ : secteurs.csv, paniers_indices.csv, paniers_couverture.csv
 
@@ -55,7 +57,7 @@ def indice_panier(indices: pd.DataFrame, poids: pd.DataFrame, zone: str, postes:
     couverture = {}
     base = 100.0           # niveau du panier en décembre de l'année précédente
     annees = sorted({int(m[:4]) for m in tab.index if m[5:] != "12" or True})
-    for annee in range(2017, max(annees) + 1):
+    for annee in range(int(R.DEBUT[:4]) + 1, max(annees) + 1):
         lien = f"{annee - 1}-12"
         mois_annee = [m for m in tab.index if m.startswith(f"{annee}-")]
         if lien not in tab.index or not mois_annee or annee not in p.index:
@@ -66,11 +68,16 @@ def indice_panier(indices: pd.DataFrame, poids: pd.DataFrame, zone: str, postes:
         disponibles = [c for c in postes if c in tab.columns
                        and pd.notna(tab.at[lien, c]) and w[c] > 0]
         couverture[annee] = (w[disponibles].sum() / poids_total) if poids_total > 0 else 0.0
-        if couverture[annee] < R.COUVERTURE_MIN_PANIER or np.isnan(base):
+        if couverture[annee] < R.COUVERTURE_MIN_PANIER:
             base = np.nan
             for m in mois_annee:
                 niveau[m] = np.nan
             continue
+        if np.isnan(base):
+            # après une année manquante, la chaîne repart de 100 : les niveaux ne
+            # sont pas comparables à travers le trou, mais les variations sur
+            # 12 mois redeviennent exactes dès que 12 mois sont disponibles
+            base = 100.0
         for m in mois_annee:
             ok = [c for c in disponibles if pd.notna(tab.at[m, c])]
             if sum(w[c] for c in ok) / poids_total < R.COUVERTURE_MIN_PANIER:
@@ -106,7 +113,7 @@ def main():
                 continue
             v = variation_12m(g.set_index("mois")["indice"])
             for mois, val in v.dropna().items():
-                if mois < "2018-01":
+                if mois < R.DEBUT_PUBLICATION:
                     continue
                 t = total.get(zone, pd.Series(dtype=float)).get(mois, np.nan)
                 lignes.append({"zone": zone, "secteur": secteur, "poste": code,
@@ -131,7 +138,7 @@ def main():
                 continue
             v = variation_12m(serie)
             for mois in serie.index:
-                if mois < "2018-01" or pd.isna(serie[mois]):
+                if mois < R.DEBUT_PUBLICATION or pd.isna(serie[mois]):
                     continue
                 t = total.get(zone, pd.Series(dtype=float)).get(mois, np.nan)
                 val = v.get(mois, np.nan)

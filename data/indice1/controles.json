@@ -51,6 +51,13 @@
       "bloquant": false,
       "valeur": 0.9783,
       "detail": "2026-11 : 98 % des jugements déjà parus au 2026-12-20 (habituel ; extrêmes sur 24 mois 93 %–100 %) ; ouvertures du mois divisées par ce taux"
+    },
+    {
+      "controle": "7. Filière médias : table de passage",
+      "ok": true,
+      "bloquant": true,
+      "valeur": 9,
+      "detail": "9 codes NAF 2025, 9 codes rév. 2 retenus, fidélité à la filière de 95,2 % au minimum"
     }
   ]
 }

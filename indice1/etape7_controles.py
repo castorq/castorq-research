@@ -229,9 +229,37 @@ def controle_bdf(mensuel, mois):
                             f"fin {m} : CastorQ {fr(rjlj[m])} / Banque de France {fr(officiel)} "
                             f"= {fr(rapport, 1, True)} (fourchette {fr(bas, 0, True)}–{fr(haut, 0, True)}) "
                             f"— source : page web de la Banque de France")
+    # 3e essai : reprendre le dernier contrôle réussi, SEULEMENT si le chiffre
+    # CastorQ du même mois n'a pas changé (même calcul, mêmes données).
+    # Évite qu'un recalcul fait hors de GitHub (sans la clé) efface un contrôle valide.
+    repris = controle_precedent(rjlj)
+    if repris:
+        return repris
     return resultat(nom, False, None,
                     f"Banque de France inaccessible (API : {info} ; page web : pas de réponse "
                     "lisible) — contrôle non fait, à vérifier à la main", bloquant=False)
+
+
+def controle_precedent(rjlj):
+    """Dernier contrôle 5 réussi, si le chiffre CastorQ de son mois est inchangé ; sinon None."""
+    fichier = DONNEES / "controles.json"
+    if not fichier.exists():
+        return None
+    precedent = json.loads(fichier.read_text())
+    for c in precedent.get("controles", []):
+        if not c["controle"].startswith("5.") or not c["ok"] or c["valeur"] is None:
+            continue
+        trouve = re.search(r"fin (\d{4}-\d{2}) : CastorQ ([\d\s\u202f\u00a0]+) /", c["detail"])
+        if not trouve:
+            return None
+        m, chiffre = trouve.group(1), int(re.sub(r"\D", "", trouve.group(2)))
+        if m in rjlj.dropna().index and int(rjlj[m]) == chiffre:
+            detail = c["detail"].split(" — repris")[0]
+            date = c.get("date_reprise") or precedent.get("date_controle", "?")
+            return {**c, "date_reprise": date,
+                    "detail": f"{detail} — repris du contrôle du {date} (Banque de France "
+                              f"inaccessible ce jour ; chiffre CastorQ de {m} inchangé)"}
+    return None
 
 
 def controle_provisoire():

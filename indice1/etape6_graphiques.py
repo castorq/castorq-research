@@ -32,13 +32,16 @@ SORTIE = RACINE / "graphiques" / "indice1"
 SOURCE = "Source : CastorQ Research, d'après BODACC (DILA) et Sirene (Insee), Licence Ouverte."
 
 NOMS_SECTEURS = {
-    "restauration_rapide": "Restauration rapide",
+    "hebergement_restauration": "Hébergement-restauration",
     "boulangerie_patisserie": "Boulangerie-pâtisserie",
-    "coiffure_barbiers": "Coiffure et barbiers",
-    "instituts_beaute": "Instituts de beauté",
-    "tabac_presse": "Tabac-presse",
-    "auto_ecoles": "Auto-écoles",
-    "construction": "Construction",
+    "films_tv_musique": "Films, TV et musique",
+    "edition": "Édition",
+    "publicite_medias_en_ligne": "Publicité et médias en ligne",
+    "telecoms_informatique": "Télécoms et informatique",
+    "location_materiel": "Location de matériel",
+    "energie_infrastructures": "Énergie et infrastructures",
+    "naval_aeronautique": "Naval et aéronautique",
+    "biens_equipement": "Biens d'équipement",
 }
 
 

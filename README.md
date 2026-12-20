@@ -81,13 +81,21 @@ L'adresse et la date exactes des fichiers Sirene utilisés chaque mois sont enre
 | Hébergement et restauration | 55.xx et 56.xx | Famille complète : hôtels (55.10Y), autres hébergements (55.20Y à 55.90Y), restauration traditionnelle (56.11G, 56.11H), restauration rapide fixe (56.11J), restauration mobile (56.12Y), traiteurs et restauration collective (56.21Y, 56.22Y, 56.40Y), bars et débits de boissons (56.30Y) |
 | ↳ Restauration rapide (sous-indice) | 56.11J + 56.12Y | Regroupement fixe + mobile, recalculé à l'étape 4 |
 | Boulangerie-pâtisserie | 10.71H + 10.71J | |
-| Coiffure et barbiers | 96.21G (en salon) + 96.21H (hors salon) | Détail salon / hors salon publié |
-| Instituts de beauté | 96.22Y | |
-| Tabac-presse | 47.26Y + 47.92H | Deux tiers des buralistes sont classés en 47.92H (intermédiation) en NAF 2025 |
-| ↳ Presse et papeterie | 47.62Y | Sous-indice ; mélange marchands de journaux et papeteries |
-| Auto-écoles | 85.53Y | |
-| Construction | divisions 41, 42, 43 | La promotion immobilière (ex-41.10) quitte la construction en NAF 2025 |
+| Films, télévision et musique | 59.11G à 59.11K, 59.12Y à 59.14Y, 59.20Y, 60.10Y, 60.20G, 60.20H | Production audiovisuelle, films publicitaires, cinéma, animation, post-production, distribution, salles, musique, radio, télévision, vidéo à la demande |
+| Édition | 58.11Y à 58.21Y | Livres, journaux, revues, autres éditions, jeux vidéo (logiciels classés en télécoms et informatique) |
+| Publicité et médias en ligne | 73.11Y, 73.12Y, 60.31Y, 60.39Y, 63.91Y, 63.92Y | Agences, régies, agences de presse, portails et contenus en ligne |
+| Télécoms et informatique | 61.xx, 58.29Y, 62.xx, 63.10Y | Télécoms, logiciels, programmation, conseil, infogérance, data centers et hébergement |
+| Location de matériel | 77.11Y à 77.40H (sauf biens personnels), 77.51Y, 77.52Y | **SNC exclues** (catégorie juridique 5202) : en voitures et « autres équipements », ce sont surtout des sociétés de portage créées en série, sans flotte exploitée (47 % des sociétés de 77.11Y, 82 % de 77.39Y) |
+| Énergie et infrastructures | 35.11Y à 35.16Y, 42.11Y à 42.99Y, 52.21Y à 52.23Y | Production d'électricité (renouvelable et non renouvelable réunis : les sociétés classées « non renouvelable » portent surtout des noms solaires et éoliens), réseaux, génie civil, services aux transports |
+| Naval, nautisme et aéronautique | 30.11Y à 30.13Y, 30.31Y, 30.32Y, 33.15Y, 33.16Y, 50.xx, 51.xx | Construction et réparation, transport maritime, fluvial et aérien |
+| Biens d'équipement | divisions 28 et 29 | Machines et automobile |
 | Holdings (série complémentaire) | 64.21Y | Ex-64.20Z |
+
+**Règle de publication** : un secteur ou un sous-secteur n'affiche son taux que s'il compte au moins 20 défaillances sur 12 mois.
+
+Les codes NAF rév. 2 (entreprises cessées) ne sont retenus que si au moins 80 % de leurs entreprises actives tombent dans le sous-secteur en NAF 2025. Les sous-secteurs créés par la NAF 2025 (animation, télévision, vidéo à la demande, camions, routes et autoroutes) n'ont donc pas d'historique fiable avant 2027 : leur taux est sous-estimé.
+
+**Lecture pour l'infrastructure** : les sociétés de projet (parcs éoliens, concessions, data centers) passent rarement par le tribunal ; leur dette se restructure en privé. Le taux mesure surtout les PME qui les entourent (génie civil, réseaux, maintenance) : c'est un indicateur de tension de la chaîne, pas du risque des actifs eux-mêmes.
 
 En plus de ces secteurs suivis, les taux sont publiés pour les **22 grands secteurs** de la NAF 2025 (sections A à V), qui couvrent toute l'économie. Les tables de passage utilisées sont dans `indice1/referentiels/` (Insee, Licence Ouverte) : division → section, et code NAF rév. 2 → code NAF 2025 principal pour les entreprises cessées.
 
@@ -97,8 +105,8 @@ Les entreprises **cessées** n'ont jamais de code NAF 2025 : elles sont classée
 
 - **Survie administrative** (voir en tête) : les taux de survie sont un plafond.
 - **Écart avec la Banque de France** : notre série « redressements + liquidations » représente environ 96 % de celle de la Banque de France (cumul 12 mois, 2026), de façon stable. L'écart restant vient probablement des autres canaux d'alimentation de la base FIBEN et de sa méthode de révision.
-- **Construction** : environ 85 % du chiffre de la Banque de France, en partie parce que la NAF 2025 sort la promotion immobilière du secteur.
-- **Sous-secteurs** (coiffure salon / hors salon, restauration mobile, presse) légèrement sous-estimés : une entreprise radiée perd son code NAF 2025 et ne peut plus être rattachée à son sous-secteur. Elle reste comptée dans le total du secteur. Ce biais disparaît pour les entreprises fermées après janvier 2027.
+- **Construction** (grand secteur F) : environ 85 % du chiffre de la Banque de France, en partie parce que la NAF 2025 sort la promotion immobilière du secteur.
+- **Sous-secteurs** (restauration mobile, animation, télévision, vidéo à la demande, camions, routes et autoroutes) sous-estimés : une entreprise radiée perd son code NAF 2025 et ne peut plus être rattachée à son sous-secteur. Elle reste comptée dans le total du secteur. Ce biais disparaît pour les entreprises fermées après janvier 2027.
 - **Radiations de fin d'année** : environ 400 000 entreprises, surtout des micro-entrepreneurs, sont radiées d'un coup chaque 31 décembre. Elles gonflent le dénominateur « toutes entreprises » pendant l'année.
 - **Entreprises en sommeil** : environ 1 % des défaillances visent des entreprises en sommeil, comptées au numérateur mais pas au dénominateur (léger biais à la hausse).
 - **Mayotte** : couverture incertaine (14 défaillances par an pour près de 32 000 entreprises, dix fois moins que la moyenne), probablement une sous-publication au BODACC.
@@ -175,6 +183,7 @@ L'automatisation mensuelle est décrite dans [`.github/workflows/indice1_mensuel
 | Version | Date | Changement | Effet sur la série |
 |---|---|---|---|
 | 1.0 | 17/12/2026 | Note méthodologique initiale | — |
+| 1.5 | 20/12/2026 | Nouvelle liste de secteurs suivis : films-TV-musique, édition, publicité et médias en ligne, télécoms et informatique, location de matériel (hors SNC), énergie et infrastructures, naval et aéronautique, biens d'équipement ; retrait de la coiffure, des instituts de beauté, du tabac-presse, des auto-écoles et de la construction (toujours dans les grands secteurs) ; taux affiché à partir de 20 défaillances sur 12 mois | Aucun sur l'ensemble, les départements et les grands secteurs ; historique recalculé depuis 2015 pour les nouvelles familles |
 | 1.4 | 18/12/2026 | Mois provisoire corrigé des jugements pas encore parus au BODACC (taux de complétude habituel) | Dernier mois relevé d'environ 3 % sur le cumul 12 mois le 3 du mois ; mois définitifs inchangés |
 | 1.3 | 18/12/2026 | Ajout des taux par ancienneté de l'entreprise | Aucun sur les séries existantes |
 | 1.2 | 18/12/2026 | Ajout des taux par grand secteur (22 sections NAF 2025), France et départements ; famille « hébergement et restauration » détaillée (la restauration rapide en devient un sous-indice, inchangé) | Aucun sur les séries existantes |

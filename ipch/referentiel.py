@@ -8,7 +8,7 @@ depuis les données de janvier 2026 (jeu prc_hicp_minr, dimension coicop18).
 
 Trois rubriques :
   1. SECTEURS : le prix que facturent les secteurs suivis par l'indice 1
-     (liste V1.5 du 20 décembre 2026) ;
+     (liste V1.6 du 20 décembre 2026) ;
   2. PANIERS : des paniers thématiques, pondérés avec les poids officiels
      d'Eurostat (poids figés pour l'année, comme l'IPCH lui-même) ;
   3. le classement des postes qui bougent le plus (calculé dans etape3).
@@ -40,6 +40,7 @@ TOTAL = "TOTAL"             # inflation d'ensemble du pays
 
 # 1. Le prix que facturent les secteurs suivis (indice 1, liste V1.5)
 #    (secteur de l'indice 1, code ECOICOP v2, libellé)
+#    Les spectacles (cinémas, théâtres, concerts, CP09610) restent sous « Films, TV, musique ».
 #    Publicité et biens d'équipement n'ont pas d'équivalent dans les prix
 #    à la consommation : ils ne figurent pas ici.
 SECTEURS = [
@@ -63,6 +64,9 @@ SECTEURS = [
     ("Naval, nautisme, aéronautique", "CP07332", "Transport aérien international"),
     ("Naval, nautisme, aéronautique", "CP07340", "Transport maritime et fluvial"),
     ("Naval, nautisme, aéronautique", "CP09123", "Bateaux et équipements nautiques"),
+    ("Tourisme et loisirs", "CP09800", "Forfaits touristiques"),
+    ("Tourisme et loisirs", "CP09462", "Services liés à la pratique du sport"),
+    ("Tourisme et loisirs", "CP09461", "Services récréatifs et de loisirs"),
 ]
 
 # 2. Paniers thématiques (V1, figés pour 2027)

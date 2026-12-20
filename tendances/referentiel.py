@@ -2,7 +2,7 @@
 Onglet « Tendances » de l'indice 1 — référentiel
 ================================================
 
-Pour chaque secteur suivi par l'indice 1 (liste V1.5, holdings exclus) :
+Pour chaque secteur suivi par l'indice 1 (liste V1.6, holdings exclus) :
   - l'indice de chiffre d'affaires de l'Insee (séries brutes, base 2021) de la
     division qui pèse le plus dans les défaillances du secteur ;
   - le prix à la consommation (IPCH France) du poste correspondant, pour les
@@ -24,6 +24,7 @@ SECTEURS = {
     "location_materiel": ("Location de matériel", "ICA-2021-SERVICES", "77", "CP07244", "MN", "Soutien aux entreprises"),
     "energie_infrastructures": ("Énergie et infrastructures", "ICA-2021-IND-CONS", "A88-42", None, "FZ", "Construction"),
     "naval_aeronautique": ("Naval et aéronautique", "ICA-2021-IND-CONS", "33-1", None, "C", "Industrie manufacturière"),
+    "tourisme_loisirs": ("Tourisme et loisirs", "ICA-2021-SERVICES", "93", "CP0946", "PS", "Enseignement, santé, action sociale et services aux ménages"),
     "biens_equipement": ("Biens d'équipement", "ICA-2021-IND-CONS", "A88-28", None, "C", "Industrie manufacturière"),
 }
 

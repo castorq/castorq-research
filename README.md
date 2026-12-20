@@ -88,6 +88,7 @@ L'adresse et la date exactes des fichiers Sirene utilisés chaque mois sont enre
 | Location de matériel | 77.11Y à 77.40H (sauf biens personnels), 77.51Y, 77.52Y | **SNC exclues** (catégorie juridique 5202) : en voitures et « autres équipements », ce sont surtout des sociétés de portage créées en série, sans flotte exploitée (47 % des sociétés de 77.11Y, 82 % de 77.39Y) |
 | Énergie et infrastructures | 35.11Y à 35.16Y, 42.11Y à 42.99Y, 52.21Y à 52.23Y | Production d'électricité (renouvelable et non renouvelable réunis : les sociétés classées « non renouvelable » portent surtout des noms solaires et éoliens), réseaux, génie civil, services aux transports |
 | Naval, nautisme et aéronautique | 30.11Y à 30.13Y, 30.31Y, 30.32Y, 33.15Y, 33.16Y, 50.xx, 51.xx | Construction et réparation, transport maritime, fluvial et aérien |
+| Tourisme et loisirs | 79.11Y, 79.12Y, 79.90Y, 93.11Y à 93.19Y, 93.21Y, 93.29Y, 90.20Y, 90.31G, 90.31H, 90.39G, 90.39H | Agences de voyage et voyagistes, sport et salles de remise en forme, parcs et loisirs (parcs d'attractions, escape games, bowlings, discothèques), spectacle vivant ; hôtels et campings restent dans l'hébergement-restauration ; fidélité des codes rév. 2 de 91 à 100 % |
 | Biens d'équipement | divisions 28 et 29 | Machines et automobile |
 | Holdings (série complémentaire) | 64.21Y | Ex-64.20Z |
 
@@ -183,6 +184,7 @@ L'automatisation mensuelle est décrite dans [`.github/workflows/indice1_mensuel
 | Version | Date | Changement | Effet sur la série |
 |---|---|---|---|
 | 1.0 | 17/12/2026 | Note méthodologique initiale | — |
+| 1.6 | 20/12/2026 | Ajout du secteur « Tourisme et loisirs » (4 sous-secteurs) | Aucun sur l'ensemble, les départements, les grands secteurs et les autres secteurs ; historique recalculé depuis 2015 pour ce secteur |
 | 1.5 | 20/12/2026 | Nouvelle liste de secteurs suivis : films-TV-musique, édition, publicité et médias en ligne, télécoms et informatique, location de matériel (hors SNC), énergie et infrastructures, naval et aéronautique, biens d'équipement ; retrait de la coiffure, des instituts de beauté, du tabac-presse, des auto-écoles et de la construction (toujours dans les grands secteurs) ; taux affiché à partir de 20 défaillances sur 12 mois | Aucun sur l'ensemble, les départements et les grands secteurs ; historique recalculé depuis 2015 pour les nouvelles familles |
 | 1.4 | 18/12/2026 | Mois provisoire corrigé des jugements pas encore parus au BODACC (taux de complétude habituel) | Dernier mois relevé d'environ 3 % sur le cumul 12 mois le 3 du mois ; mois définitifs inchangés |
 | 1.3 | 18/12/2026 | Ajout des taux par ancienneté de l'entreprise | Aucun sur les séries existantes |
@@ -195,7 +197,7 @@ L'automatisation mensuelle est décrite dans [`.github/workflows/indice1_mensuel
 
 # Indice 1 — onglet « Tendances » (radar sectoriel)
 
-Chaque mois, pour les 10 secteurs suivis par l'indice 1 (holdings exclus) : activité réelle, crédit bancaire, défaillances et créations de sociétés, et un état parmi quatre. **Un constat, pas une prévision** : le banc d'essai du 20 décembre 2026 (labo) a montré qu'une activité en baisse n'annonce pas, à elle seule, une hausse des défaillances.
+Chaque mois, pour les 11 secteurs suivis par l'indice 1 (holdings exclus) : activité réelle, crédit bancaire, défaillances et créations de sociétés, et un état parmi quatre. **Un constat, pas une prévision** : le banc d'essai du 20 décembre 2026 (labo) a montré qu'une activité en baisse n'annonce pas, à elle seule, une hausse des défaillances.
 
 - **Activité réelle** : variation sur 12 mois de l'indice de chiffre d'affaires de l'Insee (séries brutes, base 2021 ; indice de la division qui pèse le plus dans les défaillances du secteur), moins la hausse du prix du poste IPCH correspondant (ou de l'inflation d'ensemble pour les secteurs qui ne vendent pas aux ménages). Moyenne des 3 derniers mois.
 - **Crédit bancaire** : encours des crédits mobilisés et mobilisables (Banque de France, Webstat, série `DIREN.M.FR.CR.LME.EN.01.N.{section}.TT`) de la section NAF du secteur ; la Banque de France ne publie pas plus fin.
@@ -214,7 +216,7 @@ API publique d'Eurostat (sans clé), jeux `prc_hicp_minr` (indices et variations
 
 ## Ce qu'on suit (`ipch/referentiel.py`)
 
-- **Secteurs** : 20 postes rattachés aux secteurs de l'indice 1 (liste V1.5). Publicité et biens d'équipement n'ont pas d'équivalent dans les prix à la consommation.
+- **Secteurs** : 23 postes rattachés aux secteurs de l'indice 1 (liste V1.6). Publicité et biens d'équipement n'ont pas d'équivalent dans les prix à la consommation.
 - **Paniers thématiques** : Services de réparation, Garde d'enfants et aide aux aînés, Animaux de compagnie, Apéritif, Repas de fêtes (mis en avant en novembre et décembre). Chaque chiffre est une hausse des prix sur 12 mois (dernier mois comparé au même mois de l'année précédente), pas une moyenne annuelle. Le panier « Obsèques » prévu dans la note méthodologique est abandonné : Eurostat ne publie aucun indice des services funéraires en ECOICOP v2.
 - **Classement** : 5 plus fortes hausses et baisses sur 12 mois, tous postes et hors énergie, parmi les postes détaillés (5 chiffres) d'au moins 1 ‰ du budget du pays ; pour l'UE, publiés dans au moins 25 pays.
 

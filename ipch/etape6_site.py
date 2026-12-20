@@ -22,7 +22,7 @@ import referentiel as R  # noqa: E402
 RACINE = Path(__file__).resolve().parents[1]
 DONNEES = RACINE / "data" / "ipch"
 SITE = RACINE / "docs" / "donnees" / "ipch.json"
-DEBUT_HISTORIQUE = "2019-01"
+DEBUT_HISTORIQUE = R.DEBUT_PUBLICATION
 
 
 def propre(x):
@@ -37,6 +37,8 @@ def main():
     secteurs = pd.read_csv(DONNEES / "secteurs.csv", dtype={"mois": str})
     paniers = pd.read_csv(DONNEES / "paniers_indices.csv", dtype={"mois": str})
     classement = pd.read_csv(DONNEES / "classement.csv", dtype={"mois": str})
+    poids = pd.read_csv(DONNEES / "ponderations.csv")
+    poids = poids[poids.annee == int(dernier[:4])].set_index(["zone", "poste"])["poids_pour_mille"]
     var = pd.read_csv(DONNEES / "variations_tous_postes.csv", dtype={"mois": str})
     nb_pays = var[var.zone.isin(R.PAYS) & var.variation_12m.notna()] \
         .groupby("poste").zone.nunique()
@@ -74,9 +76,14 @@ def main():
                 "hist": historique(g)}
         for cle, g in paniers[paniers.zone == zone].groupby("panier"):
             der = g[g.mois == dernier]
+            postes = R.PANIERS[cle]["postes"]
+            w = {c: float(poids.get((zone, c), 0) or 0) for c in postes}
+            somme = sum(w.values())
             z["paniers"][cle] = {
                 "v": propre(der.variation_12m.iloc[0]) if len(der) else None,
                 "e": propre(der.ecart_points.iloc[0]) if len(der) else None,
+                # part de chaque poste dans le panier, en %, pour l'année en cours
+                "parts": {c: round(100 * x / somme) for c, x in w.items()} if somme else {},
                 "hist": historique(g)}
         for perimetre, g in classement[classement.zone == zone].groupby("perimetre"):
             z["classement"][perimetre] = {

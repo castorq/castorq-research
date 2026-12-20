@@ -191,9 +191,9 @@ L'automatisation mensuelle est décrite dans [`.github/workflows/indice1_mensuel
 
 ---
 
-# Série de diffusion — Prix de niche en Europe (IPCH)
+# Série de diffusion — Observatoire des prix détaillés (IPCH)
 
-Chaque mois, à partir de l'indice des prix à la consommation harmonisé (IPCH) d'Eurostat, pour les 27 pays de l'UE, l'Islande, la Norvège et la Suisse : le prix que facturent les secteurs suivis par l'indice 1, des paniers de niche, et les postes qui bougent le plus. Chaque prix est comparé à l'inflation d'ensemble du même pays, en points. Cette série sert la diffusion ; elle ne porte pas la thèse crédit. Page : `docs/ipch/`.
+Chaque mois, à partir de l'indice des prix à la consommation harmonisé (IPCH) d'Eurostat, pour les 27 pays de l'UE, l'Islande, la Norvège et la Suisse : le prix que facturent les secteurs suivis par l'indice 1, des paniers thématiques, et les postes qui bougent le plus. Chaque prix est comparé à l'inflation d'ensemble du même pays, en points. Cette série sert la diffusion ; elle ne porte pas la thèse crédit. Page : `docs/ipch/`.
 
 ## Source
 
@@ -202,13 +202,13 @@ API publique d'Eurostat (sans clé), jeux `prc_hicp_minr` (indices et variations
 ## Ce qu'on suit (`ipch/referentiel.py`)
 
 - **Secteurs** : 20 postes rattachés aux secteurs de l'indice 1 (liste V1.5). Publicité et biens d'équipement n'ont pas d'équivalent dans les prix à la consommation.
-- **Paniers** : Réparer plutôt que racheter, Garder les enfants et accompagner les aînés, Animaux de compagnie, L'apéro, Le réveillon (mis en avant en novembre et décembre). Le panier « Obsèques » prévu dans la note méthodologique est abandonné : Eurostat ne publie aucun indice des services funéraires en ECOICOP v2.
+- **Paniers thématiques** : Services de réparation, Garde d'enfants et aide aux aînés, Animaux de compagnie, Apéritif, Repas de fêtes (mis en avant en novembre et décembre). Chaque chiffre est une hausse des prix sur 12 mois (dernier mois comparé au même mois de l'année précédente), pas une moyenne annuelle. Le panier « Obsèques » prévu dans la note méthodologique est abandonné : Eurostat ne publie aucun indice des services funéraires en ECOICOP v2.
 - **Classement** : 5 plus fortes hausses et baisses sur 12 mois, tous postes et hors énergie, parmi les postes détaillés (5 chiffres) d'au moins 1 ‰ du budget du pays ; pour l'UE, publiés dans au moins 25 pays.
 
 ## Méthode
 
-- Variation sur 12 mois recalculée à partir des indices ; elle retrouve celle d'Eurostat à 0,05 point près.
-- Paniers : indice de Laspeyres chaîné chaque année sur décembre, avec les poids officiels de l'année, comme l'IPCH. Un panier n'est pas calculé dans un pays si moins de 80 % de son poids y est publié. Test : la méthode retrouve l'agrégat officiel « Boissons alcoolisées » (CP021) à partir de ses postes à 0,06 point près au maximum (France et UE, 95 mois).
+- Historique publié depuis janvier 2016 (téléchargement depuis décembre 2014, pour le chaînage). Variation sur 12 mois recalculée à partir des indices ; elle retrouve celle d'Eurostat à 0,05 point près.
+- Paniers : indice de Laspeyres chaîné chaque année sur décembre, avec les poids officiels de l'année, comme l'IPCH. Un panier n'est pas calculé dans un pays et une année si moins de 80 % de son poids y est publié ; la chaîne repart de 100 l'année suivante. Test : la méthode retrouve l'agrégat officiel « Boissons alcoolisées » (CP021) à partir de ses postes à 0,06 point près au maximum (France et UE, 95 mois).
 - Ce sont des prix de vente au consommateur, pas des marges.
 
 ## Refaire les calculs

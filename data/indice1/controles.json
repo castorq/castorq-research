@@ -58,6 +58,13 @@
       "bloquant": true,
       "valeur": 9,
       "detail": "9 codes NAF 2025, 9 codes rév. 2 retenus, fidélité à la filière de 95,2 % au minimum"
+    },
+    {
+      "controle": "8. Licences des sources",
+      "ok": true,
+      "bloquant": true,
+      "valeur": 7,
+      "detail": "7 sources étiquetées, 6 domaines interrogés, tous connus ; usage commercial à vérifier : Défaillances et crédits (API Webstat) ; Stat Info « Les défaillances d'entreprises » (page web)"
     }
   ]
 }

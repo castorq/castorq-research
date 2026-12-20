@@ -36,7 +36,6 @@ SECTEURS_AFFICHES = [
     ("hebergement_restauration", "traiteurs_restauration_collective", "dont traiteurs et restauration collective"),
     ("hebergement_restauration", "debits_de_boissons", "dont bars et débits de boissons"),
     ("boulangerie_patisserie", "total", "Boulangerie-pâtisserie"),
-    ("filiere_medias", "total", "Filière médias (regroupement)"),
     ("films_tv_musique", "total", "Films, télévision et musique"),
     ("films_tv_musique", "production_audiovisuelle", "dont production audiovisuelle"),
     ("films_tv_musique", "films_publicitaires_institutionnels", "dont films publicitaires"),
@@ -340,13 +339,16 @@ def main():
              "taux_12m": arrondi(r["taux_12m"])}          # vide si moins de 1 000 entreprises
             for _, r in meilleurs.iterrows() if r["nb_ouvertures_12m"] > 0]
 
-    # 1 ter. Filière médias par département (12 mois glissants ; seuls les
-    # départements d'au moins 1 000 entreprises de la filière sont publiés)
-    fm = pd.read_csv(DONNEES / "taux_secteurs_departements_12m.csv", dtype={"departement": str})
-    fm = fm[(fm["mois"] == mois) & (fm["secteur"] == "filiere_medias") & ~fm["masque"]]
-    filiere_deps = {}
-    for _, r in fm.iterrows():
-        filiere_deps.setdefault(r["departement"], {})[PERIMETRES[r["perimetre"]]] = bloc(r)
+    # 1 ter. Secteurs suivis par département (12 mois glissants ; seuls les
+    # départements d'au moins 1 000 entreprises du secteur sont publiés).
+    # La filière médias reste calculée (données) mais n'est plus affichée.
+    familles = {s: nom for s, sous, nom in SECTEURS_AFFICHES if sous == "total"}
+    sd = pd.read_csv(DONNEES / "taux_secteurs_departements_12m.csv", dtype={"departement": str})
+    sd = sd[(sd["mois"] == mois) & sd["secteur"].isin(familles) & ~sd["masque"]]
+    secteurs_deps = {s: {"nom": nom, "departements": {}} for s, nom in familles.items()}
+    for _, r in sd.iterrows():
+        (secteurs_deps.setdefault(r["secteur"], {"nom": familles[r["secteur"]], "departements": {}})
+         ["departements"].setdefault(r["departement"], {}))[PERIMETRES[r["perimetre"]]] = bloc(r)
 
     # 2. Carte des départements
     carte = {}
@@ -417,7 +419,7 @@ def main():
         "banque_de_france_encours": {k: bdf.get(k) for k in ("lien", "valeur_pct", "mois")}
         if bdf else None,
         "departements": carte,
-        "filiere_medias_departements": filiere_deps,
+        "secteurs_departements": secteurs_deps,
         "secteurs": liste,
         "grands_secteurs": grands,
         "anciennete": anciennete,

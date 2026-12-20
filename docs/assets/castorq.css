@@ -219,3 +219,6 @@ button.mos-nom:hover { text-decoration: underline; }
 
 /* Filière médias : ligne France entière */
 table tr.total td { font-weight: 600; border-top: 2px solid #DFE1E6; }
+
+/* Tendances : étiquettes des constats */
+.constat { display: inline-block; font-size: 12px; padding: 1px 7px; border-radius: 10px; background: #FFF4E5; color: #7A3E00; margin-top: 3px; }

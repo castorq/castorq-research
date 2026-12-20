@@ -14,6 +14,7 @@
     <nav>
       <a href="./" aria-current="page">Accueil</a>
       <a href="indice1/">Défaillances et survie</a>
+      <a href="ipch/">Prix de niche</a>
       <a href="https://github.com/castorq/castorq-research#readme">Méthode</a>
       <a href="https://github.com/castorq/castorq-research/tree/main/data">Données</a>
     </nav>
@@ -34,6 +35,13 @@
         <div class="chiffre chiffres" id="chiffre-societes">–</div>
         <p id="legende-societes">des sociétés commerciales placées en procédure collective sur 12 mois.</p>
         <p style="margin-top:10px" id="detail-indice1">Par secteur et par département, avec la survie des entreprises par année de création.</p>
+      </a>
+      <a class="carte-indice" href="ipch/">
+        <div class="etiquette">Série de diffusion · Europe · mensuel</div>
+        <h3>Prix de niche en Europe</h3>
+        <div class="chiffre chiffres" id="chiffre-ipch">–</div>
+        <p id="legende-ipch">de hausse des prix sur 12 mois en France.</p>
+        <p style="margin-top:10px">Le prix que facturent nos secteurs, des paniers de niche et les postes qui bougent le plus, dans 30 pays.</p>
       </a>
       <div class="carte-indice a-venir">
         <div class="etiquette">À venir</div>
@@ -67,6 +75,14 @@ fetch("donnees/indice1.json").then(r => r.json()).then(d => {
     f.taux_12m.toLocaleString("fr-FR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " %";
   document.getElementById("legende-societes").textContent =
     `des sociétés commerciales placées en procédure collective sur 12 mois, à fin ${MOIS[+m - 1]} ${a}.`;
+}).catch(() => {});
+// Le chiffre du mois de la série IPCH
+fetch("donnees/ipch.json").then(r => r.json()).then(d => {
+  const v = d.valeurs.FR.ensemble.v, [a, m] = d.mois.split("-");
+  document.getElementById("chiffre-ipch").textContent =
+    v.toLocaleString("fr-FR", { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + " %";
+  document.getElementById("legende-ipch").textContent =
+    `de hausse des prix sur 12 mois en France, à fin ${MOIS[+m - 1]} ${a}.`;
 }).catch(() => {});
 </script>
 </body>

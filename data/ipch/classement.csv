@@ -1,0 +1,601 @@
+zone,mois,perimetre,sens,rang,poste,libelle_fr,libelle_en,variation_12m,poids_pour_mille,inflation_ensemble,ecart_points,pays_publiant
+BE,2026-11,tous,hausse,1,CP04521,Gaz naturel par réseaux,Natural gas through networks,65.6,17.29,5.1,60.5,25
+BE,2026-11,tous,hausse,2,CP04530,Combustibles liquides,Liquid fuels,63.8,6.87,5.1,58.7,21
+BE,2026-11,tous,hausse,3,CP07221,Gazole,Diesel,31.7,8.56,5.1,26.6,29
+BE,2026-11,tous,hausse,4,CP04510,Electricité,Electricity,25.6,31.14,5.1,20.5,28
+BE,2026-11,tous,hausse,5,CP10400,Enseignement supérieur,Tertiary education,20.7,3.81,5.1,15.6,26
+BE,2026-11,tous,baisse,1,CP08320,Services de communication mobile,Mobile communication services,-14.3,3.46,5.1,-19.4,28
+BE,2026-11,tous,baisse,2,CP08140,"Matériel de réception, d'enregistrement et de reproduction du son et de l'image","Equipment for the reception, recording and reproduction of sound and vision",-6.9,3.88,5.1,-12.0,28
+BE,2026-11,tous,baisse,3,CP01161,"Dattes, figues et fruits tropicaux, frais","Dates, figs and tropical fruits, fresh",-6.5,1.49,5.1,-11.6,29
+BE,2026-11,tous,baisse,4,CP01115,"Macaronis, nouilles, couscous et pâtes alimentaires similaires","Macaroni, noodles, couscous and similar pasta products",-5.7,1.04,5.1,-10.8,29
+BE,2026-11,tous,baisse,5,CP01134,"Autres fruits de mer, vivants, frais, réfrigérés ou surgelés","Other seafood, live, fresh, chilled or frozen",-5.3,1.76,5.1,-10.4,21
+BE,2026-11,hors_energie,hausse,1,CP10400,Enseignement supérieur,Tertiary education,20.7,3.81,5.1,15.6,26
+BE,2026-11,hors_energie,hausse,2,CP06111,"Médicaments, vaccins et autres préparations pharmaceutiques","Medicines, vaccines and other pharmaceutical preparations",16.8,13.77,5.1,11.7,28
+BE,2026-11,hors_energie,hausse,3,CP04420,Collecte des ordures ménagères,Refuse collection,16.2,3.46,5.1,11.1,27
+BE,2026-11,hors_energie,hausse,4,CP08132,Matériels périphériques et leurs composants consommables,Peripheral equipment and its consumable components,14.9,1.34,5.1,9.8,27
+BE,2026-11,hors_energie,hausse,5,CP07244,Location de matériel de transport personnel sans chauffeur,Hire of personal transport equipment without driver,11.2,2.32,5.1,6.1,23
+BE,2026-11,hors_energie,baisse,1,CP08320,Services de communication mobile,Mobile communication services,-14.3,3.46,5.1,-19.4,28
+BE,2026-11,hors_energie,baisse,2,CP08140,"Matériel de réception, d'enregistrement et de reproduction du son et de l'image","Equipment for the reception, recording and reproduction of sound and vision",-6.9,3.88,5.1,-12.0,28
+BE,2026-11,hors_energie,baisse,3,CP01161,"Dattes, figues et fruits tropicaux, frais","Dates, figs and tropical fruits, fresh",-6.5,1.49,5.1,-11.6,29
+BE,2026-11,hors_energie,baisse,4,CP01115,"Macaronis, nouilles, couscous et pâtes alimentaires similaires","Macaroni, noodles, couscous and similar pasta products",-5.7,1.04,5.1,-10.8,29
+BE,2026-11,hors_energie,baisse,5,CP01134,"Autres fruits de mer, vivants, frais, réfrigérés ou surgelés","Other seafood, live, fresh, chilled or frozen",-5.3,1.76,5.1,-10.4,21
+BG,2026-11,tous,hausse,1,CP07221,Gazole,Diesel,47.5,21.6,6.0,41.5,29
+BG,2026-11,tous,hausse,2,CP04521,Gaz naturel par réseaux,Natural gas through networks,45.3,1.59,6.0,39.3,25
+BG,2026-11,tous,hausse,3,CP07223,Autres caburants pour véhicules personnels,Other fuels for personal transport equipment,29.8,3.11,6.0,23.8,18
+BG,2026-11,tous,hausse,4,CP07222,Essence,Petrol,24.7,25.48,6.0,18.7,29
+BG,2026-11,tous,hausse,5,CP05629,Autres services ménagers,Other household services,21.2,1.95,6.0,15.2,19
+BG,2026-11,tous,baisse,1,CP08140,"Matériel de réception, d'enregistrement et de reproduction du son et de l'image","Equipment for the reception, recording and reproduction of sound and vision",-20.3,3.15,6.0,-26.3,28
+BG,2026-11,tous,baisse,2,CP08132,Matériels périphériques et leurs composants consommables,Peripheral equipment and its consumable components,-16.2,2.2,6.0,-22.2,27
+BG,2026-11,tous,baisse,3,CP01152,Beurre et autres huiles et matières grasses provenant du lait,Butter and other oils and fats derived from milk,-15.8,2.0,6.0,-21.8,29
+BG,2026-11,tous,baisse,4,CP01186,"Glace, crème glacée et sorbets","Ice, ice cream and sorbets",-10.2,2.8,6.0,-16.2,29
+BG,2026-11,tous,baisse,5,CP09211,"Ordinateurs, consoles, applications et logiciels de jeux vidéo","Video game computers, consoles, game applications and software",-7.8,3.09,6.0,-13.8,26
+BG,2026-11,hors_energie,hausse,1,CP05629,Autres services ménagers,Other household services,21.2,1.95,6.0,15.2,19
+BG,2026-11,hors_energie,hausse,2,CP06231,Services ambulatoires curatifs et de réadaptation,Outpatient curative and rehabilitative services,19.9,6.89,6.0,13.9,28
+BG,2026-11,hors_energie,hausse,3,CP07242,Péage,Toll facilities,19.3,2.22,6.0,13.3,19
+BG,2026-11,hors_energie,hausse,4,CP01175,"Tubercules, bananes plantains et bananes à cuire, frais ou réfrigérés","Tubers, plantains and cooking bananas, fresh or chilled",19.2,2.56,6.0,13.2,29
+BG,2026-11,hors_energie,hausse,5,CP13909,Autres services n.c.a.,Other services n.e.c.,18.2,14.14,6.0,12.2,28
+BG,2026-11,hors_energie,baisse,1,CP08140,"Matériel de réception, d'enregistrement et de reproduction du son et de l'image","Equipment for the reception, recording and reproduction of sound and vision",-20.3,3.15,6.0,-26.3,28
+BG,2026-11,hors_energie,baisse,2,CP08132,Matériels périphériques et leurs composants consommables,Peripheral equipment and its consumable components,-16.2,2.2,6.0,-22.2,27
+BG,2026-11,hors_energie,baisse,3,CP01152,Beurre et autres huiles et matières grasses provenant du lait,Butter and other oils and fats derived from milk,-15.8,2.0,6.0,-21.8,29
+BG,2026-11,hors_energie,baisse,4,CP01186,"Glace, crème glacée et sorbets","Ice, ice cream and sorbets",-10.2,2.8,6.0,-16.2,29
+BG,2026-11,hors_energie,baisse,5,CP09211,"Ordinateurs, consoles, applications et logiciels de jeux vidéo","Video game computers, consoles, game applications and software",-7.8,3.09,6.0,-13.8,26
+CZ,2026-11,tous,hausse,1,CP01175,"Tubercules, bananes plantains et bananes à cuire, frais ou réfrigérés","Tubers, plantains and cooking bananas, fresh or chilled",48.4,2.25,2.0,46.4,29
+CZ,2026-11,tous,hausse,2,CP07221,Gazole,Diesel,31.7,13.92,2.0,29.7,29
+CZ,2026-11,tous,hausse,3,CP01164,"Baies, fraîches","Berries, fresh",27.5,1.67,2.0,25.5,29
+CZ,2026-11,tous,hausse,4,CP08120,Matériel de téléphonie mobile,Mobile telephone equipment,22.6,2.83,2.0,20.6,28
+CZ,2026-11,tous,hausse,5,CP13211,Achat de bijoux et montres,Purchase of jewellery and watches,15.8,2.42,2.0,13.8,28
+CZ,2026-11,tous,baisse,1,CP01148,Œufs,Eggs,-33.3,4.03,2.0,-35.3,29
+CZ,2026-11,tous,baisse,2,CP01152,Beurre et autres huiles et matières grasses provenant du lait,Butter and other oils and fats derived from milk,-25.9,4.44,2.0,-27.9,29
+CZ,2026-11,tous,baisse,3,CP01142,Lait écrémé,Skimmed milk,-21.9,3.89,2.0,-23.9,28
+CZ,2026-11,tous,baisse,4,CP01141,Lait cru et entier,Raw and whole milk,-19.2,1.49,2.0,-21.2,25
+CZ,2026-11,tous,baisse,5,CP01122,"Viande, fraîche, réfrigérée ou surgelée","Meat, fresh, chilled or frozen",-10.8,21.44,2.0,-12.8,29
+CZ,2026-11,hors_energie,hausse,1,CP01175,"Tubercules, bananes plantains et bananes à cuire, frais ou réfrigérés","Tubers, plantains and cooking bananas, fresh or chilled",48.4,2.25,2.0,46.4,29
+CZ,2026-11,hors_energie,hausse,2,CP01164,"Baies, fraîches","Berries, fresh",27.5,1.67,2.0,25.5,29
+CZ,2026-11,hors_energie,hausse,3,CP08120,Matériel de téléphonie mobile,Mobile telephone equipment,22.6,2.83,2.0,20.6,28
+CZ,2026-11,hors_energie,hausse,4,CP13211,Achat de bijoux et montres,Purchase of jewellery and watches,15.8,2.42,2.0,13.8,28
+CZ,2026-11,hors_energie,hausse,5,CP01165,"Autres fruits, frais","Other fruits, fresh",12.8,3.02,2.0,10.8,29
+CZ,2026-11,hors_energie,baisse,1,CP01148,Œufs,Eggs,-33.3,4.03,2.0,-35.3,29
+CZ,2026-11,hors_energie,baisse,2,CP01152,Beurre et autres huiles et matières grasses provenant du lait,Butter and other oils and fats derived from milk,-25.9,4.44,2.0,-27.9,29
+CZ,2026-11,hors_energie,baisse,3,CP01142,Lait écrémé,Skimmed milk,-21.9,3.89,2.0,-23.9,28
+CZ,2026-11,hors_energie,baisse,4,CP01141,Lait cru et entier,Raw and whole milk,-19.2,1.49,2.0,-21.2,25
+CZ,2026-11,hors_energie,baisse,5,CP01122,"Viande, fraîche, réfrigérée ou surgelée","Meat, fresh, chilled or frozen",-10.8,21.44,2.0,-12.8,29
+DK,2026-11,tous,hausse,1,CP04521,Gaz naturel par réseaux,Natural gas through networks,46.2,3.96,2.3,43.9,25
+DK,2026-11,tous,hausse,2,CP07221,Gazole,Diesel,36.3,7.18,2.3,34.0,29
+DK,2026-11,tous,hausse,3,CP04530,Combustibles liquides,Liquid fuels,28.6,1.27,2.3,26.3,21
+DK,2026-11,tous,hausse,4,CP07331,"Transport de voyageurs par air, domestique","Passenger transport by air, domestic",24.5,1.71,2.3,22.2,14
+DK,2026-11,tous,hausse,5,CP04510,Electricité,Electricity,19.2,25.02,2.3,16.9,28
+DK,2026-11,tous,baisse,1,CP01152,Beurre et autres huiles et matières grasses provenant du lait,Butter and other oils and fats derived from milk,-13.8,2.33,2.3,-16.1,29
+DK,2026-11,tous,baisse,2,CP01145,Fromage,Cheese,-12.0,6.85,2.3,-14.3,29
+DK,2026-11,tous,baisse,3,CP04420,Collecte des ordures ménagères,Refuse collection,-10.4,5.78,2.3,-12.7,27
+DK,2026-11,tous,baisse,4,CP01125,"Préparations à base de viande, d'abats, de sang ou d'autres parties d'animaux abattus","Preparations of meat, offal, blood and other parts of slaughtered animals",-10.3,5.38,2.3,-12.6,29
+DK,2026-11,tous,baisse,5,CP09800,Forfaits touristiques,Package holidays,-9.5,9.17,2.3,-11.8,28
+DK,2026-11,hors_energie,hausse,1,CP07331,"Transport de voyageurs par air, domestique","Passenger transport by air, domestic",24.5,1.71,2.3,22.2,14
+DK,2026-11,hors_energie,hausse,2,CP08192,Autres accessoires d’information et de communication,Other information and communication accessories,13.6,1.42,2.3,11.3,15
+DK,2026-11,hors_energie,hausse,3,CP13211,Achat de bijoux et montres,Purchase of jewellery and watches,12.0,1.97,2.3,9.7,28
+DK,2026-11,hors_energie,hausse,4,CP08131,"Ordinateurs, ordinateurs portables et tablettes","Computers, laptops and tablets",10.5,5.65,2.3,8.2,28
+DK,2026-11,hors_energie,hausse,5,CP12130,Assurance habitation,Insurance connected with dwellings,8.9,2.68,2.3,6.6,26
+DK,2026-11,hors_energie,baisse,1,CP01152,Beurre et autres huiles et matières grasses provenant du lait,Butter and other oils and fats derived from milk,-13.8,2.33,2.3,-16.1,29
+DK,2026-11,hors_energie,baisse,2,CP01145,Fromage,Cheese,-12.0,6.85,2.3,-14.3,29
+DK,2026-11,hors_energie,baisse,3,CP04420,Collecte des ordures ménagères,Refuse collection,-10.4,5.78,2.3,-12.7,27
+DK,2026-11,hors_energie,baisse,4,CP01125,"Préparations à base de viande, d'abats, de sang ou d'autres parties d'animaux abattus","Preparations of meat, offal, blood and other parts of slaughtered animals",-10.3,5.38,2.3,-12.6,29
+DK,2026-11,hors_energie,baisse,5,CP09800,Forfaits touristiques,Package holidays,-9.5,9.17,2.3,-11.8,28
+DE,2026-11,tous,hausse,1,CP04530,Combustibles liquides,Liquid fuels,45.9,2.83,2.7,43.2,21
+DE,2026-11,tous,hausse,2,CP07221,Gazole,Diesel,33.0,7.97,2.7,30.3,29
+DE,2026-11,tous,hausse,3,CP06111,"Médicaments, vaccins et autres préparations pharmaceutiques","Medicines, vaccines and other pharmaceutical preparations",25.1,9.07,2.7,22.4,28
+DE,2026-11,tous,hausse,4,CP01175,"Tubercules, bananes plantains et bananes à cuire, frais ou réfrigérés","Tubers, plantains and cooking bananas, fresh or chilled",18.3,1.29,2.7,15.6,29
+DE,2026-11,tous,hausse,5,CP01164,"Baies, fraîches","Berries, fresh",16.2,1.0,2.7,13.5,29
+DE,2026-11,tous,baisse,1,CP01152,Beurre et autres huiles et matières grasses provenant du lait,Butter and other oils and fats derived from milk,-16.7,1.58,2.7,-19.4,29
+DE,2026-11,tous,baisse,2,CP09211,"Ordinateurs, consoles, applications et logiciels de jeux vidéo","Video game computers, consoles, game applications and software",-11.6,1.64,2.7,-14.3,26
+DE,2026-11,tous,baisse,3,CP01142,Lait écrémé,Skimmed milk,-10.1,1.36,2.7,-12.8,28
+DE,2026-11,tous,baisse,4,CP01141,Lait cru et entier,Raw and whole milk,-8.1,1.39,2.7,-10.8,25
+DE,2026-11,tous,baisse,5,CP01143,Autres laits et crèmes,Other milk and cream,-7.3,1.36,2.7,-10.0,29
+DE,2026-11,hors_energie,hausse,1,CP06111,"Médicaments, vaccins et autres préparations pharmaceutiques","Medicines, vaccines and other pharmaceutical preparations",25.1,9.07,2.7,22.4,28
+DE,2026-11,hors_energie,hausse,2,CP01175,"Tubercules, bananes plantains et bananes à cuire, frais ou réfrigérés","Tubers, plantains and cooking bananas, fresh or chilled",18.3,1.29,2.7,15.6,29
+DE,2026-11,hors_energie,hausse,3,CP01164,"Baies, fraîches","Berries, fresh",16.2,1.0,2.7,13.5,29
+DE,2026-11,hors_energie,hausse,4,CP08131,"Ordinateurs, ordinateurs portables et tablettes","Computers, laptops and tablets",15.8,4.25,2.7,13.1,28
+DE,2026-11,hors_energie,hausse,5,CP08120,Matériel de téléphonie mobile,Mobile telephone equipment,14.7,2.15,2.7,12.0,28
+DE,2026-11,hors_energie,baisse,1,CP01152,Beurre et autres huiles et matières grasses provenant du lait,Butter and other oils and fats derived from milk,-16.7,1.58,2.7,-19.4,29
+DE,2026-11,hors_energie,baisse,2,CP09211,"Ordinateurs, consoles, applications et logiciels de jeux vidéo","Video game computers, consoles, game applications and software",-11.6,1.64,2.7,-14.3,26
+DE,2026-11,hors_energie,baisse,3,CP01142,Lait écrémé,Skimmed milk,-10.1,1.36,2.7,-12.8,28
+DE,2026-11,hors_energie,baisse,4,CP01141,Lait cru et entier,Raw and whole milk,-8.1,1.39,2.7,-10.8,25
+DE,2026-11,hors_energie,baisse,5,CP01143,Autres laits et crèmes,Other milk and cream,-7.3,1.36,2.7,-10.0,29
+EE,2026-11,tous,hausse,1,CP04521,Gaz naturel par réseaux,Natural gas through networks,81.2,4.3,4.3,76.9,25
+EE,2026-11,tous,hausse,2,CP04420,Collecte des ordures ménagères,Refuse collection,58.0,3.68,4.3,53.7,27
+EE,2026-11,tous,hausse,3,CP07221,Gazole,Diesel,42.2,11.25,4.3,37.9,29
+EE,2026-11,tous,hausse,4,CP13211,Achat de bijoux et montres,Purchase of jewellery and watches,39.1,3.32,4.3,34.8,28
+EE,2026-11,tous,hausse,5,CP09800,Forfaits touristiques,Package holidays,33.7,13.67,4.3,29.4,28
+EE,2026-11,tous,baisse,1,CP01152,Beurre et autres huiles et matières grasses provenant du lait,Butter and other oils and fats derived from milk,-30.1,2.19,4.3,-34.4,29
+EE,2026-11,tous,baisse,2,CP10101,Éducation de la petite enfance,Early childhood education,-29.2,3.93,4.3,-33.5,20
+EE,2026-11,tous,baisse,3,CP01175,"Tubercules, bananes plantains et bananes à cuire, frais ou réfrigérés","Tubers, plantains and cooking bananas, fresh or chilled",-13.8,1.54,4.3,-18.1,29
+EE,2026-11,tous,baisse,4,CP01143,Autres laits et crèmes,Other milk and cream,-9.9,1.98,4.3,-14.2,29
+EE,2026-11,tous,baisse,5,CP01142,Lait écrémé,Skimmed milk,-9.7,2.52,4.3,-14.0,28
+EE,2026-11,hors_energie,hausse,1,CP04420,Collecte des ordures ménagères,Refuse collection,58.0,3.68,4.3,53.7,27
+EE,2026-11,hors_energie,hausse,2,CP13211,Achat de bijoux et montres,Purchase of jewellery and watches,39.1,3.32,4.3,34.8,28
+EE,2026-11,hors_energie,hausse,3,CP09800,Forfaits touristiques,Package holidays,33.7,13.67,4.3,29.4,28
+EE,2026-11,hors_energie,hausse,4,CP01172,"Légumes à fruits, frais ou réfrigérés","Fruit-bearing vegetables, fresh or chilled",33.7,4.85,4.3,29.4,29
+EE,2026-11,hors_energie,hausse,5,CP09719,Autres livres,Other books,20.0,3.87,4.3,15.7,28
+EE,2026-11,hors_energie,baisse,1,CP01152,Beurre et autres huiles et matières grasses provenant du lait,Butter and other oils and fats derived from milk,-30.1,2.19,4.3,-34.4,29
+EE,2026-11,hors_energie,baisse,2,CP10101,Éducation de la petite enfance,Early childhood education,-29.2,3.93,4.3,-33.5,20
+EE,2026-11,hors_energie,baisse,3,CP01175,"Tubercules, bananes plantains et bananes à cuire, frais ou réfrigérés","Tubers, plantains and cooking bananas, fresh or chilled",-13.8,1.54,4.3,-18.1,29
+EE,2026-11,hors_energie,baisse,4,CP01143,Autres laits et crèmes,Other milk and cream,-9.9,1.98,4.3,-14.2,29
+EE,2026-11,hors_energie,baisse,5,CP01142,Lait écrémé,Skimmed milk,-9.7,2.52,4.3,-14.0,28
+IE,2026-11,tous,hausse,1,CP04530,Combustibles liquides,Liquid fuels,59.5,8.51,4.1,55.4,21
+IE,2026-11,tous,hausse,2,CP07332,"Transport de voyageurs par air, international","Passenger transport by air, international",24.3,7.46,4.1,20.2,29
+IE,2026-11,tous,hausse,3,CP07221,Gazole,Diesel,23.5,17.5,4.1,19.4,29
+IE,2026-11,tous,hausse,4,CP07222,Essence,Petrol,11.7,20.31,4.1,7.6,29
+IE,2026-11,tous,hausse,5,CP08131,"Ordinateurs, ordinateurs portables et tablettes","Computers, laptops and tablets",10.6,1.6,4.1,6.5,28
+IE,2026-11,tous,baisse,1,CP01152,Beurre et autres huiles et matières grasses provenant du lait,Butter and other oils and fats derived from milk,-12.2,1.68,4.1,-16.3,29
+IE,2026-11,tous,baisse,2,CP05213,Linge de table et linge de toilette,Table linen and bathroom linen,-7.9,1.22,4.1,-12.0,27
+IE,2026-11,tous,baisse,3,CP12141,Assurance personnelle de transport,Personal transport insurance,-5.3,1.93,4.1,-9.4,28
+IE,2026-11,tous,baisse,4,CP05112,Meubles de jardin et de camping,Garden and camping furniture,-4.9,1.65,4.1,-9.0,19
+IE,2026-11,tous,baisse,5,CP05114,"Ameublement, tapis et moquettes","Furnishings, loose carpets and rugs",-4.6,4.24,4.1,-8.7,28
+IE,2026-11,hors_energie,hausse,1,CP07332,"Transport de voyageurs par air, international","Passenger transport by air, international",24.3,7.46,4.1,20.2,29
+IE,2026-11,hors_energie,hausse,2,CP08131,"Ordinateurs, ordinateurs portables et tablettes","Computers, laptops and tablets",10.6,1.6,4.1,6.5,28
+IE,2026-11,hors_energie,hausse,3,CP07230,Entretien et réparation de véhicules personnels,Maintenance and repair of personal transport equipment,9.3,6.94,4.1,5.2,28
+IE,2026-11,hors_energie,hausse,4,CP07211,Pneus,Tyres,8.5,2.76,4.1,4.4,29
+IE,2026-11,hors_energie,hausse,5,CP02301,Cigarettes,Cigarettes,8.2,12.23,4.1,4.1,29
+IE,2026-11,hors_energie,baisse,1,CP01152,Beurre et autres huiles et matières grasses provenant du lait,Butter and other oils and fats derived from milk,-12.2,1.68,4.1,-16.3,29
+IE,2026-11,hors_energie,baisse,2,CP05213,Linge de table et linge de toilette,Table linen and bathroom linen,-7.9,1.22,4.1,-12.0,27
+IE,2026-11,hors_energie,baisse,3,CP12141,Assurance personnelle de transport,Personal transport insurance,-5.3,1.93,4.1,-9.4,28
+IE,2026-11,hors_energie,baisse,4,CP05112,Meubles de jardin et de camping,Garden and camping furniture,-4.9,1.65,4.1,-9.0,19
+IE,2026-11,hors_energie,baisse,5,CP05114,"Ameublement, tapis et moquettes","Furnishings, loose carpets and rugs",-4.6,4.24,4.1,-8.7,28
+EL,2026-11,tous,hausse,1,CP04521,Gaz naturel par réseaux,Natural gas through networks,100.0,3.09,4.4,95.6,25
+EL,2026-11,tous,hausse,2,CP07331,"Transport de voyageurs par air, domestique","Passenger transport by air, domestic",30.5,3.26,4.4,26.1,14
+EL,2026-11,tous,hausse,3,CP07332,"Transport de voyageurs par air, international","Passenger transport by air, international",29.6,7.58,4.4,25.2,29
+EL,2026-11,tous,hausse,4,CP07221,Gazole,Diesel,28.2,3.9,4.4,23.8,29
+EL,2026-11,tous,hausse,5,CP01172,"Légumes à fruits, frais ou réfrigérés","Fruit-bearing vegetables, fresh or chilled",24.1,5.62,4.4,19.7,29
+EL,2026-11,tous,baisse,1,CP01163,"Fruits à noyau et fruits à pépins, frais","Stone fruits and pome fruits, fresh",-8.2,7.95,4.4,-12.6,29
+EL,2026-11,tous,baisse,2,CP01176,Légumineuses,Pulses,-7.9,2.32,4.4,-12.3,21
+EL,2026-11,tous,baisse,3,CP01151,Huiles végétales,Vegetable oils,-7.0,7.43,4.4,-11.4,29
+EL,2026-11,tous,baisse,4,CP08140,"Matériel de réception, d'enregistrement et de reproduction du son et de l'image","Equipment for the reception, recording and reproduction of sound and vision",-6.9,2.51,4.4,-11.3,28
+EL,2026-11,tous,baisse,5,CP08340,Services de télécommunications groupés,Bundled telecommunication services,-5.1,14.44,4.4,-9.5,25
+EL,2026-11,hors_energie,hausse,1,CP07331,"Transport de voyageurs par air, domestique","Passenger transport by air, domestic",30.5,3.26,4.4,26.1,14
+EL,2026-11,hors_energie,hausse,2,CP07332,"Transport de voyageurs par air, international","Passenger transport by air, international",29.6,7.58,4.4,25.2,29
+EL,2026-11,hors_energie,hausse,3,CP01172,"Légumes à fruits, frais ou réfrigérés","Fruit-bearing vegetables, fresh or chilled",24.1,5.62,4.4,19.7,29
+EL,2026-11,hors_energie,hausse,4,CP01171,"Légumes à feuilles ou à tiges, frais ou réfrigérés","Leafy or stem vegetables, fresh or chilled",23.9,2.94,4.4,19.5,29
+EL,2026-11,hors_energie,hausse,5,CP07241,Services de stationnement,Parking services,12.9,1.01,4.4,8.5,28
+EL,2026-11,hors_energie,baisse,1,CP01163,"Fruits à noyau et fruits à pépins, frais","Stone fruits and pome fruits, fresh",-8.2,7.95,4.4,-12.6,29
+EL,2026-11,hors_energie,baisse,2,CP01176,Légumineuses,Pulses,-7.9,2.32,4.4,-12.3,21
+EL,2026-11,hors_energie,baisse,3,CP01151,Huiles végétales,Vegetable oils,-7.0,7.43,4.4,-11.4,29
+EL,2026-11,hors_energie,baisse,4,CP08140,"Matériel de réception, d'enregistrement et de reproduction du son et de l'image","Equipment for the reception, recording and reproduction of sound and vision",-6.9,2.51,4.4,-11.3,28
+EL,2026-11,hors_energie,baisse,5,CP08340,Services de télécommunications groupés,Bundled telecommunication services,-5.1,14.44,4.4,-9.5,25
+ES,2026-11,tous,hausse,1,CP01164,"Baies, fraîches","Berries, fresh",61.2,1.13,4.1,57.1,29
+ES,2026-11,tous,hausse,2,CP04530,Combustibles liquides,Liquid fuels,57.0,2.95,4.1,52.9,21
+ES,2026-11,tous,hausse,3,CP07221,Gazole,Diesel,26.3,22.23,4.1,22.2,29
+ES,2026-11,tous,hausse,4,CP04522,Hydrocarbures liquéfiés,Liquefied hydrocarbons,20.9,1.75,4.1,16.8,23
+ES,2026-11,tous,hausse,5,CP01172,"Légumes à fruits, frais ou réfrigérés","Fruit-bearing vegetables, fresh or chilled",20.5,3.35,4.1,16.4,29
+ES,2026-11,tous,baisse,1,CP07311,Transport de voyageurs par train,Passenger transport by train,-18.9,2.89,4.1,-23.0,26
+ES,2026-11,tous,baisse,2,CP01220,Café et succédanés de café,Coffee and coffee substitutes,-5.0,4.41,4.1,-9.1,29
+ES,2026-11,tous,baisse,3,CP09221,Matériel de sport,Sporting equipment,-4.6,1.25,4.1,-8.7,28
+ES,2026-11,tous,baisse,4,CP01151,Huiles végétales,Vegetable oils,-4.6,6.21,4.1,-8.7,29
+ES,2026-11,tous,baisse,5,CP01185,"Chocolats, cacao et produits alimentaires à base de cacao","Chocolate, cocoa and cocoa-based food products",-3.6,3.31,4.1,-7.7,29
+ES,2026-11,hors_energie,hausse,1,CP01164,"Baies, fraîches","Berries, fresh",61.2,1.13,4.1,57.1,29
+ES,2026-11,hors_energie,hausse,2,CP01172,"Légumes à fruits, frais ou réfrigérés","Fruit-bearing vegetables, fresh or chilled",20.5,3.35,4.1,16.4,29
+ES,2026-11,hors_energie,hausse,3,CP08131,"Ordinateurs, ordinateurs portables et tablettes","Computers, laptops and tablets",14.3,3.36,4.1,10.2,28
+ES,2026-11,hors_energie,hausse,4,CP13211,Achat de bijoux et montres,Purchase of jewellery and watches,12.9,2.66,4.1,8.8,28
+ES,2026-11,hors_energie,hausse,5,CP04420,Collecte des ordures ménagères,Refuse collection,11.2,3.2,4.1,7.1,27
+ES,2026-11,hors_energie,baisse,1,CP07311,Transport de voyageurs par train,Passenger transport by train,-18.9,2.89,4.1,-23.0,26
+ES,2026-11,hors_energie,baisse,2,CP01220,Café et succédanés de café,Coffee and coffee substitutes,-5.0,4.41,4.1,-9.1,29
+ES,2026-11,hors_energie,baisse,3,CP09221,Matériel de sport,Sporting equipment,-4.6,1.25,4.1,-8.7,28
+ES,2026-11,hors_energie,baisse,4,CP01151,Huiles végétales,Vegetable oils,-4.6,6.21,4.1,-8.7,29
+ES,2026-11,hors_energie,baisse,5,CP01185,"Chocolats, cacao et produits alimentaires à base de cacao","Chocolate, cocoa and cocoa-based food products",-3.6,3.31,4.1,-7.7,29
+FR,2026-11,tous,hausse,1,CP04530,Combustibles liquides,Liquid fuels,52.5,2.4,3.1,49.4,21
+FR,2026-11,tous,hausse,2,CP04521,Gaz naturel par réseaux,Natural gas through networks,33.4,12.77,3.1,30.3,25
+FR,2026-11,tous,hausse,3,CP07221,Gazole,Diesel,28.3,19.69,3.1,25.2,29
+FR,2026-11,tous,hausse,4,CP01172,"Légumes à fruits, frais ou réfrigérés","Fruit-bearing vegetables, fresh or chilled",23.8,2.71,3.1,20.7,29
+FR,2026-11,tous,hausse,5,CP08320,Services de communication mobile,Mobile communication services,19.1,7.2,3.1,16.0,28
+FR,2026-11,tous,baisse,1,CP11121,"Cantines et cafétérias des universités, écoles et jardins d’enfants","Canteens and cafeterias of universities, schools and kindergartens",-11.1,4.88,3.1,-14.2,22
+FR,2026-11,tous,baisse,2,CP05314,Matériel de nettoyage,Cleaning equipment,-9.5,1.18,3.1,-12.6,28
+FR,2026-11,tous,baisse,3,CP08340,Services de télécommunications groupés,Bundled telecommunication services,-3.8,5.9,3.1,-6.9,25
+FR,2026-11,tous,baisse,4,CP08140,"Matériel de réception, d'enregistrement et de reproduction du son et de l'image","Equipment for the reception, recording and reproduction of sound and vision",-3.8,2.97,3.1,-6.9,28
+FR,2026-11,tous,baisse,5,CP05312,Gros appareils de buanderie,Major laundry appliances,-3.2,1.27,3.1,-6.3,28
+FR,2026-11,hors_energie,hausse,1,CP01172,"Légumes à fruits, frais ou réfrigérés","Fruit-bearing vegetables, fresh or chilled",23.8,2.71,3.1,20.7,29
+FR,2026-11,hors_energie,hausse,2,CP08320,Services de communication mobile,Mobile communication services,19.1,7.2,3.1,16.0,28
+FR,2026-11,hors_energie,hausse,3,CP01165,"Autres fruits, frais","Other fruits, fresh",15.9,1.6,3.1,12.8,29
+FR,2026-11,hors_energie,hausse,4,CP01171,"Légumes à feuilles ou à tiges, frais ou réfrigérés","Leafy or stem vegetables, fresh or chilled",14.4,1.55,3.1,11.3,29
+FR,2026-11,hors_energie,hausse,5,CP13303,Services de soins à domicile pour personnes âgées et handicapées,Home care services for elderly and disabled,13.1,1.26,3.1,10.0,23
+FR,2026-11,hors_energie,baisse,1,CP11121,"Cantines et cafétérias des universités, écoles et jardins d’enfants","Canteens and cafeterias of universities, schools and kindergartens",-11.1,4.88,3.1,-14.2,22
+FR,2026-11,hors_energie,baisse,2,CP05314,Matériel de nettoyage,Cleaning equipment,-9.5,1.18,3.1,-12.6,28
+FR,2026-11,hors_energie,baisse,3,CP08340,Services de télécommunications groupés,Bundled telecommunication services,-3.8,5.9,3.1,-6.9,25
+FR,2026-11,hors_energie,baisse,4,CP08140,"Matériel de réception, d'enregistrement et de reproduction du son et de l'image","Equipment for the reception, recording and reproduction of sound and vision",-3.8,2.97,3.1,-6.9,28
+FR,2026-11,hors_energie,baisse,5,CP05312,Gros appareils de buanderie,Major laundry appliances,-3.2,1.27,3.1,-6.3,28
+HR,2026-11,tous,hausse,1,CP04530,Combustibles liquides,Liquid fuels,70.8,2.47,3.8,67.0,21
+HR,2026-11,tous,hausse,2,CP07221,Gazole,Diesel,33.1,20.13,3.8,29.3,29
+HR,2026-11,tous,hausse,3,CP07223,Autres caburants pour véhicules personnels,Other fuels for personal transport equipment,30.8,1.08,3.8,27.0,18
+HR,2026-11,tous,hausse,4,CP04431,Collecte des eaux usées par les réseaux d’égouts,Sewage collection through sewer systems,27.1,4.52,3.8,23.3,27
+HR,2026-11,tous,hausse,5,CP07243,"Leçons de conduite, épreuves de conduite, permis de conduire et contrôle technique automobile","Driving lessons, tests, licences and roadworthiness tests",25.9,8.26,3.8,22.1,28
+HR,2026-11,tous,baisse,1,CP03123,Vêtements pour nourrissons (moins de 2 ans),Garments for infants (under 2 years of age),-15.1,3.72,3.8,-18.9,28
+HR,2026-11,tous,baisse,2,CP01152,Beurre et autres huiles et matières grasses provenant du lait,Butter and other oils and fats derived from milk,-12.5,1.15,3.8,-16.3,29
+HR,2026-11,tous,baisse,3,CP03122,Vêtements pour femmes ou filles,Garments for women or girls,-11.9,21.14,3.8,-15.7,29
+HR,2026-11,tous,baisse,4,CP03121,Vêtements pour hommes ou garçons,Garments for men or boys,-9.3,18.37,3.8,-13.1,29
+HR,2026-11,tous,baisse,5,CP03213,Chaussures pour nourrissons et enfants,Footwear for infants and children,-6.5,1.65,3.8,-10.3,28
+HR,2026-11,hors_energie,hausse,1,CP04431,Collecte des eaux usées par les réseaux d’égouts,Sewage collection through sewer systems,27.1,4.52,3.8,23.3,27
+HR,2026-11,hors_energie,hausse,2,CP07243,"Leçons de conduite, épreuves de conduite, permis de conduire et contrôle technique automobile","Driving lessons, tests, licences and roadworthiness tests",25.9,8.26,3.8,22.1,28
+HR,2026-11,hors_energie,hausse,3,CP01164,"Baies, fraîches","Berries, fresh",18.6,1.07,3.8,14.8,29
+HR,2026-11,hors_energie,hausse,4,CP04420,Collecte des ordures ménagères,Refuse collection,15.8,4.44,3.8,12.0,27
+HR,2026-11,hors_energie,hausse,5,CP09463,Services associés à la participation à des événements sportifs,Services associated with attendance at sporting events,15.3,3.71,3.8,11.5,22
+HR,2026-11,hors_energie,baisse,1,CP03123,Vêtements pour nourrissons (moins de 2 ans),Garments for infants (under 2 years of age),-15.1,3.72,3.8,-18.9,28
+HR,2026-11,hors_energie,baisse,2,CP01152,Beurre et autres huiles et matières grasses provenant du lait,Butter and other oils and fats derived from milk,-12.5,1.15,3.8,-16.3,29
+HR,2026-11,hors_energie,baisse,3,CP03122,Vêtements pour femmes ou filles,Garments for women or girls,-11.9,21.14,3.8,-15.7,29
+HR,2026-11,hors_energie,baisse,4,CP03121,Vêtements pour hommes ou garçons,Garments for men or boys,-9.3,18.37,3.8,-13.1,29
+HR,2026-11,hors_energie,baisse,5,CP03213,Chaussures pour nourrissons et enfants,Footwear for infants and children,-6.5,1.65,3.8,-10.3,28
+IT,2026-11,tous,hausse,1,CP04521,Gaz naturel par réseaux,Natural gas through networks,45.1,28.12,5.6,39.5,25
+IT,2026-11,tous,hausse,2,CP04510,Electricité,Electricity,42.3,27.5,5.6,36.7,28
+IT,2026-11,tous,hausse,3,CP01164,"Baies, fraîches","Berries, fresh",41.1,1.11,5.6,35.5,29
+IT,2026-11,tous,hausse,4,CP01172,"Légumes à fruits, frais ou réfrigérés","Fruit-bearing vegetables, fresh or chilled",39.3,5.83,5.6,33.7,29
+IT,2026-11,tous,hausse,5,CP07221,Gazole,Diesel,31.9,20.99,5.6,26.3,29
+IT,2026-11,tous,baisse,1,CP01152,Beurre et autres huiles et matières grasses provenant du lait,Butter and other oils and fats derived from milk,-14.2,1.1,5.6,-19.8,29
+IT,2026-11,tous,baisse,2,CP01151,Huiles végétales,Vegetable oils,-7.7,5.31,5.6,-13.3,29
+IT,2026-11,tous,baisse,3,CP01185,"Chocolats, cacao et produits alimentaires à base de cacao","Chocolate, cocoa and cocoa-based food products",-4.4,2.45,5.6,-10.0,29
+IT,2026-11,tous,baisse,4,CP01111,Céréales,Cereals,-3.8,2.04,5.6,-9.4,29
+IT,2026-11,tous,baisse,5,CP08132,Matériels périphériques et leurs composants consommables,Peripheral equipment and its consumable components,-3.3,1.92,5.6,-8.9,27
+IT,2026-11,hors_energie,hausse,1,CP01164,"Baies, fraîches","Berries, fresh",41.1,1.11,5.6,35.5,29
+IT,2026-11,hors_energie,hausse,2,CP01172,"Légumes à fruits, frais ou réfrigérés","Fruit-bearing vegetables, fresh or chilled",39.3,5.83,5.6,33.7,29
+IT,2026-11,hors_energie,hausse,3,CP08131,"Ordinateurs, ordinateurs portables et tablettes","Computers, laptops and tablets",29.8,2.4,5.6,24.2,28
+IT,2026-11,hors_energie,hausse,4,CP09440,"Location et réparation d'articles de sport, de matériel de camping et de matériel pour activités de plein air","Hire and repair of sporting, camping and open-air recreational equipment",16.6,1.99,5.6,11.0,8
+IT,2026-11,hors_energie,hausse,5,CP01175,"Tubercules, bananes plantains et bananes à cuire, frais ou réfrigérés","Tubers, plantains and cooking bananas, fresh or chilled",12.1,1.29,5.6,6.5,29
+IT,2026-11,hors_energie,baisse,1,CP01152,Beurre et autres huiles et matières grasses provenant du lait,Butter and other oils and fats derived from milk,-14.2,1.1,5.6,-19.8,29
+IT,2026-11,hors_energie,baisse,2,CP01151,Huiles végétales,Vegetable oils,-7.7,5.31,5.6,-13.3,29
+IT,2026-11,hors_energie,baisse,3,CP01185,"Chocolats, cacao et produits alimentaires à base de cacao","Chocolate, cocoa and cocoa-based food products",-4.4,2.45,5.6,-10.0,29
+IT,2026-11,hors_energie,baisse,4,CP01111,Céréales,Cereals,-3.8,2.04,5.6,-9.4,29
+IT,2026-11,hors_energie,baisse,5,CP08132,Matériels périphériques et leurs composants consommables,Peripheral equipment and its consumable components,-3.3,1.92,5.6,-8.9,27
+CY,2026-11,tous,hausse,1,CP01172,"Légumes à fruits, frais ou réfrigérés","Fruit-bearing vegetables, fresh or chilled",150.7,6.41,4.6,146.1,29
+CY,2026-11,tous,hausse,2,CP04530,Combustibles liquides,Liquid fuels,54.9,3.14,4.6,50.3,21
+CY,2026-11,tous,hausse,3,CP01175,"Tubercules, bananes plantains et bananes à cuire, frais ou réfrigérés","Tubers, plantains and cooking bananas, fresh or chilled",41.3,2.11,4.6,36.7,29
+CY,2026-11,tous,hausse,4,CP07221,Gazole,Diesel,36.3,13.51,4.6,31.7,29
+CY,2026-11,tous,hausse,5,CP07321,Transport de voyageurs par autobus et autocar,Passenger transport by bus and coach,34.2,2.61,4.6,29.6,27
+CY,2026-11,tous,baisse,1,CP03123,Vêtements pour nourrissons (moins de 2 ans),Garments for infants (under 2 years of age),-18.6,1.89,4.6,-23.2,28
+CY,2026-11,tous,baisse,2,CP03212,Chaussures pour femmes,Footwear for women,-14.6,6.28,4.6,-19.2,28
+CY,2026-11,tous,baisse,3,CP05311,Gross appareils de cuisine,Major kitchen appliances,-13.6,3.26,4.6,-18.2,28
+CY,2026-11,tous,baisse,4,CP03122,Vêtements pour femmes ou filles,Garments for women or girls,-13.4,24.87,4.6,-18.0,29
+CY,2026-11,tous,baisse,5,CP08140,"Matériel de réception, d'enregistrement et de reproduction du son et de l'image","Equipment for the reception, recording and reproduction of sound and vision",-12.2,2.88,4.6,-16.8,28
+CY,2026-11,hors_energie,hausse,1,CP01172,"Légumes à fruits, frais ou réfrigérés","Fruit-bearing vegetables, fresh or chilled",150.7,6.41,4.6,146.1,29
+CY,2026-11,hors_energie,hausse,2,CP01175,"Tubercules, bananes plantains et bananes à cuire, frais ou réfrigérés","Tubers, plantains and cooking bananas, fresh or chilled",41.3,2.11,4.6,36.7,29
+CY,2026-11,hors_energie,hausse,3,CP07321,Transport de voyageurs par autobus et autocar,Passenger transport by bus and coach,34.2,2.61,4.6,29.6,27
+CY,2026-11,hors_energie,hausse,4,CP01171,"Légumes à feuilles ou à tiges, frais ou réfrigérés","Leafy or stem vegetables, fresh or chilled",23.6,2.69,4.6,19.0,29
+CY,2026-11,hors_energie,hausse,5,CP07332,"Transport de voyageurs par air, international","Passenger transport by air, international",22.5,23.04,4.6,17.9,29
+CY,2026-11,hors_energie,baisse,1,CP03123,Vêtements pour nourrissons (moins de 2 ans),Garments for infants (under 2 years of age),-18.6,1.89,4.6,-23.2,28
+CY,2026-11,hors_energie,baisse,2,CP03212,Chaussures pour femmes,Footwear for women,-14.6,6.28,4.6,-19.2,28
+CY,2026-11,hors_energie,baisse,3,CP05311,Gross appareils de cuisine,Major kitchen appliances,-13.6,3.26,4.6,-18.2,28
+CY,2026-11,hors_energie,baisse,4,CP03122,Vêtements pour femmes ou filles,Garments for women or girls,-13.4,24.87,4.6,-18.0,29
+CY,2026-11,hors_energie,baisse,5,CP08140,"Matériel de réception, d'enregistrement et de reproduction du son et de l'image","Equipment for the reception, recording and reproduction of sound and vision",-12.2,2.88,4.6,-16.8,28
+LV,2026-11,tous,hausse,1,CP07221,Gazole,Diesel,32.6,28.54,3.5,29.1,29
+LV,2026-11,tous,hausse,2,CP04521,Gaz naturel par réseaux,Natural gas through networks,30.8,8.4,3.5,27.3,25
+LV,2026-11,tous,hausse,3,CP07223,Autres caburants pour véhicules personnels,Other fuels for personal transport equipment,27.5,1.16,3.5,24.0,18
+LV,2026-11,tous,hausse,4,CP01132,"Poisson, séché, salé, en saumure ou fumé","Fish, dried, salted, in brine or smoked",24.2,1.72,3.5,20.7,25
+LV,2026-11,tous,hausse,5,CP07222,Essence,Petrol,16.7,11.25,3.5,13.2,29
+LV,2026-11,tous,baisse,1,CP01152,Beurre et autres huiles et matières grasses provenant du lait,Butter and other oils and fats derived from milk,-22.2,4.84,3.5,-25.7,29
+LV,2026-11,tous,baisse,2,CP01142,Lait écrémé,Skimmed milk,-15.5,5.75,3.5,-19.0,28
+LV,2026-11,tous,baisse,3,CP01163,"Fruits à noyau et fruits à pépins, frais","Stone fruits and pome fruits, fresh",-15.4,2.75,3.5,-18.9,29
+LV,2026-11,tous,baisse,4,CP01151,Huiles végétales,Vegetable oils,-13.5,3.93,3.5,-17.0,29
+LV,2026-11,tous,baisse,5,CP01162,"Agrumes, frais","Citrus fruits, fresh",-13.0,1.99,3.5,-16.5,29
+LV,2026-11,hors_energie,hausse,1,CP01132,"Poisson, séché, salé, en saumure ou fumé","Fish, dried, salted, in brine or smoked",24.2,1.72,3.5,20.7,25
+LV,2026-11,hors_energie,hausse,2,CP08120,Matériel de téléphonie mobile,Mobile telephone equipment,12.7,4.96,3.5,9.2,28
+LV,2026-11,hors_energie,hausse,3,CP02301,Cigarettes,Cigarettes,11.9,25.79,3.5,8.4,29
+LV,2026-11,hors_energie,hausse,4,CP13211,Achat de bijoux et montres,Purchase of jewellery and watches,11.1,1.91,3.5,7.6,28
+LV,2026-11,hors_energie,hausse,5,CP09722,Revues et publications périodiques,Magazines and periodicals,10.6,2.09,3.5,7.1,25
+LV,2026-11,hors_energie,baisse,1,CP01152,Beurre et autres huiles et matières grasses provenant du lait,Butter and other oils and fats derived from milk,-22.2,4.84,3.5,-25.7,29
+LV,2026-11,hors_energie,baisse,2,CP01142,Lait écrémé,Skimmed milk,-15.5,5.75,3.5,-19.0,28
+LV,2026-11,hors_energie,baisse,3,CP01163,"Fruits à noyau et fruits à pépins, frais","Stone fruits and pome fruits, fresh",-15.4,2.75,3.5,-18.9,29
+LV,2026-11,hors_energie,baisse,4,CP01151,Huiles végétales,Vegetable oils,-13.5,3.93,3.5,-17.0,29
+LV,2026-11,hors_energie,baisse,5,CP01162,"Agrumes, frais","Citrus fruits, fresh",-13.0,1.99,3.5,-16.5,29
+LT,2026-11,tous,hausse,1,CP07223,Autres caburants pour véhicules personnels,Other fuels for personal transport equipment,53.6,8.31,6.0,47.6,18
+LT,2026-11,tous,hausse,2,CP04542,"Bois combustible, y compris pellets et briquettes","Wood fuel, including pellets and briquettes",43.6,6.27,6.0,37.6,23
+LT,2026-11,tous,hausse,3,CP01164,"Baies, fraîches","Berries, fresh",42.4,1.67,6.0,36.4,29
+LT,2026-11,tous,hausse,4,CP07221,Gazole,Diesel,41.9,17.58,6.0,35.9,29
+LT,2026-11,tous,hausse,5,CP04522,Hydrocarbures liquéfiés,Liquefied hydrocarbons,38.6,2.99,6.0,32.6,23
+LT,2026-11,tous,baisse,1,CP06121,Produits de diagnostic médical,Medical diagnostic products,-23.6,1.15,6.0,-29.6,24
+LT,2026-11,tous,baisse,2,CP01152,Beurre et autres huiles et matières grasses provenant du lait,Butter and other oils and fats derived from milk,-15.5,4.56,6.0,-21.5,29
+LT,2026-11,tous,baisse,3,CP01181,Sucre de canne et sucre de betterave,Cane sugar and beet sugar,-11.1,2.04,6.0,-17.1,29
+LT,2026-11,tous,baisse,4,CP01141,Lait cru et entier,Raw and whole milk,-10.9,1.25,6.0,-16.9,25
+LT,2026-11,tous,baisse,5,CP01163,"Fruits à noyau et fruits à pépins, frais","Stone fruits and pome fruits, fresh",-10.8,2.28,6.0,-16.8,29
+LT,2026-11,hors_energie,hausse,1,CP01164,"Baies, fraîches","Berries, fresh",42.4,1.67,6.0,36.4,29
+LT,2026-11,hors_energie,hausse,2,CP13303,Services de soins à domicile pour personnes âgées et handicapées,Home care services for elderly and disabled,25.1,1.75,6.0,19.1,23
+LT,2026-11,hors_energie,hausse,3,CP01260,Boissons rafraîchissantes,Soft drinks,23.6,2.14,6.0,17.6,29
+LT,2026-11,hors_energie,hausse,4,CP07491,Services de déménagement et d'entreposage,Removal and storage services,18.4,1.04,6.0,12.4,17
+LT,2026-11,hors_energie,hausse,5,CP01171,"Légumes à feuilles ou à tiges, frais ou réfrigérés","Leafy or stem vegetables, fresh or chilled",16.9,2.3,6.0,10.9,29
+LT,2026-11,hors_energie,baisse,1,CP06121,Produits de diagnostic médical,Medical diagnostic products,-23.6,1.15,6.0,-29.6,24
+LT,2026-11,hors_energie,baisse,2,CP01152,Beurre et autres huiles et matières grasses provenant du lait,Butter and other oils and fats derived from milk,-15.5,4.56,6.0,-21.5,29
+LT,2026-11,hors_energie,baisse,3,CP01181,Sucre de canne et sucre de betterave,Cane sugar and beet sugar,-11.1,2.04,6.0,-17.1,29
+LT,2026-11,hors_energie,baisse,4,CP01141,Lait cru et entier,Raw and whole milk,-10.9,1.25,6.0,-16.9,25
+LT,2026-11,hors_energie,baisse,5,CP01163,"Fruits à noyau et fruits à pépins, frais","Stone fruits and pome fruits, fresh",-10.8,2.28,6.0,-16.8,29
+LU,2026-11,tous,hausse,1,CP04530,Combustibles liquides,Liquid fuels,45.5,7.3,3.7,41.8,21
+LU,2026-11,tous,hausse,2,CP07221,Gazole,Diesel,34.5,46.8,3.7,30.8,29
+LU,2026-11,tous,hausse,3,CP01172,"Légumes à fruits, frais ou réfrigérés","Fruit-bearing vegetables, fresh or chilled",14.3,3.0,3.7,10.6,29
+LU,2026-11,tous,hausse,4,CP01164,"Baies, fraîches","Berries, fresh",10.9,1.4,3.7,7.2,29
+LU,2026-11,tous,hausse,5,CP08392,Abonnements aux services de streaming audiovisuel et location de contenu audiovisuel,Subscriptions to audiovisual streaming services and rental of audiovisual content,10.3,2.1,3.7,6.6,28
+LU,2026-11,tous,baisse,1,CP04510,Electricité,Electricity,-22.9,12.9,3.7,-26.6,28
+LU,2026-11,tous,baisse,2,CP04521,Gaz naturel par réseaux,Natural gas through networks,-13.9,9.7,3.7,-17.6,25
+LU,2026-11,tous,baisse,3,CP05522,Divers accessoires,Miscellaneous accessories,-12.2,3.4,3.7,-15.9,28
+LU,2026-11,tous,baisse,4,CP13301,Services de garde d'enfants,Childcare services,-10.0,10.0,3.7,-13.7,23
+LU,2026-11,tous,baisse,5,CP05314,Matériel de nettoyage,Cleaning equipment,-9.0,1.0,3.7,-12.7,28
+LU,2026-11,hors_energie,hausse,1,CP01172,"Légumes à fruits, frais ou réfrigérés","Fruit-bearing vegetables, fresh or chilled",14.3,3.0,3.7,10.6,29
+LU,2026-11,hors_energie,hausse,2,CP01164,"Baies, fraîches","Berries, fresh",10.9,1.4,3.7,7.2,29
+LU,2026-11,hors_energie,hausse,3,CP08392,Abonnements aux services de streaming audiovisuel et location de contenu audiovisuel,Subscriptions to audiovisual streaming services and rental of audiovisual content,10.3,2.1,3.7,6.6,28
+LU,2026-11,hors_energie,hausse,4,CP12220,Frais explicites par les sociétés de dépôt,Explicit charges by deposit-taking corporations,10.1,3.5,3.7,6.4,26
+LU,2026-11,hors_energie,hausse,5,CP01175,"Tubercules, bananes plantains et bananes à cuire, frais ou réfrigérés","Tubers, plantains and cooking bananas, fresh or chilled",9.8,1.1,3.7,6.1,29
+LU,2026-11,hors_energie,baisse,1,CP05522,Divers accessoires,Miscellaneous accessories,-12.2,3.4,3.7,-15.9,28
+LU,2026-11,hors_energie,baisse,2,CP13301,Services de garde d'enfants,Childcare services,-10.0,10.0,3.7,-13.7,23
+LU,2026-11,hors_energie,baisse,3,CP05314,Matériel de nettoyage,Cleaning equipment,-9.0,1.0,3.7,-12.7,28
+LU,2026-11,hors_energie,baisse,4,CP12299,Autres services financiers n.c.a.,Other financial services n.e.c.,-8.9,4.8,3.7,-12.6,11
+LU,2026-11,hors_energie,baisse,5,CP07130,Bicyclettes,Bicycles,-5.7,1.8,3.7,-9.4,28
+HU,2026-11,tous,hausse,1,CP07221,Gazole,Diesel,20.6,6.6,2.6,18.0,29
+HU,2026-11,tous,hausse,2,CP01175,"Tubercules, bananes plantains et bananes à cuire, frais ou réfrigérés","Tubers, plantains and cooking bananas, fresh or chilled",18.2,2.9,2.6,15.6,29
+HU,2026-11,tous,hausse,3,CP13211,Achat de bijoux et montres,Purchase of jewellery and watches,17.2,2.33,2.6,14.6,28
+HU,2026-11,tous,hausse,4,CP09722,Revues et publications périodiques,Magazines and periodicals,16.4,1.43,2.6,13.8,25
+HU,2026-11,tous,hausse,5,CP07332,"Transport de voyageurs par air, international","Passenger transport by air, international",14.3,3.93,2.6,11.7,29
+HU,2026-11,tous,baisse,1,CP01163,"Fruits à noyau et fruits à pépins, frais","Stone fruits and pome fruits, fresh",-15.2,4.91,2.6,-17.8,29
+HU,2026-11,tous,baisse,2,CP01141,Lait cru et entier,Raw and whole milk,-13.0,5.2,2.6,-15.6,25
+HU,2026-11,tous,baisse,3,CP01152,Beurre et autres huiles et matières grasses provenant du lait,Butter and other oils and fats derived from milk,-12.5,1.53,2.6,-15.1,29
+HU,2026-11,tous,baisse,4,CP01125,"Préparations à base de viande, d'abats, de sang ou d'autres parties d'animaux abattus","Preparations of meat, offal, blood and other parts of slaughtered animals",-10.3,9.99,2.6,-12.9,29
+HU,2026-11,tous,baisse,5,CP01145,Fromage,Cheese,-9.7,11.26,2.6,-12.3,29
+HU,2026-11,hors_energie,hausse,1,CP01175,"Tubercules, bananes plantains et bananes à cuire, frais ou réfrigérés","Tubers, plantains and cooking bananas, fresh or chilled",18.2,2.9,2.6,15.6,29
+HU,2026-11,hors_energie,hausse,2,CP13211,Achat de bijoux et montres,Purchase of jewellery and watches,17.2,2.33,2.6,14.6,28
+HU,2026-11,hors_energie,hausse,3,CP09722,Revues et publications périodiques,Magazines and periodicals,16.4,1.43,2.6,13.8,25
+HU,2026-11,hors_energie,hausse,4,CP07332,"Transport de voyageurs par air, international","Passenger transport by air, international",14.3,3.93,2.6,11.7,29
+HU,2026-11,hors_energie,hausse,5,CP02301,Cigarettes,Cigarettes,12.5,22.36,2.6,9.9,29
+HU,2026-11,hors_energie,baisse,1,CP01163,"Fruits à noyau et fruits à pépins, frais","Stone fruits and pome fruits, fresh",-15.2,4.91,2.6,-17.8,29
+HU,2026-11,hors_energie,baisse,2,CP01141,Lait cru et entier,Raw and whole milk,-13.0,5.2,2.6,-15.6,25
+HU,2026-11,hors_energie,baisse,3,CP01152,Beurre et autres huiles et matières grasses provenant du lait,Butter and other oils and fats derived from milk,-12.5,1.53,2.6,-15.1,29
+HU,2026-11,hors_energie,baisse,4,CP01125,"Préparations à base de viande, d'abats, de sang ou d'autres parties d'animaux abattus","Preparations of meat, offal, blood and other parts of slaughtered animals",-10.3,9.99,2.6,-12.9,29
+HU,2026-11,hors_energie,baisse,5,CP01145,Fromage,Cheese,-9.7,11.26,2.6,-12.3,29
+MT,2026-11,tous,hausse,1,CP01172,"Légumes à fruits, frais ou réfrigérés","Fruit-bearing vegetables, fresh or chilled",31.5,4.72,2.4,29.1,29
+MT,2026-11,tous,hausse,2,CP05113,Appareils d'éclairage,Lighting equipment,22.3,1.2,2.4,19.9,28
+MT,2026-11,tous,hausse,3,CP09690,Autres services culturels,Other cultural services,16.5,6.39,2.4,14.1,13
+MT,2026-11,tous,hausse,4,CP07332,"Transport de voyageurs par air, international","Passenger transport by air, international",16.2,14.6,2.4,13.8,29
+MT,2026-11,tous,hausse,5,CP01175,"Tubercules, bananes plantains et bananes à cuire, frais ou réfrigérés","Tubers, plantains and cooking bananas, fresh or chilled",13.7,1.84,2.4,11.3,29
+MT,2026-11,tous,baisse,1,CP01171,"Légumes à feuilles ou à tiges, frais ou réfrigérés","Leafy or stem vegetables, fresh or chilled",-16.0,1.26,2.4,-18.4,29
+MT,2026-11,tous,baisse,2,CP09221,Matériel de sport,Sporting equipment,-11.0,1.41,2.4,-13.4,28
+MT,2026-11,tous,baisse,3,CP08320,Services de communication mobile,Mobile communication services,-9.6,13.31,2.4,-12.0,28
+MT,2026-11,tous,baisse,4,CP01151,Huiles végétales,Vegetable oils,-9.1,2.0,2.4,-11.5,29
+MT,2026-11,tous,baisse,5,CP08140,"Matériel de réception, d'enregistrement et de reproduction du son et de l'image","Equipment for the reception, recording and reproduction of sound and vision",-9.0,3.65,2.4,-11.4,28
+MT,2026-11,hors_energie,hausse,1,CP01172,"Légumes à fruits, frais ou réfrigérés","Fruit-bearing vegetables, fresh or chilled",31.5,4.72,2.4,29.1,29
+MT,2026-11,hors_energie,hausse,2,CP05113,Appareils d'éclairage,Lighting equipment,22.3,1.2,2.4,19.9,28
+MT,2026-11,hors_energie,hausse,3,CP09690,Autres services culturels,Other cultural services,16.5,6.39,2.4,14.1,13
+MT,2026-11,hors_energie,hausse,4,CP07332,"Transport de voyageurs par air, international","Passenger transport by air, international",16.2,14.6,2.4,13.8,29
+MT,2026-11,hors_energie,hausse,5,CP01175,"Tubercules, bananes plantains et bananes à cuire, frais ou réfrigérés","Tubers, plantains and cooking bananas, fresh or chilled",13.7,1.84,2.4,11.3,29
+MT,2026-11,hors_energie,baisse,1,CP01171,"Légumes à feuilles ou à tiges, frais ou réfrigérés","Leafy or stem vegetables, fresh or chilled",-16.0,1.26,2.4,-18.4,29
+MT,2026-11,hors_energie,baisse,2,CP09221,Matériel de sport,Sporting equipment,-11.0,1.41,2.4,-13.4,28
+MT,2026-11,hors_energie,baisse,3,CP08320,Services de communication mobile,Mobile communication services,-9.6,13.31,2.4,-12.0,28
+MT,2026-11,hors_energie,baisse,4,CP01151,Huiles végétales,Vegetable oils,-9.1,2.0,2.4,-11.5,29
+MT,2026-11,hors_energie,baisse,5,CP08140,"Matériel de réception, d'enregistrement et de reproduction du son et de l'image","Equipment for the reception, recording and reproduction of sound and vision",-9.0,3.65,2.4,-11.4,28
+NL,2026-11,tous,hausse,1,CP07221,Gazole,Diesel,28.8,3.48,2.9,25.9,29
+NL,2026-11,tous,hausse,2,CP09211,"Ordinateurs, consoles, applications et logiciels de jeux vidéo","Video game computers, consoles, game applications and software",20.6,2.16,2.9,17.7,26
+NL,2026-11,tous,hausse,3,CP07332,"Transport de voyageurs par air, international","Passenger transport by air, international",17.4,13.81,2.9,14.5,29
+NL,2026-11,tous,hausse,4,CP04521,Gaz naturel par réseaux,Natural gas through networks,16.7,21.21,2.9,13.8,25
+NL,2026-11,tous,hausse,5,CP08120,Matériel de téléphonie mobile,Mobile telephone equipment,16.6,5.35,2.9,13.7,28
+NL,2026-11,tous,baisse,1,CP01111,Céréales,Cereals,-14.3,1.01,2.9,-17.2,29
+NL,2026-11,tous,baisse,2,CP05322,Petits appareils pour la préparation de boissons,Small appliances for the preparation of beverages,-11.4,2.17,2.9,-14.3,28
+NL,2026-11,tous,baisse,3,CP13111,Achat d'appareils electriques pour soins corporels,Purchase of electric appliances for personal care,-10.7,1.09,2.9,-13.6,27
+NL,2026-11,tous,baisse,4,CP01162,"Agrumes, frais","Citrus fruits, fresh",-8.5,1.02,2.9,-11.4,29
+NL,2026-11,tous,baisse,5,CP01142,Lait écrémé,Skimmed milk,-7.9,1.95,2.9,-10.8,28
+NL,2026-11,hors_energie,hausse,1,CP09211,"Ordinateurs, consoles, applications et logiciels de jeux vidéo","Video game computers, consoles, game applications and software",20.6,2.16,2.9,17.7,26
+NL,2026-11,hors_energie,hausse,2,CP07332,"Transport de voyageurs par air, international","Passenger transport by air, international",17.4,13.81,2.9,14.5,29
+NL,2026-11,hors_energie,hausse,3,CP08120,Matériel de téléphonie mobile,Mobile telephone equipment,16.6,5.35,2.9,13.7,28
+NL,2026-11,hors_energie,hausse,4,CP13211,Achat de bijoux et montres,Purchase of jewellery and watches,16.1,3.48,2.9,13.2,28
+NL,2026-11,hors_energie,hausse,5,CP08131,"Ordinateurs, ordinateurs portables et tablettes","Computers, laptops and tablets",14.6,4.84,2.9,11.7,28
+NL,2026-11,hors_energie,baisse,1,CP01111,Céréales,Cereals,-14.3,1.01,2.9,-17.2,29
+NL,2026-11,hors_energie,baisse,2,CP05322,Petits appareils pour la préparation de boissons,Small appliances for the preparation of beverages,-11.4,2.17,2.9,-14.3,28
+NL,2026-11,hors_energie,baisse,3,CP13111,Achat d'appareils electriques pour soins corporels,Purchase of electric appliances for personal care,-10.7,1.09,2.9,-13.6,27
+NL,2026-11,hors_energie,baisse,4,CP01162,"Agrumes, frais","Citrus fruits, fresh",-8.5,1.02,2.9,-11.4,29
+NL,2026-11,hors_energie,baisse,5,CP01142,Lait écrémé,Skimmed milk,-7.9,1.95,2.9,-10.8,28
+AT,2026-11,tous,hausse,1,CP04530,Combustibles liquides,Liquid fuels,55.6,3.33,3.0,52.6,21
+AT,2026-11,tous,hausse,2,CP07221,Gazole,Diesel,31.5,14.7,3.0,28.5,29
+AT,2026-11,tous,hausse,3,CP01164,"Baies, fraîches","Berries, fresh",18.2,1.86,3.0,15.2,29
+AT,2026-11,tous,hausse,4,CP08132,Matériels périphériques et leurs composants consommables,Peripheral equipment and its consumable components,17.7,1.63,3.0,14.7,27
+AT,2026-11,tous,hausse,5,CP04521,Gaz naturel par réseaux,Natural gas through networks,17.4,10.69,3.0,14.4,25
+AT,2026-11,tous,baisse,1,CP01152,Beurre et autres huiles et matières grasses provenant du lait,Butter and other oils and fats derived from milk,-11.7,1.33,3.0,-14.7,29
+AT,2026-11,tous,baisse,2,CP08320,Services de communication mobile,Mobile communication services,-11.5,7.51,3.0,-14.5,28
+AT,2026-11,tous,baisse,3,CP01141,Lait cru et entier,Raw and whole milk,-8.7,2.41,3.0,-11.7,25
+AT,2026-11,tous,baisse,4,CP01210,Jus de fruits et de légumes,Fruit and vegetable juices,-7.5,2.01,3.0,-10.5,29
+AT,2026-11,tous,baisse,5,CP04510,Electricité,Electricity,-6.3,23.03,3.0,-9.3,28
+AT,2026-11,hors_energie,hausse,1,CP01164,"Baies, fraîches","Berries, fresh",18.2,1.86,3.0,15.2,29
+AT,2026-11,hors_energie,hausse,2,CP08132,Matériels périphériques et leurs composants consommables,Peripheral equipment and its consumable components,17.7,1.63,3.0,14.7,27
+AT,2026-11,hors_energie,hausse,3,CP08131,"Ordinateurs, ordinateurs portables et tablettes","Computers, laptops and tablets",13.0,3.71,3.0,10.0,28
+AT,2026-11,hors_energie,hausse,4,CP07350,Transport combiné de voyageurs,Combined passenger transport,11.8,11.86,3.0,8.8,19
+AT,2026-11,hors_energie,hausse,5,CP06132,Produits d’assistance pour l’audition et la communication,Assistive products for hearing and communication,10.1,1.33,3.0,7.1,14
+AT,2026-11,hors_energie,baisse,1,CP01152,Beurre et autres huiles et matières grasses provenant du lait,Butter and other oils and fats derived from milk,-11.7,1.33,3.0,-14.7,29
+AT,2026-11,hors_energie,baisse,2,CP08320,Services de communication mobile,Mobile communication services,-11.5,7.51,3.0,-14.5,28
+AT,2026-11,hors_energie,baisse,3,CP01141,Lait cru et entier,Raw and whole milk,-8.7,2.41,3.0,-11.7,25
+AT,2026-11,hors_energie,baisse,4,CP01210,Jus de fruits et de légumes,Fruit and vegetable juices,-7.5,2.01,3.0,-10.5,29
+AT,2026-11,hors_energie,baisse,5,CP07332,"Transport de voyageurs par air, international","Passenger transport by air, international",-5.8,9.29,3.0,-8.8,29
+PL,2026-11,tous,hausse,1,CP07223,Autres caburants pour véhicules personnels,Other fuels for personal transport equipment,39.7,2.44,3.7,36.0,18
+PL,2026-11,tous,hausse,2,CP04541,"Charbon, briquettes de lignite, tourbe et briquettes de tourbe","Coal, coal briquettes, peat and peat briquettes",28.6,10.08,3.7,24.9,9
+PL,2026-11,tous,hausse,3,CP04522,Hydrocarbures liquéfiés,Liquefied hydrocarbons,28.6,1.68,3.7,24.9,23
+PL,2026-11,tous,hausse,4,CP07221,Gazole,Diesel,22.8,10.54,3.7,19.1,29
+PL,2026-11,tous,hausse,5,CP01164,"Baies, fraîches","Berries, fresh",22.8,2.79,3.7,19.1,29
+PL,2026-11,tous,baisse,1,CP01152,Beurre et autres huiles et matières grasses provenant du lait,Butter and other oils and fats derived from milk,-19.4,2.56,3.7,-23.1,29
+PL,2026-11,tous,baisse,2,CP05322,Petits appareils pour la préparation de boissons,Small appliances for the preparation of beverages,-12.0,1.07,3.7,-15.7,28
+PL,2026-11,tous,baisse,3,CP07112,Voitures automobiles d'occasion,Second-hand motor cars,-11.2,12.02,3.7,-14.9,28
+PL,2026-11,tous,baisse,4,CP01151,Huiles végétales,Vegetable oils,-9.2,1.13,3.7,-12.9,29
+PL,2026-11,tous,baisse,5,CP01141,Lait cru et entier,Raw and whole milk,-7.5,1.76,3.7,-11.2,25
+PL,2026-11,hors_energie,hausse,1,CP01164,"Baies, fraîches","Berries, fresh",22.8,2.79,3.7,19.1,29
+PL,2026-11,hors_energie,hausse,2,CP02301,Cigarettes,Cigarettes,19.4,22.1,3.7,15.7,29
+PL,2026-11,hors_energie,hausse,3,CP08392,Abonnements aux services de streaming audiovisuel et location de contenu audiovisuel,Subscriptions to audiovisual streaming services and rental of audiovisual content,15.8,2.71,3.7,12.1,28
+PL,2026-11,hors_energie,hausse,4,CP02309,Autres produits du tabac,Other tobacco products,15.8,3.17,3.7,12.1,25
+PL,2026-11,hors_energie,hausse,5,CP13909,Autres services n.c.a.,Other services n.e.c.,15.1,17.5,3.7,11.4,28
+PL,2026-11,hors_energie,baisse,1,CP01152,Beurre et autres huiles et matières grasses provenant du lait,Butter and other oils and fats derived from milk,-19.4,2.56,3.7,-23.1,29
+PL,2026-11,hors_energie,baisse,2,CP05322,Petits appareils pour la préparation de boissons,Small appliances for the preparation of beverages,-12.0,1.07,3.7,-15.7,28
+PL,2026-11,hors_energie,baisse,3,CP07112,Voitures automobiles d'occasion,Second-hand motor cars,-11.2,12.02,3.7,-14.9,28
+PL,2026-11,hors_energie,baisse,4,CP01151,Huiles végétales,Vegetable oils,-9.2,1.13,3.7,-12.9,29
+PL,2026-11,hors_energie,baisse,5,CP01141,Lait cru et entier,Raw and whole milk,-7.5,1.76,3.7,-11.2,25
+PT,2026-11,tous,hausse,1,CP07221,Gazole,Diesel,31.6,19.61,3.4,28.2,29
+PT,2026-11,tous,hausse,2,CP11203,"Services d’hébergement des internats, universités et autres établissements d’enseignement","Accommodation services of boarding schools, universities and other educational establishments",28.8,5.16,3.4,25.4,20
+PT,2026-11,tous,hausse,3,CP01132,"Poisson, séché, salé, en saumure ou fumé","Fish, dried, salted, in brine or smoked",26.6,5.05,3.4,23.2,25
+PT,2026-11,tous,hausse,4,CP01172,"Légumes à fruits, frais ou réfrigérés","Fruit-bearing vegetables, fresh or chilled",21.7,3.29,3.4,18.3,29
+PT,2026-11,tous,hausse,5,CP01164,"Baies, fraîches","Berries, fresh",20.8,3.04,3.4,17.4,29
+PT,2026-11,tous,baisse,1,CP07244,Location de matériel de transport personnel sans chauffeur,Hire of personal transport equipment without driver,-16.0,5.23,3.4,-19.4,23
+PT,2026-11,tous,baisse,2,CP03213,Chaussures pour nourrissons et enfants,Footwear for infants and children,-10.2,1.3,3.4,-13.6,28
+PT,2026-11,tous,baisse,3,CP03212,Chaussures pour femmes,Footwear for women,-5.4,5.09,3.4,-8.8,28
+PT,2026-11,tous,baisse,4,CP03211,Chaussures pour hommes,Footwear for men,-5.4,4.94,3.4,-8.8,28
+PT,2026-11,tous,baisse,5,CP01186,"Glace, crème glacée et sorbets","Ice, ice cream and sorbets",-5.2,3.05,3.4,-8.6,29
+PT,2026-11,hors_energie,hausse,1,CP11203,"Services d’hébergement des internats, universités et autres établissements d’enseignement","Accommodation services of boarding schools, universities and other educational establishments",28.8,5.16,3.4,25.4,20
+PT,2026-11,hors_energie,hausse,2,CP01132,"Poisson, séché, salé, en saumure ou fumé","Fish, dried, salted, in brine or smoked",26.6,5.05,3.4,23.2,25
+PT,2026-11,hors_energie,hausse,3,CP01172,"Légumes à fruits, frais ou réfrigérés","Fruit-bearing vegetables, fresh or chilled",21.7,3.29,3.4,18.3,29
+PT,2026-11,hors_energie,hausse,4,CP01164,"Baies, fraîches","Berries, fresh",20.8,3.04,3.4,17.4,29
+PT,2026-11,hors_energie,hausse,5,CP07340,Transport de voyageurs par mer et voies navigables intérieures,Passenger transport by sea and inland waterway,18.1,1.75,3.4,14.7,20
+PT,2026-11,hors_energie,baisse,1,CP07244,Location de matériel de transport personnel sans chauffeur,Hire of personal transport equipment without driver,-16.0,5.23,3.4,-19.4,23
+PT,2026-11,hors_energie,baisse,2,CP03213,Chaussures pour nourrissons et enfants,Footwear for infants and children,-10.2,1.3,3.4,-13.6,28
+PT,2026-11,hors_energie,baisse,3,CP03212,Chaussures pour femmes,Footwear for women,-5.4,5.09,3.4,-8.8,28
+PT,2026-11,hors_energie,baisse,4,CP03211,Chaussures pour hommes,Footwear for men,-5.4,4.94,3.4,-8.8,28
+PT,2026-11,hors_energie,baisse,5,CP01186,"Glace, crème glacée et sorbets","Ice, ice cream and sorbets",-5.2,3.05,3.4,-8.6,29
+RO,2026-11,tous,hausse,1,CP04110,Paiements effectifs de loyer effectués par les locataires pour la résidence principale,Actual rental payments made by tenants for main residence,37.9,5.53,6.7,31.2,28
+RO,2026-11,tous,hausse,2,CP07221,Gazole,Diesel,35.4,14.8,6.7,28.7,29
+RO,2026-11,tous,hausse,3,CP12141,Assurance personnelle de transport,Personal transport insurance,30.6,2.22,6.7,23.9,28
+RO,2026-11,tous,hausse,4,CP07332,"Transport de voyageurs par air, international","Passenger transport by air, international",24.5,2.33,6.7,17.8,29
+RO,2026-11,tous,hausse,5,CP07222,Essence,Petrol,22.2,28.73,6.7,15.5,29
+RO,2026-11,tous,baisse,1,CP01163,"Fruits à noyau et fruits à pépins, frais","Stone fruits and pome fruits, fresh",-16.5,7.9,6.7,-23.2,29
+RO,2026-11,tous,baisse,2,CP01162,"Agrumes, frais","Citrus fruits, fresh",-10.8,4.38,6.7,-17.5,29
+RO,2026-11,tous,baisse,3,CP01112,Farine de céréales,Flour of cereals,-2.3,5.34,6.7,-9.0,29
+RO,2026-11,tous,baisse,4,CP01172,"Légumes à fruits, frais ou réfrigérés","Fruit-bearing vegetables, fresh or chilled",-1.8,11.62,6.7,-8.5,29
+RO,2026-11,tous,baisse,5,CP07350,Transport combiné de voyageurs,Combined passenger transport,-1.8,1.67,6.7,-8.5,19
+RO,2026-11,hors_energie,hausse,1,CP04110,Paiements effectifs de loyer effectués par les locataires pour la résidence principale,Actual rental payments made by tenants for main residence,37.9,5.53,6.7,31.2,28
+RO,2026-11,hors_energie,hausse,2,CP12141,Assurance personnelle de transport,Personal transport insurance,30.6,2.22,6.7,23.9,28
+RO,2026-11,hors_energie,hausse,3,CP07332,"Transport de voyageurs par air, international","Passenger transport by air, international",24.5,2.33,6.7,17.8,29
+RO,2026-11,hors_energie,hausse,4,CP13211,Achat de bijoux et montres,Purchase of jewellery and watches,19.0,2.33,6.7,12.3,28
+RO,2026-11,hors_energie,hausse,5,CP07243,"Leçons de conduite, épreuves de conduite, permis de conduire et contrôle technique automobile","Driving lessons, tests, licences and roadworthiness tests",18.0,1.21,6.7,11.3,28
+RO,2026-11,hors_energie,baisse,1,CP01163,"Fruits à noyau et fruits à pépins, frais","Stone fruits and pome fruits, fresh",-16.5,7.9,6.7,-23.2,29
+RO,2026-11,hors_energie,baisse,2,CP01162,"Agrumes, frais","Citrus fruits, fresh",-10.8,4.38,6.7,-17.5,29
+RO,2026-11,hors_energie,baisse,3,CP01112,Farine de céréales,Flour of cereals,-2.3,5.34,6.7,-9.0,29
+RO,2026-11,hors_energie,baisse,4,CP01172,"Légumes à fruits, frais ou réfrigérés","Fruit-bearing vegetables, fresh or chilled",-1.8,11.62,6.7,-8.5,29
+RO,2026-11,hors_energie,baisse,5,CP07350,Transport combiné de voyageurs,Combined passenger transport,-1.8,1.67,6.7,-8.5,19
+SI,2026-11,tous,hausse,1,CP04530,Combustibles liquides,Liquid fuels,38.1,9.12,3.7,34.4,21
+SI,2026-11,tous,hausse,2,CP01162,"Agrumes, frais","Citrus fruits, fresh",35.7,4.68,3.7,32.0,29
+SI,2026-11,tous,hausse,3,CP07221,Gazole,Diesel,28.0,30.0,3.7,24.3,29
+SI,2026-11,tous,hausse,4,CP04542,"Bois combustible, y compris pellets et briquettes","Wood fuel, including pellets and briquettes",27.7,7.45,3.7,24.0,23
+SI,2026-11,tous,hausse,5,CP01172,"Légumes à fruits, frais ou réfrigérés","Fruit-bearing vegetables, fresh or chilled",22.4,4.03,3.7,18.7,29
+SI,2026-11,tous,baisse,1,CP01152,Beurre et autres huiles et matières grasses provenant du lait,Butter and other oils and fats derived from milk,-19.3,1.83,3.7,-23.0,29
+SI,2026-11,tous,baisse,2,CP01142,Lait écrémé,Skimmed milk,-13.4,1.07,3.7,-17.1,28
+SI,2026-11,tous,baisse,3,CP07112,Voitures automobiles d'occasion,Second-hand motor cars,-13.3,22.03,3.7,-17.0,28
+SI,2026-11,tous,baisse,4,CP01141,Lait cru et entier,Raw and whole milk,-11.2,2.74,3.7,-14.9,25
+SI,2026-11,tous,baisse,5,CP13302,"Maisons de retraite pour personnes âgées et résidences pour personnes handicapées, ne fournissant pas de soins médicaux","Retirement homes for elderly persons and residences for disabled persons, not providing medical care",-10.5,3.2,3.7,-14.2,24
+SI,2026-11,hors_energie,hausse,1,CP01162,"Agrumes, frais","Citrus fruits, fresh",35.7,4.68,3.7,32.0,29
+SI,2026-11,hors_energie,hausse,2,CP01172,"Légumes à fruits, frais ou réfrigérés","Fruit-bearing vegetables, fresh or chilled",22.4,4.03,3.7,18.7,29
+SI,2026-11,hors_energie,hausse,3,CP13211,Achat de bijoux et montres,Purchase of jewellery and watches,21.9,1.88,3.7,18.2,28
+SI,2026-11,hors_energie,hausse,4,CP09721,Journaux,Newspapers,18.9,1.49,3.7,15.2,28
+SI,2026-11,hors_energie,hausse,5,CP12130,Assurance habitation,Insurance connected with dwellings,18.3,2.89,3.7,14.6,26
+SI,2026-11,hors_energie,baisse,1,CP01152,Beurre et autres huiles et matières grasses provenant du lait,Butter and other oils and fats derived from milk,-19.3,1.83,3.7,-23.0,29
+SI,2026-11,hors_energie,baisse,2,CP01142,Lait écrémé,Skimmed milk,-13.4,1.07,3.7,-17.1,28
+SI,2026-11,hors_energie,baisse,3,CP07112,Voitures automobiles d'occasion,Second-hand motor cars,-13.3,22.03,3.7,-17.0,28
+SI,2026-11,hors_energie,baisse,4,CP01141,Lait cru et entier,Raw and whole milk,-11.2,2.74,3.7,-14.9,25
+SI,2026-11,hors_energie,baisse,5,CP13302,"Maisons de retraite pour personnes âgées et résidences pour personnes handicapées, ne fournissant pas de soins médicaux","Retirement homes for elderly persons and residences for disabled persons, not providing medical care",-10.5,3.2,3.7,-14.2,24
+SK,2026-11,tous,hausse,1,CP04550,Autre énergie pour le chauffage et le refroidissement,Other energy for heating and cooling,28.1,22.6,2.2,25.9,20
+SK,2026-11,tous,hausse,2,CP07221,Gazole,Diesel,25.6,6.65,2.2,23.4,29
+SK,2026-11,tous,hausse,3,CP01172,"Légumes à fruits, frais ou réfrigérés","Fruit-bearing vegetables, fresh or chilled",24.9,7.24,2.2,22.7,29
+SK,2026-11,tous,hausse,4,CP01175,"Tubercules, bananes plantains et bananes à cuire, frais ou réfrigérés","Tubers, plantains and cooking bananas, fresh or chilled",23.4,1.62,2.2,21.2,29
+SK,2026-11,tous,hausse,5,CP07411,Services de traitement de courrier,Letter handling services,20.3,1.43,2.2,18.1,27
+SK,2026-11,tous,baisse,1,CP07311,Transport de voyageurs par train,Passenger transport by train,-43.2,2.83,2.2,-45.4,26
+SK,2026-11,tous,baisse,2,CP07321,Transport de voyageurs par autobus et autocar,Passenger transport by bus and coach,-32.6,7.29,2.2,-34.8,27
+SK,2026-11,tous,baisse,3,CP07350,Transport combiné de voyageurs,Combined passenger transport,-25.4,2.58,2.2,-27.6,19
+SK,2026-11,tous,baisse,4,CP01152,Beurre et autres huiles et matières grasses provenant du lait,Butter and other oils and fats derived from milk,-23.3,4.71,2.2,-25.5,29
+SK,2026-11,tous,baisse,5,CP01141,Lait cru et entier,Raw and whole milk,-12.0,2.76,2.2,-14.2,25
+SK,2026-11,hors_energie,hausse,1,CP01172,"Légumes à fruits, frais ou réfrigérés","Fruit-bearing vegetables, fresh or chilled",24.9,7.24,2.2,22.7,29
+SK,2026-11,hors_energie,hausse,2,CP01175,"Tubercules, bananes plantains et bananes à cuire, frais ou réfrigérés","Tubers, plantains and cooking bananas, fresh or chilled",23.4,1.62,2.2,21.2,29
+SK,2026-11,hors_energie,hausse,3,CP07411,Services de traitement de courrier,Letter handling services,20.3,1.43,2.2,18.1,27
+SK,2026-11,hors_energie,hausse,4,CP09211,"Ordinateurs, consoles, applications et logiciels de jeux vidéo","Video game computers, consoles, game applications and software",20.1,1.99,2.2,17.9,26
+SK,2026-11,hors_energie,hausse,5,CP08120,Matériel de téléphonie mobile,Mobile telephone equipment,16.3,6.51,2.2,14.1,28
+SK,2026-11,hors_energie,baisse,1,CP07311,Transport de voyageurs par train,Passenger transport by train,-43.2,2.83,2.2,-45.4,26
+SK,2026-11,hors_energie,baisse,2,CP07321,Transport de voyageurs par autobus et autocar,Passenger transport by bus and coach,-32.6,7.29,2.2,-34.8,27
+SK,2026-11,hors_energie,baisse,3,CP07350,Transport combiné de voyageurs,Combined passenger transport,-25.4,2.58,2.2,-27.6,19
+SK,2026-11,hors_energie,baisse,4,CP01152,Beurre et autres huiles et matières grasses provenant du lait,Butter and other oils and fats derived from milk,-23.3,4.71,2.2,-25.5,29
+SK,2026-11,hors_energie,baisse,5,CP01141,Lait cru et entier,Raw and whole milk,-12.0,2.76,2.2,-14.2,25
+FI,2026-11,tous,hausse,1,CP04530,Combustibles liquides,Liquid fuels,49.7,3.29,3.1,46.6,21
+FI,2026-11,tous,hausse,2,CP07221,Gazole,Diesel,47.4,9.74,3.1,44.3,29
+FI,2026-11,tous,hausse,3,CP07222,Essence,Petrol,23.5,22.87,3.1,20.4,29
+FI,2026-11,tous,hausse,4,CP01250,Eau,Water,20.0,2.36,3.1,16.9,29
+FI,2026-11,tous,hausse,5,CP08120,Matériel de téléphonie mobile,Mobile telephone equipment,18.3,5.58,3.1,15.2,28
+FI,2026-11,tous,baisse,1,CP13909,Autres services n.c.a.,Other services n.e.c.,-10.2,11.77,3.1,-13.3,28
+FI,2026-11,tous,baisse,2,CP07340,Transport de voyageurs par mer et voies navigables intérieures,Passenger transport by sea and inland waterway,-7.3,1.88,3.1,-10.4,20
+FI,2026-11,tous,baisse,3,CP01164,"Baies, fraîches","Berries, fresh",-5.8,1.61,3.1,-8.9,29
+FI,2026-11,tous,baisse,4,CP09730,Imprimés divers,Miscellaneous printed matter,-5.6,1.04,3.1,-8.7,21
+FI,2026-11,tous,baisse,5,CP07311,Transport de voyageurs par train,Passenger transport by train,-5.0,6.42,3.1,-8.1,26
+FI,2026-11,hors_energie,hausse,1,CP01250,Eau,Water,20.0,2.36,3.1,16.9,29
+FI,2026-11,hors_energie,hausse,2,CP08120,Matériel de téléphonie mobile,Mobile telephone equipment,18.3,5.58,3.1,15.2,28
+FI,2026-11,hors_energie,hausse,3,CP05619,Autres biens d'équipement ménager non durables,Other non-durable household goods,16.8,4.67,3.1,13.7,29
+FI,2026-11,hors_energie,hausse,4,CP09520,Médias audiovisuels,Audiovisual media,16.1,1.26,3.1,13.0,13
+FI,2026-11,hors_energie,hausse,5,CP01148,Œufs,Eggs,15.9,1.68,3.1,12.8,29
+FI,2026-11,hors_energie,baisse,1,CP13909,Autres services n.c.a.,Other services n.e.c.,-10.2,11.77,3.1,-13.3,28
+FI,2026-11,hors_energie,baisse,2,CP07340,Transport de voyageurs par mer et voies navigables intérieures,Passenger transport by sea and inland waterway,-7.3,1.88,3.1,-10.4,20
+FI,2026-11,hors_energie,baisse,3,CP01164,"Baies, fraîches","Berries, fresh",-5.8,1.61,3.1,-8.9,29
+FI,2026-11,hors_energie,baisse,4,CP09730,Imprimés divers,Miscellaneous printed matter,-5.6,1.04,3.1,-8.7,21
+FI,2026-11,hors_energie,baisse,5,CP07311,Transport de voyageurs par train,Passenger transport by train,-5.0,6.42,3.1,-8.1,26
+SE,2026-11,tous,hausse,1,CP04510,Electricité,Electricity,40.7,40.63,1.6,39.1,28
+SE,2026-11,tous,hausse,2,CP07221,Gazole,Diesel,23.1,10.76,1.6,21.5,29
+SE,2026-11,tous,hausse,3,CP07332,"Transport de voyageurs par air, international","Passenger transport by air, international",12.1,3.66,1.6,10.5,29
+SE,2026-11,tous,hausse,4,CP11201,"Hôtels, motels, auberges et hébergements similaires","Hotels, motels, inns and similar accommodation services",11.1,11.75,1.6,9.5,29
+SE,2026-11,tous,hausse,5,CP13211,Achat de bijoux et montres,Purchase of jewellery and watches,11.1,3.79,1.6,9.5,28
+SE,2026-11,tous,baisse,1,CP06229,Autres services dentaires ambulatoires,Other outpatient dental services,-26.9,8.24,1.6,-28.5,27
+SE,2026-11,tous,baisse,2,CP07350,Transport combiné de voyageurs,Combined passenger transport,-26.3,6.86,1.6,-27.9,19
+SE,2026-11,tous,baisse,3,CP01143,Autres laits et crèmes,Other milk and cream,-17.6,2.22,1.6,-19.2,29
+SE,2026-11,tous,baisse,4,CP10101,Éducation de la petite enfance,Early childhood education,-17.1,3.37,1.6,-18.7,20
+SE,2026-11,tous,baisse,5,CP13301,Services de garde d'enfants,Childcare services,-17.1,2.08,1.6,-18.7,23
+SE,2026-11,hors_energie,hausse,1,CP07332,"Transport de voyageurs par air, international","Passenger transport by air, international",12.1,3.66,1.6,10.5,29
+SE,2026-11,hors_energie,hausse,2,CP11201,"Hôtels, motels, auberges et hébergements similaires","Hotels, motels, inns and similar accommodation services",11.1,11.75,1.6,9.5,29
+SE,2026-11,hors_energie,hausse,3,CP13211,Achat de bijoux et montres,Purchase of jewellery and watches,11.1,3.79,1.6,9.5,28
+SE,2026-11,hors_energie,hausse,4,CP08131,"Ordinateurs, ordinateurs portables et tablettes","Computers, laptops and tablets",9.8,5.38,1.6,8.2,28
+SE,2026-11,hors_energie,hausse,5,CP08392,Abonnements aux services de streaming audiovisuel et location de contenu audiovisuel,Subscriptions to audiovisual streaming services and rental of audiovisual content,9.6,13.25,1.6,8.0,28
+SE,2026-11,hors_energie,baisse,1,CP06229,Autres services dentaires ambulatoires,Other outpatient dental services,-26.9,8.24,1.6,-28.5,27
+SE,2026-11,hors_energie,baisse,2,CP07350,Transport combiné de voyageurs,Combined passenger transport,-26.3,6.86,1.6,-27.9,19
+SE,2026-11,hors_energie,baisse,3,CP01143,Autres laits et crèmes,Other milk and cream,-17.6,2.22,1.6,-19.2,29
+SE,2026-11,hors_energie,baisse,4,CP10101,Éducation de la petite enfance,Early childhood education,-17.1,3.37,1.6,-18.7,20
+SE,2026-11,hors_energie,baisse,5,CP13301,Services de garde d'enfants,Childcare services,-17.1,2.08,1.6,-18.7,23
+IS,2026-11,tous,hausse,1,CP07242,Péage,Toll facilities,631.5,1.7,5.4,626.1,19
+IS,2026-11,tous,hausse,2,CP07332,"Transport de voyageurs par air, international","Passenger transport by air, international",16.5,26.67,5.4,11.1,29
+IS,2026-11,tous,hausse,3,CP01132,"Poisson, séché, salé, en saumure ou fumé","Fish, dried, salted, in brine or smoked",15.7,2.24,5.4,10.3,25
+IS,2026-11,tous,hausse,4,CP01131,"Poissons, vivant, frais, réfrigéré ou surgelé","Fish, live, fresh, chilled or frozen",11.6,5.11,5.4,6.2,29
+IS,2026-11,tous,hausse,5,CP01172,"Légumes à fruits, frais ou réfrigérés","Fruit-bearing vegetables, fresh or chilled",10.4,3.5,5.4,5.0,29
+IS,2026-11,tous,baisse,1,CP07222,Essence,Petrol,-8.1,28.91,5.4,-13.5,29
+IS,2026-11,tous,baisse,2,CP03123,Vêtements pour nourrissons (moins de 2 ans),Garments for infants (under 2 years of age),-8.1,1.06,5.4,-13.5,28
+IS,2026-11,tous,baisse,3,CP03121,Vêtements pour hommes ou garçons,Garments for men or boys,-4.3,17.06,5.4,-9.7,29
+IS,2026-11,tous,baisse,4,CP01250,Eau,Water,-4.2,1.6,5.4,-9.6,29
+IS,2026-11,tous,baisse,5,CP05611,Produits de nettoyage et d'entretien ménagers,Household cleaning and maintenance products,-3.0,2.51,5.4,-8.4,29
+IS,2026-11,hors_energie,hausse,1,CP07242,Péage,Toll facilities,631.5,1.7,5.4,626.1,19
+IS,2026-11,hors_energie,hausse,2,CP07332,"Transport de voyageurs par air, international","Passenger transport by air, international",16.5,26.67,5.4,11.1,29
+IS,2026-11,hors_energie,hausse,3,CP01132,"Poisson, séché, salé, en saumure ou fumé","Fish, dried, salted, in brine or smoked",15.7,2.24,5.4,10.3,25
+IS,2026-11,hors_energie,hausse,4,CP01131,"Poissons, vivant, frais, réfrigéré ou surgelé","Fish, live, fresh, chilled or frozen",11.6,5.11,5.4,6.2,29
+IS,2026-11,hors_energie,hausse,5,CP01172,"Légumes à fruits, frais ou réfrigérés","Fruit-bearing vegetables, fresh or chilled",10.4,3.5,5.4,5.0,29
+IS,2026-11,hors_energie,baisse,1,CP03123,Vêtements pour nourrissons (moins de 2 ans),Garments for infants (under 2 years of age),-8.1,1.06,5.4,-13.5,28
+IS,2026-11,hors_energie,baisse,2,CP03121,Vêtements pour hommes ou garçons,Garments for men or boys,-4.3,17.06,5.4,-9.7,29
+IS,2026-11,hors_energie,baisse,3,CP01250,Eau,Water,-4.2,1.6,5.4,-9.6,29
+IS,2026-11,hors_energie,baisse,4,CP05611,Produits de nettoyage et d'entretien ménagers,Household cleaning and maintenance products,-3.0,2.51,5.4,-8.4,29
+IS,2026-11,hors_energie,baisse,5,CP01114,Céréales pour petit-déjeuner,Breakfast cereals,-2.9,2.41,5.4,-8.3,29
+CH,2026-11,tous,hausse,1,CP04530,Combustibles liquides,Liquid fuels,65.9,3.61,1.5,64.4,21
+CH,2026-11,tous,hausse,2,CP07221,Gazole,Diesel,31.3,5.7,1.5,29.8,29
+CH,2026-11,tous,hausse,3,CP07222,Essence,Petrol,19.5,12.09,1.5,18.0,29
+CH,2026-11,tous,hausse,4,CP09800,Forfaits touristiques,Package holidays,14.8,17.85,1.5,13.3,28
+CH,2026-11,tous,hausse,5,CP01172,"Légumes à fruits, frais ou réfrigérés","Fruit-bearing vegetables, fresh or chilled",11.4,2.24,1.5,9.9,29
+CH,2026-11,tous,baisse,1,CP13291,"Articles de voyages, articles pour bébés et autres effets personnels n.c.a","Travel goods, baby articles and other personal effects n.e.c.",-5.0,1.56,1.5,-6.5,28
+CH,2026-11,tous,baisse,2,CP01163,"Fruits à noyau et fruits à pépins, frais","Stone fruits and pome fruits, fresh",-4.3,1.99,1.5,-5.8,29
+CH,2026-11,tous,baisse,3,CP06111,"Médicaments, vaccins et autres préparations pharmaceutiques","Medicines, vaccines and other pharmaceutical preparations",-3.5,30.8,1.5,-5.0,28
+CH,2026-11,tous,baisse,4,CP08140,"Matériel de réception, d'enregistrement et de reproduction du son et de l'image","Equipment for the reception, recording and reproduction of sound and vision",-3.4,2.44,1.5,-4.9,28
+CH,2026-11,tous,baisse,5,CP09212,"Autres jeux, jouets et articles liés aux loisirs","Other games, toys and hobby-related articles",-3.2,2.74,1.5,-4.7,28
+CH,2026-11,hors_energie,hausse,1,CP09800,Forfaits touristiques,Package holidays,14.8,17.85,1.5,13.3,28
+CH,2026-11,hors_energie,hausse,2,CP01172,"Légumes à fruits, frais ou réfrigérés","Fruit-bearing vegetables, fresh or chilled",11.4,2.24,1.5,9.9,29
+CH,2026-11,hors_energie,hausse,3,CP08131,"Ordinateurs, ordinateurs portables et tablettes","Computers, laptops and tablets",11.0,1.0,1.5,9.5,28
+CH,2026-11,hors_energie,hausse,4,CP01164,"Baies, fraîches","Berries, fresh",8.7,1.35,1.5,7.2,29
+CH,2026-11,hors_energie,hausse,5,CP07244,Location de matériel de transport personnel sans chauffeur,Hire of personal transport equipment without driver,8.5,2.34,1.5,7.0,23
+CH,2026-11,hors_energie,baisse,1,CP13291,"Articles de voyages, articles pour bébés et autres effets personnels n.c.a","Travel goods, baby articles and other personal effects n.e.c.",-5.0,1.56,1.5,-6.5,28
+CH,2026-11,hors_energie,baisse,2,CP01163,"Fruits à noyau et fruits à pépins, frais","Stone fruits and pome fruits, fresh",-4.3,1.99,1.5,-5.8,29
+CH,2026-11,hors_energie,baisse,3,CP06111,"Médicaments, vaccins et autres préparations pharmaceutiques","Medicines, vaccines and other pharmaceutical preparations",-3.5,30.8,1.5,-5.0,28
+CH,2026-11,hors_energie,baisse,4,CP08140,"Matériel de réception, d'enregistrement et de reproduction du son et de l'image","Equipment for the reception, recording and reproduction of sound and vision",-3.4,2.44,1.5,-4.9,28
+CH,2026-11,hors_energie,baisse,5,CP09212,"Autres jeux, jouets et articles liés aux loisirs","Other games, toys and hobby-related articles",-3.2,2.74,1.5,-4.7,28
+EU27_2020,2026-11,tous,hausse,1,CP07221,Gazole,Diesel,30.0,14.2,3.7,26.3,29
+EU27_2020,2026-11,tous,hausse,2,CP01164,"Baies, fraîches","Berries, fresh",20.7,1.27,3.7,17.0,29
+EU27_2020,2026-11,tous,hausse,3,CP04521,Gaz naturel par réseaux,Natural gas through networks,20.4,14.56,3.7,16.7,25
+EU27_2020,2026-11,tous,hausse,4,CP01172,"Légumes à fruits, frais ou réfrigérés","Fruit-bearing vegetables, fresh or chilled",16.9,4.81,3.7,13.2,29
+EU27_2020,2026-11,tous,hausse,5,CP08131,"Ordinateurs, ordinateurs portables et tablettes","Computers, laptops and tablets",13.4,3.3,3.7,9.7,28
+EU27_2020,2026-11,tous,baisse,1,CP01152,Beurre et autres huiles et matières grasses provenant du lait,Butter and other oils and fats derived from milk,-13.0,1.55,3.7,-16.7,29
+EU27_2020,2026-11,tous,baisse,2,CP01142,Lait écrémé,Skimmed milk,-4.2,1.95,3.7,-7.9,28
+EU27_2020,2026-11,tous,baisse,3,CP01151,Huiles végétales,Vegetable oils,-3.9,2.49,3.7,-7.6,29
+EU27_2020,2026-11,tous,baisse,4,CP01143,Autres laits et crèmes,Other milk and cream,-3.5,1.13,3.7,-7.2,29
+EU27_2020,2026-11,tous,baisse,5,CP01111,Céréales,Cereals,-3.2,1.17,3.7,-6.9,29
+EU27_2020,2026-11,hors_energie,hausse,1,CP01164,"Baies, fraîches","Berries, fresh",20.7,1.27,3.7,17.0,29
+EU27_2020,2026-11,hors_energie,hausse,2,CP01172,"Légumes à fruits, frais ou réfrigérés","Fruit-bearing vegetables, fresh or chilled",16.9,4.81,3.7,13.2,29
+EU27_2020,2026-11,hors_energie,hausse,3,CP08131,"Ordinateurs, ordinateurs portables et tablettes","Computers, laptops and tablets",13.4,3.3,3.7,9.7,28
+EU27_2020,2026-11,hors_energie,hausse,4,CP07332,"Transport de voyageurs par air, international","Passenger transport by air, international",9.8,7.11,3.7,6.1,29
+EU27_2020,2026-11,hors_energie,hausse,5,CP13211,Achat de bijoux et montres,Purchase of jewellery and watches,9.7,4.27,3.7,6.0,28
+EU27_2020,2026-11,hors_energie,baisse,1,CP01152,Beurre et autres huiles et matières grasses provenant du lait,Butter and other oils and fats derived from milk,-13.0,1.55,3.7,-16.7,29
+EU27_2020,2026-11,hors_energie,baisse,2,CP01142,Lait écrémé,Skimmed milk,-4.2,1.95,3.7,-7.9,28
+EU27_2020,2026-11,hors_energie,baisse,3,CP01151,Huiles végétales,Vegetable oils,-3.9,2.49,3.7,-7.6,29
+EU27_2020,2026-11,hors_energie,baisse,4,CP01143,Autres laits et crèmes,Other milk and cream,-3.5,1.13,3.7,-7.2,29
+EU27_2020,2026-11,hors_energie,baisse,5,CP01111,Céréales,Cereals,-3.2,1.17,3.7,-6.9,29

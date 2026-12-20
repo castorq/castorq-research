@@ -189,6 +189,41 @@ L'automatisation mensuelle est décrite dans [`.github/workflows/indice1_mensuel
 | 1.2 | 18/12/2026 | Ajout des taux par grand secteur (22 sections NAF 2025), France et départements ; famille « hébergement et restauration » détaillée (la restauration rapide en devient un sous-indice, inchangé) | Aucun sur les séries existantes |
 | 1.1 | 18/12/2026 | Unité de compte = entreprise (SIREN) et non établissement ; ajout du taux « sociétés » ; sous-indices restauration mobile, coiffure salon / hors salon, presse et papeterie ; tabac-presse = 47.26Y + 47.92H ; exclusion des entreprises en sommeil ; ouvertures des tribunaux judiciaires retrouvées par le texte | Écart avec la Banque de France ramené de 12,6 % à 4 % ; taux plus élevés qu'avec un dénominateur en établissements |
 
+---
+
+# Série de diffusion — Prix de niche en Europe (IPCH)
+
+Chaque mois, à partir de l'indice des prix à la consommation harmonisé (IPCH) d'Eurostat, pour les 27 pays de l'UE, l'Islande, la Norvège et la Suisse : le prix que facturent les secteurs suivis par l'indice 1, des paniers de niche, et les postes qui bougent le plus. Chaque prix est comparé à l'inflation d'ensemble du même pays, en points. Cette série sert la diffusion ; elle ne porte pas la thèse crédit. Page : `docs/ipch/`.
+
+## Source
+
+API publique d'Eurostat (sans clé), jeux `prc_hicp_minr` (indices et variations mensuels) et `prc_hicp_iw` (pondérations par poste, en pour mille). Nomenclature ECOICOP version 2, en vigueur depuis les données de janvier 2026 et rétropolée par Eurostat ; base 2025 = 100. Réutilisation libre avec mention « Source : Eurostat ».
+
+## Ce qu'on suit (`ipch/referentiel.py`)
+
+- **Secteurs** : 20 postes rattachés aux secteurs de l'indice 1 (liste V1.5). Publicité et biens d'équipement n'ont pas d'équivalent dans les prix à la consommation.
+- **Paniers** : Réparer plutôt que racheter, Garder les enfants et accompagner les aînés, Animaux de compagnie, L'apéro, Le réveillon (mis en avant en novembre et décembre). Le panier « Obsèques » prévu dans la note méthodologique est abandonné : Eurostat ne publie aucun indice des services funéraires en ECOICOP v2.
+- **Classement** : 5 plus fortes hausses et baisses sur 12 mois, tous postes et hors énergie, parmi les postes détaillés (5 chiffres) d'au moins 1 ‰ du budget du pays ; pour l'UE, publiés dans au moins 25 pays.
+
+## Méthode
+
+- Variation sur 12 mois recalculée à partir des indices ; elle retrouve celle d'Eurostat à 0,05 point près.
+- Paniers : indice de Laspeyres chaîné chaque année sur décembre, avec les poids officiels de l'année, comme l'IPCH. Un panier n'est pas calculé dans un pays si moins de 80 % de son poids y est publié. Test : la méthode retrouve l'agrégat officiel « Boissons alcoolisées » (CP021) à partir de ses postes à 0,06 point près au maximum (France et UE, 95 mois).
+- Ce sont des prix de vente au consommateur, pas des marges.
+
+## Refaire les calculs
+
+```bash
+python ipch/etape1_eurostat.py      # téléchargement (environ 30 secondes)
+python ipch/etape2_paniers.py       # secteurs et paniers
+python ipch/etape3_classement.py    # postes qui bougent le plus
+python ipch/etape4_graphique.py     # graphique PNG du mois
+python ipch/etape5_controles.py     # 7 contrôles bloquants
+python ipch/etape6_site.py          # docs/donnees/ipch.json
+```
+
+Automatisation : [`.github/workflows/ipch_mensuel.yml`](.github/workflows/ipch_mensuel.yml) regarde chaque jour du 14 au 26 si Eurostat a publié un nouveau mois, et ne publie que dans ce cas.
+
 ## Organisation du dépôt
 
 | Dossier | Contenu |
@@ -197,6 +232,7 @@ L'automatisation mensuelle est décrite dans [`.github/workflows/indice1_mensuel
 | `indice1/` | Scripts de l'Indice 1, un par étape, commentés en français |
 | `data/indice1/` | Résultats publiés (CSV agrégés) |
 | `graphiques/indice1/` | Graphiques PNG mensuels |
+| `ipch/`, `data/ipch/`, `graphiques/ipch/` | Série de diffusion IPCH : scripts, résultats, graphiques |
 | `docs/` | Site public (GitHub Pages) |
 | `outils/` | Scripts à lancer une seule fois (fond de carte) |
 | `.github/workflows/` | Calendriers d'exécution automatique |

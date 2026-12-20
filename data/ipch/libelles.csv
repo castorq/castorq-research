@@ -1,0 +1,556 @@
+poste,libelle_en,libelle_fr
+TOTAL,Total,Total
+CP01,Food and non-alcoholic beverages,Produits alimentaires et boissons non alcoolisées
+CP011,Food,Produits alimentaires
+CP0111,Cereals and cereal products,Céréales et produits à base de céréales
+CP01111,Cereals,Céréales
+CP01112,Flour of cereals,Farine de céréales
+CP01113,Bread and bakery products,Pain et produits de boulagerie
+CP011131,Bread,Pain
+CP011139,Other bakery products,Autres produits de boulangerie
+CP01114,Breakfast cereals,Céréales pour petit-déjeuner
+CP01115,"Macaroni, noodles, couscous and similar pasta products","Macaronis, nouilles, couscous et pâtes alimentaires similaires"
+CP01119,Other milled cereal and grain products,Autres produits à base de céréales et de graines moulues
+CP0112,"Live animals, and meat and other parts of slaughtered land animals","Animaux vivants, viandes et autres parties d'animaux terrestres abattus"
+CP01121,Live land animals,Animaux terrestres vivants
+CP01122,"Meat, fresh, chilled or frozen","Viande, fraîche, réfrigérée ou surgelée"
+CP011221,"Meat of bovine animals, fresh, chilled or frozen","Viande de bovins, fraîche, réfrigérée ou surgelée"
+CP011222,"Meat of pigs, fresh, chilled or frozen","Viande de porc, fraîche, réfrigérée ou surgelée"
+CP011223,"Meat of goats, lambs and sheep, fresh, chilled or frozen","Viande de chèvres, agneaux et moutons, fraîche, réfrigérée ou surgelée"
+CP011224,"Meat of poultry, fresh, chilled or frozen","Viande de volaille, fraîche, réfrigérée ou surgelée"
+CP011225,"Meat of hares and rabbits, fresh, chilled or frozen","Viande de lièvres et lapins, fraîche, réfrigérée ou surgelée"
+CP011226,"Meat of horses and other equines, fresh, chilled or frozen","Viande de chevaux et autres équidés, fraîche, réfrigérée ou surgelée"
+CP011229,"Other meat, fresh, chilled or frozen","Autre viande, fraîche, réfrigérée ou surgelée"
+CP01123,"Meat, dried, salted, in brine or smoked","Viande, séchée, salée, en saumure ou fumée"
+CP01124,"Offal, blood and other parts of slaughtered animals, fresh, chilled or frozen, dried, salted, in brine or smoked","Abats, sang et autres parties d'animaux abattus, frais, réfrigérés ou surgelés, séchés, salés, en saumure ou fumés"
+CP01125,"Preparations of meat, offal, blood and other parts of slaughtered animals","Préparations à base de viande, d'abats, de sang ou d'autres parties d'animaux abattus"
+CP0113,Fish and other seafood,Poissons et autres fruits de mer
+CP01131,"Fish, live, fresh, chilled or frozen","Poissons, vivant, frais, réfrigéré ou surgelé"
+CP01132,"Fish, dried, salted, in brine or smoked","Poisson, séché, salé, en saumure ou fumé"
+CP01133,Fish preparations,Préparations à base de poisson
+CP01134,"Other seafood, live, fresh, chilled or frozen","Autres fruits de mer, vivants, frais, réfrigérés ou surgelés"
+CP01135,"Other seafood, dried, salted, in brine or smoked","Autres fruits de mer, séchés, salés, en saumure ou fumés"
+CP01136,Other seafood preparations,Autres préparations à base de fruits de mer
+CP01137,"Livers, roes and other offal of fish and of other seafood in all forms","Foies, œufs et laitances, et autres abats de poisson et d'autres fruits de mer sous toutes leurs formes"
+CP0114,"Milk, other dairy products and eggs","Lait, autres produits laitiers et œufs"
+CP01141,Raw and whole milk,Lait cru et entier
+CP01142,Skimmed milk,Lait écrémé
+CP01143,Other milk and cream,Autres laits et crèmes
+CP01144,Non-animal milk,Lait d'origine non animale
+CP01145,Cheese,Fromage
+CP01146,Yoghurt and similar products,Yaourt et produits similaires
+CP01147,Milk-based dessert and beverages,Desserts et boissons à base de lait
+CP01148,Eggs,Œufs
+CP01149,Other dairy products,Autres produits laitiers
+CP0115,Oils and fats,Huiles et graisses
+CP01151,Vegetable oils,Huiles végétales
+CP011513,Olive oil,Huiles d'olive
+CP01152,Butter and other oils and fats derived from milk,Beurre et autres huiles et matières grasses provenant du lait
+CP01153,Margarine and similar preparations,Margarine et préparations similaires
+CP01159,Other animal oils and fats,Autres huiles et graisses animales
+CP0116,Fruits and nuts,Fruits et fruits à coque
+CP01161,"Dates, figs and tropical fruits, fresh","Dattes, figues et fruits tropicaux, frais"
+CP01162,"Citrus fruits, fresh","Agrumes, frais"
+CP01163,"Stone fruits and pome fruits, fresh","Fruits à noyau et fruits à pépins, frais"
+CP01164,"Berries, fresh","Baies, fraîches"
+CP01165,"Other fruits, fresh","Autres fruits, frais"
+CP01166,"Fruits, frozen","Fruits, surgelés"
+CP01167,"Fruits, dried and dehydrated","Fruits, séchés et déshydratés"
+CP01168,"Nuts, in shell or shelled","Fruits à coque, non décortiqués ou décortiqués"
+CP01169,"Fruits and nuts, ground, and in other preparations","Fruits et fruits à coque, moulus, ou dans d'autres préparations"
+CP0117,"Vegetables, tubers, plantains, cooking bananas and pulses","Légumes, tubercules, bananes plantains, bananes à cuire et légumineuses"
+CP01171,"Leafy or stem vegetables, fresh or chilled","Légumes à feuilles ou à tiges, frais ou réfrigérés"
+CP01172,"Fruit-bearing vegetables, fresh or chilled","Légumes à fruits, frais ou réfrigérés"
+CP01173,"Green leguminous vegetables, fresh or chilled","Légumes à cosse verts, frais ou réfrigérés"
+CP01174,"Other vegetables, fresh or chilled","Autres légumes, frais ou réfrigérés"
+CP01175,"Tubers, plantains and cooking bananas, fresh or chilled","Tubercules, bananes plantains et bananes à cuire, frais ou réfrigérés"
+CP011751,Potatoes,Pommes de terre
+CP01176,Pulses,Légumineuses
+CP01177,"Other vegetables, tubers, plantains and cooking bananas, dried and dehydrated","Autres légumes, tubercules, bananes plantains et bananes à cuire, séchés ou déshydratés"
+CP01178,"Vegetables, tubers, plantains and cooking bananas, frozen","Légumes, tubercules, bananes plantains et bananes à cuire, surgelés"
+CP01179,"Vegetables, tubers, plantains, cooking bananas and pulses, ground, and in other preparations","Légumes, tubercules, bananes plantains, bananes à cuire et légumineuses, moulus, ou dans d'autres préparations"
+CP0118,"Sugar, confectionery and desserts","Sucre, confiseries et desserts"
+CP01181,Cane sugar and beet sugar,Sucre de canne et sucre de betterave
+CP01182,Other sugars and sugar substitutes,Autres sucres et succédanés du sucre
+CP01183,"Jams, marmalades, fruit jellies, purées and pastes, and honey","Confitures et marmelades, gelées, purées et pâtes de fruits, et miel"
+CP01184,"Nut purées, nut butters and nut pastes","Purées, beurres et pâtes de fruits à coque"
+CP01185,"Chocolate, cocoa and cocoa-based food products","Chocolats, cacao et produits alimentaires à base de cacao"
+CP01186,"Ice, ice cream and sorbets","Glace, crème glacée et sorbets"
+CP01189,Other sugar confectionery and desserts n.e.c.,Autres confiseries et desserts n.c.a.
+CP0119,Ready-made food and other food products,Plats préparés et autres produits alimentaires
+CP01191,Ready-made food,Plats préparés
+CP01192,Baby food,Aliments pour nourrissons
+CP01193,"Salt, condiments and sauces","Sel, condiments et sauces"
+CP01194,"Spices, culinary herbs and seeds","Épices, herbes aromatiques et graines alimentaires"
+CP01199,Other food products n.e.c.,Autres produits alimentaires n.c.a.
+CP012,Non-alcoholic beverages,Boissons non alcoolisées
+CP0121,Fruit and vegetable juices,Jus de fruits et de légumes
+CP01210,Fruit and vegetable juices,Jus de fruits et de légumes
+CP0122,Coffee and coffee substitutes,Café et succédanés de café
+CP01220,Coffee and coffee substitutes,Café et succédanés de café
+CP0123,"Tea, maté and other plant-derived products for infusion","Thé, maté et autres produits d’origine végétale pour infusions"
+CP01230,"Tea, maté and other plant-derived products for infusion","Thé, maté et autres produits d’origine végétale pour infusions"
+CP0124,Cocoa drinks,Boissons à base de cacao
+CP01240,Cocoa drinks,Boissons à base de cacao
+CP0125,Water,Eau
+CP01250,Water,Eau
+CP0126,Soft drinks,Boissons rafraîchissantes
+CP01260,Soft drinks,Boissons rafraîchissantes
+CP0129,Other non-alcoholic beverages,Autres boissons non alcoolisées
+CP01290,Other non-alcoholic beverages,Autres boissons non alcoolisées
+CP013,Services for processing primary goods for food and non-alcoholic beverages,Services de transformation de matières premières pour les produits alimentaires et les boissons non alcoolisées
+CP0130,Services for processing primary goods for food and non-alcoholic beverages,Services de transformation de matières premières pour les produits alimentaires et les boissons non alcoolisées
+CP01300,Services for processing primary goods for food and non-alcoholic beverages,Services de transformation de matières premières pour les produits alimentaires et les boissons non alcoolisées
+CP02,"Alcoholic beverages, tobacco and narcotics","Boissons alcoolisées, tabac et stupéfiants"
+CP021,Alcoholic beverages,Boissons alcoolisées
+CP0211,Spirits and liquors,Spiritueux et liqueurs
+CP02110,Spirits and liquors,Spiritueux et liqueurs
+CP0212,Wine,Vin
+CP02121,Wine from grapes,Vin de raisins
+CP02122,Wine from other sources,Vin d'autres sources
+CP0213,Beer,Bière
+CP02130,Beer,Bière
+CP0219,Other alcoholic beverages,Autres boissons alcoolisées
+CP02190,Other alcoholic beverages,Autres boissons alcoolisées
+CP022,Alcohol production services,Services de production d'alcool
+CP0220,Alcohol production services,Services de production d'alcool
+CP02200,Alcohol production services,Services de production d'alcool
+CP023,Tobacco,Tabac
+CP0230,Tobacco,Tabac
+CP02301,Cigarettes,Cigarettes
+CP02302,Cigars,Cigares
+CP02309,Other tobacco products,Autres produits du tabac
+CP03,Clothing and footwear,Articles d'habillement et chaussures
+CP031,Clothing,Articles d'habillement
+CP0311,Clothing materials,Tissus pour habillement
+CP03110,Clothing materials,Tissus pour habillement
+CP0312,Garments,Vêtements
+CP03121,Garments for men or boys,Vêtements pour hommes ou garçons
+CP03122,Garments for women or girls,Vêtements pour femmes ou filles
+CP03123,Garments for infants (under 2 years of age),Vêtements pour nourrissons (moins de 2 ans)
+CP03124,School uniforms,Uniformes scolaires
+CP0313,Other articles of clothing and clothing accessories,Autres articles et accessoires d'habillement
+CP03131,Other articles of clothing,Autres articles d'habillement
+CP03132,Clothing accessories,Accessoires d'habillement
+CP0314,"Cleaning, repair, tailoring and hire of clothing","Nettoyage, réparation, confection et location d'articles d'habillement"
+CP03141,Cleaning of clothing,Nettoyage d'articles d'habillement
+CP03142,"Repair, tailoring and hire of clothing","Réparation, confection et location d'articles d'habillement"
+CP032,Footwear,Chaussures
+CP0321,Shoes and other footwear,Chaussures diverses
+CP03211,Footwear for men,Chaussures pour hommes
+CP03212,Footwear for women,Chaussures pour femmes
+CP03213,Footwear for infants and children,Chaussures pour nourrissons et enfants
+CP0322,"Cleaning, repair and hire of footwear","Nettoyage, réparation et location de chaussures"
+CP03220,"Cleaning, repair and hire of footwear","Nettoyage, réparation et location de chaussures"
+CP04,"Housing, water, electricity, gas and other fuels","Logement, eau, électricité, gaz et autres combustibles"
+CP041,Actual rental payments made for housing,Paiements effectifs de loyer effectués pour le logement
+CP0411,Actual rental payments made by tenants for main residence,Paiements effectifs de loyer effectués par les locataires pour la résidence principale
+CP04110,Actual rental payments made by tenants for main residence,Paiements effectifs de loyer effectués par les locataires pour la résidence principale
+CP0412,Other actual rental payments,Autres paiements effectifs de loyer
+CP04121,Actual rental payments made by tenants for secondary residences,Paiements effectifs de loyer effectués par les locataires pour la résidences secondaires
+CP04122,Garage rental payments and other rental payments made by tenants,Paiements de location de garage et d'autres loyers effectués par les locataires
+CP043,"Maintenance, repair and security of the dwelling","Entretien, réparation et sécurité du logement"
+CP0431,Security equipment and materials for dwelling maintenance and repair,Équipement et matériel de sécurité pour l’entretien et la réparation des logements
+CP04311,Materials for the maintenance and repair of the dwelling,Fournitures pour travaux d'entretien et de réparation des logements
+CP04312,Security equipment,Équipement de sécurité
+CP0432,"Services for the maintenance, repair and security of the dwelling","Services d’entretien, de réparation et de sécurité du logement"
+CP04320,"Services for the maintenance, repair and security of the dwelling","Services d’entretien, de réparation et de sécurité du logement"
+CP044,Water supply and miscellaneous services relating to the dwelling,Alimentation en eau et services divers liés au logement
+CP0441,Water supply,Alimentation en eau
+CP04411,Water supply delivered through network systems,Alimentation en eau par les réseaux
+CP04412,Water supply delivered through other systems,Alimentation en eau par d’autres systèmes
+CP0442,Refuse collection,Collecte des ordures ménagères
+CP04420,Refuse collection,Collecte des ordures ménagères
+CP0443,Sewage collection,Collecte des eaux usées
+CP04431,Sewage collection through sewer systems,Collecte des eaux usées par les réseaux d’égouts
+CP04432,Sewage collection through on-site sanitation systems,Collecte des eaux usées par des systèmes d’assainissement sur place
+CP0444,Other services related to the dwelling,Services divers liés au logement
+CP04441,Charges for maintenance of multi-occupied buildings,Charges d'entretien dans les immeubles collectifs
+CP04449,Other services related to the dwelling n.e.c.,Services divers liés au logement n.c.a
+CP045,"Electricity, gas and other fuels","Electricité, gaz et autres combustibles"
+CP0451,Electricity,Electricité
+CP04510,Electricity,Electricité
+CP0452,Gas,Gaz
+CP04521,Natural gas through networks,Gaz naturel par réseaux
+CP04522,Liquefied hydrocarbons,Hydrocarbures liquéfiés
+CP0453,Liquid fuels,Combustibles liquides
+CP04530,Liquid fuels,Combustibles liquides
+CP0454,Solid fuels,Combustibles solides
+CP04541,"Coal, coal briquettes, peat and peat briquettes","Charbon, briquettes de lignite, tourbe et briquettes de tourbe"
+CP04542,"Wood fuel, including pellets and briquettes","Bois combustible, y compris pellets et briquettes"
+CP04543,Charcoal,Charbon de bois
+CP04549,Other solid fuels,Autres combustibles solides
+CP0455,Other energy for heating and cooling,Autre énergie pour le chauffage et le refroidissement
+CP04550,Other energy for heating and cooling,Autre énergie pour le chauffage et le refroidissement
+CP05,"Furnishings, household equipment and routine household maintenance","Meubles, articles de ménage et entretien courant du foyer"
+CP051,"Furniture, furnishings, and loose carpets","Meubles, articles d'ameublement et tapis"
+CP0511,"Furniture, furnishings and loose carpets","Meubles, articles d'ameublement et tapis"
+CP05111,Household furniture,Meubles de maison
+CP05112,Garden and camping furniture,Meubles de jardin et de camping
+CP05113,Lighting equipment,Appareils d'éclairage
+CP05114,"Furnishings, loose carpets and rugs","Ameublement, tapis et moquettes"
+CP0512,"Repair, installation and hire of furniture, furnishings and loose carpets","Réparation, installation et location de meubles, articles d'ameublement et tapis"
+CP05120,"Repair, installation and hire of furniture, furnishings and loose carpets","Réparation, installation et location de meubles, articles d'ameublement et tapis"
+CP052,Household textiles,Articles de ménage en textiles
+CP0521,Household textiles,Articles de ménage en textiles
+CP05211,Furnishing fabrics and curtains,Tissus d'ameublement et rideaux
+CP05212,Bed linen and bedding,Couette et literie
+CP05213,Table linen and bathroom linen,Linge de table et linge de toilette
+CP05219,Other household textiles,Autres articles de maison en textile
+CP0522,"Repair, hire and sewing services of household textiles","Services de réparation, location et couture de textiles de maison"
+CP05220,"Repair, hire and sewing services of household textiles","Services de réparation, location et couture de textiles de maison"
+CP053,Household appliances,Appareils ménagers
+CP0531,Major electric and other household appliances,Gros appareils électriques et autres appareils électroménagers
+CP05311,Major kitchen appliances,Gross appareils de cuisine
+CP05312,Major laundry appliances,Gros appareils de buanderie
+CP05313,Heaters and air conditioners,Appareils de chauffage et de climatisation
+CP05314,Cleaning equipment,Matériel de nettoyage
+CP05319,Other major household appliances,Autres gros appareils ménagers
+CP0532,Small household appliances,Petits appareils ménagers
+CP05321,Small appliances for the cooking and processing of food,Petits appareils pour la cuisson et la transformation des aliments
+CP05322,Small appliances for the preparation of beverages,Petits appareils pour la préparation de boissons
+CP05329,Other small household appliances,Autres petits appareils ménagers
+CP0533,"Repair, installation and hire of household appliances","Réparation, installation et location d’appareils ménagers"
+CP05330,"Repair, installation and hire of household appliances","Réparation, installation et location d’appareils ménagers"
+CP054,"Glassware, tableware and household utensils","Verrerie, vaisselle et ustensiles de ménage"
+CP0540,"Glassware, tableware and household utensils","Verrerie, vaisselle et ustensiles de ménage"
+CP05401,"Glassware, crystal ware, ceramic ware and china ware","Verrerie, cristallerie, céramique et porcelaine"
+CP05402,"Cutlery, flatware and silverware","Articles de coutellerie, couverts et argenterie"
+CP05403,Kitchen utensils and articles,Ustensiles et articles de cuisine
+CP05404,"Repair and hire of glassware, tableware and household utensils","Réparation et location de verrerie, vaisselle et ustensiles de ménage"
+CP055,Tools and equipment for house and garden,Outillage et autre matériel pour la maison et le jardin
+CP0551,Motorized tools and equipment,Outillage et matériel motorisés
+CP05510,Motorized tools and equipment,Outillage et matériel motorisés
+CP0552,Non-motorized tools and miscellaneous accessories,Outillage non motorisé et divers accessoires
+CP05521,Non-motorized tools,Outillage non motorisé
+CP05522,Miscellaneous accessories,Divers accessoires
+CP0553,Repair and hire of motorized and non-motorized tools and equipment,Réparation et location d’outillage et de matériel motorisés et non motorisés
+CP05530,Repair and hire of motorized and non-motorized tools and equipment,Réparation et location d’outillage et de matériel motorisés et non motorisés
+CP056,Goods and services for routine household maintenance,Biens et services pour l'entretien courant du foyer
+CP0561,Non-durable household goods,Biens d'équipement ménager non durables
+CP05611,Household cleaning and maintenance products,Produits de nettoyage et d'entretien ménagers
+CP05619,Other non-durable household goods,Autres biens d'équipement ménager non durables
+CP0562,Domestic services and household services,Services domestiques et services ménagers
+CP05621,Domestic services provided by paid staff,Services domestiques fournis par du personnel rémunéré
+CP05629,Other household services,Autres services ménagers
+CP06,Health,Santé
+CP061,Medicines and health products,Médicaments et de produits de santé
+CP0611,Medicines,Médicaments
+CP06111,"Medicines, vaccines and other pharmaceutical preparations","Médicaments, vaccins et autres préparations pharmaceutiques"
+CP06112,Herbal medicines and homeopathic products,Médicaments à base de plantes et produits homéopathiques
+CP0612,Medical products,Produits médicaux
+CP06121,Medical diagnostic products,Produits de diagnostic médical
+CP06122,Preventive and protective devices,Dispositifs de prévention et de protection
+CP06123,Treatment devices for personal use,Dispositifs de traitement pour usage personnel
+CP0613,Assistive products,Produits d'assistance
+CP06131,Assistive products for vision,Produits d'assistance pour la vision
+CP06132,Assistive products for hearing and communication,Produits d’assistance pour l’audition et la communication
+CP06133,Assistive products for mobility and daily living,Produits d’assistance pour la mobilité et la vie quotidienne
+CP0614,"Repair, rental and maintenance of medical and assistive products","Réparation, location et entretien de produits médicaux et d’assistance"
+CP06140,"Repair, rental and maintenance of medical and assistive products","Réparation, location et entretien de produits médicaux et d’assistance"
+CP062,Outpatient care services,Services de soins ambulatoires
+CP0621,Preventive care services,Services de soins préventifs
+CP06211,Immunization services,Services d'immunisation
+CP06219,Other preventive care services,Autres services de soins préventifs
+CP0622,Outpatient dental services,Services dentaires ambulatoires
+CP06221,Dental preventive services,Services de prévention dentaire
+CP06229,Other outpatient dental services,Autres services dentaires ambulatoires
+CP0623,Other outpatient care services,Autres services de soins ambulatoires
+CP06231,Outpatient curative and rehabilitative services,Services ambulatoires curatifs et de réadaptation
+CP06232,Outpatient long-term care services,Services de soins de longue durée
+CP063,Inpatient care services,Services de soins hospitalisés
+CP0631,Inpatient curative and rehabilitative services,Services curatifs et de réadaptation
+CP06310,Inpatient curative and rehabilitative services,Services curatifs et de réadaptation
+CP0632,Inpatient long-term care services,Services de soins de longue durée pour patients hospitalisés
+CP06320,Inpatient long-term care services,Services de soins de longue durée pour patients hospitalisés
+CP064,Other health services,Autres services de santé
+CP0641,Diagnostic imaging services and medical laboratory services,Services d’imagerie diagnostique et services de laboratoire médical
+CP06410,Diagnostic imaging services and medical laboratory services,Services d’imagerie diagnostique et services de laboratoire médical
+CP0642,Patient emergency transportation and emergency rescue services,Transport d’urgence des patients et services de secours d’urgence
+CP06420,Patient emergency transportation and emergency rescue services,Transport d’urgence des patients et services de secours d’urgence
+CP07,Transport,Transports
+CP071,Purchase of vehicles,Achat de véhicules
+CP0711,Motor cars,Voitures automobiles
+CP07111,New motor cars,Voitures automobiles neuves
+CP07112,Second-hand motor cars,Voitures automobiles d'occasion
+CP0712,Motorcycles,Motocycles
+CP07120,Motorcycles,Motocycles
+CP0713,Bicycles,Bicyclettes
+CP07130,Bicycles,Bicyclettes
+CP072,Operation of personal transport equipment,Utilisation de véhicules personnels
+CP0721,Parts and accessories for personal transport equipment,Pièces et accessoires pour véhicules personnels
+CP07211,Tyres,Pneus
+CP07212,Parts for personal transport equipment,Pièces pour véhicules personnels
+CP07213,Accessories for personal transport equipment,Accessoires pour véhicules personnels
+CP0722,Fuels and lubricants for personal transport equipment,Carburants et lubrifiants pour véhicules personnels
+CP07221,Diesel,Gazole
+CP07222,Petrol,Essence
+CP07223,Other fuels for personal transport equipment,Autres caburants pour véhicules personnels
+CP07224,Lubricants,Lubrifiants
+CP0723,Maintenance and repair of personal transport equipment,Entretien et réparation de véhicules personnels
+CP07230,Maintenance and repair of personal transport equipment,Entretien et réparation de véhicules personnels
+CP0724,Other services related to personal transport equipment,Services divers liés à des véhicules personnels
+CP07241,Parking services,Services de stationnement
+CP07242,Toll facilities,Péage
+CP07243,"Driving lessons, tests, licences and roadworthiness tests","Leçons de conduite, épreuves de conduite, permis de conduire et contrôle technique automobile"
+CP07244,Hire of personal transport equipment without driver,Location de matériel de transport personnel sans chauffeur
+CP073,Passenger transport services,Services de transport de passagers
+CP0731,Passenger transport by railway,Transport de voyageurs par chemin de fer
+CP07311,Passenger transport by train,Transport de voyageurs par train
+CP07312,Passenger transport by rapid transit and tram,Transport de voyageurs par transport en commun rapide et tramway
+CP0732,Passenger transport by road,Transport de voyageurs par route
+CP07321,Passenger transport by bus and coach,Transport de voyageurs par autobus et autocar
+CP07322,Passenger transport by taxi and hired vehicle with driver,Transport de voyageurs par taxi et véhicule loué avec chauffeur
+CP07323,Passenger transport for students to and from school,Transport de voyageurs pour les étudiants à destination et en provenance de l'école
+CP0733,Passenger transport by air,Transport de voyageurs par air
+CP07331,"Passenger transport by air, domestic","Transport de voyageurs par air, domestique"
+CP07332,"Passenger transport by air, international","Transport de voyageurs par air, international"
+CP0734,Passenger transport by sea and inland waterway,Transport de voyageurs par mer et voies navigables intérieures
+CP07340,Passenger transport by sea and inland waterway,Transport de voyageurs par mer et voies navigables intérieures
+CP0735,Combined passenger transport,Transport combiné de voyageurs
+CP07350,Combined passenger transport,Transport combiné de voyageurs
+CP0736,Other passenger transport services,Autres services de transport de passagers
+CP07360,Other passenger transport services,Autres services de transport de passagers
+CP074,Transport services for goods,Services de transport de marchandises
+CP0741,Postal and courier services,Services postaux et de messagerie
+CP07411,Letter handling services,Services de traitement de courrier
+CP07412,Courier and parcel delivery services,Services de messagerie et de livraison de colis
+CP0749,Other transport of goods,Autres transports de marchandises
+CP07491,Removal and storage services,Services de déménagement et d'entreposage
+CP07492,Delivery of goods,Livraison de marchandises
+CP08,Information and communication,Information et communication
+CP081,Information and communication equipment,Matériel d'information et de communication
+CP0811,Fixed telephone equipment,Matériel de téléphonie fixe
+CP08110,Fixed telephone equipment,Matériel de téléphonie fixe
+CP0812,Mobile telephone equipment,Matériel de téléphonie mobile
+CP08120,Mobile telephone equipment,Matériel de téléphonie mobile
+CP0813,Information processing equipment,Matériel de traitement de l'information
+CP08131,"Computers, laptops and tablets","Ordinateurs, ordinateurs portables et tablettes"
+CP08132,Peripheral equipment and its consumable components,Matériels périphériques et leurs composants consommables
+CP0814,"Equipment for the reception, recording and reproduction of sound and vision","Matériel de réception, d'enregistrement et de reproduction du son et de l'image"
+CP08140,"Equipment for the reception, recording and reproduction of sound and vision","Matériel de réception, d'enregistrement et de reproduction du son et de l'image"
+CP0815,Unrecorded recording media,Supports d'enregistrement vierges
+CP08150,Unrecorded recording media,Supports d'enregistrement vierges
+CP0819,Other information and communication equipment and accessories,Autres matériels d’information et de communication et accessoires
+CP08191,Other information and communication equipment,Autres matériels d’information et de communication
+CP08192,Other information and communication accessories,Autres accessoires d’information et de communication
+CP082,"Software, excluding games","Logiciels, excluant les jeux"
+CP0820,"Software, excluding games","Logiciels, excluant les jeux"
+CP08200,"Software, excluding games","Logiciels, excluant les jeux"
+CP083,Information and communication services,Services d’information et de communication
+CP0831,Fixed communication services,Services de communication fixe
+CP08310,Fixed communication services,Services de communication fixe
+CP0832,Mobile communication services,Services de communication mobile
+CP08320,Mobile communication services,Services de communication mobile
+CP0833,Internet access provision services and online storage services,Services de fourniture d'accès à internet et services de stockage en ligne
+CP08330,Internet access provision services and online storage services,Services de fourniture d'accès à internet et services de stockage en ligne
+CP0834,Bundled telecommunication services,Services de télécommunications groupés
+CP08340,Bundled telecommunication services,Services de télécommunications groupés
+CP0835,Repair and rental of information and communication equipment,Réparation et location de matériel d’information et de communication
+CP08350,Repair and rental of information and communication equipment,Réparation et location de matériel d’information et de communication
+CP0839,Other information and communication services,Autres services d’information et de communication
+CP08391,Television and radio licences and fees,Redevances et licences de télévision et de radio
+CP08392,Subscriptions to audiovisual streaming services and rental of audiovisual content,Abonnements aux services de streaming audiovisuel et location de contenu audiovisuel
+CP08399,Other information and communication services n.e.c.,Autres services d’information et de communication n.c.a
+CP09,"Recreation, sport and culture","Loisirs, sport, et culture"
+CP091,Recreational durables,Biens durables récréatifs
+CP0911,Photographic and cinematographic equipment and optical instruments,Matériel photographique et cinématographique et instruments d'optique
+CP09111,Cameras,Appareils photo et caméras
+CP09112,Accessories for photographic and cinematographic equipment,Accessoires pour matériel photographique et cinématographique
+CP09113,Optical instruments,Instruments d'optique
+CP0912,Major recreational durables,Gros biens durables récréatifs
+CP09121,"Camper vans, caravans and trailers","Autocaravanes, caravanes et remorques"
+CP09122,"Aeroplanes, microlight aircraft, gliders, hang gliders and hot-air balloons","Avions, ULM, planeurs, deltaplanes et montgolfières"
+CP09123,"Boats, yachts, outboard motors and other water-sport equipment","Bateaux, yachts, moteurs hors-bord et autres équipements nautiques"
+CP09124,"Horses, ponies, camels and dromedaries and accessories","Chevaux, poneys, chameaux et dromadaires et accessoires"
+CP09129,Other major recreational durables,Autres gros biens durables récréatifs
+CP092,Other recreational goods,Autres biens récréatifs
+CP0921,"Games, toys and hobby-related articles","Jeux, jouets et articles liés aux loisirs"
+CP09211,"Video game computers, consoles, game applications and software","Ordinateurs, consoles, applications et logiciels de jeux vidéo"
+CP09212,"Other games, toys and hobby-related articles","Autres jeux, jouets et articles liés aux loisirs"
+CP09213,Celebration articles,Articles de fête
+CP0922,"Sporting, camping and open-air recreation equipment","Matériel de sport, de camping et d'activités de plein air"
+CP09221,Sporting equipment,Matériel de sport
+CP09222,Camping and open-air recreation equipment,Matériel de camping et matériel pour activités de plein air
+CP093,Garden products and pets,Produits pour jardins et animaux de compagnie
+CP0931,"Garden products, plants and flowers","Produits pour jardins, plantes et fleurs"
+CP09311,Garden products,Produits pour jardins
+CP09312,"Plants, seeds and flowers","Plantes, semences et fleurs"
+CP0932,Pets and pet products,Animaux de compagnie et produits connexes
+CP09321,Pets,Animaux de compagnie
+CP09322,Products for pets and other household animals,Produits pour animaux de compagnie et autres animaux domestiques
+CP094,Recreational services,Services récréatifs
+CP0941,Hire and repair of photographic and cinematographic equipment and optical instruments,Location et réparation de matériel photographique et cinématographique et d'instruments d'optique
+CP09410,Hire and repair of photographic and cinematographic equipment and optical instruments,Location et réparation de matériel photographique et cinématographique et d'instruments d'optique
+CP0942,"Hire, maintenance and repair of major recreational durables","Location, entretien et réparation de gros biens durables récréatifs"
+CP09421,"Hire, maintenance and repair of camper vans and caravans","Location, entretien et réparation d'autocaravanes et caravanes"
+CP09422,"Hire, maintenance and repair of other major recreational durables","Location, entretien et réparation d'autres gros biens durables récréatifs"
+CP0943,"Hire and repair of games, toys and hobby-related articles","Location et réparation de jeux, jouets et articles liés aux loisirs"
+CP09431,Hire of game software and subscription to online games,Location de logiciel de jeu et abonnement aux jeux en ligne
+CP09432,"Hire and repair of other games, toys and hobby-related articles","Location et réparation d'autres jeux, jouets et articles liés aux loisirs"
+CP0944,"Hire and repair of sporting, camping and open-air recreational equipment","Location et réparation d'articles de sport, de matériel de camping et de matériel pour activités de plein air"
+CP09440,"Hire and repair of sporting, camping and open-air recreational equipment","Location et réparation d'articles de sport, de matériel de camping et de matériel pour activités de plein air"
+CP0945,Veterinary and other services for pets,Services vétérinaires et autres pour animaux de compagnie
+CP09450,Veterinary and other services for pets,Services vétérinaires et autres pour animaux de compagnie
+CP0946,Recreational and sporting services,Services sportifs et récréatifs
+CP09461,Recreational and leisure services,Services récréatifs et de loisirs
+CP09462,Services associated with the practice of sports,Services associés à la pratique du sport
+CP09463,Services associated with attendance at sporting events,Services associés à la participation à des événements sportifs
+CP0947,Games of chance,Jeux de hasard
+CP09470,Games of chance,Jeux de hasard
+CP095,Cultural goods,Biens culturels
+CP0951,Musical instruments,Instruments de musique
+CP09510,Musical instruments,Instruments de musique
+CP0952,Audiovisual media,Médias audiovisuels
+CP09520,Audiovisual media,Médias audiovisuels
+CP096,Cultural services,Services culturels
+CP0961,"Services provided by cinemas, theatres and concert venues","Services fournis par les cinémas, théâtres et salles de concert"
+CP09610,"Services provided by cinemas, theatres and concert venues","Services fournis par les cinémas, théâtres et salles de concert"
+CP0962,"Services provided by museums, libraries and cultural sites","Services fournis par les musées, bibliothèques et sites culturels"
+CP09620,"Services provided by museums, libraries and cultural sites","Services fournis par les musées, bibliothèques et sites culturels"
+CP0963,Photographic services,Services photographiques
+CP09630,Photographic services,Services photographiques
+CP0969,Other cultural services,Autres services culturels
+CP09690,Other cultural services,Autres services culturels
+CP097,"Newspapers, books and stationery","Journaux, livres et papetterie"
+CP0971,Books,Livres
+CP09711,Educational books and textbooks,Livres et manuels scolaires
+CP09719,Other books,Autres livres
+CP0972,Newspapers and periodicals,Journaux et publications périodiques
+CP09721,Newspapers,Journaux
+CP09722,Magazines and periodicals,Revues et publications périodiques
+CP0973,Miscellaneous printed matter,Imprimés divers
+CP09730,Miscellaneous printed matter,Imprimés divers
+CP0974,Stationery and drawing materials,Papeterie et matériel de dessin
+CP09740,Stationery and drawing materials,Papeterie et matériel de dessin
+CP098,Package holidays,Forfaits touristiques
+CP0980,Package holidays,Forfaits touristiques
+CP09800,Package holidays,Forfaits touristiques
+CP10,Education services,Services éducatifs
+CP101,Early childhood and primary education,Éducation de la petite enfance et enseignement primaire
+CP1010,Early childhood and primary education,Éducation de la petite enfance et enseignement primaire
+CP10101,Early childhood education,Éducation de la petite enfance
+CP10102,Primary education,Enseignement primaire
+CP102,Secondary education,Enseignement secondaire
+CP1020,Secondary education,Enseignement secondaire
+CP10200,Secondary education,Enseignement secondaire
+CP103,Post-secondary non-tertiary education,Enseignement post-secondaire non supérieur
+CP1030,Post-secondary non-tertiary education,Enseignement post-secondaire non supérieur
+CP10300,Post-secondary non-tertiary education,Enseignement post-secondaire non supérieur
+CP104,Tertiary education,Enseignement supérieur
+CP1040,Tertiary education,Enseignement supérieur
+CP10400,Tertiary education,Enseignement supérieur
+CP105,Education not defined by level,Enseignement non défini par niveau
+CP1050,Education not defined by level,Enseignement non défini par niveau
+CP10501,Tutoring,Tutorat
+CP10509,Other education not defined by level,Autre enseignement non défini par niveau
+CP11,Restaurants and accommodation services,Restaurants et services d'hébergement
+CP111,Food and beverage serving services,Services de restauration et de boissons
+CP1111,"Restaurants, cafés and the like","Restaurants, cafés et établissements similaires"
+CP11111,"Restaurants, cafés and the like – with full service","Restaurants, cafés et établissements similaires - avec service complet"
+CP11112,"Restaurants, cafés and the like – with limited service","Restaurants, cafés et établissements similaires - service limité"
+CP1112,"Canteens, cafeterias and refectories","Cantines, cafétérias et réfectoires"
+CP11121,"Canteens and cafeterias of universities, schools and kindergartens","Cantines et cafétérias des universités, écoles et jardins d’enfants"
+CP11129,"Other canteens, cafeterias and refectories","Autres cantines, cafétérias et réfectoires"
+CP112,Accommodation services,Services d'hébergement
+CP1120,Accommodation services,Services d'hébergement
+CP11201,"Hotels, motels, inns and similar accommodation services","Hôtels, motels, auberges et hébergements similaires"
+CP11202,"Holiday centres, camping sites, youth hostels and similar accommodation services","Centres de vacances, terrains de campings, auberges de jeunesse et hébergements similaires"
+CP11203,"Accommodation services of boarding schools, universities and other educational establishments","Services d’hébergement des internats, universités et autres établissements d’enseignement"
+CP11209,Other accommodation services,Autres services d'hébergement
+CP12,Insurance and financial services,Assurance et services financiers
+CP121,Insurance,Assurance
+CP1211,Life and accident insurance,Assurance-vie et assurance-accident
+CP12110,Life and accident insurance,Assurance-vie et assurance-accident
+CP1212,Insurance connected with health,Assurance santé
+CP12120,Insurance connected with health,Assurance santé
+CP1213,Insurance connected with dwellings,Assurance habitation
+CP12130,Insurance connected with dwellings,Assurance habitation
+CP1214,Insurance connected with transport,Assurance liée au transport
+CP12141,Personal transport insurance,Assurance personnelle de transport
+CP12142,Travel insurance,Assurance voyage
+CP1219,Other insurance,Autres assurances
+CP12190,Other insurance,Autres assurances
+CP122,Financial services,Services financiers
+CP1222,Explicit charges by deposit-taking corporations,Frais explicites par les sociétés de dépôt
+CP12220,Explicit charges by deposit-taking corporations,Frais explicites par les sociétés de dépôt
+CP1229,Other financial services,Autres services financiers
+CP12291,Remittances fees,Frais de transfert de fonds
+CP12299,Other financial services n.e.c.,Autres services financiers n.c.a.
+CP13,"Personal care, social protection and miscellaneous goods and services","Soins corporels, protection sociale et biens et services divers"
+CP131,Personal care,Soins corporels
+CP1311,Electric appliances for personal care,Appareils électriques pour soins corporels
+CP13111,Purchase of electric appliances for personal care,Achat d'appareils electriques pour soins corporels
+CP13112,Repair of electric appliances for personal care,Réparation d'appareils electriques pour soins corporels
+CP1312,"Other appliances, articles and products for personal care","Autres appareils, articles et produits pour soins corporels"
+CP13120,"Other appliances, articles and products for personal care","Autres appareils, articles et produits pour soins corporels"
+CP1313,Hairdressing salons and personal grooming establishments,Salons de coiffure et instituts de soins et de beauté
+CP13131,Hairdressing,Coiffure
+CP13132,Personal grooming treatments,Soins de beauté corporels
+CP132,Other personal effects,Autres effets personnels
+CP1321,Jewellery and watches,Bijoux et montres
+CP13211,Purchase of jewellery and watches,Achat de bijoux et montres
+CP13212,"Repair and hire of jewellery, clocks and watches",Réparation et location d'articles de bijouterie et d'horlogerie
+CP1322,Devotional articles and articles for religious and ritual celebrations,Articles de dévotion et articles pour les célébrations religieuses et rituelles
+CP13220,Devotional articles and articles for religious and ritual celebrations,Articles de dévotion et articles pour les célébrations religieuses et rituelles
+CP1329,Other personal effects n.e.c.,Autres effets personnels n.c.a
+CP13291,"Travel goods, baby articles and other personal effects n.e.c.","Articles de voyages, articles pour bébés et autres effets personnels n.c.a"
+CP13292,Repair and hire of other personal effects,Réparation et location d'autres effets personnels
+CP133,Social protection,Protection sociale
+CP1330,Social protection,Protection sociale
+CP13301,Childcare services,Services de garde d'enfants
+CP13302,"Retirement homes for elderly persons and residences for disabled persons, not providing medical care","Maisons de retraite pour personnes âgées et résidences pour personnes handicapées, ne fournissant pas de soins médicaux"
+CP13303,Home care services for elderly and disabled,Services de soins à domicile pour personnes âgées et handicapées
+CP13309,Other social protection services,Autres services de protection sociale
+CP139,Other services,Autres services
+CP1390,Other services,Autres services
+CP13902,Religious services,Services religieux
+CP13909,Other services n.e.c.,Autres services n.c.a.
+GD,Goods (overall index excluding services),Biens (indice global excluant les services)
+FOOD,Food including alcohol and tobacco,Produits alimentaires incluant l'alcool et le tabac
+FOOD_P,Processed food including alcohol and tobacco,Produits alimentaires transformés incluant l'alcool et le tabac
+FOOD_P_X_TBC,Processed food excluding tobacco,Produits alimentaires transformés excluant le tabac
+FOOD_P_X_ALC_TBC,Processed food excluding alcohol and tobacco,Produits alimentaires transformés excluant l'alcool et le tabac
+FOOD_NP,Unprocessed food,Produits alimentaires non transformés
+FOOD_S,Seasonal food,Produits alimentaires saisonniers
+IGD,Industrial goods,Biens industriels
+IGD_NNRG,Non-energy industrial goods,Biens industriels non-énergétiques
+IGD_NNRG_D,"Non-energy industrial goods, durables only","Biens industriels non-énergétiques, durables uniquement"
+IGD_NNRG_SD,"Non-energy industrial goods, semi-durables only","Biens industriels non-énergétiques, semi-durables uniquement"
+IGD_NNRG_ND,"Non-energy industrial goods, non-durables only","Biens industriels non-énergétiques, non-durables uniquement"
+NRG,Energy,Energie
+ELC_GAS,"Electricity, gas, solid fuels and heat energy","Electricité, gaz, combustibles solides et énergie thermique"
+FUEL,Liquid fuels and fuels for personal transport equipment,Combustibles liquides et combustibles destinés aux véhicules personnels
+SERV,Services (overall index excluding goods),Services (indice global excluant les biens)
+SERV_COM,Services related to communication,Services relatifs à la communication
+SERV_HOUS,Services related to housing,Services relatifs au logement
+SERV_MSC,Services - miscellaneous,Services - divers
+SERV_REC,"Services related to recreation, including repairs and personal care","Services relatifs aux loisirs, incluant les réparations et les soins personnels"
+SERV_REC_X_HOA,"Services related to recreation and personal care, excluding package holidays and accommodation","Services relatifs aux loisirs et soins personnels, excluant les vacances à forfait et l'hébergement"
+SERV_REC_HOA,Services related to package holidays and accommodation,Services relatifs aux forfaits touristiques et hébergement
+SERV_TRA,Services related to transport,Services relatifs aux transports
+NRG_FOOD_NP,Energy and unprocessed food,Energie et produits alimentaires non transformés
+NRG_FOOD_S,Energy and seasonal food,Energie et produits alimentaires saisonniers
+EDUC_HLTH_SPR,"Education, health and social protection","Enseignement, santé et protection sociale"
+FROOPP,Frequent out-of-pocket purchases,Achats directs fréquents
+TOT_X_FOOD_S,Overall index excluding seasonal food,Indice global excluant les produits alimentaires saisonniers
+TOT_X_ALC_TBC,Overall index excluding alcohol and tobacco,Indice global excluant l'alcool et le tabac
+TOT_X_TBC,Overall index excluding tobacco,Indice global excluant le tabac
+TOT_X_NRG,Overall index excluding energy,Indice global excluant l'énergie
+TOT_X_NRG_FOOD,"Overall index excluding energy, food, alcohol and tobacco","Indice global excluant l'énergie, les produits alimentaires, l'alcool et le tabac"
+TOT_X_NRG_FOOD_NP,Overall index excluding energy and unprocessed food,Indice global excluant l'énergie et les produits alimentaires non transformés
+TOT_X_NRG_FOOD_S,Overall index excluding energy and seasonal food,Indice global excluant l'énergie et les produits alimentaires saisonniers
+TOT_X_FUEL,Overall index excluding liquid fuels and fuels for personal transport equipment,"Indice global, hors combustibles liquides et combustibles destinés aux véhicules personnels"
+TOT_X_HOUS,"Overall index excluding housing, water, electricity, gas and other fuels","Indice global excluant le logement, l'eau, l'électricité, le gaz et autres combustibles"
+TOT_X_EDUC_HLTH_SPR,"Overall index excluding education, health and social protection","Indice global excluant l'enseignement, la santé et la protection sociale"
+TOT_X_FROOPP,Overall index excluding frequent out-of-pocket purchases,Indice global excluant les achats directs fréquents
+AP,Administered prices,Prix administrés
+AP_NRG,Administered prices - energy,Prix administrés - énergie
+AP_X_NRG,Administered prices excluding energy,Prix administrés excluant l'énergie
+AP_X_NRG_FOOD,Administered prices excluding energy and food,Prix administrés excluant l'énergie et les produits alimentaires
+AP_NRG_FOOD,Administered prices - energy and food,Prix administrés - énergie et produits alimentaires
+APF,Fully administered prices,Prix administrés directs
+APM,Mainly administered prices,Prix essentiellement administrés
+TOT_X_AP,Overall index excluding administered prices,Indice global excluant les prix administrés
+TOT_X_APF,Overall index excluding fully administered prices,Indice global excluant les prix administrés directs
+TOT_X_APM,Overall index excluding mainly administered prices,Indice global excluant les prix essentiellement administrés

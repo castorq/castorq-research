@@ -22,7 +22,7 @@ D = RACINE / "data" / "tendances"
 SITE = RACINE / "docs" / "donnees" / "tendances.json"
 DEBUT = "2016-01"
 COLONNES = ["chiffre_affaires", "prix", "activite_reelle", "prix_relatif", "credit",
-            "defaillances_var", "creations_var"]
+            "defaillances_var", "creations_var", "emplois_var", "concentration"]
 
 
 def propre(x):
@@ -44,7 +44,13 @@ def main():
         "credit_dernier_mois": credit_mois,
         "seuils": {"expansion": R.SEUIL_EXPANSION, "tension": R.SEUIL_TENSION,
                    "ecart_financement": R.ECART_FINANCEMENT},
-        "etats": R.ETATS, "secteurs": [],
+        "etats": R.ETATS, "constats": R.CONSTATS,
+        "regles_constats": {"concentration": R.SEUIL_CONCENTRATION,
+                            "min_defaillances": R.MIN_DEFAILLANCES_CONCENTRATION,
+                            "hausse_defaillances": R.SEUIL_HAUSSE_DEFAILLANCES,
+                            "hausse_creations": R.SEUIL_HAUSSE_CREATIONS,
+                            "ecart_creations": R.ECART_CREATIONS_ACTIVITE},
+        "secteurs": [],
     }
     for secteur, (libelle, _j, code_ica, poste, section, libelle_section) in R.SECTEURS.items():
         g = radar[radar.secteur == secteur].set_index("mois").reindex(mois)
@@ -52,9 +58,12 @@ def main():
         sortie["secteurs"].append({
             "secteur": secteur, "libelle": libelle, "code_insee": code_ica, "poste_prix": poste,
             "credit_libelle": libelle_section,
-            "dernier": {c: propre(der[c]) for c in COLONNES} | {"etat": der["etat"] if isinstance(der["etat"], str) else None},
+            "dernier": {c: propre(der[c]) for c in COLONNES} | {
+                "etat": der["etat"] if isinstance(der["etat"], str) else None,
+                "constats": der["constats"].split(";") if isinstance(der["constats"], str) and der["constats"] else []},
             "hist": {c: [propre(v) for v in g[c]] for c in COLONNES} | {
-                "etat": [e if isinstance(e, str) else None for e in g["etat"]]},
+                "etat": [e if isinstance(e, str) else None for e in g["etat"]],
+                "constats": [x.split(";") if isinstance(x, str) and x else [] for x in g["constats"]]},
         })
     SITE.write_text(json.dumps(sortie, ensure_ascii=False, separators=(",", ":")))
     print(f"Site : {SITE.relative_to(RACINE)} ({SITE.stat().st_size / 1024:.0f} Ko)")

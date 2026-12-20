@@ -130,11 +130,12 @@
       <div class="tableau-defile"><table id="table-deps"></table></div>
     </details>
   </section>
-  <section id="filiere-medias">
-    <h2>Filière médias par département</h2>
-    <p class="chapeau">Production, post-production, distribution et projection de films et de programmes, musique, jeux vidéo. Taux de défaillance sur 12 mois. Un département n'apparaît que s'il compte au moins 1&nbsp;000 entreprises de la filière : en sociétés commerciales, la filière se concentre en Île-de-France.</p>
-    <div class="tableau-defile"><table id="table-filiere"></table></div>
-    <p class="note" id="note-filiere"></p>
+  <section id="secteur-departements">
+    <h2>Un secteur, par département</h2>
+    <p class="chapeau">Choisissez un secteur suivi : taux de défaillance sur 12 mois dans chaque département. Un département n'apparaît que s'il compte au moins 1&nbsp;000 entreprises du secteur ; en sociétés commerciales, beaucoup de secteurs n'en ont que dans quelques départements.</p>
+    <label class="filtre">Secteur <select id="choix-secteur-dep"></select></label>
+    <div class="tableau-defile"><table id="table-secteur-dep"></table></div>
+    <p class="note" id="note-secteur-dep"></p>
   </section>
   </div>
   <div class="vue" data-vue="survie">
@@ -218,6 +219,8 @@
     <p class="chapeau">Chaque mois, pour les secteurs suivis : l'activité réelle (chiffre d'affaires moins hausse des prix), le crédit bancaire, les défaillances et les créations de sociétés. <b>Cliquez sur un secteur</b> (ou sur « Voir ») pour ouvrir son historique.</p>
     <p class="avertissement"><b>Un constat, pas une prévision.</b> L'état décrit les derniers mois connus. Nos tests sur 2016-2026 montrent qu'une activité en baisse n'annonce pas, à elle seule, une hausse des défaillances dans les mois suivants : « tension » ne veut pas dire « défaillances à venir ».</p>
     <p class="meta" id="tend-meta">Chargement…</p>
+    <h3 class="sous-titre-bloc">Constats du mois</h3>
+    <div class="cartes" id="tend-constats"></div>
     <p class="legende-etats" id="tend-legende"></p>
     <div class="tableau-defile" style="max-height:none"><table class="prix" id="tend-table"></table></div>
     <p class="aide">* Crédit : encours des crédits mobilisés et mobilisables de la Banque de France pour la section NAF du secteur (la Banque de France ne publie pas plus fin). Toutes les variations sont sur 12 mois, en moyenne des 3 derniers mois.</p>
@@ -226,6 +229,7 @@
     <div class="definitions" style="margin-top:24px">
       <div><h3>Activité réelle</h3><p>Variation sur 12 mois du chiffre d'affaires du secteur (Insee, indice de la division qui pèse le plus dans les défaillances du secteur), moins la hausse du prix du poste correspondant de l'indice des prix (ou de l'inflation d'ensemble pour les secteurs qui ne vendent pas aux ménages).</p></div>
       <div><h3>Les états</h3><p><b>Expansion</b> : activité réelle d'au moins +2 % sur 12 mois. Elle est <b>financée</b> si le crédit bancaire de la section progresse au moins aussi vite que le chiffre d'affaires moins 3 points, <b>peu financée</b> sinon. <b>Tension</b> : activité réelle de −2 % ou moins. <b>Stable</b> entre les deux. Seuils fixés avant tout calcul.</p></div>
+      <div><h3>Les constats</h3><p>Trois règles fixées avant tout calcul, sur les sociétés commerciales. <b>Ce sont les grosses qui tombent</b> : le taux de défaillance en emplois atteint au moins 1,5 fois le taux en nombre, avec au moins 20 défaillances sur 12 mois (risque de concentration). <b>Le secteur se vide</b> : défaillances en hausse d'au moins 10 % sur un an et créations en baisse (moins de repreneurs pour les actifs). <b>Le secteur attire trop de monde</b> : créations en hausse d'au moins 10 % et d'au moins 15 points de plus que l'activité réelle. Des constats, pas des prévisions.</p></div>
       <div><h3>À lire avec prudence</h3><p>Le crédit est mesuré par grand secteur, pas pour le secteur lui-même. Une expansion peu financée par les banques peut être financée autrement (fonds propres, crédit-bail, dette non bancaire). En 2021, les fortes hausses viennent surtout de la comparaison avec 2020 (Covid) : c'est un rebond mécanique.</p></div>
       <div><h3>Sources</h3><p>Insee (indices de chiffre d'affaires, séries brutes, base 2021), Eurostat (IPCH France), Banque de France (Webstat), indice 1 de CastorQ (défaillances et créations de sociétés commerciales, depuis décembre 2023).</p></div>
     </div>
@@ -470,17 +474,23 @@ function tableDeps() {
   }));
 }
 
-function tableFiliere() {
-  const t = document.getElementById("table-filiere"), f = etat.donnees.filiere_medias_departements || {};
+function tableSecteurDeps() {
+  const sd = etat.donnees.secteurs_departements || {}, sel = document.getElementById("choix-secteur-dep");
+  if (!sel.options.length) {
+    sel.innerHTML = Object.entries(sd).map(([c, v]) => `<option value="${c}">${v.nom}</option>`).join("");
+    sel.addEventListener("change", tableSecteurDeps);
+  }
+  const choix = sd[sel.value] || { departements: {} }, t = document.getElementById("table-secteur-dep");
   const nom = code => { const d = etat.carte.departements.find(x => x.code === code); return d ? d.nom : code; };
-  const lignes = Object.entries(f).filter(([, v]) => v[etat.perimetre] && v[etat.perimetre].taux_12m != null)
-    .map(([code, v]) => ({ code, v: v[etat.perimetre] })).sort((a, b) => b.v.entreprises - a.v.entreprises);
-  const fr = (etat.donnees.secteurs.find(s => s.secteur === "filiere_medias") || {})[etat.perimetre];
+  const lignes = Object.entries(choix.departements).filter(([, v]) => v[etat.perimetre] && v[etat.perimetre].taux_12m != null)
+    .map(([code, v]) => ({ code, v: v[etat.perimetre] })).sort((a, b) => b.v.taux_12m - a.v.taux_12m);
+  const fr = (etat.donnees.secteurs.find(s => s.secteur === sel.value && s.niveau === "secteur") || {})[etat.perimetre];
   t.innerHTML = `<thead><tr><th>Code</th><th>Département</th><th class="n">Taux 12 mois (%)</th><th class="n">Défaillances</th><th class="n">Entreprises</th></tr></thead>
     <tbody>${lignes.map(l => `<tr><td>${l.code}</td><td>${nom(l.code)}</td><td class="n">${nf(l.v.taux_12m)}</td><td class="n">${ent(l.v.defaillances_12m)}</td><td class="n">${ent(l.v.entreprises)}</td></tr>`).join("")}
-    ${fr ? `<tr class="total"><td></td><td>France entière</td><td class="n">${nf(fr.taux_12m)}</td><td class="n">${ent(fr.defaillances_12m)}</td><td class="n">${ent(fr.entreprises)}</td></tr>` : ""}</tbody>`;
-  document.getElementById("note-filiere").textContent = `${lignes.length} département${lignes.length > 1 ? "s" : ""} publié${lignes.length > 1 ? "s" : ""} (${NOMS_PERIMETRE[etat.perimetre]}). `
-    + (etat.perimetre === "toutes" ? "Attention : sept entreprises de la filière sur dix sont des indépendants (techniciens, monteurs, musiciens) ; pour le risque d'un prêteur, regardez les sociétés commerciales." : "");
+    ${fr && fr.taux_12m != null ? `<tr class="total"><td></td><td>France entière</td><td class="n">${nf(fr.taux_12m)}</td><td class="n">${ent(fr.defaillances_12m)}</td><td class="n">${ent(fr.entreprises)}</td></tr>` : ""}</tbody>`;
+  document.getElementById("note-secteur-dep").textContent = lignes.length
+    ? `${lignes.length} département${lignes.length > 1 ? "s" : ""} publié${lignes.length > 1 ? "s" : ""} (${NOMS_PERIMETRE[etat.perimetre]}), classés du taux le plus élevé au plus bas.`
+    : `Aucun département ne compte 1 000 ${NOMS_PERIMETRE[etat.perimetre]} de ce secteur : seul le chiffre national est publié.`;
 }
 
 // ---------------------------------------------------------------------------
@@ -860,7 +870,7 @@ function dessinerFaits() {
 // ---------------------------------------------------------------------------
 function toutDessiner() {
   document.getElementById("aide-perimetre").textContent = AIDE[etat.perimetre];
-  dessinerUne(); dessinerFaits(); dessinerCarte(); tableDeps(); tableFiliere(); dessinerGrandsSecteurs(); dessinerSecteurs(); dessinerAnciennete(); dessinerSurvie();
+  dessinerUne(); dessinerFaits(); dessinerCarte(); tableDeps(); tableSecteurDeps(); dessinerGrandsSecteurs(); dessinerSecteurs(); dessinerAnciennete(); dessinerSurvie();
   dessinerRedressements(); dessinerRedrSecteurs(); dessinerLiquidations(); dessinerLiqSecteurs(); dessinerLiquidite();
 }
 

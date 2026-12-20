@@ -13,6 +13,11 @@ chiffre d'affaires de l'Insee) :
   - crédit bancaire de la section : variation sur 12 mois de l'encours, même moyenne ;
   - défaillances et créations de sociétés commerciales du secteur : cumul
     12 mois à fin m comparé aux 12 mois précédents (indice 1, NAF 2025) ;
+  - emplois touchés : salariés des sociétés défaillantes du secteur, cumul 12 mois
+    comparé aux 12 mois précédents ; concentration = taux en emplois ÷ taux en
+    nombre (indice 1, V1.8) ;
+  - constats (règles fixées dans referentiel.py avant tout calcul) : « ce sont les
+    grosses qui tombent », « le secteur se vide », « le secteur attire trop de monde » ;
   - état : expansion financée / expansion peu financée / tension / stable,
     selon les seuils de referentiel.py. Les défaillances et le prix relatif sont
     affichés mais ne fixent pas l'état. L'état est un constat, pas une prévision.
@@ -60,6 +65,22 @@ def etat(reel, ca, credit):
     return "stable"
 
 
+def constats(ligne, nb_defaillances):
+    """Liste des constats du mois (règles de referentiel.py, fixées avant calcul)."""
+    c = []
+    if (pd.notna(ligne["concentration"]) and pd.notna(nb_defaillances)
+            and nb_defaillances >= R.MIN_DEFAILLANCES_CONCENTRATION
+            and ligne["concentration"] >= R.SEUIL_CONCENTRATION):
+        c.append("concentration")
+    d, cr, reel = ligne["defaillances_var"], ligne["creations_var"], ligne["activite_reelle"]
+    if pd.notna(d) and pd.notna(cr) and d >= R.SEUIL_HAUSSE_DEFAILLANCES and cr <= 0:
+        c.append("se_vide")
+    if (pd.notna(cr) and pd.notna(reel) and cr >= R.SEUIL_HAUSSE_CREATIONS
+            and cr - reel >= R.ECART_CREATIONS_ACTIVITE):
+        c.append("attire")
+    return ";".join(c)
+
+
 def main():
     ica = pd.read_csv(D / "ica.csv")
     ipch = pd.read_csv(D / "ipch.csv")
@@ -67,6 +88,10 @@ def main():
         columns=["section", "mois", "encours_mds"])
     taux = pd.read_csv(INDICE1 / "taux_secteurs.csv")
     creas = pd.read_csv(INDICE1 / "sirene_creations_mensuelles.csv")
+    fichier_eff = INDICE1 / "taux_effectifs.csv"
+    eff = pd.read_csv(fichier_eff) if fichier_eff.exists() else pd.DataFrame(
+        columns=["mois", "niveau", "groupe", "perimetre", "emplois_12m", "taux_emplois_12m"])
+    eff = eff[(eff.niveau == "secteur") & (eff.perimetre == "societes_commerciales")]
     dernier = ica.mois.max()
     mois = pd.period_range("2013-01", dernier, freq="M")
 
@@ -85,6 +110,12 @@ def main():
         c = creas[(creas.secteur == secteur) & (creas.forme == "societe_commerciale")]
         c = mensuel(c, "mois", "nb_creations", mois) if len(c) else pd.Series(np.nan, index=mois)
         c12 = c.rolling(12, min_periods=12).sum()
+        # emplois touchés (cumul 12 mois) et taux en nombre / en emplois, sociétés
+        e = eff[eff.groupe == secteur]
+        emp = mensuel(e, "mois", "emplois_12m", mois) if len(e) else pd.Series(np.nan, index=mois)
+        temp = mensuel(e, "mois", "taux_emplois_12m", mois) if len(e) else pd.Series(np.nan, index=mois)
+        tnb = mensuel(t, "mois", "taux_12m", mois)
+        n12 = mensuel(t, "mois", "nb_ouvertures_12m", mois)
         for m in mois[mois >= pd.Period("2015-01", "M")]:
             reel = ca[m] - prix[m] if pd.notna(ca[m]) and pd.notna(prix[m]) else np.nan
             ligne = {
@@ -98,7 +129,12 @@ def main():
                 if pd.notna(d12.get(m)) and pd.notna(d12.get(m - 12)) and d12[m - 12] > 0 else np.nan,
                 "creations_var": (c12[m] / c12[m - 12] - 1) * 100
                 if pd.notna(c12.get(m)) and pd.notna(c12.get(m - 12)) and c12[m - 12] > 0 else np.nan,
+                "emplois_var": (emp[m] / emp[m - 12] - 1) * 100
+                if pd.notna(emp.get(m)) and pd.notna(emp.get(m - 12)) and emp[m - 12] > 0 else np.nan,
+                "concentration": temp[m] / tnb[m]
+                if pd.notna(temp.get(m)) and pd.notna(tnb.get(m)) and tnb[m] > 0 else np.nan,
             }
+            ligne["constats"] = constats(ligne, n12.get(m))
             ligne["etat"] = etat(reel, ca[m], cr[m])
             lignes.append(ligne)
     radar = pd.DataFrame(lignes).round(2)

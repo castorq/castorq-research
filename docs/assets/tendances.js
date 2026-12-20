@@ -17,6 +17,8 @@
   const legendeEtats = () => '<div class="legende-etats">' + Object.keys(COULEURS)
     .filter(e => e !== "expansion" || T.secteurs.some(x => x.hist.etat.includes("expansion")))
     .map(e => pastille(e)).join("") + "</div>";
+  const conc = x => x === null || x === undefined ? '<span class="nd">n.d.</span>' : "×" + x.toFixed(1).replace(".", ",");
+  const etiquettes = l => (l || []).map(c => `<span class="constat">${T.constats[c]}</span>`).join(" ");
   const pastille = e => e ? `<span class="pastille-etat" style="--c:${COULEURS[e]}">${T.etats[e]}</span>` : '<span class="nd">n.d.</span>';
 
   // Graphique : choix de période, valeurs au survol
@@ -112,14 +114,19 @@
     $("tend-legende").innerHTML = Object.keys(COULEURS).filter(e => e !== "expansion" || T.secteurs.some(s => s.dernier.etat === "expansion"))
       .map(e => pastille(e)).join(" ");
     let h = `<thead><tr><th>Secteur</th><th>État</th><th class="n">Chiffre<br>d'affaires</th><th class="n">Prix</th>
-      <th class="n">Activité<br>réelle</th><th class="n">Crédit<br>bancaire*</th><th class="n">Défaillances<br>12 mois</th><th class="n">Créations<br>12 mois</th>
+      <th class="n">Activité<br>réelle</th><th class="n">Crédit<br>bancaire*</th><th class="n">Défaillances<br>12 mois</th><th class="n">Créations<br>12 mois</th><th class="n">Emplois /<br>nombre</th>
       <th class="masque-mobile">Historique<br><span class="aide-col">activité réelle, 2 ans</span></th></tr></thead><tbody>`;
     T.secteurs.forEach((s, k) => { const d = s.dernier;
-      h += `<tr class="ligne-tend" data-k="${k}" title="Agrandir"><td>${s.libelle}</td><td>${pastille(d.etat)}</td>
+      h += `<tr class="ligne-tend" data-k="${k}" title="Agrandir"><td>${s.libelle}${d.constats.length ? "<br>" + etiquettes(d.constats) : ""}</td><td>${pastille(d.etat)}</td>
         <td class="n">${pct(d.chiffre_affaires)}</td><td class="n">${pct(d.prix)}</td><td class="n"><b>${pct(d.activite_reelle)}</b></td>
-        <td class="n">${pct(d.credit)}</td><td class="n">${pct(d.defaillances_var)}</td><td class="n">${pct(d.creations_var)}</td>
+        <td class="n">${pct(d.credit)}</td><td class="n">${pct(d.defaillances_var)}</td><td class="n">${pct(d.creations_var)}</td><td class="n">${d.concentration != null && d.concentration >= T.regles_constats.concentration ? "<b>" + conc(d.concentration) + "</b>" : conc(d.concentration)}</td>
         <td class="masque-mobile"><button type="button" class="voir-historique" aria-label="Voir l'historique : ${s.libelle}">${mini(s.hist.activite_reelle)}<span>Voir ›</span></button></td></tr>`; });
     $("tend-table").innerHTML = h + "</tbody>";
+    // Constats du mois, regroupés
+    $("tend-constats").innerHTML = Object.keys(T.constats).map(c => {
+      const qui = T.secteurs.filter(s => s.dernier.constats.includes(c)).map(s => s.libelle);
+      return `<div class="fait"><h3>${T.constats[c]}</h3><p>${qui.length ? qui.join(", ") : "Aucun secteur ce mois-ci."}</p></div>`;
+    }).join("");
     document.querySelectorAll("tr.ligne-tend").forEach(tr => tr.addEventListener("click", () => zoom(T.secteurs[+tr.dataset.k])));
 
     // Historique des états : 36 derniers mois
@@ -144,6 +151,9 @@
           ligne("Activité réelle", h.activite_reelle[i], true) +
           ligne(`Crédit bancaire (${s.credit_libelle.toLowerCase()})`, h.credit[i]) +
           ligne("Défaillances 12 mois", h.defaillances_var[i]) + ligne("Créations 12 mois", h.creations_var[i]) +
+          ligne("Emplois touchés 12 mois", h.emplois_var[i]) +
+          `<span>Emplois / nombre<b>${conc(h.concentration[i])}</b></span>` +
+          (h.constats[i].length ? `<div>${etiquettes(h.constats[i])}</div>` : "") +
           `<small>Variations sur 12 mois · cliquez pour l'historique</small>`;
         bulle.hidden = false;
         const r = c.getBoundingClientRect(), w = bulle.offsetWidth, hb = bulle.offsetHeight;

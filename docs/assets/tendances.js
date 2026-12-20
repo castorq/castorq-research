@@ -127,12 +127,48 @@
     let g = `<div class="mosaique" style="grid-template-columns: minmax(150px, 220px) repeat(${n}, 1fr)"><div></div>` +
       mois.map((m, i) => `<div class="mos-mois">${(i % 6 === 0 || i === n - 1) ? moisCourt(m) : ""}</div>`).join("");
     T.secteurs.forEach((s, k) => { g += `<button type="button" class="mos-nom" data-k="${k}" title="Voir l'historique">${s.libelle} ›</button>` + s.hist.etat.slice(debut).map((e, i) =>
-      `<div class="mos-case" style="background:${e ? COULEURS[e] : "#fff"}" title="${s.libelle} · ${moisTexte(mois[i])} : ${e ? T.etats[e] : "n.d."}"></div>`).join(""); });
-    $("tend-mosaique").innerHTML = g + "</div>" + legendeEtats();
+      `<div class="mos-case" data-k="${k}" data-i="${debut + i}" style="background:${e ? COULEURS[e] : "#fff"}"></div>`).join(""); });
+    $("tend-mosaique").innerHTML = g + "</div>" + '<div class="info-mosaique" hidden></div>';
     document.querySelectorAll(".mos-nom").forEach(b => b.addEventListener("click", () => zoom(T.secteurs[+b.dataset.k])));
+    // Bulle au survol : toutes les données du secteur pour ce mois
+    const bulle = document.querySelector(".info-mosaique");
+    const ligne = (nom, v, gras) => `<span>${nom}<b class="${gras ? "fort" : ""}">${pct(v)}</b></span>`;
+    document.querySelectorAll(".mos-case").forEach(c => {
+      const montrer = evt => {
+        const s = T.secteurs[+c.dataset.k], i = +c.dataset.i, h = s.hist, e = h.etat[i];
+        document.querySelectorAll(".mos-case.active").forEach(x => x.classList.remove("active"));
+        c.classList.add("active");
+        bulle.innerHTML = `<strong>${s.libelle}</strong><em>${moisTexte(T.mois_liste[i])}</em>` +
+          `<div class="bulle-etat">${pastille(e)}</div>` +
+          ligne("Chiffre d'affaires", h.chiffre_affaires[i]) + ligne("Prix", h.prix[i]) +
+          ligne("Activité réelle", h.activite_reelle[i], true) +
+          ligne(`Crédit bancaire (${s.credit_libelle.toLowerCase()})`, h.credit[i]) +
+          ligne("Défaillances 12 mois", h.defaillances_var[i]) + ligne("Créations 12 mois", h.creations_var[i]) +
+          `<small>Variations sur 12 mois · cliquez pour l'historique</small>`;
+        bulle.hidden = false;
+        const r = c.getBoundingClientRect(), w = bulle.offsetWidth, hb = bulle.offsetHeight;
+        let gauche = r.right + 10; if (gauche + w > window.innerWidth - 8) gauche = r.left - w - 10;
+        let haut = r.top - 10; if (haut + hb > window.innerHeight - 8) haut = window.innerHeight - hb - 8;
+        bulle.style.left = Math.max(8, gauche) + "px"; bulle.style.top = Math.max(8, haut) + "px";
+      };
+      c.addEventListener("mouseenter", montrer);
+      c.addEventListener("touchstart", montrer, { passive: true });
+      c.addEventListener("click", () => zoom(T.secteurs[+c.dataset.k]));
+    });
+    $("tend-mosaique").addEventListener("mouseleave", () => { bulle.hidden = true;
+      document.querySelectorAll(".mos-case.active").forEach(x => x.classList.remove("active")); });
+    window.addEventListener("scroll", () => { bulle.hidden = true; }, { passive: true });
   }
 
+  // La légende reste visible sous la barre des onglets pendant le défilement
+  function hauteurBarre() {
+    const b = document.querySelector(".barre");
+    document.documentElement.style.setProperty("--haut-barre", (b ? b.offsetHeight : 0) + "px");
+  }
+  window.addEventListener("resize", hauteurBarre);
+
   window.chargerTendances = function () {
+    hauteurBarre();
     if (T) return;
     fetch("../donnees/tendances.json").then(r => r.json()).then(d => {
       T = d; afficher();

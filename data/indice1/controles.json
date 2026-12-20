@@ -1,5 +1,5 @@
 {
-  "date_controle": "2026-12-18",
+  "date_controle": "2026-12-20",
   "mois_definitif": "2026-10",
   "publication_autorisee": true,
   "controles": [
@@ -8,14 +8,14 @@
       "ok": true,
       "bloquant": true,
       "valeur": -0.0006,
-      "detail": "cumul 12 mois à fin 2026-10 : 69754, variation sur un mois -0.1% (limite ±5%)"
+      "detail": "cumul 12 mois à fin 2026-10 : 69 754, variation sur un mois −0,1 % (limite ±5 %)"
     },
     {
       "controle": "1 bis. Mois isolé (vs un an avant)",
       "ok": true,
       "bloquant": true,
       "valeur": -0.006,
-      "detail": "6418 ouvertures en 2026-10 contre 6457 en 2025-10, écart -0.6% (limite ±40%)"
+      "detail": "6 418 ouvertures en 2026-10 contre 6 457 en 2025-10, écart −0,6 % (limite ±40 %)"
     },
     {
       "controle": "2. Tribunaux disparus",
@@ -29,21 +29,28 @@
       "ok": true,
       "bloquant": true,
       "valeur": 0.05,
-      "detail": "5.0% le mois 2026-10 (limite 10%)"
+      "detail": "5,0 % le mois 2026-10 (limite 10 %)"
     },
     {
       "controle": "4. Stock Sirene",
       "ok": true,
       "bloquant": true,
       "valeur": 0.0034,
-      "detail": "15382041 entreprises actives au 2026-12-01, variation +0.3% (limite ±5%)"
+      "detail": "15 382 041 entreprises actives au 2026-12-01, variation +0,3 % (limite ±5 %)"
     },
     {
       "controle": "5. Rapport CastorQ / Banque de France",
+      "ok": false,
+      "bloquant": false,
+      "valeur": null,
+      "detail": "Banque de France inaccessible (API : clé WEBSTAT_CLE absente ; page web : pas de réponse lisible) — contrôle non fait, à vérifier à la main"
+    },
+    {
+      "controle": "6. Correction du mois provisoire",
       "ok": true,
-      "bloquant": true,
-      "valeur": 0.9611,
-      "detail": "fin 2026-10 : CastorQ 68386 / Banque de France 71153 = 96.1% (fourchette 93%–99%) — source : API Webstat, série DIREN.M.FR.DE.UL.DF.03.N.ZZ.TT"
+      "bloquant": false,
+      "valeur": 0.9745,
+      "detail": "2026-11 : 97 % des jugements déjà parus au 2026-12-19 (habituel ; extrêmes sur 24 mois 92 %–100 %) ; ouvertures du mois divisées par ce taux"
     }
   ]
 }

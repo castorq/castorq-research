@@ -29,23 +29,79 @@ PERIMETRES = {"toutes_entreprises": "toutes", "societes_commerciales": "societes
 SECTEURS_AFFICHES = [
     ("hebergement_restauration", "total", "Hébergement et restauration"),
     ("hebergement_restauration", "hotels", "dont hôtels"),
-    ("hebergement_restauration", "autres_hebergements", "dont autres hébergements (locations, campings)"),
+    ("hebergement_restauration", "autres_hebergements", "dont autres hébergements"),
     ("hebergement_restauration", "restauration_traditionnelle", "dont restauration traditionnelle"),
     ("hebergement_restauration", "restauration_rapide", "dont restauration rapide"),
     ("hebergement_restauration", "restauration_mobile", "dont restauration mobile (camions, étals)"),
     ("hebergement_restauration", "traiteurs_restauration_collective", "dont traiteurs et restauration collective"),
     ("hebergement_restauration", "debits_de_boissons", "dont bars et débits de boissons"),
     ("boulangerie_patisserie", "total", "Boulangerie-pâtisserie"),
-    ("instituts_beaute", "total", "Instituts de beauté"),
-    ("construction", "total", "Construction"),
-    ("coiffure_barbiers", "total", "Coiffure et barbiers"),
-    ("coiffure_barbiers", "coiffure_en_salon", "dont en salon"),
-    ("coiffure_barbiers", "coiffure_hors_salon", "dont hors salon"),
-    ("auto_ecoles", "total", "Auto-écoles"),
-    ("tabac_presse", "total", "Tabac-presse"),
-    ("tabac_presse", "tabac_presse", "dont buralistes"),
-    ("tabac_presse", "presse_papeterie", "dont presse et papeterie"),
+    ("films_tv_musique", "total", "Films, télévision et musique"),
+    ("films_tv_musique", "production_audiovisuelle", "dont production audiovisuelle"),
+    ("films_tv_musique", "films_publicitaires_institutionnels", "dont films publicitaires"),
+    ("films_tv_musique", "production_cinema", "dont production de films pour le cinéma"),
+    ("films_tv_musique", "animation", "dont animation"),
+    ("films_tv_musique", "post_production", "dont post-production"),
+    ("films_tv_musique", "distribution_films", "dont distribution de films"),
+    ("films_tv_musique", "salles_cinema", "dont salles de cinéma"),
+    ("films_tv_musique", "musique", "dont musique (enregistrement, édition)"),
+    ("films_tv_musique", "radio", "dont radio"),
+    ("films_tv_musique", "television", "dont chaînes de télévision"),
+    ("films_tv_musique", "video_a_la_demande", "dont vidéo à la demande"),
+    ("edition", "total", "Édition (livres, presse, jeux vidéo)"),
+    ("edition", "livres", "dont livres"),
+    ("edition", "journaux", "dont journaux"),
+    ("edition", "revues_periodiques", "dont revues et périodiques"),
+    ("edition", "autres_editions", "dont autres éditions"),
+    ("edition", "jeux_video", "dont jeux vidéo"),
+    ("publicite_medias_en_ligne", "total", "Publicité et médias en ligne"),
+    ("publicite_medias_en_ligne", "agences_publicite", "dont agences de publicité"),
+    ("publicite_medias_en_ligne", "regies_publicitaires", "dont régies publicitaires"),
+    ("publicite_medias_en_ligne", "agences_presse", "dont agences de presse"),
+    ("publicite_medias_en_ligne", "portails_et_contenus_en_ligne", "dont portails et contenus en ligne"),
+    ("telecoms_informatique", "total", "Télécoms et informatique"),
+    ("telecoms_informatique", "telecoms", "dont télécoms"),
+    ("telecoms_informatique", "edition_logiciels", "dont édition de logiciels"),
+    ("telecoms_informatique", "programmation", "dont programmation"),
+    ("telecoms_informatique", "conseil_informatique", "dont conseil informatique"),
+    ("telecoms_informatique", "infogerance_autres_services", "dont infogérance et autres services"),
+    ("telecoms_informatique", "data_centers_hebergement", "dont data centers et hébergement"),
+    ("location_materiel", "total", "Location de matériel"),
+    ("location_materiel", "voitures", "dont voitures"),
+    ("location_materiel", "camions", "dont camions"),
+    ("location_materiel", "materiel_agricole", "dont matériel agricole"),
+    ("location_materiel", "engins_btp", "dont engins de chantier"),
+    ("location_materiel", "bureautique_informatique", "dont bureautique et informatique"),
+    ("location_materiel", "bateaux", "dont bateaux"),
+    ("location_materiel", "avions", "dont avions"),
+    ("location_materiel", "autres_equipements", "dont autres équipements"),
+    ("location_materiel", "licences_marques_pi", "dont licences et propriété intellectuelle"),
+    ("energie_infrastructures", "total", "Énergie et infrastructures"),
+    ("energie_infrastructures", "production_electricite", "dont production d'électricité"),
+    ("energie_infrastructures", "reseaux_stockage_recharge", "dont réseaux, stockage et bornes de recharge"),
+    ("energie_infrastructures", "routes_autoroutes", "dont construction de routes et autoroutes"),
+    ("energie_infrastructures", "voies_ferrees", "dont voies ferrées"),
+    ("energie_infrastructures", "ponts_tunnels", "dont ponts et tunnels"),
+    ("energie_infrastructures", "reseaux_fluides_electricite_telecom", "dont réseaux (eau, gaz, électricité, télécoms)"),
+    ("energie_infrastructures", "autres_genie_civil", "dont autres ouvrages de génie civil"),
+    ("energie_infrastructures", "services_aux_transports", "dont autoroutes, ports, aéroports"),
+    ("naval_aeronautique", "total", "Naval, nautisme et aéronautique"),
+    ("naval_aeronautique", "construction_navale", "dont construction navale"),
+    ("naval_aeronautique", "bateaux_plaisance", "dont bateaux de plaisance"),
+    ("naval_aeronautique", "reparation_bateaux", "dont réparation de bateaux"),
+    ("naval_aeronautique", "transport_maritime_fluvial", "dont transport maritime et fluvial"),
+    ("naval_aeronautique", "construction_aeronautique", "dont construction aéronautique"),
+    ("naval_aeronautique", "reparation_aeronefs", "dont réparation d'aéronefs"),
+    ("naval_aeronautique", "transport_aerien", "dont transport aérien"),
+    ("biens_equipement", "total", "Biens d'équipement"),
+    ("biens_equipement", "machines", "dont machines"),
+    ("biens_equipement", "automobile", "dont automobile"),
 ]
+
+# Règle de publication (V1.5) : un secteur ou sous-secteur n'affiche son taux que
+# s'il compte au moins 20 défaillances sur 12 mois. En dessous, le taux est trop
+# instable (une ou deux procédures le font varier du simple au double).
+MIN_DEFAILLANCES = 20
 
 # Grands secteurs (sections NAF 2025) affichés, avec un nom court lisible.
 # Non affichés : P (administration publique), U (ménages employeurs),
@@ -84,9 +140,10 @@ def entier(x):
     return None if pd.isna(x) else int(x)
 
 
-def bloc(ligne):
-    return {"taux_12m": arrondi(ligne["taux_12m"]),
-            "taux_12m_rj_lj": arrondi(ligne["taux_12m_rj_lj"]),
+def bloc(ligne, seuil=0):
+    trop_peu = pd.notna(ligne["nb_ouvertures_12m"]) and ligne["nb_ouvertures_12m"] < seuil
+    return {"taux_12m": None if trop_peu else arrondi(ligne["taux_12m"]),
+            "taux_12m_rj_lj": None if trop_peu else arrondi(ligne["taux_12m_rj_lj"]),
             "defaillances_12m": entier(ligne["nb_ouvertures_12m"]),
             "entreprises": entier(ligne["stock_moyen_12m"])}
 
@@ -272,7 +329,7 @@ def main():
         entree = {"secteur": secteur, "sous_secteur": sous, "nom": nom,
                   "niveau": "secteur" if sous == "total" else "detail"}
         for _, r in groupe.iterrows():
-            entree[PERIMETRES[r["perimetre"]]] = bloc(r)
+            entree[PERIMETRES[r["perimetre"]]] = bloc(r, MIN_DEFAILLANCES)
         liste.append(entree)
 
     # 3 bis. Taux par ancienneté (ensemble et secteurs suivis, niveau secteur)

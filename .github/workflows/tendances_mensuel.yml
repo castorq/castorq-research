@@ -1,19 +1,27 @@
 # Onglet « Tendances » de l'indice 1 — mise à jour mensuelle
 #
-# Le 22 de chaque mois (l'Insee publie ses indices de chiffre d'affaires vers
-# le 18-20) : téléchargement Insee, Eurostat et Banque de France, calcul du
-# radar, contrôles (en cas d'échec, RIEN n'est publié et GitHub t'envoie un
-# e-mail), puis enregistrement des résultats.
+# L'Insee publie ses indices de chiffre d'affaires vers le milieu du mois, à une
+# date qui varie. Chaque jour du 15 au 28, ce fichier télécharge les sources et
+# regarde si un nouveau mois est paru :
+#   - si non, il s'arrête aussitôt (une minute de calcul GitHub, gratuite pour
+#     un dépôt public ; aucun token Claude) ;
+#   - si oui, il calcule le radar, lance les contrôles (en cas d'échec, RIEN
+#     n'est publié et GitHub t'envoie un e-mail) et enregistre les résultats.
 #
 # Lancement manuel : onglet « Actions » > « Tendances — mise à jour mensuelle »
-# > « Run workflow ».
+# > « Run workflow » (case « forcer » pour recalculer sans nouveau mois).
 
 name: Tendances — mise à jour mensuelle
 
 on:
   schedule:
-    - cron: "43 6 22 * *"
+    - cron: "43 6 15-28 * *"   # chaque jour du 15 au 28, à 6 h 43 UTC
   workflow_dispatch:
+    inputs:
+      forcer:
+        description: "Recalculer même si l'Insee n'a pas publié de nouveau mois"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -38,13 +46,29 @@ jobs:
         run: python tendances/etape1_sources.py
         env:
           WEBSTAT_CLE: ${{ secrets.WEBSTAT_CLE }}
+      - name: Un nouveau mois est-il paru ?
+        id: nouveau
+        run: |
+          insee=$(python -c "import pandas as pd;print(pd.read_csv('data/tendances/ica.csv').mois.max())")
+          en_ligne=$(python -c "import json;print(json.load(open('docs/donnees/tendances.json'))['mois'])" 2>/dev/null || echo "aucun")
+          echo "Insee : $insee — en ligne : $en_ligne"
+          if [ "$insee" != "$en_ligne" ] || [ "${{ inputs.forcer }}" = "true" ]; then
+            echo "publier=oui" >> "$GITHUB_OUTPUT"
+          else
+            echo "publier=non" >> "$GITHUB_OUTPUT"
+            echo "Pas de nouveau mois : rien à faire aujourd'hui."
+          fi
       - name: Étape 2 — Radar
+        if: steps.nouveau.outputs.publier == 'oui'
         run: python tendances/etape2_radar.py
       - name: Étape 3 — Contrôles (alarme)
+        if: steps.nouveau.outputs.publier == 'oui'
         run: python tendances/etape3_controles.py
       - name: Étape 4 — Données du site
+        if: steps.nouveau.outputs.publier == 'oui'
         run: python tendances/etape4_site.py
       - name: Publier les résultats dans le dépôt
+        if: steps.nouveau.outputs.publier == 'oui'
         run: |
           git config user.name "castorq-bot"
           git config user.email "github-actions[bot]@users.noreply.github.com"

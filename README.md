@@ -202,7 +202,7 @@ Chaque mois, pour les 10 secteurs suivis par l'indice 1 (holdings exclus) : acti
 - **États** (seuils fixés avant tout calcul, `tendances/referentiel.py`) : expansion si activité réelle ≥ +2 %, financée si le crédit progresse au moins aussi vite que le chiffre d'affaires moins 3 points, peu financée sinon ; tension si activité réelle ≤ −2 % ; stable entre les deux. Défaillances et prix relatif sont affichés mais ne fixent pas l'état.
 - **Vérification sur l'historique** : au printemps 2020, 9 secteurs sur 10 en tension (télécoms-informatique stable) ; en 2023, hébergement-restauration en « expansion peu financée », période où la Banque de France décrivait le désendettement du secteur. En 2021, les fortes hausses sont un rebond mécanique par rapport à 2020.
 
-Scripts : `tendances/etape1_sources.py` → `etape2_radar.py` → `etape3_controles.py` (4 contrôles bloquants) → `etape4_site.py`. Automatisation : [`.github/workflows/tendances_mensuel.yml`](.github/workflows/tendances_mensuel.yml), le 22 de chaque mois.
+Scripts : `tendances/etape1_sources.py` → `etape2_radar.py` → `etape3_controles.py` (4 contrôles bloquants) → `etape4_site.py`. Automatisation : [`.github/workflows/tendances_mensuel.yml`](.github/workflows/tendances_mensuel.yml) regarde chaque jour du 15 au 28 si l'Insee a publié un nouveau mois, et ne publie que dans ce cas.
 
 # Série de diffusion — Observatoire des prix détaillés (IPCH)
 

@@ -1,0 +1,80 @@
+"""
+Indice 1 — Étape 4 septies : citation de la Banque de France (encours en défaillance)
+====================================================================================
+
+La Banque de France publie chaque mois, dans son Stat Info « Les défaillances
+d'entreprises », le « poids des défaillances des entreprises non financières en
+termes d'encours de crédit » (cumul 12 mois). CastorQ ne le recalcule pas : il le
+CITE, avec un lien vers la publication.
+
+La clé Webstat de cette série n'est pas documentée publiquement. Tant que
+SERIE_ENCOURS vaut None, le script se contente de lister les séries
+« défaillances » (DIREN.M.FR.DE…) avec leur dernière valeur dans
+data/indice1/bdf_series_candidates.json, pour qu'on choisisse la bonne en la
+comparant au Stat Info ; le site affiche alors le lien seul, jamais un chiffre
+deviné.
+
+Clé API : secret GitHub WEBSTAT_CLE (jamais dans le code).
+Sortie : data/indice1/bdf_encours.json (et la liste des candidates)
+"""
+
+import json
+import os
+from datetime import date
+from pathlib import Path
+
+import requests
+
+DOSSIER = Path(__file__).resolve().parents[1] / "data" / "indice1"
+URL_WEBSTAT = ("https://webstat.banque-france.fr/api/explore/v2.1/catalog/datasets/"
+               "observations/exports/json")
+SERIE_ENCOURS = None   # à renseigner après vérification contre le Stat Info
+LIEN_PUBLICATION = "https://www.banque-france.fr/fr/statistiques/entreprises/defaillances-dentreprises"
+
+
+def interroger(filtre, cle):
+    r = requests.get(URL_WEBSTAT, params={"where": filtre},
+                     headers={"Authorization": f"Apikey {cle}"}, timeout=120)
+    r.raise_for_status()
+    return r.json()
+
+
+def main():
+    sortie = {"date": date.today().isoformat(), "lien": LIEN_PUBLICATION,
+              "serie": SERIE_ENCOURS, "valeur_pct": None, "mois": None, "etat": ""}
+    cle = os.environ.get("WEBSTAT_CLE")
+    if not cle:
+        sortie["etat"] = "clé WEBSTAT_CLE absente : lien seul"
+    else:
+        try:
+            if SERIE_ENCOURS is None:
+                lignes = interroger('series_key like "DIREN.M.FR.DE*"', cle)
+                dernieres = {}
+                for l in lignes:
+                    k = l.get("series_key")
+                    p = str(l.get("time_period") or l.get("time_period_start") or "")[:7]
+                    if k and p and (k not in dernieres or p > dernieres[k]["mois"]):
+                        dernieres[k] = {"mois": p, "valeur": l.get("obs_value")}
+                champs = sorted(lignes[0].keys()) if lignes else []
+                (DOSSIER / "bdf_series_candidates.json").write_text(json.dumps(
+                    {"champs": champs, "series": dict(sorted(dernieres.items()))},
+                    ensure_ascii=False, indent=2), encoding="utf-8")
+                sortie["etat"] = f"série à choisir parmi {len(dernieres)} candidates : lien seul"
+            else:
+                lignes = interroger(f'series_key="{SERIE_ENCOURS}"', cle)
+                obs = sorted((str(l.get("time_period") or l.get("time_period_start"))[:7],
+                              l.get("obs_value")) for l in lignes if l.get("obs_value") not in (None, ""))
+                if obs:
+                    sortie["mois"], sortie["valeur_pct"] = obs[-1][0], round(float(obs[-1][1]), 2)
+                    sortie["etat"] = "ok"
+                else:
+                    sortie["etat"] = "série vide : lien seul"
+        except (requests.RequestException, ValueError) as e:
+            sortie["etat"] = f"Webstat injoignable ({type(e).__name__}) : lien seul"
+    (DOSSIER / "bdf_encours.json").write_text(json.dumps(sortie, ensure_ascii=False, indent=2),
+                                              encoding="utf-8")
+    print("Banque de France, encours en défaillance :", sortie["etat"])
+
+
+if __name__ == "__main__":
+    main()

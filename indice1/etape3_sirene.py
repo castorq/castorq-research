@@ -165,7 +165,10 @@ def construire_entreprises(con, chemins: dict):
                 CAST(categorieJuridiqueUniteLegale AS VARCHAR) AS categorie_juridique,
                 {expr_naf25}                                  AS code_naf25,
                 {expr_rev2}                                   AS code_rev2,
-                nicSiegeUniteLegale                           AS nic_siege
+                nicSiegeUniteLegale                           AS nic_siege,
+                -- Tranche d'effectif salarié (déclarations sociales, année indiquée
+                -- dans anneeEffectifsUniteLegale, en général N-2) : V1.8
+                coalesce(trancheEffectifsUniteLegale, 'NN')   AS tranche_effectif
             FROM '{ul}'
         ),
         sieges AS (
@@ -189,11 +192,17 @@ def construire_entreprises(con, chemins: dict):
             {case_sql('ul.code_naf25', 'ul.code_rev2', 'secteur', 'ul.categorie_juridique')}      AS secteur,
             {case_sql('ul.code_naf25', 'ul.code_rev2', 'sous_secteur', 'ul.categorie_juridique')} AS sous_secteur,
             sieges.departement,
+            ul.tranche_effectif,
+            -- Salariés estimés : bas et milieu de la tranche (« NN » et 00 comptent zéro)
+            coalesce(te.salaries_bas, 0)                         AS salaries_bas,
+            coalesce(te.salaries_milieu, 0)                      AS salaries_milieu,
             -- Grand secteur (section NAF 2025) : par le code NAF 2025, ou pour les
             -- entreprises cessées par le code NAF 2025 principal de leur ancien code
             coalesce(s.section, 'inconnu')                       AS grand_secteur
         FROM ul
         LEFT JOIN sieges ON sieges.siren = ul.siren AND sieges.nic = ul.nic_siege
+        LEFT JOIN read_csv('{REFERENTIELS / "tranches_effectif.csv"}', types={{'tranche': 'VARCHAR'}}) te
+               ON te.tranche = ul.tranche_effectif
         LEFT JOIN read_csv('{REFERENTIELS / "naf_rev2_vers_naf2025_principal.csv"}') r
                ON r.rev2 = ul.code_rev2
         LEFT JOIN read_csv('{REFERENTIELS / "naf2025_divisions_sections.csv"}',
@@ -221,7 +230,7 @@ def calculer_stock(con, chemins: dict, mois: list) -> pd.DataFrame:
                coalesce(e.departement, 'inconnu')      AS departement,
                coalesce(e.secteur, 'autres')           AS secteur,
                coalesce(e.sous_secteur, 'autres')      AS sous_secteur,
-               e.grand_secteur, e.date_creation,
+               e.grand_secteur, e.date_creation, e.salaries_bas, e.salaries_milieu,
                CASE WHEN e.categorie_juridique = '1000' THEN 'entreprise_individuelle'
                     WHEN e.categorie_juridique LIKE '5%' THEN 'societe_commerciale'
                     ELSE 'autre' END                AS forme
@@ -240,11 +249,13 @@ def calculer_stock(con, chemins: dict, mois: list) -> pd.DataFrame:
             WHERE debut <= DATE '{jour}' AND (fin IS NULL OR fin >= DATE '{jour}')"""
         morceaux.append(con.sql(f"""
             SELECT '{jour:%Y-%m}' AS mois, departement, secteur, sous_secteur, forme,
-                   count(*) AS nb_actives_debut_mois
+                   count(*) AS nb_actives_debut_mois,
+                   sum(salaries_bas) AS salaries_bas, sum(salaries_milieu) AS salaries_milieu
             {actives} GROUP BY ALL""").df())
         grands.append(con.sql(f"""
             SELECT '{jour:%Y-%m}' AS mois, departement, grand_secteur, forme,
-                   count(*) AS nb_actives_debut_mois
+                   count(*) AS nb_actives_debut_mois,
+                   sum(salaries_bas) AS salaries_bas, sum(salaries_milieu) AS salaries_milieu
             {actives} GROUP BY ALL""").df())
         ages.append(con.sql(f"""
             SELECT '{jour:%Y-%m}' AS mois, secteur, forme,

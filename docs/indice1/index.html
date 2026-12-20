@@ -87,15 +87,21 @@
   <section id="secteurs">
     <h2>Par secteur</h2>
     <h3 class="sous-titre-bloc">Tous les secteurs de l'économie</h3>
-    <p class="chapeau">Les grands secteurs de la nomenclature NAF 2025, sur 12 mois. Classez-les par taux (le risque) ou par nombre de défaillances (le volume).</p>
+    <p class="chapeau">Les grands secteurs de la nomenclature NAF 2025, sur 12 mois. Classez-les par taux (le risque), par nombre de défaillances (le volume) ou par emplois touchés (la part des salariés du secteur dans une entreprise défaillante, qui donne leur poids aux grandes entreprises).</p>
     <div class="barre-locale bascule" id="bascule-critere" role="group" aria-label="Classement">
       <button type="button" data-critere="taux" aria-pressed="true">Par taux</button>
       <button type="button" data-critere="nombre" aria-pressed="false">Par nombre de défaillances</button>
+      <button type="button" data-critere="emplois" aria-pressed="false">Par emplois touchés</button>
     </div>
     <div class="graphique" id="graph-grands" style="margin-top:12px"></div>
 
     <h3 class="sous-titre-bloc">Zoom : commerces et services de proximité</h3>
     <p class="chapeau">Les secteurs suivis par CastorQ : ceux où le fonds de commerce sert de garantie (restauration, boulangerie), ceux dont la valeur tient à des droits ou des revenus récurrents (médias, édition, télécoms, logiciels) et ceux qui reposent sur des actifs physiques (matériel loué, énergie, infrastructures, navires, avions). Cliquez sur un secteur marqué ▸ pour voir son détail. Un taux n'est affiché qu'à partir de 20 défaillances sur 12 mois. Le trait gris indique l'ensemble de l'économie.</p>
+    <div class="barre-locale bascule" id="bascule-mesure" role="group" aria-label="Mesure">
+      <button type="button" data-mesure="nombre" aria-pressed="true">En nombre d'entreprises</button>
+      <button type="button" data-mesure="emplois" aria-pressed="false">En emplois</button>
+    </div>
+    <p class="note" id="note-emplois"></p>
     <div class="graphique" id="graph-secteurs"></div>
   </section>
 
@@ -263,7 +269,7 @@
 // Tout est calculé à l'avance (indice1/etape8_site.py) : la page ne fait
 // qu'afficher le fichier donnees/indice1.json.
 // ---------------------------------------------------------------------------
-const etat = { perimetre: "toutes", critere: "taux", ouverts: new Set(), donnees: null, carte: null, depActif: null };
+const etat = { perimetre: "toutes", critere: "taux", mesure: "nombre", ouverts: new Set(), donnees: null, carte: null, depActif: null };
 const NOMS_PERIMETRE = { toutes: "toutes entreprises", societes: "sociétés commerciales" };
 const AIDE = {
   toutes: "Inclut les entrepreneurs individuels et micro-entrepreneurs.",
@@ -511,15 +517,16 @@ function barres(zone, lignes, { valeur, etiquette, bulleHtml, reference, clic })
 }
 
 const pct = (v, decimalesAxe) => nf(v, decimalesAxe === undefined ? 2 : decimalesAxe) + " %";
-const bulleSecteur = (s, per) => `<b>${s.nom.replace(/^dont /, "")}</b><br>${nf(s[per].taux_12m)} % sur 12 mois<br>${ent(s[per].defaillances_12m)} défaillances · ${ent(s[per].entreprises)} entreprises`;
+const bulleSecteur = (s, per) => `<b>${s.nom.replace(/^dont /, "")}</b><br>${nf(s[per].taux_12m)} % sur 12 mois<br>${ent(s[per].defaillances_12m)} défaillances · ${ent(s[per].entreprises)} entreprises`
+  + (s[per].emplois ? `<br>En emplois : ${nf(s[per].emplois.taux_12m)} % (${ent(s[per].emplois.emplois_12m)} salariés sur ${ent(s[per].emplois.salaries)})` : "");
 
 function dessinerGrandsSecteurs() {
-  const per = etat.perimetre, parNombre = etat.critere === "nombre";
-  const lignes = etat.donnees.grands_secteurs.filter(s => s[per] && s[per].taux_12m != null)
+  const per = etat.perimetre, parNombre = etat.critere === "nombre", parEmplois = etat.critere === "emplois";
+  const lignes = etat.donnees.grands_secteurs.filter(s => s[per] && s[per].taux_12m != null && (!parEmplois || s[per].emplois))
     .map(s => ({ ...s, niveau: "secteur" }));
-  const valeur = s => parNombre ? s[per].defaillances_12m : s[per].taux_12m;
+  const valeur = s => parNombre ? s[per].defaillances_12m : parEmplois ? s[per].emplois.taux_12m : s[per].taux_12m;
   lignes.sort((a, b) => valeur(b) - valeur(a));
-  const ens = etat.donnees.france[per].taux_12m;
+  const fr = etat.donnees.france[per], ens = parEmplois && fr.emplois ? fr.emplois.taux_12m : fr.taux_12m;
   barres(document.getElementById("graph-grands"), lignes, {
     valeur,
     etiquette: (v, decimalesAxe) => parNombre ? ent(Math.round(v)) : pct(v, decimalesAxe),
@@ -529,7 +536,8 @@ function dessinerGrandsSecteurs() {
 }
 
 function dessinerSecteurs() {
-  const per = etat.perimetre, tous = etat.donnees.secteurs.filter(s => s[per] && s[per].taux_12m != null);
+  const per = etat.perimetre, enEmplois = etat.mesure === "emplois";
+  const tous = etat.donnees.secteurs.filter(s => s[per] && s[per].taux_12m != null && (!enEmplois || s[per].emplois));
   const lignes = [];
   for (const s of tous) {
     if (s.niveau !== "secteur") continue;
@@ -538,9 +546,13 @@ function dessinerSecteurs() {
     lignes.push({ ...s, ouvrable: details.length > 0, ouvert });
     if (ouvert) details.forEach(x => lignes.push(x));
   }
-  const ens = etat.donnees.france[per].taux_12m;
+  const fr = etat.donnees.france[per], ens = enEmplois && fr.emplois ? fr.emplois.taux_12m : fr.taux_12m;
+  const b = etat.donnees.banque_de_france_encours;
+  document.getElementById("note-emplois").innerHTML = enEmplois && fr.emplois
+    ? `En emplois : part des salariés du secteur employés par une entreprise entrée en procédure sur 12 mois (effectif Sirene, en général de l'année N-2 : les emplois exposés avant les difficultés ; milieu de tranche : ${ent(fr.emplois.emplois_12m)} emplois pour l'ensemble, ${ent(fr.emplois.emplois_bas_12m)} au plancher). Pour le poids des défaillances dans le crédit bancaire, voir la série de la Banque de France${b && b.valeur_pct != null ? ` (${nf(b.valeur_pct)} % des encours à fin ${moisFr(b.mois)})` : ""} : <a href="${b ? b.lien : "https://www.banque-france.fr/fr/statistiques/entreprises/defaillances-dentreprises"}">Stat Info « Les défaillances d'entreprises »</a>.`
+    : "";
   barres(document.getElementById("graph-secteurs"), lignes, {
-    valeur: s => s[per].taux_12m,
+    valeur: s => enEmplois ? s[per].emplois.taux_12m : s[per].taux_12m,
     etiquette: pct,
     bulleHtml: s => bulleSecteur(s, per) + (s.ouvrable ? `<br><i>Cliquez pour ${s.ouvert ? "masquer" : "voir"} le détail</i>` : ""),
     reference: { valeur: ens, texte: `Ensemble ${nf(ens)} %` },
@@ -838,6 +850,8 @@ function dessinerFaits() {
       texte: `${nf(grands[0][p].taux_12m)} % sur 12 mois, devant ${grands[1].nom.toLowerCase()} à ${nf(grands[1][p].taux_12m)} % et ${grands[2].nom.toLowerCase()} à ${nf(grands[2][p].taux_12m)} %.`, lien: "#secteurs" } : null,
     deps.length ? { titre: `Département le plus touché : ${nomDep(deps[0][0])}`,
       texte: `${nf(deps[0][1][p].taux_12m)} % sur 12 mois, contre ${nf(f.taux_12m)} % en France. Départements d'au moins 10 000 entreprises.`, lien: "#territoires" } : null,
+    f.concentration ? { titre: `${nf(f.concentration.part_emplois, 0)} % des emplois touchés dans ${nf(f.concentration.part_nombre, 1)} % des défaillances`,
+      texte: `${ent(f.concentration.grandes_12m)} défaillances d'entreprises de 50 salariés et plus sur 12 mois. En emplois, le taux est de ${nf(f.emplois.taux_12m)} % des salariés (${ent(f.emplois.emplois_12m)} emplois).`, lien: "#secteurs" } : null,
   ].filter(Boolean);
   document.getElementById("faits-marquants").innerHTML = faits.map(x =>
     `<div class="fait"><h3>${x.titre}</h3><p>${x.texte}</p>${x.lien ? `<a href="${x.lien}">Voir le détail</a>` : ""}</div>`).join("");
@@ -849,6 +863,12 @@ function toutDessiner() {
   dessinerUne(); dessinerFaits(); dessinerCarte(); tableDeps(); tableFiliere(); dessinerGrandsSecteurs(); dessinerSecteurs(); dessinerAnciennete(); dessinerSurvie();
   dessinerRedressements(); dessinerRedrSecteurs(); dessinerLiquidations(); dessinerLiqSecteurs(); dessinerLiquidite();
 }
+
+document.querySelectorAll("#bascule-mesure button").forEach(b => b.addEventListener("click", () => {
+  etat.mesure = b.dataset.mesure;
+  document.querySelectorAll("#bascule-mesure button").forEach(x => x.setAttribute("aria-pressed", x === b));
+  dessinerSecteurs();
+}));
 
 document.querySelectorAll("#bascule-critere button").forEach(b => b.addEventListener("click", () => {
   etat.critere = b.dataset.critere;

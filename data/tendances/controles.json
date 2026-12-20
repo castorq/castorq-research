@@ -4,7 +4,7 @@
     {
       "controle": "Mois de l'Insee",
       "ok": true,
-      "detail": "Insee 2026-10, en ligne 0000-00"
+      "detail": "Insee 2026-10, en ligne 2026-10"
     },
     {
       "controle": "Activité réelle des 10 secteurs",
@@ -14,7 +14,7 @@
     {
       "controle": "Crédit bancaire (Banque de France)",
       "ok": true,
-      "detail": "non disponible (clé absente) : signalé, non bloquant"
+      "detail": "dernier mois 2026-10 (retard 0 mois), encours des 5 sections 573 Md€, sections manquantes : aucune"
     },
     {
       "controle": "Seuils",

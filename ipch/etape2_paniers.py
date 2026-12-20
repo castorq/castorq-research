@@ -4,7 +4,7 @@ Série de diffusion IPCH — étape 2 : secteurs et paniers
 
 1. Prix des secteurs suivis : variation sur 12 mois de chaque poste,
    et écart en points avec l'inflation d'ensemble du même pays.
-2. Paniers de niche : indice chaîné, calculé comme Eurostat calcule l'IPCH.
+2. Paniers thématiques : indice chaîné, calculé comme Eurostat calcule l'IPCH.
 
 Méthode des paniers (indice de Laspeyres chaîné chaque année) :
   - pour l'année A, on prend les poids officiels d'Eurostat de l'année A ;

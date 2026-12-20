@@ -28,7 +28,11 @@ import requests
 DOSSIER = Path(__file__).resolve().parents[1] / "data" / "indice1"
 URL_WEBSTAT = ("https://webstat.banque-france.fr/api/explore/v2.1/catalog/datasets/"
                "observations/exports/json")
-SERIE_ENCOURS = None   # à renseigner après vérification contre le Stat Info
+# Choisie le 20/12/2026 parmi les 52 séries « défaillances » de Webstat :
+# PC = pourcentage des encours de crédit, 03 = cumul 12 mois, ZZ = tous secteurs,
+# TT = toutes tailles (0,53 % à fin octobre 2026). Garde-fou : la valeur n'est
+# publiée que si le titre officiel de la série parle bien d'encours.
+SERIE_ENCOURS = "DIREN.M.FR.DE.UL.PC.03.N.ZZ.TT"
 LIEN_PUBLICATION = "https://www.banque-france.fr/fr/statistiques/entreprises/defaillances-dentreprises"
 
 
@@ -64,9 +68,13 @@ def main():
                 lignes = interroger(f'series_key="{SERIE_ENCOURS}"', cle)
                 obs = sorted((str(l.get("time_period") or l.get("time_period_start"))[:7],
                               l.get("obs_value")) for l in lignes if l.get("obs_value") not in (None, ""))
-                if obs:
+                titre = str(lignes[0].get("title_fr") or "") if lignes else ""
+                sortie["titre"] = titre
+                if obs and "encours" in titre.lower():
                     sortie["mois"], sortie["valeur_pct"] = obs[-1][0], round(float(obs[-1][1]), 2)
                     sortie["etat"] = "ok"
+                elif obs:
+                    sortie["etat"] = "titre inattendu, valeur non publiée : lien seul"
                 else:
                     sortie["etat"] = "série vide : lien seul"
         except (requests.RequestException, ValueError) as e:

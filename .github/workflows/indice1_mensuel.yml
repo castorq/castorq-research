@@ -87,6 +87,14 @@ jobs:
       - name: Étape 4 quinquies — Liquidité des garanties (le fonds trouve-t-il un acheteur ?)
         run: python indice1/etape4e_liquidite.py
 
+      - name: Étape 4 sexies — Défaillances pondérées par les effectifs
+        run: python indice1/etape4f_effectifs.py
+
+      - name: Étape 4 septies — Citation de la Banque de France (encours en défaillance)
+        env:
+          WEBSTAT_CLE: ${{ secrets.WEBSTAT_CLE }}
+        run: python indice1/etape4g_bdf_encours.py
+
       - name: Étape 9 — Procédures à suivre (faits BODACC et Sirene)
         run: python indice1/etape9_procedures.py
 

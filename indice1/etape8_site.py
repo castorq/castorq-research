@@ -126,7 +126,7 @@ GRANDS_SECTEURS = {
     "K": "Télécoms et informatique",
     "L": "Finance et assurance (dont holdings)",
     "M": "Immobilier",
-    "N": "Activités spécialisées, scientifiques et techniques",
+    "N": "Activités spécialisées et techniques",
     "O": "Services administratifs et de soutien",
     "Q": "Enseignement",
     "R": "Santé et action sociale",
@@ -152,6 +152,19 @@ def bloc(ligne, seuil=0):
             "taux_12m_rj_lj": None if trop_peu else arrondi(ligne["taux_12m_rj_lj"]),
             "defaillances_12m": entier(ligne["nb_ouvertures_12m"]),
             "entreprises": entier(ligne["stock_moyen_12m"])}
+
+
+def bloc_emplois(eff, niveau, groupe, perimetre, mois, seuil=0):
+    """Taux en emplois (V1.8) d'un groupe, ou None (absent ou moins de `seuil` défaillances)."""
+    r = eff[(eff["mois"] == mois) & (eff["niveau"] == niveau) & (eff["groupe"] == groupe)
+            & (eff["perimetre"] == perimetre)]
+    if r.empty or r.iloc[0]["nb_ouvertures_12m"] < seuil:
+        return None
+    r = r.iloc[0]
+    return {"taux_12m": arrondi(r["taux_emplois_12m"]),
+            "emplois_12m": entier(r["emplois_12m"]),           # milieu de tranche
+            "emplois_bas_12m": entier(r["emplois_bas_12m"]),   # plancher (bas de tranche)
+            "salaries": entier(r["salaries_moyen_12m"])}
 
 
 def nom_groupe(niveau, groupe):
@@ -272,13 +285,24 @@ def main():
     mois = secteurs.loc[secteurs["statut"] == "definitif", "mois"].max()
     mois_an_passe = str(pd.Period(mois, "M") - 12)
     provisoire = secteurs.loc[secteurs["statut"] == "provisoire", "mois"].max()
+    # Pondération par les effectifs (V1.8) et citation de la Banque de France
+    eff = pd.read_csv(DONNEES / "taux_effectifs.csv")
+    conc = pd.read_csv(DONNEES / "concentration_effectifs.csv")
+    fichier_bdf = DONNEES / "bdf_encours.json"
+    bdf = json.loads(fichier_bdf.read_text(encoding="utf-8")) if fichier_bdf.exists() else {}
 
     # 1. Chiffre du mois (France entière) et son évolution sur 24 mois
     ensemble = secteurs[(secteurs["secteur"] == "ensemble")]
     france = {}
     for perimetre, cle in PERIMETRES.items():
         e = ensemble[ensemble["perimetre"] == perimetre].set_index("mois")
+        c = conc[(conc["mois"] == mois) & (conc["perimetre"] == perimetre)]
         france[cle] = {**bloc(e.loc[mois]),
+                       "emplois": bloc_emplois(eff, "ensemble", "ensemble", perimetre, mois),
+                       "concentration": None if c.empty else {
+                           "grandes_12m": entier(c.iloc[0]["nb_grandes_12m"]),
+                           "part_nombre": arrondi(c.iloc[0]["part_nombre_grandes"], 1),
+                           "part_emplois": arrondi(c.iloc[0]["part_emplois_grandes"], 1)},
                        "taux_12m_an_passe": arrondi(e.loc[mois_an_passe, "taux_12m"])
                        if mois_an_passe in e.index else None,
                        "provisoire": {"mois": provisoire, **bloc(e.loc[provisoire])}
@@ -298,7 +322,9 @@ def main():
             continue
         entree = {"code": code, "nom": nom}
         for _, r in groupe.iterrows():
-            entree[PERIMETRES[r["perimetre"]]] = bloc(r)
+            entree[PERIMETRES[r["perimetre"]]] = {
+                **bloc(r), "emplois": bloc_emplois(eff, "grand_secteur", code, r["perimetre"], mois,
+                                                    MIN_DEFAILLANCES)}
         grands.append(entree)
 
     # Top 3 des grands secteurs par nombre de défaillances, dans chaque département
@@ -343,7 +369,11 @@ def main():
         entree = {"secteur": secteur, "sous_secteur": sous, "nom": nom,
                   "niveau": "secteur" if sous == "total" else "detail"}
         for _, r in groupe.iterrows():
-            entree[PERIMETRES[r["perimetre"]]] = bloc(r, MIN_DEFAILLANCES)
+            groupe_eff = secteur if sous == "total" else f"{secteur}/{sous}"
+            entree[PERIMETRES[r["perimetre"]]] = {
+                **bloc(r, MIN_DEFAILLANCES),
+                "emplois": bloc_emplois(eff, "secteur" if sous == "total" else "sous_secteur",
+                                        groupe_eff, r["perimetre"], mois, MIN_DEFAILLANCES)}
         liste.append(entree)
 
     # 3 bis. Taux par ancienneté (ensemble et secteurs suivis, niveau secteur)
@@ -384,6 +414,8 @@ def main():
         "mois_provisoire": provisoire,
         "fichier_sirene": sirene["unites_legales"]["date"],
         "france": france,
+        "banque_de_france_encours": {k: bdf.get(k) for k in ("lien", "valeur_pct", "mois")}
+        if bdf else None,
         "departements": carte,
         "filiere_medias_departements": filiere_deps,
         "secteurs": liste,

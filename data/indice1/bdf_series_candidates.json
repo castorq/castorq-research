@@ -1,0 +1,242 @@
+{
+  "champs": [
+    "baskets",
+    "comment_obs",
+    "conf_status",
+    "dataset_id",
+    "deleted_at",
+    "embargo_date",
+    "greatest_updated_at",
+    "last_group_updated_at",
+    "last_themes_updated_at",
+    "obs_com",
+    "obs_conf",
+    "obs_edp_wbb",
+    "obs_pre_break",
+    "obs_status",
+    "obs_value",
+    "observations_attributes_and_values",
+    "ods_action",
+    "path_en",
+    "path_fr",
+    "pre_break_value",
+    "series_key",
+    "series_updated_at",
+    "time_period",
+    "time_period_end",
+    "time_period_start",
+    "title_en",
+    "title_fr",
+    "updated_at"
+  ],
+  "series": {
+    "DIREN.M.FR.DE.UL.DF.03.N.AZ.PM": {
+      "mois": "2026-10",
+      "valeur": 1812.0
+    },
+    "DIREN.M.FR.DE.UL.DF.03.N.AZ.TT": {
+      "mois": "2026-10",
+      "valeur": 1812.0
+    },
+    "DIREN.M.FR.DE.UL.DF.03.N.BE.PM": {
+      "mois": "2026-10",
+      "valeur": 4372.0
+    },
+    "DIREN.M.FR.DE.UL.DF.03.N.BE.TT": {
+      "mois": "2026-10",
+      "valeur": 4388.0
+    },
+    "DIREN.M.FR.DE.UL.DF.03.N.FZ.PM": {
+      "mois": "2026-10",
+      "valeur": 14258.0
+    },
+    "DIREN.M.FR.DE.UL.DF.03.N.FZ.TT": {
+      "mois": "2026-10",
+      "valeur": 14261.0
+    },
+    "DIREN.M.FR.DE.UL.DF.03.N.G.PM": {
+      "mois": "2026-10",
+      "valeur": 14239.0
+    },
+    "DIREN.M.FR.DE.UL.DF.03.N.G.TT": {
+      "mois": "2026-10",
+      "valeur": 14249.0
+    },
+    "DIREN.M.FR.DE.UL.DF.03.N.H.PM": {
+      "mois": "2026-10",
+      "valeur": 3213.0
+    },
+    "DIREN.M.FR.DE.UL.DF.03.N.H.TT": {
+      "mois": "2026-10",
+      "valeur": 3218.0
+    },
+    "DIREN.M.FR.DE.UL.DF.03.N.I.PM": {
+      "mois": "2026-10",
+      "valeur": 9992.0
+    },
+    "DIREN.M.FR.DE.UL.DF.03.N.I.TT": {
+      "mois": "2026-10",
+      "valeur": 9995.0
+    },
+    "DIREN.M.FR.DE.UL.DF.03.N.JZ.PM": {
+      "mois": "2026-10",
+      "valeur": 2170.0
+    },
+    "DIREN.M.FR.DE.UL.DF.03.N.JZ.TT": {
+      "mois": "2026-10",
+      "valeur": 2172.0
+    },
+    "DIREN.M.FR.DE.UL.DF.03.N.KZ.TT": {
+      "mois": "2026-10",
+      "valeur": 1781.0
+    },
+    "DIREN.M.FR.DE.UL.DF.03.N.LZ.TT": {
+      "mois": "2026-10",
+      "valeur": 2666.0
+    },
+    "DIREN.M.FR.DE.UL.DF.03.N.MN.PM": {
+      "mois": "2026-10",
+      "valeur": 9080.0
+    },
+    "DIREN.M.FR.DE.UL.DF.03.N.MN.TT": {
+      "mois": "2026-10",
+      "valeur": 9092.0
+    },
+    "DIREN.M.FR.DE.UL.DF.03.N.PS.PM": {
+      "mois": "2026-10",
+      "valeur": 7310.0
+    },
+    "DIREN.M.FR.DE.UL.DF.03.N.PS.TT": {
+      "mois": "2026-10",
+      "valeur": 7318.0
+    },
+    "DIREN.M.FR.DE.UL.DF.03.N.ZZ.IG": {
+      "mois": "2026-10",
+      "valeur": 60.0
+    },
+    "DIREN.M.FR.DE.UL.DF.03.N.ZZ.ME": {
+      "mois": "2026-10",
+      "valeur": 500.0
+    },
+    "DIREN.M.FR.DE.UL.DF.03.N.ZZ.MI": {
+      "mois": "2026-10",
+      "valeur": 65786.0
+    },
+    "DIREN.M.FR.DE.UL.DF.03.N.ZZ.PE": {
+      "mois": "2026-10",
+      "valeur": 1491.0
+    },
+    "DIREN.M.FR.DE.UL.DF.03.N.ZZ.PM": {
+      "mois": "2026-10",
+      "valeur": 71093.0
+    },
+    "DIREN.M.FR.DE.UL.DF.03.N.ZZ.TP": {
+      "mois": "2026-10",
+      "valeur": 3316.0
+    },
+    "DIREN.M.FR.DE.UL.DF.03.N.ZZ.TT": {
+      "mois": "2026-10",
+      "valeur": 71153.0
+    },
+    "DIREN.M.FR.DE.UL.DF.07.N.AZ.TT": {
+      "mois": "2026-08",
+      "valeur": 13.3
+    },
+    "DIREN.M.FR.DE.UL.DF.07.N.BE.TT": {
+      "mois": "2026-08",
+      "valeur": 3.4
+    },
+    "DIREN.M.FR.DE.UL.DF.07.N.FZ.TT": {
+      "mois": "2026-08",
+      "valeur": -2.4
+    },
+    "DIREN.M.FR.DE.UL.DF.07.N.G.TT": {
+      "mois": "2026-08",
+      "valeur": 2.8
+    },
+    "DIREN.M.FR.DE.UL.DF.07.N.H.TT": {
+      "mois": "2026-08",
+      "valeur": 2.8
+    },
+    "DIREN.M.FR.DE.UL.DF.07.N.I.TT": {
+      "mois": "2026-08",
+      "valeur": 8.5
+    },
+    "DIREN.M.FR.DE.UL.DF.07.N.JZ.TT": {
+      "mois": "2026-08",
+      "valeur": 3.4
+    },
+    "DIREN.M.FR.DE.UL.DF.07.N.KZ.TT": {
+      "mois": "2026-08",
+      "valeur": 10.2
+    },
+    "DIREN.M.FR.DE.UL.DF.07.N.LZ.TT": {
+      "mois": "2026-08",
+      "valeur": 6.3
+    },
+    "DIREN.M.FR.DE.UL.DF.07.N.MN.TT": {
+      "mois": "2026-08",
+      "valeur": 8.4
+    },
+    "DIREN.M.FR.DE.UL.DF.07.N.PS.TT": {
+      "mois": "2026-08",
+      "valeur": 13.1
+    },
+    "DIREN.M.FR.DE.UL.DF.07.N.ZZ.IG": {
+      "mois": "2026-08",
+      "valeur": 5.4
+    },
+    "DIREN.M.FR.DE.UL.DF.07.N.ZZ.ME": {
+      "mois": "2026-08",
+      "valeur": 14.2
+    },
+    "DIREN.M.FR.DE.UL.DF.07.N.ZZ.MI": {
+      "mois": "2026-08",
+      "valeur": 4.4
+    },
+    "DIREN.M.FR.DE.UL.DF.07.N.ZZ.PE": {
+      "mois": "2026-08",
+      "valeur": 11.5
+    },
+    "DIREN.M.FR.DE.UL.DF.07.N.ZZ.PM": {
+      "mois": "2026-08",
+      "valeur": 4.8
+    },
+    "DIREN.M.FR.DE.UL.DF.07.N.ZZ.TP": {
+      "mois": "2026-08",
+      "valeur": 8.5
+    },
+    "DIREN.M.FR.DE.UL.DF.07.N.ZZ.TT": {
+      "mois": "2026-08",
+      "valeur": 4.8
+    },
+    "DIREN.M.FR.DE.UL.DF.25.N.ZZ.TT": {
+      "mois": "2026-10",
+      "valeur": 6491.0
+    },
+    "DIREN.M.FR.DE.UL.PC.03.N.ZZ.IG": {
+      "mois": "2026-10",
+      "valeur": 0.11
+    },
+    "DIREN.M.FR.DE.UL.PC.03.N.ZZ.ME": {
+      "mois": "2026-10",
+      "valeur": 0.6
+    },
+    "DIREN.M.FR.DE.UL.PC.03.N.ZZ.MI": {
+      "mois": "2026-10",
+      "valeur": 0.57
+    },
+    "DIREN.M.FR.DE.UL.PC.03.N.ZZ.PE": {
+      "mois": "2026-10",
+      "valeur": 1.97
+    },
+    "DIREN.M.FR.DE.UL.PC.03.N.ZZ.TP": {
+      "mois": "2026-10",
+      "valeur": 0.91
+    },
+    "DIREN.M.FR.DE.UL.PC.03.N.ZZ.TT": {
+      "mois": "2026-10",
+      "valeur": 0.53
+    }
+  }
+}

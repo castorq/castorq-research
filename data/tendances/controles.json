@@ -7,14 +7,14 @@
       "detail": "Insee 2026-10, en ligne 2026-10"
     },
     {
-      "controle": "Activité réelle des 10 secteurs",
+      "controle": "Activité réelle de tous les secteurs",
       "ok": true,
-      "detail": "10 secteurs sur 10"
+      "detail": "11 secteurs sur 11"
     },
     {
       "controle": "Crédit bancaire (Banque de France)",
       "ok": true,
-      "detail": "dernier mois 2026-10 (retard 0 mois), encours des 5 sections 573 Md€, sections manquantes : aucune"
+      "detail": "dernier mois 2026-10 (retard 0 mois), encours des 6 sections 642 Md€, sections manquantes : aucune"
     },
     {
       "controle": "Seuils",

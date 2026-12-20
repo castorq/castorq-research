@@ -42,3 +42,25 @@ ETATS = {
     "tension": "Tension",
     "stable": "Stable",
 }
+
+# ---------------------------------------------------------------------------
+# Constats automatiques (décision de Martin, 20 décembre 2026, 20 h 42).
+# Règles écrites AVANT tout calcul ; sociétés commerciales, cumul 12 mois.
+# Ce sont des constats, pas des prévisions.
+# ---------------------------------------------------------------------------
+# 1. « Ce sont les grosses qui tombent » (risque de concentration) :
+#    taux en emplois ≥ 1,5 × taux en nombre, avec au moins 20 défaillances.
+SEUIL_CONCENTRATION = 1.5
+MIN_DEFAILLANCES_CONCENTRATION = 20
+# 2. « Le secteur se vide » : défaillances en hausse d'au moins 10 % sur un an
+#    ET créations en baisse (variation ≤ 0 %).
+SEUIL_HAUSSE_DEFAILLANCES = 10.0
+# 3. « Le secteur attire trop de monde » : créations en hausse d'au moins 10 %
+#    sur un an ET au moins 15 points au-dessus de l'activité réelle.
+SEUIL_HAUSSE_CREATIONS = 10.0
+ECART_CREATIONS_ACTIVITE = 15.0
+CONSTATS = {
+    "concentration": "Ce sont les grosses qui tombent",
+    "se_vide": "Le secteur se vide",
+    "attire": "Le secteur attire trop de monde",
+}

@@ -1,6 +1,6 @@
 """
-Indice 1 — Définition des secteurs suivis (liste V1.5 du 20 décembre 2026)
-==========================================================================
+Indice 1 — Définition des secteurs suivis (liste V1.6 du 20 décembre 2026)
+===========================================================================
 
 C'est le SEUL endroit où les secteurs sont définis. Tous les scripts
 lisent ce fichier.
@@ -407,6 +407,35 @@ SECTEURS = [
         "sous_secteur": "transport_aerien",
         "naf25": ["51.10Y", "51.21Y", "51.22Y"],
         "rev2": ["51.10Z", "51.21Z", "51.22Z"],
+    },
+    # ---- Tourisme et loisirs (ajouté en V1.6, 20 décembre 2026) ----
+    # Fidélité mesurée sur le stock Sirene du 01/12/2026 (sociétés commerciales
+    # actives, qui ont les deux codes) : 91 à 100 % selon les codes.
+    # L'hébergement touristique (hôtels, campings) reste dans hébergement-restauration ;
+    # musées et patrimoine (91) et création artistique (90.03) non suivis (trop peu de défaillances).
+    {
+        "secteur": "tourisme_loisirs",
+        "sous_secteur": "agences_voyage",   # agences de voyage, voyagistes, réservation
+        "naf25": ["79.11Y", "79.12Y", "79.90Y"],
+        "rev2": ["79.11Z", "79.12Z", "79.90Z"],   # fidélité 99 %, 97 %, 91 %
+    },
+    {
+        "secteur": "tourisme_loisirs",
+        "sous_secteur": "sport_fitness",   # installations sportives, clubs, salles de remise en forme
+        "naf25": ["93.11Y", "93.12Y", "93.13Y", "93.19Y"],
+        "rev2": ["93.11Z", "93.12Z", "93.13Z", "93.19Z"],   # fidélité 95 à 99 %
+    },
+    {
+        "secteur": "tourisme_loisirs",
+        "sous_secteur": "parcs_loisirs",   # parcs d'attractions, escape games, bowlings, discothèques…
+        "naf25": ["93.21Y", "93.29Y"],
+        "rev2": ["93.21Z", "93.29Z"],   # fidélité 100 %, 97 %
+    },
+    {
+        "secteur": "tourisme_loisirs",
+        "sous_secteur": "spectacle_vivant",   # production de spectacles, salles, techniques du spectacle
+        "naf25": ["90.20Y", "90.31G", "90.31H", "90.39G", "90.39H"],
+        "rev2": ["90.01Z", "90.02Z", "90.04Z"],   # fidélité 98 %, 97 %, 96 %
     },
     # ---- Biens d'équipement (industrie à stocks) ----
     {

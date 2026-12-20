@@ -41,6 +41,7 @@ NOMS_SECTEURS = {
     "location_materiel": "Location de matériel",
     "energie_infrastructures": "Énergie et infrastructures",
     "naval_aeronautique": "Naval et aéronautique",
+    "tourisme_loisirs": "Tourisme et loisirs",
     "biens_equipement": "Biens d'équipement",
 }
 

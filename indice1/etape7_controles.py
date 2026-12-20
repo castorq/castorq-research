@@ -28,6 +28,11 @@ Contrôles BLOQUANTS
      code). À défaut, on essaie la page web de la Banque de France. Si aucune
      des deux ne répond, ce contrôle est signalé mais ne bloque pas.
 
+  7. Filière médias : la table de passage NAF rév. 2 → NAF 2025
+     (referentiels/filiere_medias_naf.csv) et secteurs.py disent la même chose
+     (mêmes codes NAF 2025, mêmes codes rév. 2 retenus pour les cessées) ; chaque
+     code rév. 2 retenu garde au moins 90 % de fidélité à la filière.
+
 Sortie : data/indice1/controles.json (publié : chacun peut voir les contrôles)
 Lancement : python indice1/etape7_controles.py
 """
@@ -278,6 +283,33 @@ def controle_provisoire():
                     + ("" if ok else " — dispersion inhabituelle : estimation fragile"), bloquant=False)
 
 
+def controle_filiere():
+    """7. Cohérence entre la table de passage de la filière médias et secteurs.py."""
+    import secteurs
+    nom = "7. Filière médias : table de passage"
+    fichier = Path(__file__).resolve().parent / "referentiels" / "filiere_medias_naf.csv"
+    if not fichier.exists():
+        return resultat(nom, False, None, "table de passage absente")
+    t = pd.read_csv(fichier)
+    membres = secteurs.FILIERES["filiere_medias"]
+    attendu25 = {(s["sous_secteur"], c) for s in secteurs.SECTEURS if s["sous_secteur"] in membres
+                 for c in s["naf25"]}
+    attendu08 = {(s["sous_secteur"], c) for s in secteurs.SECTEURS if s["sous_secteur"] in membres
+                 for c in s["rev2"]}
+    table25 = set(zip(t["composante"], t["code_naf2025"]))
+    retenus = t[t["retenu_pour_les_cessees"]]
+    table08 = set(zip(retenus["composante"], retenus["code_naf_rev2"]))
+    faibles = retenus.loc[retenus["fidelite_filiere_pct"] < 90, "code_naf_rev2"].tolist()
+    ok = attendu25 == table25 and attendu08 == table08 and not faibles
+    detail = (f"{len(table25)} codes NAF 2025, {len(table08)} codes rév. 2 retenus, "
+              f"fidélité à la filière de {fr(retenus['fidelite_filiere_pct'].min(), 1)} % au minimum")
+    if not ok:
+        detail = ("table et secteurs.py divergent : relancer outils/table_filiere_medias.py"
+                  if attendu25 != table25 or attendu08 != table08
+                  else f"fidélité sous 90 % : {', '.join(faibles)}")
+    return resultat(nom, ok, len(table25), detail)
+
+
 def main():
     mois = dernier_mois_definitif()
     mensuel = pd.read_csv(DONNEES / "bodacc_ouvertures_mensuelles.csv")
@@ -291,6 +323,7 @@ def main():
         controle_stock(),
         controle_bdf(mensuel, mois),
         controle_provisoire(),
+        controle_filiere(),
     ]
     echecs = [r for r in resultats if r["bloquant"] and not r["ok"]]
 

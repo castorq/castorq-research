@@ -124,6 +124,12 @@
       <div class="tableau-defile"><table id="table-deps"></table></div>
     </details>
   </section>
+  <section id="filiere-medias">
+    <h2>Filière médias par département</h2>
+    <p class="chapeau">Production, post-production, distribution et projection de films et de programmes, musique, jeux vidéo. Taux de défaillance sur 12 mois. Un département n'apparaît que s'il compte au moins 1&nbsp;000 entreprises de la filière : en sociétés commerciales, la filière se concentre en Île-de-France.</p>
+    <div class="tableau-defile"><table id="table-filiere"></table></div>
+    <p class="note" id="note-filiere"></p>
+  </section>
   </div>
   <div class="vue" data-vue="survie">
   <section id="survie">
@@ -456,6 +462,19 @@ function tableDeps() {
     t.dataset.sens = th.dataset.t === tri ? -sens : (th.dataset.t === "nom" || th.dataset.t === "code" ? 1 : -1);
     t.dataset.tri = th.dataset.t; tableDeps();
   }));
+}
+
+function tableFiliere() {
+  const t = document.getElementById("table-filiere"), f = etat.donnees.filiere_medias_departements || {};
+  const nom = code => { const d = etat.carte.departements.find(x => x.code === code); return d ? d.nom : code; };
+  const lignes = Object.entries(f).filter(([, v]) => v[etat.perimetre] && v[etat.perimetre].taux_12m != null)
+    .map(([code, v]) => ({ code, v: v[etat.perimetre] })).sort((a, b) => b.v.entreprises - a.v.entreprises);
+  const fr = (etat.donnees.secteurs.find(s => s.secteur === "filiere_medias") || {})[etat.perimetre];
+  t.innerHTML = `<thead><tr><th>Code</th><th>Département</th><th class="n">Taux 12 mois (%)</th><th class="n">Défaillances</th><th class="n">Entreprises</th></tr></thead>
+    <tbody>${lignes.map(l => `<tr><td>${l.code}</td><td>${nom(l.code)}</td><td class="n">${nf(l.v.taux_12m)}</td><td class="n">${ent(l.v.defaillances_12m)}</td><td class="n">${ent(l.v.entreprises)}</td></tr>`).join("")}
+    ${fr ? `<tr class="total"><td></td><td>France entière</td><td class="n">${nf(fr.taux_12m)}</td><td class="n">${ent(fr.defaillances_12m)}</td><td class="n">${ent(fr.entreprises)}</td></tr>` : ""}</tbody>`;
+  document.getElementById("note-filiere").textContent = `${lignes.length} département${lignes.length > 1 ? "s" : ""} publié${lignes.length > 1 ? "s" : ""} (${NOMS_PERIMETRE[etat.perimetre]}). `
+    + (etat.perimetre === "toutes" ? "Attention : sept entreprises de la filière sur dix sont des indépendants (techniciens, monteurs, musiciens) ; pour le risque d'un prêteur, regardez les sociétés commerciales." : "");
 }
 
 // ---------------------------------------------------------------------------
@@ -827,7 +846,7 @@ function dessinerFaits() {
 // ---------------------------------------------------------------------------
 function toutDessiner() {
   document.getElementById("aide-perimetre").textContent = AIDE[etat.perimetre];
-  dessinerUne(); dessinerFaits(); dessinerCarte(); tableDeps(); dessinerGrandsSecteurs(); dessinerSecteurs(); dessinerAnciennete(); dessinerSurvie();
+  dessinerUne(); dessinerFaits(); dessinerCarte(); tableDeps(); tableFiliere(); dessinerGrandsSecteurs(); dessinerSecteurs(); dessinerAnciennete(); dessinerSurvie();
   dessinerRedressements(); dessinerRedrSecteurs(); dessinerLiquidations(); dessinerLiqSecteurs(); dessinerLiquidite();
 }
 

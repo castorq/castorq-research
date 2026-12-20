@@ -33,6 +33,10 @@ Contrôles BLOQUANTS
      (mêmes codes NAF 2025, mêmes codes rév. 2 retenus pour les cessées) ; chaque
      code rév. 2 retenu garde au moins 90 % de fidélité à la filière.
 
+  8. Licences : chaque domaine interrogé par le code du dépôt figure dans
+     sources_licences.csv (bloquant) ; une source dont l'usage commercial reste
+     « à vérifier » est signalée sans bloquer.
+
 Sortie : data/indice1/controles.json (publié : chacun peut voir les contrôles)
 Lancement : python indice1/etape7_controles.py
 """
@@ -310,6 +314,29 @@ def controle_filiere():
     return resultat(nom, ok, len(table25), detail)
 
 
+def controle_licences():
+    """8. Toute source interrogée par le code a une licence étiquetée (sources_licences.csv)."""
+    nom = "8. Licences des sources"
+    racine = Path(__file__).resolve().parents[1]
+    fichier = racine / "sources_licences.csv"
+    if not fichier.exists():
+        return resultat(nom, False, None, "sources_licences.csv absent")
+    t = pd.read_csv(fichier)
+    connus = {d.strip() for ds in t["domaines"] for d in str(ds).split(";")}
+    trouves = set()
+    for f in list(racine.glob("*/*.py")) + list(racine.glob(".github/workflows/*.yml")):
+        trouves |= set(re.findall(r"https?://([a-z0-9.-]+\.[a-z]{2,})", f.read_text(encoding="utf-8")))
+    inconnus = sorted(trouves - connus)
+    a_verifier = t.loc[t["usage_commercial"] != "oui", "source"].tolist()
+    if inconnus:
+        return resultat(nom, False, len(inconnus),
+                        "domaine(s) sans licence étiquetée : " + ", ".join(inconnus))
+    detail = f"{len(t)} sources étiquetées, {len(trouves)} domaines interrogés, tous connus"
+    if a_verifier:
+        detail += " ; usage commercial à vérifier : " + " ; ".join(a_verifier)
+    return resultat(nom, True, len(t), detail)
+
+
 def main():
     mois = dernier_mois_definitif()
     mensuel = pd.read_csv(DONNEES / "bodacc_ouvertures_mensuelles.csv")
@@ -324,6 +351,7 @@ def main():
         controle_bdf(mensuel, mois),
         controle_provisoire(),
         controle_filiere(),
+        controle_licences(),
     ]
     echecs = [r for r in resultats if r["bloquant"] and not r["ok"]]
 

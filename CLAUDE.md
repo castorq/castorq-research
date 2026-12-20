@@ -10,3 +10,4 @@
 - Aucune clé d'API dans le code : uniquement dans les Secrets GitHub.
 - Pas d'insinuation : on publie des taux, jamais de lien suggéré entre un secteur et une activité illégale.
 - Indice 3 : aucune donnée interne à l'employeur de Martin, jamais.
+- Licences : toute nouvelle source a sa ligne dans `sources_licences.csv` (étiquette Etalab / ODbL / non commerciale / conditions d'utilisation, usage commercial, mention) AVANT d'écrire le code ; le contrôle n° 8 bloque sinon. La vitrine n'utilise que des sources compatibles avec un usage commercial.

@@ -90,6 +90,7 @@ L'adresse et la date exactes des fichiers Sirene utilisés chaque mois sont enre
 | Naval, nautisme et aéronautique | 30.11Y à 30.13Y, 30.31Y, 30.32Y, 33.15Y, 33.16Y, 50.xx, 51.xx | Construction et réparation, transport maritime, fluvial et aérien |
 | Tourisme et loisirs | 79.11Y, 79.12Y, 79.90Y, 93.11Y à 93.19Y, 93.21Y, 93.29Y, 90.20Y, 90.31G, 90.31H, 90.39G, 90.39H | Agences de voyage et voyagistes, sport et salles de remise en forme, parcs et loisirs (parcs d'attractions, escape games, bowlings, discothèques), spectacle vivant ; hôtels et campings restent dans l'hébergement-restauration ; fidélité des codes rév. 2 de 91 à 100 % |
 | Biens d'équipement | divisions 28 et 29 | Machines et automobile |
+| *Filière médias (regroupement)* | 59.11G à 59.14Y, 59.20Y, 58.21Y | Calculée en plus des familles : production, post-production, distribution et projection de films et de programmes, musique, jeux vidéo. 7 entreprises sur 10 sont des indépendants : lire de préférence le taux des sociétés commerciales |
 | Holdings (série complémentaire) | 64.21Y | Ex-64.20Z |
 
 **Règle de publication** : un secteur ou un sous-secteur n'affiche son taux que s'il compte au moins 20 défaillances sur 12 mois.
@@ -184,6 +185,7 @@ L'automatisation mensuelle est décrite dans [`.github/workflows/indice1_mensuel
 | Version | Date | Changement | Effet sur la série |
 |---|---|---|---|
 | 1.0 | 17/12/2026 | Note méthodologique initiale | — |
+| 1.7 | 20/12/2026 | Filière médias (regroupement transversal) : division 59.1 entière (production, post-production, distribution et projection de films et de programmes), musique (59.20), jeux vidéo (58.21) ; radio et chaînes exclues. Table de passage NAF rév. 2 → NAF 2025 : `indice1/referentiels/filiere_medias_naf.csv` (fidélité à la filière ≥ 95 % pour chaque code rév. 2 retenu), contrôle n° 7 de cohérence. Par département : publiée seulement à partir de 1 000 entreprises de la filière | Aucun sur les séries existantes ; la filière ne s'additionne pas aux familles (une entreprise reste dans sa famille) |
 | 1.6 | 20/12/2026 | Ajout du secteur « Tourisme et loisirs » (4 sous-secteurs) | Aucun sur l'ensemble, les départements, les grands secteurs et les autres secteurs ; historique recalculé depuis 2015 pour ce secteur |
 | 1.5 | 20/12/2026 | Nouvelle liste de secteurs suivis : films-TV-musique, édition, publicité et médias en ligne, télécoms et informatique, location de matériel (hors SNC), énergie et infrastructures, naval et aéronautique, biens d'équipement ; retrait de la coiffure, des instituts de beauté, du tabac-presse, des auto-écoles et de la construction (toujours dans les grands secteurs) ; taux affiché à partir de 20 défaillances sur 12 mois | Aucun sur l'ensemble, les départements et les grands secteurs ; historique recalculé depuis 2015 pour les nouvelles familles |
 | 1.4 | 18/12/2026 | Mois provisoire corrigé des jugements pas encore parus au BODACC (taux de complétude habituel) | Dernier mois relevé d'environ 3 % sur le cumul 12 mois le 3 du mois ; mois définitifs inchangés |

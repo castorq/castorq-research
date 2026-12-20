@@ -216,3 +216,6 @@ button.mos-nom:hover { text-decoration: underline; }
 .info-mosaique > span b { font-weight: 400; font-variant-numeric: tabular-nums; }
 .info-mosaique > span b.fort { font-weight: 700; }
 .info-mosaique small { display: block; color: var(--texte-3); margin-top: 6px; font-size: 11px; }
+
+/* Filière médias : ligne France entière */
+table tr.total td { font-weight: 600; border-top: 2px solid #DFE1E6; }

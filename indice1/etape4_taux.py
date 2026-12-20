@@ -53,6 +53,7 @@ import numpy as np
 import pandas as pd
 
 from correction_provisoire import coefficients
+from secteurs import FILIERES
 
 RACINE = Path(__file__).resolve().parent.parent
 FICHIER_OUVERTURES = RACINE / "cache" / "bodacc_ouvertures.csv"
@@ -231,6 +232,14 @@ def main():
         st = stock[stock["sous_secteur"].isin(membres)].assign(sous_secteur=nom)
         par_sous = pd.concat([par_sous, pour_les_deux_perimetres(o, st, ["secteur", "sous_secteur"])],
                              ignore_index=True)
+    # Filières transversales (ex. filière médias) : sous-secteurs pris dans plusieurs
+    # familles, calculés en plus ; secteur = nom de la filière, sous-secteur = total
+    par_filiere = pd.concat(
+        [pour_les_deux_perimetres(ouv[ouv["sous_secteur"].isin(m)].assign(secteur=f, sous_secteur="total"),
+                                  stock[stock["sous_secteur"].isin(m)].assign(secteur=f, sous_secteur="total"),
+                                  ["secteur", "sous_secteur"])
+         for f, m in FILIERES.items()], ignore_index=True)
+    par_sous = pd.concat([par_sous, par_filiere], ignore_index=True)
     ensemble = pour_les_deux_perimetres(ouv, stock, []).assign(secteur="ensemble",
                                                                sous_secteur="total")
     secteurs = ajouter_statut(pd.concat([ensemble, par_secteur, par_sous], ignore_index=True))
@@ -248,6 +257,12 @@ def main():
     croise = ajouter_statut(pour_les_deux_perimetres(
         ouv[ouv["secteur"] != "autres_secteurs"], stock[stock["secteur"] != "autres_secteurs"],
         ["departement", "secteur"]))
+    # Filières × département (même règle de masquage)
+    for f, m in FILIERES.items():
+        croise = pd.concat([croise, ajouter_statut(pour_les_deux_perimetres(
+            ouv[ouv["sous_secteur"].isin(m)].assign(secteur=f),
+            stock[stock["sous_secteur"].isin(m)].assign(secteur=f),
+            ["departement", "secteur"]))], ignore_index=True)
     croise = croise.dropna(subset=["taux_12m"])
     trop_petit = croise["stock_moyen_12m"] < SEUIL_MASQUAGE
     croise["masque"] = trop_petit

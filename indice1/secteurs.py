@@ -461,6 +461,26 @@ SECTEURS = [
 ]
 
 
+# ---------------------------------------------------------------------------
+# Filières : regroupements transversaux de sous-secteurs, calculés EN PLUS des
+# familles (une entreprise reste dans sa famille ; la filière ne s'additionne
+# donc jamais aux familles).
+# Filière médias (décision du 20 décembre 2026, V1.7) : toute la division 59.1
+# (production, post-production, distribution et projection de films et de
+# programmes), enregistrement sonore et édition musicale (59.20), édition de
+# jeux vidéo (58.21). Radio et chaînes de télévision (division 60) exclues :
+# ce sont des diffuseurs. Table de passage NAF rév. 2 → NAF 2025 :
+# referentiels/filiere_medias_naf.csv (outils/table_filiere_medias.py).
+# ---------------------------------------------------------------------------
+FILIERES = {
+    "filiere_medias": [
+        "production_audiovisuelle", "films_publicitaires_institutionnels",
+        "production_cinema", "animation", "post_production", "distribution_films",
+        "salles_cinema", "musique", "jeux_video",
+    ],
+}
+
+
 def condition_sql(colonne: str, codes: list) -> str:
     """Transforme une liste de codes en condition SQL (« 41* » = préfixe)."""
     morceaux = []

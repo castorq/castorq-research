@@ -151,7 +151,8 @@
           ligne("Activité réelle", h.activite_reelle[i], true) +
           ligne(`Crédit bancaire (${s.credit_libelle.toLowerCase()})`, h.credit[i]) +
           ligne("Défaillances 12 mois", h.defaillances_var[i]) + ligne("Créations 12 mois", h.creations_var[i]) +
-          ligne("Emplois touchés 12 mois", h.emplois_var[i]) +
+          ligne("Salariés des entreprises défaillantes (12 mois)", h.emplois_var[i]) +
+          `<small>Très volatil : une seule grande défaillance suffit à le faire bondir. Ce n'est pas l'emploi du secteur.</small>` +
           `<span>Emplois / nombre<b>${conc(h.concentration[i])}</b></span>` +
           (h.constats[i].length ? `<div>${etiquettes(h.constats[i])}</div>` : "") +
           `<small>Variations sur 12 mois · cliquez pour l'historique</small>`;

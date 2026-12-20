@@ -48,19 +48,19 @@ ETATS = {
 # Règles écrites AVANT tout calcul ; sociétés commerciales, cumul 12 mois.
 # Ce sont des constats, pas des prévisions.
 # ---------------------------------------------------------------------------
-# 1. « Ce sont les grosses qui tombent » (risque de concentration) :
+# 1. « Défaillances concentrées sur les grandes entreprises » (risque de concentration) :
 #    taux en emplois ≥ 1,5 × taux en nombre, avec au moins 20 défaillances.
 SEUIL_CONCENTRATION = 1.5
 MIN_DEFAILLANCES_CONCENTRATION = 20
-# 2. « Le secteur se vide » : défaillances en hausse d'au moins 10 % sur un an
+# 2. « Contraction du tissu d'entreprises » : défaillances en hausse d'au moins 10 % sur un an
 #    ET créations en baisse (variation ≤ 0 %).
 SEUIL_HAUSSE_DEFAILLANCES = 10.0
-# 3. « Le secteur attire trop de monde » : créations en hausse d'au moins 10 %
+# 3. « Afflux de nouveaux entrants » : créations en hausse d'au moins 10 %
 #    sur un an ET au moins 15 points au-dessus de l'activité réelle.
 SEUIL_HAUSSE_CREATIONS = 10.0
 ECART_CREATIONS_ACTIVITE = 15.0
 CONSTATS = {
-    "concentration": "Ce sont les grosses qui tombent",
-    "se_vide": "Le secteur se vide",
-    "attire": "Le secteur attire trop de monde",
+    "concentration": "Défaillances concentrées sur les grandes entreprises",
+    "se_vide": "Contraction du tissu d'entreprises",
+    "attire": "Afflux de nouveaux entrants",
 }

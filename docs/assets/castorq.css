@@ -200,3 +200,19 @@ button.mos-nom:hover { text-decoration: underline; }
 .legende-bande .legende-etats { margin: 0; }
 .legende-bande .pastille-etat { font-size: 12px; }
 #tend-mosaique > .legende-etats { margin-top: 12px; }
+/* Légende figée sous la barre des onglets (onglet Tendances) */
+#tend-legende { position: sticky; top: var(--haut-barre, 0px); z-index: 4; background: var(--fond);
+  margin: 0; padding: 10px 0; border-bottom: 1px solid var(--trait); }
+#tend-legende::before { content: "Légende"; font-size: 12px; font-weight: 600; color: var(--texte-3);
+  text-transform: uppercase; letter-spacing: .06em; margin-right: 6px; align-self: center; }
+.mos-case { cursor: pointer; }
+.mos-case.active { outline: 2px solid var(--texte); outline-offset: 1px; }
+.info-mosaique { position: fixed; z-index: 10; pointer-events: none; background: #fff; border: 1px solid var(--trait-2);
+  border-radius: 10px; padding: 10px 12px; font-size: 13px; box-shadow: 0 6px 20px rgba(0,0,0,.12); min-width: 260px; }
+.info-mosaique strong { display: block; font-size: 14px; }
+.info-mosaique em { display: block; font-style: normal; color: var(--texte-2); margin-bottom: 6px; }
+.info-mosaique .bulle-etat { margin-bottom: 6px; }
+.info-mosaique > span { display: flex; justify-content: space-between; gap: 16px; padding: 2px 0; border-top: 1px solid var(--trait); }
+.info-mosaique > span b { font-weight: 400; font-variant-numeric: tabular-nums; }
+.info-mosaique > span b.fort { font-weight: 700; }
+.info-mosaique small { display: block; color: var(--texte-3); margin-top: 6px; font-size: 11px; }

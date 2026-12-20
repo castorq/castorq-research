@@ -1,0 +1,99 @@
+# Série de diffusion IPCH — prix de niche en Europe
+# Publication automatique dès qu'Eurostat publie un nouveau mois.
+#
+# Eurostat publie l'IPCH détaillé vers le milieu du mois suivant, à une date
+# qui varie. Plutôt que de deviner la date, ce fichier regarde chaque jour
+# du 14 au 26 du mois si un nouveau mois est paru :
+#   - si non, il s'arrête tout de suite (aucune modification) ;
+#   - si oui, il lance les étapes 2 à 6, avec les contrôles (étape 5) : en cas
+#     d'échec, RIEN n'est publié et GitHub t'envoie un e-mail ;
+#   - sinon, il enregistre les CSV, le graphique et les données du site.
+#
+# Lancement manuel : onglet « Actions » > « IPCH — publication mensuelle »
+# > « Run workflow » (case « forcer » pour recalculer même sans nouveau mois).
+
+name: IPCH — publication mensuelle
+
+on:
+  schedule:
+    - cron: "17 10 14-26 * *"   # chaque jour du 14 au 26, à 10 h 17 UTC
+  workflow_dispatch:
+    inputs:
+      forcer:
+        description: "Recalculer même si Eurostat n'a pas publié de nouveau mois"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write   # pour enregistrer les résultats dans le dépôt
+
+concurrency:
+  group: ipch
+  cancel-in-progress: false
+
+jobs:
+  publication:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Récupérer le code du dépôt
+        uses: actions/checkout@v6
+
+      - name: Installer Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Installer les bibliothèques
+        run: pip install -r requirements.txt
+
+      - name: Étape 1 — Téléchargement Eurostat
+        run: python ipch/etape1_eurostat.py
+
+      - name: Un nouveau mois est-il paru ?
+        id: nouveau
+        run: |
+          eurostat=$(cat data/ipch/dernier_mois.txt)
+          en_ligne=$(python -c "import json;print(json.load(open('docs/donnees/ipch.json'))['mois'])" 2>/dev/null || echo "aucun")
+          echo "Eurostat : $eurostat — en ligne : $en_ligne"
+          if [ "$eurostat" != "$en_ligne" ] || [ "${{ inputs.forcer }}" = "true" ]; then
+            echo "publier=oui" >> "$GITHUB_OUTPUT"
+          else
+            echo "publier=non" >> "$GITHUB_OUTPUT"
+            echo "Pas de nouveau mois : rien à faire aujourd'hui."
+          fi
+
+      - name: Étape 2 — Secteurs et paniers
+        if: steps.nouveau.outputs.publier == 'oui'
+        run: python ipch/etape2_paniers.py
+
+      - name: Étape 3 — Classement des postes
+        if: steps.nouveau.outputs.publier == 'oui'
+        run: python ipch/etape3_classement.py
+
+      - name: Étape 4 — Graphique du mois
+        if: steps.nouveau.outputs.publier == 'oui'
+        run: python ipch/etape4_graphique.py
+
+      - name: Étape 5 — Contrôles (alarme)
+        if: steps.nouveau.outputs.publier == 'oui'
+        run: python ipch/etape5_controles.py
+
+      - name: Étape 6 — Données du site public
+        if: steps.nouveau.outputs.publier == 'oui'
+        run: python ipch/etape6_site.py
+
+      - name: Publier les résultats dans le dépôt
+        if: steps.nouveau.outputs.publier == 'oui'
+        run: |
+          git config user.name "castorq-bot"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/ipch graphiques/ipch docs/donnees/ipch.json
+          if git diff --cached --quiet; then
+            echo "Aucun changement à publier."
+          else
+            git commit -m "IPCH : publication automatique du mois $(cat data/ipch/dernier_mois.txt)"
+            git pull --rebase
+            git push
+          fi

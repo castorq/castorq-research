@@ -1,0 +1,40 @@
+{
+  "mois": "2026-11",
+  "controles": [
+    {
+      "controle": "Mois publié",
+      "ok": true,
+      "detail": "Eurostat 2026-11, en ligne 0000-00"
+    },
+    {
+      "controle": "Inflation d'ensemble publiée",
+      "ok": true,
+      "detail": "30 pays sur 30"
+    },
+    {
+      "controle": "Variations recalculées = Eurostat",
+      "ok": true,
+      "detail": "écart maximal 0.050 point sur 31 zones"
+    },
+    {
+      "controle": "Méthode des paniers (CP021, FR)",
+      "ok": true,
+      "detail": "écart moyen 0.02 pt, maximal 0.06 pt sur 95 mois"
+    },
+    {
+      "controle": "Méthode des paniers (CP021, EU27_2020)",
+      "ok": true,
+      "detail": "écart moyen 0.03 pt, maximal 0.05 pt sur 95 mois"
+    },
+    {
+      "controle": "Couverture des paniers (France)",
+      "ok": true,
+      "detail": "reparation 100%, soins 100%, animaux 100%, apero 100%, reveillon 100%"
+    },
+    {
+      "controle": "Poids détaillés de la France",
+      "ok": true,
+      "detail": "1000.0 ‰"
+    }
+  ]
+}

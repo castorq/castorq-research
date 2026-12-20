@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prix de niche en Europe — CastorQ Research</title>
+<meta name="description" content="Chaque mois, les prix qui bougent le plus en Europe, le prix que facturent les secteurs suivis par CastorQ et des paniers de niche, à partir de l'indice des prix harmonisé d'Eurostat.">
+<link rel="stylesheet" href="../assets/castorq.css">
+<style>
+  .paniers { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+  .panier { border: 1px solid var(--trait); border-radius: 12px; padding: 16px 18px; }
+  .panier h3 { margin: 0 0 4px; font-size: 17px; }
+  .panier .valeur { font-size: 34px; font-weight: 700; line-height: 1.1; }
+  .panier .ligne { font-size: 13px; color: var(--texte-2); margin: 2px 0; }
+  .panier details { font-size: 13px; color: var(--texte-2); margin-top: 8px; }
+  .panier summary { cursor: pointer; color: var(--accent); }
+  .panier ul { margin: 6px 0 0; padding-left: 18px; }
+  .saison { font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--alerte); }
+  table.prix { width: 100%; border-collapse: collapse; font-size: 14px; }
+  table.prix th { text-align: left; font-weight: 600; color: var(--texte-2); font-size: 12px;
+                  text-transform: uppercase; letter-spacing: .04em; padding: 8px 6px; border-bottom: 1px solid var(--trait-2); }
+  table.prix td { padding: 7px 6px; border-bottom: 1px solid var(--trait); vertical-align: middle; }
+  table.prix td.n, table.prix th.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  table.prix tr.groupe td { font-weight: 700; padding-top: 18px; border-bottom: 0; }
+  .nd { color: var(--texte-3); }
+  .colonnes { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  ol.rang { margin: 0; padding: 0; list-style: none; }
+  ol.rang li { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; padding: 9px 0; border-bottom: 1px solid var(--trait); font-size: 14px; }
+  ol.rang .v { font-weight: 700; font-variant-numeric: tabular-nums; text-align: right; }
+  ol.rang .d { grid-column: 1 / -1; font-size: 12px; color: var(--texte-2); }
+  svg.mini { display: block; }
+  .legende-mini { font-size: 12px; color: var(--texte-2); margin-top: 4px; }
+  .legende-mini i { display: inline-block; width: 14px; height: 2px; vertical-align: middle; margin: 0 4px 0 8px; }
+  @media (max-width: 760px) { .colonnes { grid-template-columns: 1fr; } .masque-mobile { display: none; } }
+</style>
+</head>
+<body class="sans-perimetre">
+<div class="page">
+  <div class="nav">
+    <a class="logo" href="../">CastorQ Research</a>
+    <nav>
+      <a href="../">Accueil</a>
+      <a href="../indice1/">Défaillances et survie</a>
+      <a href="./" aria-current="page">Prix de niche</a>
+      <a href="https://github.com/castorq/castorq-research/tree/main/data/ipch">Données</a>
+    </nav>
+  </div>
+  <header>
+    <div class="marque">CastorQ Research · Série de diffusion</div>
+    <h1>Prix de niche en Europe</h1>
+    <p class="sous-titre">Chaque mois, le prix que facturent les secteurs suivis par CastorQ, des paniers de niche et les postes qui bougent le plus, dans 30 pays européens. Toujours comparés à l'inflation d'ensemble du pays.</p>
+    <p class="meta" id="meta">Chargement des données…</p>
+  </header>
+
+  <div class="barre">
+    <label class="choix">Pays
+      <select id="zone"></select>
+    </label>
+    <span class="aide" id="aide-zone"></span>
+  </div>
+
+  <section id="une">
+    <h2>L'inflation d'ensemble</h2>
+    <p class="chapeau">La référence de toute la page : chaque prix est lu par rapport à elle, en points.</p>
+    <div class="une">
+      <div>
+        <div class="grand chiffres" id="grand"></div>
+        <div class="evolution chiffres" id="compare-ue"></div>
+        <div class="detail-une" id="poste-mois"></div>
+      </div>
+      <div class="graphique" id="courbe-ensemble"></div>
+    </div>
+  </section>
+
+  <section id="paniers">
+    <h2>Paniers de niche</h2>
+    <p class="chapeau">Chaque panier est pondéré avec les poids officiels d'Eurostat pour l'année en cours, comme l'indice des prix lui-même.</p>
+    <div class="paniers" id="liste-paniers"></div>
+  </section>
+
+  <section id="secteurs">
+    <h2>Le prix que facturent nos secteurs</h2>
+    <p class="chapeau">Les secteurs suivis par l'<a href="../indice1/">indice des défaillances</a>, vus côté prix de vente au consommateur. Un secteur qui augmente ses prix moins vite que l'inflation d'ensemble a peu de marge de manœuvre face à ses coûts. Ce sont des prix de vente, pas des marges.</p>
+    <table class="prix" id="table-secteurs"></table>
+  </section>
+
+  <section id="classement">
+    <h2>Les postes qui bougent le plus</h2>
+    <p class="chapeau">Sur 12 mois, parmi les postes détaillés qui pèsent au moins 1 ‰ du budget du pays. Pour l'Union européenne, seuls les postes publiés dans au moins 25 pays sont retenus.</p>
+    <div class="bascule" id="bascule-energie" role="group" aria-label="Périmètre du classement">
+      <button type="button" data-p="hors_energie" aria-pressed="true">Hors énergie</button>
+      <button type="button" data-p="tous" aria-pressed="false">Tous les postes</button>
+    </div>
+    <div class="colonnes" style="margin-top:16px">
+      <div><h3 class="sous-titre-bloc">Plus fortes hausses</h3><ol class="rang" id="hausses"></ol></div>
+      <div><h3 class="sous-titre-bloc">Plus fortes baisses</h3><ol class="rang" id="baisses"></ol></div>
+    </div>
+  </section>
+
+  <section id="methode">
+    <h2>Méthode</h2>
+    <div class="definitions">
+      <div><h3>Source</h3><p>Indice des prix à la consommation harmonisé (IPCH) d'Eurostat, nomenclature ECOICOP version 2, base 2025 = 100. Mise à jour automatique dès qu'Eurostat publie un nouveau mois.</p></div>
+      <div><h3>Variation sur 12 mois</h3><p>Évolution du prix entre le même mois de l'année précédente et le dernier mois publié. Nos calculs retrouvent les chiffres d'Eurostat à 0,05 point près.</p></div>
+      <div><h3>Écart en points</h3><p>Variation du poste moins l'inflation d'ensemble du même pays. +2 points : le poste augmente 2 points plus vite que l'ensemble des prix.</p></div>
+      <div><h3>Paniers</h3><p>Indice chaîné chaque année avec les poids d'Eurostat, comme l'IPCH. Testé : la méthode retrouve l'agrégat officiel « boissons alcoolisées » à 0,06 point près. Panier non calculé si moins de 80 % de son poids est publié dans le pays.</p></div>
+      <div><h3>Limites</h3><p>Certains postes très détaillés (le pain, par exemple) ne sont publiés que par une partie des pays. Le classement est réservé aux postes d'au moins 1 ‰ du budget, pour éviter le bruit des tout petits postes.</p></div>
+      <div><h3>Réutilisation</h3><p>Données Eurostat en libre réutilisation, avec mention de la source. Code et données de cette page sur <a href="https://github.com/castorq/castorq-research/tree/main/ipch">GitHub</a>.</p></div>
+    </div>
+  </section>
+
+  <footer>
+    <p>CastorQ Research · Source : Eurostat, IPCH · Code sous licence MIT · <a href="https://github.com/castorq/castorq-research">Code source</a></p>
+  </footer>
+</div>
+<script>
+"use strict";
+const MOIS = ["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"];
+const $ = id => document.getElementById(id);
+let D = null, zone = "FR", perimetre = "hors_energie";
+
+const nb = (x, signe = false) => {
+  if (x === null || x === undefined) return "n.d.";
+  if (Math.abs(x) < 0.05) x = 0;                      // pas de « -0,0 »
+  return (signe && x > 0 ? "+" : "") + x.toLocaleString("fr-FR", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+};
+const pct = (x, signe = true) => x === null || x === undefined ? '<span class="nd">n.d.</span>' : nb(x, signe) + " %";
+const pts = x => x === null || x === undefined ? '<span class="nd">n.d.</span>' :
+  `${nb(x, true)} pt`;
+const moisTexte = m => { const [a, n] = m.split("-"); return `${MOIS[+n - 1]} ${a}`; };
+
+// Petite courbe : série (bleu) contre inflation d'ensemble (ambre)
+function courbe(serie, reference, largeur, hauteur, axes = false) {
+  const tous = serie.concat(reference).filter(v => v !== null);
+  if (!tous.length) return "";
+  let min = Math.min(0, ...tous), max = Math.max(...tous);
+  if (max - min < 1) max = min + 1;
+  const g = axes ? 34 : 2, h0 = axes ? 18 : 2;
+  const x = i => g + i * (largeur - g - 4) / (serie.length - 1);
+  const y = v => h0 + (hauteur - 2 * h0) * (1 - (v - min) / (max - min));
+  const trace = (s, couleur, epaisseur) => {
+    let d = "", stylo = false;
+    s.forEach((v, i) => { if (v === null) { stylo = false; return; }
+      d += (stylo ? "L" : "M") + x(i).toFixed(1) + "," + y(v).toFixed(1); stylo = true; });
+    return `<path d="${d}" fill="none" stroke="${couleur}" stroke-width="${epaisseur}" stroke-linejoin="round"/>`;
+  };
+  let svg = `<svg class="mini" viewBox="0 0 ${largeur} ${hauteur}" width="100%" role="img">`;
+  svg += `<line x1="${g}" x2="${largeur - 4}" y1="${y(0)}" y2="${y(0)}" stroke="#cfd6df"/>`;
+  if (axes) {
+    const pas = (max - min) > 12 ? 5 : (max - min) > 5 ? 2 : 1;
+    for (let v = Math.ceil(min / pas) * pas; v <= max; v += pas)
+      svg += `<text x="${g - 6}" y="${y(v) + 4}" text-anchor="end">${v} %</text>`;
+    D.mois_liste.forEach((m, i) => { if (m.endsWith("-01"))
+      svg += `<text x="${x(i)}" y="${hauteur - 2}" text-anchor="middle">${m.slice(0, 4)}</text>`; });
+  }
+  svg += trace(reference, "#FF8B00", axes ? 2 : 1.4) + trace(serie, "#0052CC", axes ? 2.4 : 1.8);
+  return svg + "</svg>";
+}
+
+function afficher() {
+  const V = D.valeurs[zone], U = D.valeurs[D.ue], nom = D.zones[zone];
+  const ens = V.ensemble;
+  $("aide-zone").textContent = zone === D.ue ? "Agrégat calculé par Eurostat" : `Comparé à l'Union européenne (${nb(U.ensemble.v)} %)`;
+
+  // L'inflation d'ensemble
+  $("grand").innerHTML = `${nb(ens.v)}<small> %</small>`;
+  $("compare-ue").textContent = zone === D.ue ? `${nom}, sur 12 mois à fin ${moisTexte(D.mois)}`
+    : `${nom}, sur 12 mois · Union européenne : ${nb(U.ensemble.v)} %`;
+  const c = (V.classement.hors_energie || {}).hausse;
+  $("poste-mois").innerHTML = c && c.length ? `Le poste du mois (hors énergie) : <b>${c[0].libelle}</b>, ${pct(c[0].v)} sur 12 mois.` : "";
+  $("courbe-ensemble").innerHTML = courbe(ens.hist, zone === D.ue ? [] : U.ensemble.hist, 620, 220, true) +
+    `<div class="legende-mini"><i style="background:#0052CC"></i>${nom}` +
+    (zone === D.ue ? "" : `<i style="background:#FF8B00"></i>Union européenne`) + `</div>`;
+
+  // Paniers
+  const finAnnee = ["11", "12"].includes(D.mois.slice(5));
+  $("liste-paniers").innerHTML = Object.entries(D.paniers_def)
+    .filter(([k, p]) => !p.saisonnier || finAnnee)
+    .map(([k, p]) => {
+      const v = V.paniers[k] || {}, u = U.paniers[k] || {};
+      return `<div class="panier">
+        ${p.saisonnier ? '<div class="saison">De saison</div>' : ""}
+        <h3>${p.nom}</h3>
+        <div class="valeur chiffres">${pct(v.v)}</div>
+        <div class="ligne">${pts(v.e)} par rapport à l'inflation d'ensemble</div>
+        ${zone === D.ue ? "" : `<div class="ligne">Union européenne : ${pct(u.v)}</div>`}
+        ${v.hist ? courbe(v.hist, ens.hist, 300, 60) : ""}
+        <div class="legende-mini"><i style="background:#0052CC"></i>panier<i style="background:#FF8B00"></i>inflation d'ensemble</div>
+        <details><summary>Ce qu'il contient</summary><ul>${Object.values(p.postes).map(l => `<li>${l}</li>`).join("")}</ul></details>
+      </div>`; }).join("");
+
+  // Secteurs
+  let html = `<tr><th>Poste</th><th class="n">${zone === D.ue ? "UE" : nom}</th><th class="n">Écart</th>` +
+    (zone === D.ue ? "" : `<th class="n masque-mobile">UE</th>`) + `<th class="masque-mobile">Depuis 2019</th></tr>`;
+  let groupe = "";
+  D.secteurs_def.forEach(s => {
+    if (s.secteur !== groupe) { groupe = s.secteur; html += `<tr class="groupe"><td colspan="5">${groupe}</td></tr>`; }
+    const v = V.secteurs[s.poste] || {}, u = U.secteurs[s.poste] || {};
+    html += `<tr><td>${s.libelle}</td><td class="n">${pct(v.v)}</td><td class="n">${pts(v.e)}</td>` +
+      (zone === D.ue ? "" : `<td class="n masque-mobile">${pct(u.v)}</td>`) +
+      `<td class="masque-mobile" style="width:150px">${v.hist ? courbe(v.hist, ens.hist, 150, 34) : ""}</td></tr>`;
+  });
+  $("table-secteurs").innerHTML = html;
+
+  // Classement
+  const cl = V.classement[perimetre] || {};
+  const liste = l => (l || []).map(r => `<li><span>${r.libelle}</span><span class="v">${pct(r.v)}</span>
+      <span class="d">${pts(r.e)} · ${nb(r.poids)} ‰ du budget${zone === D.ue ? ` · publié dans ${r.pays} pays` : ""}</span></li>`).join("")
+      || '<li class="nd">Non disponible</li>';
+  $("hausses").innerHTML = liste(cl.hausse);
+  $("baisses").innerHTML = liste(cl.baisse);
+}
+
+fetch("../donnees/ipch.json").then(r => r.json()).then(d => {
+  D = d;
+  $("meta").textContent = `Dernier mois publié par Eurostat : ${moisTexte(d.mois)} · mis à jour le ${new Date(d.mis_a_jour).toLocaleDateString("fr-FR")}`;
+  const ordre = Object.keys(d.zones).sort((a, b) => a === "FR" ? -1 : b === "FR" ? 1 : a === d.ue ? -1 : b === d.ue ? 1 : d.zones[a].localeCompare(d.zones[b], "fr"));
+  $("zone").innerHTML = ordre.map(z => `<option value="${z}">${d.zones[z]}</option>`).join("");
+  $("zone").addEventListener("change", e => { zone = e.target.value; afficher(); });
+  document.querySelectorAll("#bascule-energie button").forEach(b => b.addEventListener("click", () => {
+    perimetre = b.dataset.p;
+    document.querySelectorAll("#bascule-energie button").forEach(x => x.setAttribute("aria-pressed", x === b));
+    afficher();
+  }));
+  afficher();
+}).catch(() => { $("meta").textContent = "Les données n'ont pas pu être chargées."; });
+</script>
+</body>
+</html>

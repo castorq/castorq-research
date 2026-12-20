@@ -186,8 +186,8 @@ def construire_entreprises(con, chemins: dict):
             (ul.etat = 'A' AND ul.code_naf25 IS NULL)            AS en_sommeil,
             CASE WHEN ul.code_naf25 IS NOT NULL THEN 'naf25'
                  WHEN ul.code_rev2  IS NOT NULL THEN 'rev2' END  AS classe_par,
-            {case_sql('ul.code_naf25', 'ul.code_rev2', 'secteur')}      AS secteur,
-            {case_sql('ul.code_naf25', 'ul.code_rev2', 'sous_secteur')} AS sous_secteur,
+            {case_sql('ul.code_naf25', 'ul.code_rev2', 'secteur', 'ul.categorie_juridique')}      AS secteur,
+            {case_sql('ul.code_naf25', 'ul.code_rev2', 'sous_secteur', 'ul.categorie_juridique')} AS sous_secteur,
             sieges.departement,
             -- Grand secteur (section NAF 2025) : par le code NAF 2025, ou pour les
             -- entreprises cessées par le code NAF 2025 principal de leur ancien code

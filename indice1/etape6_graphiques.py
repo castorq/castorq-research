@@ -32,13 +32,16 @@ SORTIE = RACINE / "graphiques" / "indice1"
 SOURCE = "Source : CastorQ Research, d'après BODACC (DILA) et Sirene (Insee), Licence Ouverte."
 
 NOMS_SECTEURS = {
-    "restauration_rapide": "Restauration rapide",
+    "hebergement_restauration": "Hébergement-restauration",
     "boulangerie_patisserie": "Boulangerie-pâtisserie",
-    "coiffure_barbiers": "Coiffure et barbiers",
-    "instituts_beaute": "Instituts de beauté",
-    "tabac_presse": "Tabac-presse",
-    "auto_ecoles": "Auto-écoles",
-    "construction": "Construction",
+    "films_tv_musique": "Films, TV et musique",
+    "edition": "Édition",
+    "publicite_medias_en_ligne": "Publicité et médias en ligne",
+    "telecoms_informatique": "Télécoms et informatique",
+    "location_materiel": "Location de matériel",
+    "energie_infrastructures": "Énergie et infrastructures",
+    "naval_aeronautique": "Naval et aéronautique",
+    "biens_equipement": "Biens d'équipement",
 }
 
 
@@ -75,8 +78,12 @@ def graphique_taux():
     # Valeurs écrites : à gauche du point le plus bas, à droite du plus haut
     for i, (a, b) in enumerate(zip(toutes, societes)):
         bas, haut = min(a, b), max(a, b)
-        ax.text(bas - 0.08, i, c.nombre_fr(bas), ha="right", va="center", fontsize=12,
-                color=c.GRIS_TEXTE, **c.CHIFFRE)
+        if bas < 0.45:   # trop près de l'axe : la valeur passe au-dessus du point
+            ax.text(bas, i + 0.28, c.nombre_fr(bas), ha="center", va="bottom", fontsize=11,
+                    color=c.GRIS_TEXTE, **c.CHIFFRE)
+        else:
+            ax.text(bas - 0.08, i, c.nombre_fr(bas), ha="right", va="center", fontsize=12,
+                    color=c.GRIS_TEXTE, **c.CHIFFRE)
         ax.text(haut + 0.08, i, c.nombre_fr(haut), ha="left", va="center", fontsize=12,
                 color=c.GRIS_TEXTE, **c.CHIFFRE_FORT)
 

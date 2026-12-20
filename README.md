@@ -195,7 +195,7 @@ L'automatisation mensuelle est décrite dans [`.github/workflows/indice1_mensuel
 
 # Indice 1 — onglet « Tendances » (radar sectoriel)
 
-Chaque mois, pour les 10 secteurs suivis par l'indice 1 (holdings exclus) : activité réelle, crédit bancaire, défaillances et créations de sociétés, et un état parmi quatre. **Un constat, pas une prévision** : le banc d'essai du 20 décembre 2026 (labo) a montré qu'une activité en baisse n'annonce pas, à elle seule, une hausse des défaillances.
+Chaque mois, pour les 11 secteurs suivis par l'indice 1 (holdings exclus) : activité réelle, crédit bancaire, défaillances et créations de sociétés, et un état parmi quatre. **Un constat, pas une prévision** : le banc d'essai du 20 décembre 2026 (labo) a montré qu'une activité en baisse n'annonce pas, à elle seule, une hausse des défaillances.
 
 - **Activité réelle** : variation sur 12 mois de l'indice de chiffre d'affaires de l'Insee (séries brutes, base 2021 ; indice de la division qui pèse le plus dans les défaillances du secteur), moins la hausse du prix du poste IPCH correspondant (ou de l'inflation d'ensemble pour les secteurs qui ne vendent pas aux ménages). Moyenne des 3 derniers mois.
 - **Crédit bancaire** : encours des crédits mobilisés et mobilisables (Banque de France, Webstat, série `DIREN.M.FR.CR.LME.EN.01.N.{section}.TT`) de la section NAF du secteur ; la Banque de France ne publie pas plus fin.
@@ -214,7 +214,7 @@ API publique d'Eurostat (sans clé), jeux `prc_hicp_minr` (indices et variations
 
 ## Ce qu'on suit (`ipch/referentiel.py`)
 
-- **Secteurs** : 20 postes rattachés aux secteurs de l'indice 1 (liste V1.5). Publicité et biens d'équipement n'ont pas d'équivalent dans les prix à la consommation.
+- **Secteurs** : 23 postes rattachés aux secteurs de l'indice 1 (liste V1.6). Publicité et biens d'équipement n'ont pas d'équivalent dans les prix à la consommation.
 - **Paniers thématiques** : Services de réparation, Garde d'enfants et aide aux aînés, Animaux de compagnie, Apéritif, Repas de fêtes (mis en avant en novembre et décembre). Chaque chiffre est une hausse des prix sur 12 mois (dernier mois comparé au même mois de l'année précédente), pas une moyenne annuelle. Le panier « Obsèques » prévu dans la note méthodologique est abandonné : Eurostat ne publie aucun indice des services funéraires en ECOICOP v2.
 - **Classement** : 5 plus fortes hausses et baisses sur 12 mois, tous postes et hors énergie, parmi les postes détaillés (5 chiffres) d'au moins 1 ‰ du budget du pays ; pour l'UE, publiés dans au moins 25 pays.
 

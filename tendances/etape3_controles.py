@@ -4,10 +4,10 @@ Onglet « Tendances » de l'indice 1 — étape 3 : contrôles (alarme)
 
 Si un contrôle échoue, rien n'est publié (GitHub t'envoie un e-mail).
   1. le mois de l'Insee n'est pas plus ancien que celui déjà en ligne ;
-  2. les 10 secteurs ont une activité réelle le dernier mois ;
+  2. tous les secteurs ont une activité réelle le dernier mois ;
   3. crédit : si le fichier existe, les 5 sections sont présentes, le dernier
      mois de crédit a au plus 4 mois de retard sur l'Insee, et l'encours total
-     des 5 sections est plausible (entre 200 et 2 000 milliards d'euros) ;
+     des sections est plausible (entre 200 et 2 000 milliards d'euros) ;
   4. les seuils publiés sont ceux du référentiel (pas de seuil modifié en douce).
 
 Sortie : data/tendances/controles.json
@@ -41,7 +41,7 @@ def main():
 
     der = radar[radar.mois == dernier]
     n = der.activite_reelle.notna().sum()
-    controle("Activité réelle des 10 secteurs", n == len(R.SECTEURS), f"{n} secteurs sur {len(R.SECTEURS)}")
+    controle("Activité réelle de tous les secteurs", n == len(R.SECTEURS), f"{n} secteurs sur {len(R.SECTEURS)}")
 
     if (D / "credit.csv").exists():
         c = pd.read_csv(D / "credit.csv")
@@ -52,7 +52,7 @@ def main():
         controle("Crédit bancaire (Banque de France)",
                  not manquantes and retard <= 4 and 200 <= total <= 2000,
                  f"dernier mois {c.mois.max()} (retard {retard} mois), "
-                 f"encours des 5 sections {total:,.0f} Md€, sections manquantes : {manquantes or 'aucune'}")
+                 f"encours des {c.section.nunique()} sections {total:,.0f} Md€, sections manquantes : {manquantes or 'aucune'}")
     else:
         controle("Crédit bancaire (Banque de France)", True, "non disponible (clé absente) : signalé, non bloquant")
 

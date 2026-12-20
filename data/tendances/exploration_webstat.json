@@ -1,0 +1,605 @@
+{
+ "catalogue_code": 200,
+ "catalogue": [
+  {
+   "id": "cnf-q-n-fr-w2-s124-s11-n-a-f-f4-l-_z-xdc-_t-s-v-n-_t",
+   "titre": "Actif des OPC non monétaires vis-à-vis des SNF résidentes - flux de crédits à long terme",
+   "licence": null,
+   "champs": []
+  },
+  {
+   "id": "qfagg-q-n-fr-w0-s1314-_z-c-a-f-f2-t-_z-xdc-_t-s-v-n-_t",
+   "titre": "ASSO - Consolidé - Actif - Flux - Numéraire et dépôts",
+   "licence": null,
+   "champs": []
+  },
+  {
+   "id": "icp-a-lu-n-0934_5-4-inw",
+   "titre": "Luxembourg, Poids des animaux d'agrément y.c. services vétérinaires dans l'indice général des prix",
+   "licence": null,
+   "champs": []
+  },
+  {
+   "id": "dwa1-q-fr-s14-l-le-f_nna-hst-eur_r_pop-s-n",
+   "titre": "France, Ménages, Total Passifs, Logement, Locataire ou usage libre, Par tête",
+   "licence": null,
+   "champs": []
+  },
+  {
+   "id": "icp-a-fi-n-110000-4-inw",
+   "titre": "Finlande, Poids de l'hôtellerie, cafés, restauration dans l'indice général des prix",
+   "licence": null,
+   "champs": []
+  },
+  {
+   "id": "cnf-q-n-fr-w0-s12k-s1-n-a-le-f521-_z-_z-xdc-_t-s-v-n-_t",
+   "titre": "Actif Toutes dénominations monétaires des IFM vis-à-vis de toutes contreparties - encours d'OPC monétaires",
+   "licence": null,
+   "champs": []
+  },
+  {
+   "id": "cnf-q-n-fr-w0-s128-s1-n-a-le-f522-_z-_z-xdc-_t-s-v-n-_t",
+   "titre": "Actif Toutes dénominations monétaires des sociétés d'assurances vis-à-vis de toutes contreparties - encours d'OPC non monétaires",
+   "licence": null,
+   "champs": []
+  },
+  {
+   "id": "cftdc-m-fr-n-r-a20frod-a-1-z5-4000-eur-e-d64",
+   "titre": "Comptes ordinaires débiteurs , Tout secteur , Monde , Pyrenees-Atlantiques , Encours",
+   "licence": null,
+   "champs": []
+  },
+  {
+   "id": "icp-m-de-n-110000-4-inx",
+   "titre": "Allemagne, Indice des prix de l'hôtellerie, cafés, restauration",
+   "licence": null,
+   "champs": []
+  },
+  {
+   "id": "cnf-q-n-fr-w1-s1-s1-n-l-f-f52-_z-_z-xdc-_t-s-v-n-_t",
+   "titre": "Passif Toutes dénominations monétaires du total de l'économie vis-à-vis du reste du monde - flux d'OPC",
+   "licence": null,
+   "champs": []
+  },
+  {
+   "id": "icp-m-si-n-072000-4-inx",
+   "titre": "Slovénie, Indice des prix de l'utilisation de véhicules personnels",
+   "licence": null,
+   "champs": []
+  },
+  {
+   "id": "qfagg-q-n-fr-w0-s1313-_z-c-a-f-f8-t-_z-xdc-_t-s-v-n-_t",
+   "titre": "APUL - Consolidé -  Actif - Flux - Autres comptes à recevoir ou à payer",
+   "licence": null,
+   "champs": []
+  },
+  {
+   "id": "cftdc-m-fr-n-r-l23frcl-a-1-z5-4000-eur-e-d15",
+   "titre": "Comptes d'épargne logement , Tout secteur , Monde , Cantal , Encours",
+   "licence": null,
+   "champs": []
+  },
+  {
+   "id": "cftdc-m-fr-n-r-a20frtr-a-1-z5-4000-eur-e-d29",
+   "titre": "Crédits de trésorerie , Tout secteur , Monde , Finistere , Encours",
+   "licence": null,
+   "champs": []
+  },
+  {
+   "id": "bsi-q-fr-n-a-a20-a-1-gr-2222-z01-e",
+   "titre": "Crédits aux fonds de pension grecs, encours",
+   "licence": null,
+   "champs": []
+  },
+  {
+   "id": "icp-a-at-n-092300-4-inw",
+   "titre": "Autriche, Poids de la réparation et maintenance des autres biens durables importants pour les loisirs et la culture dans l'indice général des prix",
+   "licence": null,
+   "champs": []
+  },
+  {
+   "id": "cnf-q-n-fr-w2-s11-s129-n-a-ka-f3-s-_z-xdc-_t-s-v-n-_t",
+   "titre": "Actif des SNF vis-à-vis des fonds de pension résidents - autres changements de volume de titres de créances à court terme",
+   "licence": null,
+   "champs": []
+  },
+  {
+   "id": "bpm6-a-n-fr-w1-s13-s1-le-l-fa-o-f4-t-eur-_t-_x-n-all",
+   "titre": "Position extérieure - Autres investissements - Prêts - Administrations publiques - Engagements - France vis-à-vis Reste du monde - Brut",
+   "licence": null,
+   "champs": []
+  },
+  {
+   "id": "fatso-a-k66-tur-fr-mt",
+   "titre": "Outward FATS, Activités Auxiliaires des Services Financiers, à MALTE, PNB (millions d'euros)",
+   "licence": null,
+   "champs": []
+  },
+  {
+   "id": "cnf-q-n-fr-w1-s12k-s1-n-a-f-f3-s-_z-xdc-_t-s-v-n-_t",
+   "titre": "Actif Toutes dénominations monétaires des IFM vis-à-vis du reste du monde - flux de titres de créances à court terme",
+   "licence": null,
+   "champs": []
+  },
+  {
+   "id": "bpm6-a-n-fr-w1-s1p-s1-t-n-fa-o-f2-t-eur-_t-_x-n-all",
+   "titre": "Compte financier - Autres investissements - Numéraire et dépôts - Autres secteurs que les IFM et les administrations publiques - Net - France vis-à-vis Reste du monde - Brut",
+   "licence": null,
+   "champs": []
+  },
+  {
+   "id": "cftdc-m-fr-n-r-l23frcl-a-1-z5-4000-eur-e-r28",
+   "titre": "Comptes d'épargne logement , Tout secteur , Monde , Normandie , Encours",
+   "licence": null,
+   "champs": []
+  },
+  {
+   "id": "themes-a2044426814460dd6f30da1ee9a06adf6d4467ac",
+   "titre": "Administrations centrales",
+   "licence": null,
+   "champs": []
+  },
+  {
+   "id": "cnf-q-n-fr-w0-s128-s1-n-a-ka-f7-t-_z-xdc-_t-s-v-n-_t",
+   "titre": "Actif Toutes dénominations monétaires des sociétés d'assurances vis-à-vis de toutes contreparties - autres changements de volume des produits financiers dérivés et stock options",
+   "licence": null,
+   "champs": []
+  },
+  {
+   "id": "cnf-q-n-fr-w2-s11-s129-n-a-ka-f4-l-_z-xdc-_t-s-v-n-_t",
+   "titre": "Actif des SNF vis-à-vis des fonds de pension résidents - autres changements de volume de crédits à long terme",
+   "licence": null,
+   "champs": []
+  },
+  {
+   "id": "bsi-m-ee-n-a-a7c-x-1-z5-0000-z01-e",
+   "titre": "Estonie, autres actifs des IFM (dont liquidités en euros), encours",
+   "licence": null,
+   "champs": []
+  },
+  {
+   "id": "cftdc-m-fr-n-r-l23frat-a-1-z5-4000-eur-e-d71",
+   "titre": "Autres comptes d'épargne régime spécial , Tout secteur , Monde , Saone-et-Loire , Encours",
+   "licence": null,
+   "champs": []
+  },
+  {
+   "id": "icp-m-ie-n-063000-4-inx",
+   "titre": "Irlande, Indice des prix des services hospitaliers",
+   "licence": null,
+   "champs": []
+  },
+  {
+   "id": "cnf-q-n-fr-w0-s11-s1-n-a-ka-f51-_z-_z-xdc-_t-s-v-n-_t",
+   "titre": "Actif Toutes dénominations monétaires des SNF vis-à-vis de toutes contreparties - autres changements de volume d'actions et autres participations",
+   "licence": null,
+   "champs": []
+  },
+  {
+   "id": "bsi-q-fr-n-a-a20-a-1-ie-2250-z01-e",
+   "titre": "Crédits aux ménages irlandais, encours",
+   "licence": null,
+   "champs": []
+  },
+  {
+   "id": "bpm6-a-n-fr-w1-s1p-s1-le-l-fa-o-f81-t-eur-eur-_x-n-all",
+   "titre": "Position extérieure - Autres investissements - Crédits commerciaux et avances -Autres secteurs que les IFM et les administrations publiques - Engagements - France vis-à-vis Reste du monde - En Euro - Brut",
+   "licence": null,
+   "champs": []
+  },
+  {
+   "id": "cer-a-fr-602-06-f-_z-pp-_z-_z-z-x-c",
+   "titre": "LDDS, clôtures de comptes, nombre, annuel",
+   "licence": null,
+   "champs": []
+  },
+  {
+   "id": "cftdc-m-fr-n-r-a26frcl-a-1-z5-4000-eur-e-r75",
+   "titre": "Crédit-bail et location simple , Tout secteur , Monde , Nouvelle-Aquitaine , Encours",
+   "licence": null,
+   "champs": []
+  },
+  {
+   "id": "cftdc-m-fr-n-r-a20frtr-a-1-z5-4000-eur-e-d66",
+   "titre": "Crédits de trésorerie , Tout secteur , Monde , Pyrenees-Orientales , Encours",
+   "licence": null,
+   "champs": []
+  },
+  {
+   "id": "icp-m-si-n-044000-4-anr",
+   "titre": "Slovénie, Glissement annuel de l'indice des prix de la fourniture d'eau et autres services liés au logement",
+   "licence": null,
+   "champs": []
+  },
+  {
+   "id": "icp-a-pt-n-123200-4-inw",
+   "titre": "Portugal, Poids des autres effets personnels dans l'indice général des prix",
+   "licence": null,
+   "champs": []
+  },
+  {
+   "id": "bsi1-m-u2-y-u-lt6-a-q-u2-2110-z01-f",
+   "titre": "IFM Zone euro, Dépôts et titres d'OPC monétaires des APU centrales [contribution au taux de croissance annuel de M3] (CVS-CJO)",
+   "licence": null,
+   "champs": []
+  },
+  {
+   "id": "cnf-q-n-fr-w1-s13-s1-n-a-ka-f4-l-_z-xdc-_t-s-v-n-_t",
+   "titre": "Actif Toutes dénominations monétaires des APU vis-à-vis du reste du monde - autres changements de volume de crédits à long terme",
+   "licence": null,
+   "champs": []
+  },
+  {
+   "id": "cftdc-m-fr-n-r-l23frli-a-1-z5-4000-eur-e-d32",
+   "titre": "Livrets , Tout secteur , Monde , Gers , Encours",
+   "licence": null,
+   "champs": []
+  },
+  {
+   "id": "cftdc-m-fr-n-r-l23frcl-a-1-z5-4000-eur-e-d37",
+   "titre": "Comptes d'épargne logement , Tout secteur , Monde , Indre-et-Loire , Encours",
+   "licence": null,
+   "champs": []
+  },
+  {
+   "id": "bsi-m-mt-n-a-a20-a-1-u2-2250-z01-e",
+   "titre": "Malte, Crédits aux ménages et ISBLM de la Zone euro, encours",
+   "licence": null,
+   "champs": []
+  },
+  {
+   "id": "ame-a-cze-1-0-310-0-umgs",
+   "titre": "République tchèque, importations de biens et services",
+   "licence": null,
+   "champs": []
+  },
+  {
+   "id": "cnf-q-n-fr-w0-s12o-s1-n-a-le-f89-t-_z-xdc-_t-s-v-n-_t",
+   "titre": "Actif Toutes dénominations monétaires des autres institutions financières hors OPC monétaires vis-à-vis de toutes contreparties - encours des autres comptes hors crédits commerciaux",
+   "licence": null,
+   "champs": []
+  },
+  {
+   "id": "dwa1-q-fr-s14-a-le-f_nna-d7-eur_r_nh-s-n",
+   "titre": "France, Ménages, Total Actifs, Déciles de Patrimoine Net, Décile D7, Par ménage",
+   "licence": null,
+   "champs": []
+  },
+  {
+   "id": "cnf-q-n-fr-w0-s14-s1-n-a-le-f89-t-_z-xdc-_t-s-v-n-_t",
+   "titre": "Actif Toutes dénominations monétaires des ménages vis-à-vis de toutes contreparties - encours des autres comptes hors crédits commerciaux",
+   "licence": null,
+   "champs": []
+  },
+  {
+   "id": "icb-q-fr-o-s12q1-a_f-t-1-u4-s1-_t-eur",
+   "titre": "Placements financiers des fonds de pension et assurances (hors réassurance) après mise en transparence des OPC, reste du monde (encours)",
+   "licence": null,
+   "champs": []
+  },
+  {
+   "id": "cftdc-m-fr-n-r-a26frcl-a-1-z5-4000-eur-e-d82",
+   "titre": "Crédit-bail et location simple , Tout secteur , Monde , Tarn-et-Garonne , Encours",
+   "licence": null,
+   "champs": []
+  },
+  {
+   "id": "cnf-q-n-fr-w0-s1-s1-n-l-le-f519-_z-_z-xdc-_t-s-v-n-_t",
+   "titre": "Passif Toutes dénominations monétaires du total de l'économie vis-à-vis de toutes contreparties - encours des autres participations",
+   "licence": null,
+   "champs": []
+  },
+  {
+   "id": "cnf-q-n-fr-w0-s124-s1-n-a-ka-f3-l-_z-xdc-_t-s-v-n-_t",
+   "titre": "Actif Toutes dénominations monétaires des OPC non monétaires vis-à-vis de toutes contreparties - autres changements de volume de titres de créances à long terme",
+   "licence": null,
+   "champs": []
+  },
+  {
+   "id": "cftdc-m-fr-n-r-a2n1eq-a-1-z5-4000-eur-e-d35",
+   "titre": "Crédits d`équipement - Crédits sur fonds CODEVI , Tout secteur , Monde , Ille-et-Vilaine , Encours",
+   "licence": null,
+   "champs": []
+  },
+  {
+   "id": "cnf-q-n-fr-w0-s12o-s1-n-a-f-f3-t-_z-xdc-_t-s-v-n-_t",
+   "titre": "Actif Toutes dénominations monétaires des autres institutions financières hors OPC monétaires vis-à-vis de toutes contreparties - flux de titres de créances",
+   "licence": null,
+   "champs": []
+  },
+  {
+   "id": "icp-m-mt-n-126000-4-inx",
+   "titre": "Malte, Indice des prix des services financiers",
+   "licence": null,
+   "champs": []
+  },
+  {
+   "id": "cftdc-m-fr-n-r-a22-a-1-fr-2254fr-eur-e-d90",
+   "titre": "Crédits à l'habitat , Particuliers , France , Territoire de Belfort , Encours",
+   "licence": null,
+   "champs": []
+  },
+  {
+   "id": "ame-a-ltu-1-0-310-0-ubca",
+   "titre": "Lituanie, solde des transactions courantes",
+   "licence": null,
+   "champs": []
+  },
+  {
+   "id": "cftdc-m-fr-n-r-l22frct-a-1-z5-4000-eur-e-d77",
+   "titre": "Comptes à terme , Tout secteur , Monde , Seine-et-Marne , Encours",
+   "licence": null,
+   "champs": []
+  },
+  {
+   "id": "conj2-m-r93-s-in-000c5-crfem100-10",
+   "titre": "Provence-Alpes-Côte d'Azur - Fabrication d'autres produits industriels - Évolution des commandes intérieures reçues dans le mois - CVS",
+   "licence": null,
+   "champs": []
+  },
+  {
+   "id": "cnf-q-n-fr-w2-s124-s128-n-a-le-f3-s-_z-xdc-_t-s-v-n-_t",
+   "titre": "Actif Toutes dénominations monétaires des OPC non monétaires vis-à-vis des sociétés d'assurances résidentes - encours de titres de créances à court terme",
+   "licence": null,
+   "champs": []
+  },
+  {
+   "id": "cer-a-fr-512-06-s-_z-pp-_z-_z-_99-x-_z",
+   "titre": "LEP, Tranches d'âge >= 65 ans, nombre, annuel",
+   "licence": null,
+   "champs": []
+  },
+  {
+   "id": "icp-m-ie-n-062200-4-inx",
+   "titre": "Irlande, Indice des prix du service des dentistes",
+   "licence": null,
+   "champs": []
+  },
+  {
+   "id": "cnf-q-n-fr-w2-s12k-s12o-n-a-ka-f4-s-_z-xdc-_t-s-v-n-_t",
+   "titre": "Actif Toutes dénominations monétaires des IFM vis-à-vis des autres institutions financières hors OPC monétaires résidentes - autres changements de volume de crédits à court terme",
+   "licence": null,
+   "champs": []
+  },
+  {
+   "id": "cftdc-m-fr-n-r-l23frld-a-1-z5-4000-eur-e-d14",
+   "titre": "Livrets de développement durable , Tout secteur , Monde , Calvados , Encours",
+   "licence": null,
+   "champs": []
+  },
+  {
+   "id": "icp-m-sk-n-090000-4-inx",
+   "titre": "Slovaquie, Indice des prix des loisirs et culture",
+   "licence": null,
+   "champs": []
+  },
+  {
+   "id": "cftdc-m-fr-n-r-a22-a-1-z5-4000-eur-e-d45",
+   "titre": "Crédits à l'habitat , Tout secteur , Monde , Loiret , Encours",
+   "licence": null,
+   "champs": []
+  },
+  {
+   "id": "bsi1-m-u2-y-u-lt6-a-i-u2-2110-z01-a",
+   "titre": "IFM Zone euro, Dépôts et titres d'OPC monétaires des APU centrales [taux de croissance annuel] (CVS-CJO)",
+   "licence": null,
+   "champs": []
+  },
+  {
+   "id": "bpm6-a-n-fr-i9-s12t-s1-le-l-fa-o-f-t-eur-eur-_x-n-all",
+   "titre": "Position extérieure - Autres investissements - Institutions Financières Monétaires (IFM) autres que la banque centrale - Engagements - France vis-à-vis Zone Euro - En Euro - Brut",
+   "licence": null,
+   "champs": []
+  },
+  {
+   "id": "cftdc-m-fr-n-r-l20-a-1-z5-4000-eur-e-d79",
+   "titre": "Dépôts , Tout secteur , Monde , Deux-Sevres , Encours",
+   "licence": null,
+   "champs": []
+  },
+  {
+   "id": "cnf-q-n-fr-w2-s11-s11-n-a-le-f3-l-_z-xdc-_t-s-v-n-_t",
+   "titre": "Actif Toutes dénominations monétaires des SNF vis-à-vis des SNF résidentes - encours de titres de créances à long terme",
+   "licence": null,
+   "champs": []
+  },
+  {
+   "id": "cnf-q-n-fr-w2-s13-s124-n-a-le-f4-l-_z-xdc-_t-s-v-n-_t",
+   "titre": "Actif des APU vis-à-vis des OPC non monétaires résidents - encours de crédits à long terme",
+   "licence": null,
+   "champs": []
+  },
+  {
+   "id": "cnf-q-n-fr-w0-s13-s1-n-l-ka-f22-t-_z-xdc-_t-s-v-n-_t",
+   "titre": "Passif Toutes dénominations monétaires des APU vis-à-vis de toutes contreparties - autres changements de volume de dépôts transférables",
+   "licence": null,
+   "champs": []
+  },
+  {
+   "id": "dwa1-q-fr-s14-l-le-f4x-d8-eur_r_nh-s-n",
+   "titre": "France, Ménages, Autres Dettes, Déciles de Patrimoine Net, Décile D8, Par ménage",
+   "licence": null,
+   "champs": []
+  },
+  {
+   "id": "cftdc-m-fr-n-r-a20frod-a-1-z5-4000-eur-e-d94",
+   "titre": "Comptes ordinaires débiteurs , Tout secteur , Monde , Val-de-Marne , Encours",
+   "licence": null,
+   "champs": []
+  },
+  {
+   "id": "cnf-q-n-fr-w1-s12o-s1-n-l-f-f511-_z-_z-xdc-_t-s-v-n-_t",
+   "titre": "Passif Toutes dénominations monétaires des autres institutions financières hors OPC non monétaires vis-à-vis du reste du monde - flux d'actions cotées",
+   "licence": null,
+   "champs": []
+  },
+  {
+   "id": "bls-q-fr-all-rsk-h-h-b3-ma-s-fnet",
+   "titre": "Offre crédits habitat Ménages, Incidence sur la marge de votre banque sur les prêts de risque moyen, (3 derniers mois), Perception des risques",
+   "licence": null,
+   "champs": []
+  },
+  {
+   "id": "cftdc-m-fr-n-r-a20frod-a-1-z5-4000-eur-e-r53",
+   "titre": "Comptes ordinaires débiteurs , Tout secteur , Monde , Bretagne , Encours",
+   "licence": null,
+   "champs": []
+  },
+  {
+   "id": "themes-4cfee1ffa3d918ed7b64e91142f8201e097cdda5",
+   "titre": "Inclusion financière régionale",
+   "licence": null,
+   "champs": []
+  },
+  {
+   "id": "qfagg-q-n-fr-w0-s13-_z-c-a-f-f3-s-_z-xdc-_t-s-v-n-_t",
+   "titre": "APU - Consolidé - Actif - Flux - Titres de créances - <1an",
+   "licence": null,
+   "champs": []
+  },
+  {
+   "id": "cnf-q-n-fr-w1-s1-s1-n-l-ka-f7-t-_z-xdc-_t-s-v-n-_t",
+   "titre": "Passif Toutes dénominations monétaires du total de l'économie vis-à-vis du reste du monde - autres changements de volume des produits financiers dérivés et stock options",
+   "licence": null,
+   "champs": []
+  },
+  {
+   "id": "acpr_ass_rc-a-fr-nat-b-pvr-roa-_z-_z-vm-_z-_z-solo-t-tot",
+   "titre": "TRA - Plus ou moins values réalisées",
+   "licence": null,
+   "champs": []
+  },
+  {
+   "id": "cnf-q-n-fr-w0-s12k-s1-n-l-ka-f5-_z-_z-xdc-_t-s-v-n-_t",
+   "titre": "Passif Toutes dénominations monétaires des IFM vis-à-vis de toutes contreparties - autres changements de volume d'actions et titres d'OPC",
+   "licence": null,
+   "champs": []
+  },
+  {
+   "id": "acpr-a-bq-prudentiel-gb_cor_pond_moy_std_04-154-_z-_z-phnc-_z-top6_aut_groupes",
+   "titre": "Valeurs exposées au risque -Pondération non affectée - secteur bancaire français (IFRS)",
+   "licence": null,
+   "champs": []
+  },
+  {
+   "id": "dwa1-q-fr-s14-a-le-f51m-wsr-eur_r_pop-s-n",
+   "titre": "France, Ménages, Patrimoine Professionnel Financier, Profession, Retraité, Par tête",
+   "licence": null,
+   "champs": []
+  },
+  {
+   "id": "icp-m-es-n-123000-4-anr",
+   "titre": "Espagne, Glissement annuel de l'indice des prix des effets personnels",
+   "licence": null,
+   "champs": []
+  },
+  {
+   "id": "cnf-q-n-fr-w2-s121-s1m-n-l-le-f2m-t-_z-xdc-_t-s-v-n-_t",
+   "titre": "Passif Toutes dénominations monétaires de la Banque de France, IEDOM vis-à-vis des ménages résidents - encours de dépôts",
+   "licence": null,
+   "champs": []
+  },
+  {
+   "id": "bsi-m-mt-n-a-a50-a-1-u2-0000-z01-e",
+   "titre": "Malte, détention de titres et Actions émis par les résidents de la Zone euro, encours",
+   "licence": null,
+   "champs": []
+  },
+  {
+   "id": "diren-a-fr-bi-lme-ob-05-n-lz-tt",
+   "titre": "Bilans d'Entreprises, Part des dettes obligataires dans le total des dettes bancaires, obligataires et de crédit-bail, Activités immobilières, Toutes tailles, Critères LME, Ratio moyen, Brut",
+   "licence": null,
+   "champs": []
+  },
+  {
+   "id": "cnf-q-n-fr-w0-s121-s1-n-a-f-f11-_z-_z-xdc-_t-s-v-n-_t",
+   "titre": "Actif Toutes dénominations monétaires de la Banque de France, IEDOM vis-à-vis de toutes contreparties - flux d'or monétaire",
+   "licence": null,
+   "champs": []
+  },
+  {
+   "id": "icp-m-mt-n-053300-4-inx",
+   "titre": "Malte, Indice des prix de la réparation d'appareils ménagers",
+   "licence": null,
+   "champs": []
+  },
+  {
+   "id": "bls-q-fr-all-rcd-e-z-b3-st-s-fnet",
+   "titre": "Octroi de crédits aux entreprises, Impact des risques relatifs aux garanties requises",
+   "licence": null,
+   "champs": []
+  },
+  {
+   "id": "icp-a-sk-n-0612_3-4-inw",
+   "titre": "Slovaquie, Poids des autres produits et équipements médicaux dans l'indice général des prix",
+   "licence": null,
+   "champs": []
+  },
+  {
+   "id": "bls-q-fr-all-mty-e-sme-b3-tc-s-fnet",
+   "titre": "Conditions des crédits aux PME, Durée",
+   "licence": null,
+   "champs": []
+  },
+  {
+   "id": "icp-m-sk-n-082_30-4-anr",
+   "titre": "Slovaquie, Glissement annuel de l'indice des prix de l'equipement et services de téléphone et de télécopie",
+   "licence": null,
+   "champs": []
+  },
+  {
+   "id": "icp-m-pt-n-091200-4-anr",
+   "titre": "Portugal, Glissement annuel de l'indice des prix des équipement photo et cinéma, instruments d'optique",
+   "licence": null,
+   "champs": []
+  },
+  {
+   "id": "cftdc-m-fr-n-r-l21-a-1-z5-4000-eur-e-d50",
+   "titre": "Dépôts à vue , Tout secteur , Monde , Manche , Encours",
+   "licence": null,
+   "champs": []
+  },
+  {
+   "id": "icp-a-pt-n-052000-4-inw",
+   "titre": "Portugal, Poids des articles de ménage en textile dans l'indice général des prix",
+   "licence": null,
+   "champs": []
+  },
+  {
+   "id": "cftdc-m-fr-n-r-l22frpp-a-1-z5-4000-eur-e-d42",
+   "titre": "Plans d'épargne populaire , Tout secteur , Monde , Loire , Encours",
+   "licence": null,
+   "champs": []
+  },
+  {
+   "id": "icp-a-cy-n-045000-4-inw",
+   "titre": "Chypre, Poids de l'électricité, gaz et autres combustibles dans l'indice général des prix",
+   "licence": null,
+   "champs": []
+  },
+  {
+   "id": "fatso-a-k64-emp-fr-us",
+   "titre": "Outward FATS, Activités des Services Financiers, aux ETATS-UNIS, Nombre d'employés",
+   "licence": null,
+   "champs": []
+  },
+  {
+   "id": "dwa1-q-fr-s14-a-le-nub-d6-eur_r_pop-s-n",
+   "titre": "France, Ménages, Patrimoine Professionnel Non Financier, Déciles de Patrimoine Net, Décile D6, Par tête",
+   "licence": null,
+   "champs": []
+  },
+  {
+   "id": "bpm6-a-n-fr-nl-s1-s1-le-a-fa-p-f3-s-eur-_t-m-n-all",
+   "titre": "Position extérieure - Investissements de portefeuille - Titres de créance - Court terme - Ensemble de l'économie - Créances - France vis-à-vis Pays-Bas - Brut",
+   "licence": null,
+   "champs": []
+  },
+  {
+   "id": "cftdc-m-fr-n-r-l23frat-a-1-z5-4000-eur-e-d60",
+   "titre": "Autres comptes d'épargne régime spécial , Tout secteur , Monde , Oise , Encours",
+   "licence": null,
+   "champs": []
+  }
+ ]
+}

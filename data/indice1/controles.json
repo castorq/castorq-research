@@ -41,17 +41,16 @@
     {
       "controle": "5. Rapport CastorQ / Banque de France",
       "ok": true,
-      "bloquant": false,
+      "bloquant": true,
       "valeur": 0.9611,
-      "detail": "fin 2026-10 : CastorQ 68 386 / Banque de France 71 153 = 96,1 % (fourchette 93 %–99 %) — source : API Webstat, série DIREN.M.FR.DE.UL.DF.03.N.ZZ.TT — repris du contrôle du 2026-12-18 (Banque de France inaccessible lors du recalcul du 20/12 ; chiffre CastorQ de 2026-10 inchangé)",
-      "date_reprise": "2026-12-18"
+      "detail": "fin 2026-10 : CastorQ 68 386 / Banque de France 71 153 = 96,1 % (fourchette 93 %–99 %) — source : API Webstat, série DIREN.M.FR.DE.UL.DF.03.N.ZZ.TT"
     },
     {
       "controle": "6. Correction du mois provisoire",
       "ok": true,
       "bloquant": false,
-      "valeur": 0.9745,
-      "detail": "2026-11 : 97 % des jugements déjà parus au 2026-12-19 (habituel ; extrêmes sur 24 mois 92 %–100 %) ; ouvertures du mois divisées par ce taux"
+      "valeur": 0.9783,
+      "detail": "2026-11 : 98 % des jugements déjà parus au 2026-12-20 (habituel ; extrêmes sur 24 mois 93 %–100 %) ; ouvertures du mois divisées par ce taux"
     }
   ]
 }

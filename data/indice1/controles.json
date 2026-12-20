@@ -40,10 +40,11 @@
     },
     {
       "controle": "5. Rapport CastorQ / Banque de France",
-      "ok": false,
+      "ok": true,
       "bloquant": false,
-      "valeur": null,
-      "detail": "Banque de France inaccessible (API : clé WEBSTAT_CLE absente ; page web : pas de réponse lisible) — contrôle non fait, à vérifier à la main"
+      "valeur": 0.9611,
+      "detail": "fin 2026-10 : CastorQ 68 386 / Banque de France 71 153 = 96,1 % (fourchette 93 %–99 %) — source : API Webstat, série DIREN.M.FR.DE.UL.DF.03.N.ZZ.TT — repris du contrôle du 2026-12-18 (Banque de France inaccessible lors du recalcul du 20/12 ; chiffre CastorQ de 2026-10 inchangé)",
+      "date_reprise": "2026-12-18"
     },
     {
       "controle": "6. Correction du mois provisoire",

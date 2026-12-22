@@ -11,15 +11,15 @@
 <div class="page">
   <div class="nav">
     <a class="logo" href="../">CastorQ Research</a>
-    <nav>
+    <nav aria-label="Rubriques du site">
       <a href="../">Accueil</a>
-      <a href="./" aria-current="page">Défaillances et survie</a>
-      <a href="../ipch/">Prix détaillés</a>
-      <a href="https://github.com/castorq/castorq-research/tree/main/data/indice1">Données</a>
+      <a href="../actifs/">Actifs et garanties</a>
+      <a href="../marches/" aria-current="page">Marchés</a>
+      <a href="../donnees-methode/">Données et méthode</a>
     </nav>
   </div>
   <header>
-    <div class="marque">CastorQ Research · Indice 1</div>
+    <div class="marque">Marchés · Indice 1</div>
     <h1>Défaillances et survie des entreprises en France</h1>
     <p class="sous-titre">Chaque mois, la part des entreprises placées en procédure collective, par secteur et par département, et la survie des entreprises par année de création.</p>
     <p class="meta" id="meta">Chargement des données…</p>
@@ -95,7 +95,7 @@
     </div>
     <div class="graphique" id="graph-grands" style="margin-top:12px"></div>
 
-    <h3 class="sous-titre-bloc">Zoom : commerces et services de proximité</h3>
+    <h3 class="sous-titre-bloc">Zoom : les secteurs suivis</h3>
     <p class="chapeau">Les secteurs suivis par CastorQ : ceux où le fonds de commerce sert de garantie (restauration, boulangerie), ceux dont la valeur tient à des droits ou des revenus récurrents (médias, édition, télécoms, logiciels) et ceux qui reposent sur des actifs physiques (matériel loué, énergie, infrastructures, navires, avions). Cliquez sur un secteur marqué ▸ pour voir son détail. Un taux n'est affiché qu'à partir de 20 défaillances sur 12 mois. Le trait gris indique l'ensemble de l'économie.</p>
     <div class="barre-locale bascule" id="bascule-mesure" role="group" aria-label="Mesure">
       <button type="button" data-mesure="nombre" aria-pressed="true">En nombre d'entreprises</button>
@@ -172,20 +172,8 @@
     <div class="bascule" id="bascule-liq" role="group" aria-label="Niveau de secteur"><button data-niveau="grand_secteur" aria-pressed="true">Grands secteurs</button><button data-niveau="secteur" aria-pressed="false">Secteurs suivis</button></div>
     <div class="graphique" id="graph-liq-secteurs" style="margin-top:10px"></div>
 
-    <h3 class="sous-section" id="titre-liquidite">Le fonds de commerce trouve-t-il un acheteur ?</h3>
-    <p class="chapeau">Part des entreprises liquidées dont le fonds de commerce est vendu dans les 24 mois, et délai médian jusqu'à la vente. C'est la liquidité d'une garantie quand l'emprunteur fait défaut. Ventes publiées au BODACC, avec ou sans prix.</p>
-    <p class="avertissement"><b>Un plancher.</b> Seules les ventes de fonds de commerce publiées au BODACC sont vues. Le matériel vendu aux enchères, les stocks et les actifs vendus à l'unité (machines, véhicules, marques) n'y apparaissent pas.</p>
-    <div class="tableau-defile" style="max-height:none"><table id="table-liquidite"></table></div>
-    <p class="chapeau" style="margin-top:22px">Par secteur (liquidations ouvertes de 2015 à 2023), part des fonds vendus dans les 24 mois :</p>
-    <div class="bascule" id="bascule-liquidite" role="group" aria-label="Niveau de secteur"><button data-niveau="grand_secteur" aria-pressed="true">Grands secteurs</button><button data-niveau="secteur" aria-pressed="false">Secteurs suivis</button></div>
-    <div class="graphique" id="graph-liquidite" style="margin-top:10px"></div>
-
-    <h3 class="sous-section" id="titre-decote">La décote des fonds de commerce vendus en liquidation</h3>
-    <p class="chapeau">Écart entre le prix médian d'un fonds de commerce vendu par une entreprise en liquidation et celui des fonds vendus hors procédure, dans le même secteur, de 2015 à 2026. Ventes publiées au BODACC avec leur prix. Ce graphique ne suit pas le sélecteur de périmètre.</p>
-    <p class="avertissement"><b>Un plafond, pas la décote « pure ».</b> Le BODACC donne le prix mais ni le chiffre d'affaires ni la taille du fonds. Les fonds vendus en liquidation sont souvent plus petits ou moins rentables, et ne comprennent parfois que le bail ou le matériel : une partie de l'écart vient de là. Seuls les fonds qui ont trouvé un acheteur sont comptés.</p>
-    <div class="bascule" id="bascule-decote" role="group" aria-label="Niveau de secteur"><button data-niveau="grand_secteur" aria-pressed="true">Grands secteurs</button><button data-niveau="secteur" aria-pressed="false">Secteurs suivis</button></div>
-    <div class="graphique" id="graph-decote" style="margin-top:10px"></div>
-    <p class="chapeau" id="texte-decote" style="margin-top:10px"></p>
+    <h3 class="sous-section" id="titre-liquidite">Le fonds de commerce trouve-t-il un acheteur, et à quel prix ?</h3>
+    <p class="chapeau" id="titre-decote">La part des fonds vendus après une liquidation, le délai de vente et la décote sont présentés dans la rubrique Actifs et garanties : <a href="../actifs/fonds-de-commerce/">Fonds de commerce</a>.</p>
   </section>
   </div>
 
@@ -266,6 +254,7 @@
 </div>
 <div class="bulle" id="bulle" role="tooltip"></div>
 
+<script src="../assets/commun.js"></script>
 <script src="../assets/tendances.js"></script>
 <script>
 "use strict";
@@ -279,39 +268,6 @@ const AIDE = {
   toutes: "Inclut les entrepreneurs individuels et micro-entrepreneurs.",
   societes: "SARL, SAS, SA… : sans les entrepreneurs individuels."
 };
-const MOIS = ["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"];
-const moisFr = m => { const [a, n] = m.split("-"); return `${MOIS[+n - 1]} ${a}`; };
-const ABR = ["janv.","févr.","mars","avr.","mai","juin","juil.","août","sept.","oct.","nov.","déc."];
-const moisCourt = m => { const [a, n] = m.split("-"); return `${ABR[+n - 1]} ${a.slice(2)}`; };
-const nf = (x, d = 2) => x == null ? "–" : x.toLocaleString("fr-FR", { minimumFractionDigits: d, maximumFractionDigits: d });
-const ent = x => x == null ? "–" : x.toLocaleString("fr-FR");
-const SVG = "http://www.w3.org/2000/svg";
-function el(nom, attrs = {}, parent) {
-  const e = document.createElementNS(SVG, nom);
-  for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
-  if (parent) parent.appendChild(e);
-  return e;
-}
-
-// Infobulle
-const bulle = document.getElementById("bulle");
-function montrer(html, ev) {
-  bulle.innerHTML = html; bulle.style.opacity = 1;
-  const x = Math.min(ev.clientX + 14, window.innerWidth - bulle.offsetWidth - 10);
-  const y = Math.min(ev.clientY + 14, window.innerHeight - bulle.offsetHeight - 10);
-  bulle.style.left = x + "px"; bulle.style.top = y + "px";
-}
-function cacher() { bulle.style.opacity = 0; }
-
-// Graduations rondes : un pas de 1, 2 ou 5 × 10^n, 4 à 6 graduations
-function graduations(maxBrut) {
-  const brut = maxBrut / 4, p = Math.pow(10, Math.floor(Math.log10(brut)));
-  const pasAxe = [1, 2, 2.5, 5, 10].map(m => m * p).find(x => x >= brut);
-  const max = Math.ceil(maxBrut / pasAxe - 1e-9) * pasAxe;
-  const liste = []; for (let v = 0; v <= max + 1e-9; v += pasAxe) liste.push(+v.toFixed(10));
-  return { max, liste, decimales: Math.max(0, -Math.floor(Math.log10(pasAxe) + 1e-9)) };
-}
-
 // ---------------------------------------------------------------------------
 // Chiffre du mois et tendance
 // ---------------------------------------------------------------------------
@@ -493,39 +449,6 @@ function tableSecteurDeps() {
     : `Aucun département ne compte 1 000 ${NOMS_PERIMETRE[etat.perimetre]} de ce secteur : seul le chiffre national est publié.`;
 }
 
-// ---------------------------------------------------------------------------
-// Barres horizontales (grands secteurs et zoom)
-// ---------------------------------------------------------------------------
-function barres(zone, lignes, { valeur, etiquette, bulleHtml, reference, clic }) {
-  zone.innerHTML = "";
-  const L = 900, pas = 30, haut = 44, g = 300, d = 80, H = haut + lignes.length * pas + 10;
-  const svg = el("svg", { viewBox: `0 0 ${L} ${H}`, role: "img" }, zone);
-  const axe = graduations(Math.max(reference ? reference.valeur : 0, ...lignes.map(valeur)) * 1.04);
-  const max = axe.max, X = v => g + (L - g - d) * v / max;
-  for (const v of axe.liste) {
-    el("line", { x1: X(v), x2: X(v), y1: haut - 6, y2: H - 6, stroke: "#eef1f5" }, svg);
-    el("text", { x: X(v), y: haut - 12, "text-anchor": "middle" }, svg).textContent = etiquette(v, axe.decimales);
-  }
-  lignes.forEach((s, i) => {
-    const y = haut + i * pas, detail = s.niveau === "detail", v = valeur(s);
-    const groupe = el("g", s.ouvrable ? { class: "ouvrable" } : {}, svg);
-    el("text", { x: g - 10, y: y + pas / 2 + 4, "text-anchor": "end", class: "lib" + (detail ? " detail" : "") }, groupe)
-      .textContent = (s.ouvrable ? (s.ouvert ? "▾ " : "▸ ") : "") + s.nom;
-    el("rect", { x: g, y: y + (detail ? 9 : 6), width: Math.max(2, X(v) - g), height: detail ? pas - 18 : pas - 12, rx: 3,
-      fill: detail ? "var(--accent-clair)" : "var(--accent)" }, groupe);
-    el("text", { x: X(v) + 6, y: y + pas / 2 + 4, class: "val" }, groupe).textContent = etiquette(v);
-    const cible = el("rect", { x: 0, y, width: L, height: pas, fill: "transparent" }, groupe);
-    cible.addEventListener("mousemove", ev => montrer(bulleHtml(s), ev));
-    cible.addEventListener("mouseleave", cacher);
-    if (s.ouvrable) cible.addEventListener("click", () => { cacher(); clic(s); });
-  });
-  if (reference) {
-    el("line", { x1: X(reference.valeur), x2: X(reference.valeur), y1: haut - 6, y2: H - 6,
-      stroke: "var(--reference)", "stroke-width": 1.5, "stroke-dasharray": "5 4" }, svg);
-    el("text", { x: X(reference.valeur) + 4, y: haut - 26, class: "val" }, svg).textContent = reference.texte;
-  }
-}
-
 const pct = (v, decimalesAxe) => nf(v, decimalesAxe === undefined ? 2 : decimalesAxe) + " %";
 const bulleSecteur = (s, per) => `<b>${s.nom.replace(/^dont /, "")}</b><br>${nf(s[per].taux_12m)} % sur 12 mois<br>${ent(s[per].defaillances_12m)} défaillances · ${ent(s[per].entreprises)} entreprises`
   + (s[per].emplois ? `<br>En emplois : ${nf(s[per].emplois.taux_12m)} % (${ent(s[per].emplois.emplois_12m)} salariés sur ${ent(s[per].emplois.salaries)})` : "");
@@ -665,7 +588,7 @@ function dessinerControles() {
 // ---------------------------------------------------------------------------
 // Après la défaillance
 // ---------------------------------------------------------------------------
-const niveaux = { redr: "grand_secteur", liq: "grand_secteur", decote: "grand_secteur", liquidite: "grand_secteur" };
+const niveaux = { redr: "grand_secteur", liq: "grand_secteur" };
 const ISSUES = [
   { cle: "plan", nom: "Plan de redressement", couleur: "var(--accent)" },
   { cle: "cession", nom: "Cession à un repreneur", couleur: "var(--accent-clair)" },
@@ -696,7 +619,7 @@ function empile(zone, lignes, parts) {
 }
 
 function bascules() {
-  for (const [id, cle, dessin] of [["bascule-redr", "redr", dessinerRedrSecteurs], ["bascule-liq", "liq", dessinerLiqSecteurs], ["bascule-decote", "decote", dessinerDecote], ["bascule-liquidite", "liquidite", dessinerLiquidite]]) {
+  for (const [id, cle, dessin] of [["bascule-redr", "redr", dessinerRedrSecteurs], ["bascule-liq", "liq", dessinerLiqSecteurs]]) {
     document.querySelectorAll(`#${id} button`).forEach(b => b.addEventListener("click", () => {
       niveaux[cle] = b.dataset.niveau;
       document.querySelectorAll(`#${id} button`).forEach(x => x.setAttribute("aria-pressed", x === b));
@@ -747,37 +670,6 @@ function dessinerLiqSecteurs() {
     bulleHtml: x => `<b>${x.nom}</b> (${ent(x.nb)} liquidations)<br>Avec répartition : ${nf(x.repartition_36m, 1)} %<br>Clôturées en 3 ans : ${nf(x.clot_36m, 1)} %`,
     reference: ens ? { valeur: ens.repartition_36m, texte: `Ensemble ${nf(ens.repartition_36m, 1)} %` } : null,
   });
-}
-
-
-function dessinerLiquidite() {
-  const l = etat.donnees.apres.liquidite[etat.perimetre];
-  const jours = d => d == null ? "—" : `${ent(d)} jours`;
-  document.getElementById("table-liquidite").innerHTML =
-    "<thead><tr><th>Liquidations ouvertes en</th><th>Liquidations</th><th>Fonds vendu en 1 an</th><th>en 2 ans</th><th>Délai médian jusqu'à la vente</th></tr></thead><tbody>" +
-    l.generations.map(g => `<tr><td>${g.generation}</td><td class="chiffres">${ent(g.nb)}</td><td class="chiffres">${nf(g.vendu_12m, 1)} %</td><td class="chiffres">${nf(g.vendu_24m, 1)} %</td><td class="chiffres">${jours(g.delai)}</td></tr>`).join("") + "</tbody>";
-  const ens = l.secteurs.find(x => x.niveau === "ensemble");
-  const lignes = l.secteurs.filter(x => x.niveau === niveaux.liquidite).map(x => ({ ...x, niveau: "secteur" })).sort((a, b) => b.vendu_24m - a.vendu_24m);
-  barres(document.getElementById("graph-liquidite"), lignes, {
-    valeur: x => x.vendu_24m, etiquette: (v, d) => nf(v, d === undefined ? 1 : d) + " %",
-    bulleHtml: x => `<b>${x.nom}</b> (${ent(x.nb)} liquidations)<br>Fonds vendu dans les 2 ans : ${nf(x.vendu_24m, 1)} %<br>Délai médian : ${jours(x.delai)}`,
-    reference: ens ? { valeur: ens.vendu_24m, texte: `Ensemble ${nf(ens.vendu_24m, 1)} %` } : null,
-  });
-}
-
-function dessinerDecote() {
-  const d = etat.donnees.apres.decote, ens = d.secteurs.find(x => x.niveau === "ensemble");
-  const lignes = d.secteurs.filter(x => x.niveau === niveaux.decote).map(x => ({ ...x, niveau: "secteur" })).sort((a, b) => b.decote - a.decote);
-  const euros = v => ent(Math.round(v / 500) * 500) + " €";
-  barres(document.getElementById("graph-decote"), lignes, {
-    valeur: x => x.decote, etiquette: (v, dd) => "−" + nf(v, dd === undefined ? 0 : dd) + " %",
-    bulleHtml: x => `<b>${x.nom}</b> (${ent(x.nb)} ventes en liquidation)<br>Prix médian en liquidation : ${euros(x.prix_procedure)}<br>Prix médian hors procédure : ${euros(x.prix_hors_procedure)}<br>À département égal : −${nf(x.decote_meme_departement, 0)} %`,
-    reference: { valeur: ens.decote, texte: `Ensemble −${nf(ens.decote, 0)} %` },
-  });
-  const p = d.periodes.filter(x => x.periode !== "2015-2026");
-  document.getElementById("texte-decote").textContent =
-    `Ensemble : prix médian de ${euros(ens.prix_procedure)} en liquidation contre ${euros(ens.prix_hors_procedure)} hors procédure, sur ${ent(ens.nb)} ventes en liquidation. ` +
-    `La décote est stable dans le temps : ` + p.map(x => `−${nf(x.decote, 0)} % en ${x.periode}`).join(", ") + ". Secteurs de moins de 100 ventes en liquidation non affichés.";
 }
 
 
@@ -871,7 +763,7 @@ function dessinerFaits() {
 function toutDessiner() {
   document.getElementById("aide-perimetre").textContent = AIDE[etat.perimetre];
   dessinerUne(); dessinerFaits(); dessinerCarte(); tableDeps(); tableSecteurDeps(); dessinerGrandsSecteurs(); dessinerSecteurs(); dessinerAnciennete(); dessinerSurvie();
-  dessinerRedressements(); dessinerRedrSecteurs(); dessinerLiquidations(); dessinerLiqSecteurs(); dessinerLiquidite();
+  dessinerRedressements(); dessinerRedrSecteurs(); dessinerLiquidations(); dessinerLiqSecteurs();
 }
 
 document.querySelectorAll("#bascule-mesure button").forEach(b => b.addEventListener("click", () => {
@@ -898,7 +790,7 @@ Promise.all([fetch("../donnees/indice1.json").then(r => r.json()), fetch("../ass
     const maj = new Date(donnees.mise_a_jour).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" });
     document.getElementById("meta").textContent =
       `Données à fin ${moisFr(donnees.mois_definitif)} · ${moisFr(donnees.mois_provisoire)} estimé · mis à jour le ${maj}`;
-    afficherVue(); bascules(); toutDessiner(); dessinerControles(); dessinerDecote();
+    afficherVue(); bascules(); toutDessiner(); dessinerControles();
     fetch("../donnees/procedures.json").then(r => r.json()).then(dessinerProcedures)
       .catch(() => { document.getElementById("proc-chapeau").textContent = "La liste n'a pas pu être chargée."; });
   })

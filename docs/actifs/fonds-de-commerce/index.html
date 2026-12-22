@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fonds de commerce : liquidité et décote en liquidation — CastorQ Research</title>
+<meta name="description" content="Part des fonds de commerce vendus après une liquidation judiciaire, délai de vente et décote par rapport aux ventes hors procédure, par secteur. Données BODACC.">
+<link rel="stylesheet" href="../../assets/castorq.css">
+</head>
+<body>
+<div class="page">
+  <div class="nav">
+    <a class="logo" href="../../">CastorQ Research</a>
+    <nav aria-label="Rubriques du site">
+      <a href="../../">Accueil</a>
+      <a href="../../actifs/" aria-current="page">Actifs et garanties</a>
+      <a href="../../marches/">Marchés</a>
+      <a href="../../donnees-methode/">Données et méthode</a>
+    </nav>
+  </div>
+  <header>
+    <div class="marque"><a href="../">Actifs et garanties</a> · Fonds de commerce</div>
+    <h1>Valeur d'un fonds de commerce en liquidation</h1>
+    <p class="sous-titre">Deux mesures à lire ensemble : la part des fonds qui trouvent un acheteur après une liquidation judiciaire, et la décote de ceux qui sont vendus.</p>
+    <p class="meta" id="meta">Chargement des données…</p>
+  </header>
+
+  <section>
+    <div class="reperes">
+      <div class="repere"><div class="valeur chiffres" id="r-vendu">–</div><p id="r-vendu-texte">des entreprises liquidées ont vu leur fonds vendu dans les 24 mois.</p></div>
+      <div class="repere"><div class="valeur chiffres" id="r-decote">–</div><p>de décote médiane, pour les seuls fonds vendus.</p></div>
+      <div class="repere"><div class="valeur chiffres" id="r-delai">–</div><p>de délai médian entre l'ouverture de la liquidation et la vente.</p></div>
+    </div>
+    <div class="explication"><b>Lecture.</b> Lue seule, la décote donne une image trop favorable de la garantie : elle ne porte que sur les fonds vendus. La part vendue est calculée sur toutes les liquidations, y compris celles d'entreprises qui n'avaient pas de fonds à céder.</div>
+  </section>
+
+  <section>
+    <h2 id="titre-liquidite">Le fonds de commerce trouve-t-il un acheteur ?</h2>
+    <p class="chapeau">Part des entreprises liquidées dont le fonds de commerce est vendu dans les 24 mois, et délai médian jusqu'à la vente. C'est la liquidité d'une garantie quand l'emprunteur fait défaut. Ventes publiées au BODACC, avec ou sans prix.</p>
+    <div class="bascule" id="bascule-perimetre" role="group" aria-label="Périmètre" style="margin-bottom:16px"><button type="button" data-perimetre="toutes" aria-pressed="false">Toutes entreprises</button><button type="button" data-perimetre="societes" aria-pressed="true">Sociétés commerciales</button></div>
+    <p class="avertissement"><b>Un plancher.</b> Seules les ventes de fonds de commerce publiées au BODACC sont vues. Le matériel vendu aux enchères, les stocks et les actifs vendus à l'unité (machines, véhicules, marques) n'y apparaissent pas.</p>
+    <div class="tableau-defile" style="max-height:none"><table id="table-liquidite"></table></div>
+    <p class="chapeau" style="margin-top:22px">Par secteur (liquidations ouvertes de 2015 à 2023), part des fonds vendus dans les 24 mois :</p>
+    <div class="bascule" id="bascule-liquidite" role="group" aria-label="Niveau de secteur"><button data-niveau="grand_secteur" aria-pressed="true">Grands secteurs</button><button data-niveau="secteur" aria-pressed="false">Secteurs suivis</button></div>
+    <div class="graphique" id="graph-liquidite" style="margin-top:10px"></div>
+  </section>
+
+  <section>
+    <h2 id="titre-decote">La décote des fonds de commerce vendus en liquidation</h2>
+    <p class="chapeau">Écart entre le prix médian d'un fonds de commerce vendu par une entreprise en liquidation et celui des fonds vendus hors procédure, dans le même secteur, de 2015 à 2026. Ventes publiées au BODACC avec leur prix.</p>
+    <p class="avertissement"><b>Un plafond, pas la décote « pure ».</b> Le BODACC donne le prix mais ni le chiffre d'affaires ni la taille du fonds. Les fonds vendus en liquidation sont souvent plus petits ou moins rentables, et ne comprennent parfois que le bail ou le matériel : une partie de l'écart vient de là. Seuls les fonds qui ont trouvé un acheteur sont comptés.</p>
+    <div class="bascule" id="bascule-decote" role="group" aria-label="Niveau de secteur"><button data-niveau="grand_secteur" aria-pressed="true">Grands secteurs</button><button data-niveau="secteur" aria-pressed="false">Secteurs suivis</button></div>
+    <div class="graphique" id="graph-decote" style="margin-top:10px"></div>
+    <p class="chapeau" id="texte-decote" style="margin-top:10px"></p>
+  </section>
+
+  <section>
+    <h2>Pour aller plus loin</h2>
+    <p class="liens"><a href="../../indice1/#apres">Suites des procédures collectives</a> <a href="../../indice1/#secteurs">Défaillances par secteur</a> <a href="https://github.com/castorq/castorq-research/tree/main/data/indice1">Données (CSV)</a> <a href="https://github.com/castorq/castorq-research#readme">Méthode complète</a></p>
+  </section>
+
+  <footer>
+    <p>CastorQ Research publie des mesures à des fins d'information et de recherche. Ce site ne constitue pas un conseil en investissement. Code sous licence MIT · <a href="https://github.com/castorq/castorq-research">Code source</a></p>
+  </footer>
+</div>
+<div class="bulle" id="bulle" role="tooltip"></div>
+<script src="../../assets/commun.js"></script>
+<script>
+"use strict";
+// Page « Fonds de commerce » : affiche donnees/indice1.json, sans aucun calcul
+let donnees = null, perimetre = "societes";
+const niveaux = { decote: "grand_secteur", liquidite: "grand_secteur" };
+
+function dessinerLiquidite() {
+  const l = donnees.apres.liquidite[perimetre];
+  const jours = d => d == null ? "—" : `${ent(d)} jours`;
+  document.getElementById("table-liquidite").innerHTML =
+    "<thead><tr><th>Liquidations ouvertes en</th><th>Liquidations</th><th>Fonds vendu en 1 an</th><th>en 2 ans</th><th>Délai médian jusqu'à la vente</th></tr></thead><tbody>" +
+    l.generations.map(g => `<tr><td>${g.generation}</td><td class="chiffres">${ent(g.nb)}</td><td class="chiffres">${nf(g.vendu_12m, 1)} %</td><td class="chiffres">${nf(g.vendu_24m, 1)} %</td><td class="chiffres">${jours(g.delai)}</td></tr>`).join("") + "</tbody>";
+  const ens = l.secteurs.find(x => x.niveau === "ensemble");
+  const lignes = l.secteurs.filter(x => x.niveau === niveaux.liquidite).map(x => ({ ...x, niveau: "secteur" })).sort((a, b) => b.vendu_24m - a.vendu_24m);
+  barres(document.getElementById("graph-liquidite"), lignes, {
+    valeur: x => x.vendu_24m, etiquette: (v, d) => nf(v, d === undefined ? 1 : d) + " %",
+    bulleHtml: x => `<b>${x.nom}</b> (${ent(x.nb)} liquidations)<br>Fonds vendu dans les 2 ans : ${nf(x.vendu_24m, 1)} %<br>Délai médian : ${jours(x.delai)}`,
+    reference: ens ? { valeur: ens.vendu_24m, texte: `Ensemble ${nf(ens.vendu_24m, 1)} %` } : null,
+  });
+}
+
+function dessinerDecote() {
+  const d = donnees.apres.decote, ens = d.secteurs.find(x => x.niveau === "ensemble");
+  const lignes = d.secteurs.filter(x => x.niveau === niveaux.decote).map(x => ({ ...x, niveau: "secteur" })).sort((a, b) => b.decote - a.decote);
+  const euros = v => ent(Math.round(v / 500) * 500) + " €";
+  barres(document.getElementById("graph-decote"), lignes, {
+    valeur: x => x.decote, etiquette: (v, dd) => "−" + nf(v, dd === undefined ? 0 : dd) + " %",
+    bulleHtml: x => `<b>${x.nom}</b> (${ent(x.nb)} ventes en liquidation)<br>Prix médian en liquidation : ${euros(x.prix_procedure)}<br>Prix médian hors procédure : ${euros(x.prix_hors_procedure)}<br>À département égal : −${nf(x.decote_meme_departement, 0)} %`,
+    reference: { valeur: ens.decote, texte: `Ensemble −${nf(ens.decote, 0)} %` },
+  });
+  const p = d.periodes.filter(x => x.periode !== "2015-2026");
+  document.getElementById("texte-decote").textContent =
+    `Ensemble : prix médian de ${euros(ens.prix_procedure)} en liquidation contre ${euros(ens.prix_hors_procedure)} hors procédure, sur ${ent(ens.nb)} ventes en liquidation. ` +
+    `La décote est stable dans le temps : ` + p.map(x => `−${nf(x.decote, 0)} % en ${x.periode}`).join(", ") + ". Secteurs de moins de 100 ventes en liquidation non affichés.";
+}
+
+function dessinerReperes() {
+  const l = donnees.apres.liquidite[perimetre].secteurs.find(x => x.niveau === "ensemble");
+  const d = donnees.apres.decote.secteurs.find(x => x.niveau === "ensemble");
+  document.getElementById("r-vendu").textContent = nf(l.vendu_24m, 1) + " %";
+  document.getElementById("r-vendu-texte").textContent = (perimetre === "societes" ? "des sociétés commerciales liquidées" : "des entreprises liquidées") + " ont vu leur fonds vendu dans les 24 mois.";
+  document.getElementById("r-decote").textContent = "−" + nf(d.decote, 0) + " %";
+  document.getElementById("r-delai").textContent = ent(l.delai) + " jours";
+}
+
+function activer(id, attribut, action) {
+  const boutons = document.querySelectorAll(`#${id} button`);
+  boutons.forEach(b => b.addEventListener("click", () => {
+    boutons.forEach(x => x.setAttribute("aria-pressed", x === b)); action(b.dataset[attribut]);
+  }));
+}
+
+fetch("../../donnees/indice1.json").then(r => r.json()).then(d => {
+  donnees = d;
+  const maj = new Date(d.mise_a_jour).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" });
+  document.getElementById("meta").textContent = `France · mis à jour le ${maj} · sources : DILA (BODACC), Insee (Sirene)`;
+  dessinerReperes(); dessinerLiquidite(); dessinerDecote();
+  activer("bascule-perimetre", "perimetre", v => { perimetre = v; dessinerReperes(); dessinerLiquidite(); });
+  activer("bascule-liquidite", "niveau", v => { niveaux.liquidite = v; dessinerLiquidite(); });
+  activer("bascule-decote", "niveau", v => { niveaux.decote = v; dessinerDecote(); });
+}).catch(() => { document.getElementById("meta").textContent = "Les données n'ont pas pu être chargées."; });
+</script>
+</body>
+</html>

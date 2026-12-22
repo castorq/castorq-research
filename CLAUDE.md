@@ -11,3 +11,6 @@
 - Pas d'insinuation : on publie des taux, jamais de lien suggéré entre un secteur et une activité illégale.
 - Indice 3 : aucune donnée interne à l'employeur de Martin, jamais.
 - Licences : toute nouvelle source a sa ligne dans `sources_licences.csv` (étiquette Etalab / ODbL / non commerciale / conditions d'utilisation, usage commercial, mention) AVANT d'écrire le code ; le contrôle n° 8 bloque sinon. La vitrine n'utilise que des sources compatibles avec un usage commercial.
+- Site : quatre rubriques au menu (Accueil, Actifs et garanties, Marchés, Données et méthode) ; « Recherche » s'ajoute avec la première note. Un chiffre qui porte sur un actif va dans Actifs et garanties, un chiffre qui porte sur un secteur ou une population d'entreprises va dans Marchés. Les rubriques sont une navigation, pas de nouvelles séries. Une classe d'actifs n'a sa page que lorsqu'elle a du contenu ; sinon, elle figure seulement dans le tableau de couverture (`docs/actifs/index.html`).
+- La décote des fonds de commerce ne s'affiche jamais sans la part des fonds vendus : elle ne porte que sur les fonds qui ont trouvé un acheteur.
+- Toute nouvelle source renseigne aussi `couverture`, `fiabilite` (Élevée / Moyenne / Indicative) et `limite` dans `sources_licences.csv`.

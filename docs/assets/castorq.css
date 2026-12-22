@@ -222,3 +222,22 @@ table tr.total td { font-weight: 600; border-top: 2px solid #DFE1E6; }
 
 /* Tendances : étiquettes des constats */
 .constat { display: inline-block; font-size: 12px; padding: 1px 7px; border-radius: 10px; background: #FFF4E5; color: #7A3E00; margin-top: 3px; }
+
+/* Rubriques du site : repères, tableau de couverture, statuts */
+.marque a { color: inherit; }
+.presentation { max-width: 78ch; }
+.reperes { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; }
+.repere { background: var(--fond-2); border-radius: 10px; padding: 16px 18px; color: inherit; text-decoration: none; display: block; }
+a.repere:hover { box-shadow: inset 0 0 0 1px var(--texte-3); }
+.repere .valeur { font-size: 32px; font-weight: 700; line-height: 1.15; }
+.repere p { margin: 6px 0 0; font-size: 14px; color: var(--texte-2); }
+table.couverture td { padding: 12px 8px; vertical-align: top; }
+table.couverture th { cursor: default; }
+.statut { display: inline-block; font-size: 12px; font-weight: 600; padding: 2px 9px; border-radius: 10px; white-space: nowrap; background: var(--fond-2); color: var(--texte-2); }
+.statut.publie { background: #e6f4ec; color: var(--ok); }
+.statut.recherche { background: #fff4e5; color: #7a3e00; }
+@media (max-width: 720px) {
+  .nav nav { display: flex; flex-wrap: wrap; gap: 6px 16px; }
+  .nav nav a { margin-left: 0; }
+  table.couverture { min-width: 680px; }
+}

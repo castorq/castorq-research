@@ -1,0 +1,90 @@
+{
+ "sources": [
+  {
+   "source": "BODACC (procédures collectives et ventes de fonds)",
+   "producteur": "DILA",
+   "couverture": "France",
+   "fiabilite": "Élevée",
+   "limite": "Prix de vente publiés sans la taille ni le chiffre d'affaires du fonds ; une part des jugements paraît sans numéro SIREN",
+   "etiquette": "Etalab",
+   "lien_licence": "https://www.etalab.gouv.fr/licence-ouverte-open-licence",
+   "utilisee_par": [
+    "indice1"
+   ]
+  },
+  {
+   "source": "Base Sirene (unités légales et établissements)",
+   "producteur": "Insee",
+   "couverture": "France",
+   "fiabilite": "Élevée",
+   "limite": "Effectifs déclarés avec un à deux ans de retard ; entreprises inactives non radiées",
+   "etiquette": "Etalab",
+   "lien_licence": "https://www.insee.fr/fr/information/2008466",
+   "utilisee_par": [
+    "indice1"
+   ]
+  },
+  {
+   "source": "Nomenclatures NAF 2025 et NAF rév. 2 (intitulés et correspondances)",
+   "producteur": "Insee",
+   "couverture": "France",
+   "fiabilite": "Élevée",
+   "limite": "Correspondance imparfaite entre l'ancienne et la nouvelle nomenclature pour certains secteurs",
+   "etiquette": "Etalab",
+   "lien_licence": "https://www.insee.fr/fr/information/2008466",
+   "utilisee_par": [
+    "indice1"
+   ]
+  },
+  {
+   "source": "Indices de chiffre d'affaires (API)",
+   "producteur": "Insee",
+   "couverture": "France",
+   "fiabilite": "Moyenne",
+   "limite": "Publiés par division, parfois plus large que le secteur suivi",
+   "etiquette": "Etalab",
+   "lien_licence": "https://www.insee.fr/fr/information/2008466",
+   "utilisee_par": [
+    "tendances"
+   ]
+  },
+  {
+   "source": "Indice des prix à la consommation harmonisé (IPCH) et pondérations",
+   "producteur": "Eurostat",
+   "couverture": "30 pays européens",
+   "fiabilite": "Élevée",
+   "limite": "Prix payés par les ménages, et non par les entreprises",
+   "etiquette": "conditions d'utilisation",
+   "lien_licence": "https://ec.europa.eu/eurostat/help/copyright-notice",
+   "utilisee_par": [
+    "ipch",
+    "tendances"
+   ]
+  },
+  {
+   "source": "Défaillances et crédits (API Webstat)",
+   "producteur": "Banque de France",
+   "couverture": "France",
+   "fiabilite": "Moyenne",
+   "limite": "Crédit publié par grande section d'activité, plus large que le secteur suivi",
+   "etiquette": "conditions d'utilisation",
+   "lien_licence": "https://webstat.banque-france.fr/terms/terms-and-conditions/?flg=fr-fr",
+   "utilisee_par": [
+    "indice1",
+    "tendances"
+   ]
+  },
+  {
+   "source": "Stat Info « Les défaillances d'entreprises » (page web)",
+   "producteur": "Banque de France",
+   "couverture": "France",
+   "fiabilite": "Élevée",
+   "limite": "Source de contrôle, utilisée si l'API ne répond pas",
+   "etiquette": "conditions d'utilisation",
+   "lien_licence": "https://www.banque-france.fr",
+   "utilisee_par": [
+    "indice1"
+   ]
+  }
+ ]
+}

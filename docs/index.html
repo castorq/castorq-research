@@ -31,7 +31,7 @@
       <a class="repere" href="indice1/"><div class="valeur chiffres" id="r-taux">–</div><p>des sociétés commerciales en procédure collective sur 12 mois</p></a>
       <a class="repere" href="actifs/fonds-de-commerce/"><div class="valeur chiffres" id="r-vendu">–</div><p>des sociétés commerciales liquidées ont vu leur fonds de commerce vendu en 24 mois</p></a>
       <a class="repere" href="actifs/fonds-de-commerce/#titre-decote"><div class="valeur chiffres" id="r-decote">–</div><p>de décote médiane sur les fonds de commerce vendus en liquidation</p></a>
-      <a class="repere" href="indice1/#tendances"><div class="valeur chiffres" id="r-tension">–</div><p>secteurs suivis en tension</p></a>
+      <a class="repere" href="marches/financement/"><div class="valeur chiffres" id="r-tension">–</div><p>secteurs suivis en tension</p></a>
     </div>
   </section>
 
@@ -87,7 +87,7 @@ lire("indice1.json").then(d => {
 }).catch(() => {});
 lire("tendances.json").then(d => {
   ecrire("r-tension", `${d.secteurs.filter(s => s.dernier.etat === "tension").length} sur ${d.secteurs.length}`);
-  publier(d.mis_a_jour, "Tendances sectorielles", d.mois, "indice1/#tendances");
+  publier(d.mis_a_jour, "Tendances sectorielles", d.mois, "marches/financement/");
 }).catch(() => {});
 lire("ipch.json").then(d => publier(d.mis_a_jour, "Observatoire des prix détaillés", d.mois, "ipch/")).catch(() => {});
 </script>

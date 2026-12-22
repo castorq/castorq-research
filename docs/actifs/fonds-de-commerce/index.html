@@ -19,14 +19,15 @@
     </nav>
   </div>
   <header>
-    <div class="marque"><a href="../">Actifs et garanties</a> · Fonds de commerce</div>
+    <nav class="fil" aria-label="Fil d'Ariane"><ol><li><a href="../../">Accueil</a></li><li><a href="../">Actifs et garanties</a></li><li aria-current="page">Fonds de commerce</li></ol></nav>
     <h1>Valeur d'un fonds de commerce en liquidation</h1>
     <p class="sous-titre">Deux mesures à lire ensemble : la part des fonds qui trouvent un acheteur après une liquidation judiciaire, et la décote de ceux qui sont vendus.</p>
     <p class="meta" id="meta">Chargement des données…</p>
   </header>
 
-  <section>
-    <div class="reperes">
+  <section id="chiffres-cles">
+    <h2>Chiffres clés</h2>
+    <div class="reperes" style="margin-top:16px">
       <div class="repere"><div class="valeur chiffres" id="r-vendu">–</div><p id="r-vendu-texte">des entreprises liquidées ont vu leur fonds vendu dans les 24 mois.</p></div>
       <div class="repere"><div class="valeur chiffres" id="r-decote">–</div><p>de décote médiane, pour les seuls fonds vendus.</p></div>
       <div class="repere"><div class="valeur chiffres" id="r-delai">–</div><p>de délai médian entre l'ouverture de la liquidation et la vente.</p></div>
@@ -34,8 +35,26 @@
     <div class="explication"><b>Lecture.</b> Lue seule, la décote donne une image trop favorable de la garantie : elle ne porte que sur les fonds vendus. La part vendue est calculée sur toutes les liquidations, y compris celles d'entreprises qui n'avaient pas de fonds à céder.</div>
   </section>
 
-  <section>
-    <h2 id="titre-liquidite">Le fonds de commerce trouve-t-il un acheteur ?</h2>
+  <section id="actif">
+    <h2>1. L'actif</h2>
+    <p class="chapeau">Un fonds de commerce réunit les éléments qui permettent d'exploiter une activité commerciale : la clientèle, le droit au bail, le nom, le matériel et les marchandises. Les murs, les créances et les dettes n'en font pas partie. Il appartient à l'entrepreneur ou à la société qui exploite le commerce, sauf en location-gérance.</p>
+    <p class="non-mesure"><span class="statut">Non mesuré à ce jour</span> Nombre d'entreprises qui détiennent un fonds. Sirene recense les entreprises, pas les fonds qu'elles possèdent.</p>
+  </section>
+
+  <section id="valeur">
+    <h2>2. Valeur hors difficulté</h2>
+    <p class="chapeau" id="texte-valeur"></p>
+    <p class="aide">Ce prix sert uniquement de référence pour mesurer la décote (section 5).</p>
+  </section>
+
+  <section id="nantissement">
+    <h2>3. Nantissement</h2>
+    <p class="chapeau">Un fonds de commerce peut être donné en garantie à un prêteur sans que l'entreprise cesse de l'exploiter.</p>
+    <p class="non-mesure"><span class="statut">Non mesuré à ce jour</span> Part des fonds nantis, montant garanti et rang des créanciers.</p>
+  </section>
+
+  <section id="liquidite">
+    <h2 id="titre-liquidite">4. Liquidité</h2>
     <p class="chapeau">Part des entreprises liquidées dont le fonds de commerce est vendu dans les 24 mois, et délai médian jusqu'à la vente. C'est la liquidité d'une garantie quand l'emprunteur fait défaut. Ventes publiées au BODACC, avec ou sans prix.</p>
     <div class="bascule" id="bascule-perimetre" role="group" aria-label="Périmètre" style="margin-bottom:16px"><button type="button" data-perimetre="toutes" aria-pressed="false">Toutes entreprises</button><button type="button" data-perimetre="societes" aria-pressed="true">Sociétés commerciales</button></div>
     <p class="avertissement"><b>Un plancher.</b> Seules les ventes de fonds de commerce publiées au BODACC sont vues. Le matériel vendu aux enchères, les stocks et les actifs vendus à l'unité (machines, véhicules, marques) n'y apparaissent pas.</p>
@@ -45,18 +64,33 @@
     <div class="graphique" id="graph-liquidite" style="margin-top:10px"></div>
   </section>
 
-  <section>
-    <h2 id="titre-decote">La décote des fonds de commerce vendus en liquidation</h2>
+  <section id="valeur-recuperee">
+    <h2 id="titre-decote">5. Valeur récupérée</h2>
     <p class="chapeau">Écart entre le prix médian d'un fonds de commerce vendu par une entreprise en liquidation et celui des fonds vendus hors procédure, dans le même secteur, de 2015 à 2026. Ventes publiées au BODACC avec leur prix.</p>
     <p class="avertissement"><b>Un plafond, pas la décote « pure ».</b> Le BODACC donne le prix mais ni le chiffre d'affaires ni la taille du fonds. Les fonds vendus en liquidation sont souvent plus petits ou moins rentables, et ne comprennent parfois que le bail ou le matériel : une partie de l'écart vient de là. Seuls les fonds qui ont trouvé un acheteur sont comptés.</p>
     <div class="bascule" id="bascule-decote" role="group" aria-label="Niveau de secteur"><button data-niveau="grand_secteur" aria-pressed="true">Grands secteurs</button><button data-niveau="secteur" aria-pressed="false">Secteurs suivis</button></div>
     <div class="graphique" id="graph-decote" style="margin-top:10px"></div>
     <p class="chapeau" id="texte-decote" style="margin-top:10px"></p>
+    <p class="non-mesure"><span class="statut">Non mesuré à ce jour</span> Montant effectivement versé aux créanciers, après les frais de la procédure.</p>
   </section>
 
-  <section>
-    <h2>Pour aller plus loin</h2>
-    <p class="liens"><a href="../../indice1/#apres">Suites des procédures collectives</a> <a href="../../indice1/#secteurs">Défaillances par secteur</a> <a href="https://github.com/castorq/castorq-research/tree/main/data/indice1">Données (CSV)</a> <a href="https://github.com/castorq/castorq-research#readme">Méthode complète</a></p>
+  <section id="sources">
+    <h2>Sources, limites et fiabilité</h2>
+    <div class="tableau-defile" style="max-height:none; margin-bottom:20px"><table class="couverture" id="table-sources"></table></div>
+    <div class="definitions">
+      <div><h3>Part vendue : un plancher</h3><p>Seules les ventes publiées au BODACC sont comptées, et le calcul inclut des entreprises qui n'avaient pas de fonds à céder.</p></div>
+      <div><h3>Décote : un plafond</h3><p>Le BODACC ne donne ni la taille ni le chiffre d'affaires du fonds. Une partie de l'écart de prix vient de fonds plus petits ou moins rentables.</p></div>
+    </div>
+    <p class="liens" style="margin-top:16px"><a href="https://github.com/castorq/castorq-research/tree/main/data/indice1">Données (CSV)</a> <a href="../../donnees-methode/#defaillances">Données et méthode › Méthode et contrôles du mois</a></p>
+  </section>
+
+  <section class="contexte">
+    <h2>Contexte de marché</h2>
+    <p class="chapeau">Ces pages décrivent des populations d'entreprises, et non des actifs.</p>
+    <ul>
+      <li><a href="../../indice1/#secteurs">Marchés › Défaillances par secteur</a></li>
+      <li><a href="../../indice1/#apres">Marchés › Suites des procédures</a> : issue des redressements, durée des liquidations, répartition aux créanciers.</li>
+    </ul>
   </section>
 
   <footer>
@@ -95,6 +129,8 @@ function dessinerDecote() {
     bulleHtml: x => `<b>${x.nom}</b> (${ent(x.nb)} ventes en liquidation)<br>Prix médian en liquidation : ${euros(x.prix_procedure)}<br>Prix médian hors procédure : ${euros(x.prix_hors_procedure)}<br>À département égal : −${nf(x.decote_meme_departement, 0)} %`,
     reference: { valeur: ens.decote, texte: `Ensemble −${nf(ens.decote, 0)} %` },
   });
+  document.getElementById("texte-valeur").textContent =
+    `Prix médian d'un fonds vendu hors procédure collective, tous secteurs, de 2015 à 2026 : ${euros(ens.prix_hors_procedure)}. Ventes publiées au BODACC avec leur prix.`;
   const p = d.periodes.filter(x => x.periode !== "2015-2026");
   document.getElementById("texte-decote").textContent =
     `Ensemble : prix médian de ${euros(ens.prix_procedure)} en liquidation contre ${euros(ens.prix_hors_procedure)} hors procédure, sur ${ent(ens.nb)} ventes en liquidation. ` +
@@ -116,6 +152,12 @@ function activer(id, attribut, action) {
     boutons.forEach(x => x.setAttribute("aria-pressed", x === b)); action(b.dataset[attribut]);
   }));
 }
+
+fetch("../../donnees/sources.json").then(r => r.json()).then(d => {
+  const utiles = d.sources.filter(x => x.source.startsWith("BODACC") || x.source.startsWith("Base Sirene"));
+  document.getElementById("table-sources").innerHTML = "<thead><tr><th>Source</th><th>Fiabilité</th><th>Limite principale</th><th>Licence</th></tr></thead><tbody>" +
+    utiles.map(x => `<tr><td><b>${x.source}</b><br><span class="aide">${x.producteur}</span></td><td><span class="statut ${x.fiabilite === "Élevée" ? "publie" : "recherche"}">${x.fiabilite}</span></td><td>${x.limite}</td><td><a href="${x.lien_licence}">${x.etiquette}</a></td></tr>`).join("") + "</tbody>";
+}).catch(() => {});
 
 fetch("../../donnees/indice1.json").then(r => r.json()).then(d => {
   donnees = d;

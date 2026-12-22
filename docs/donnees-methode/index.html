@@ -19,6 +19,7 @@
     </nav>
   </div>
   <header>
+    <nav class="fil" aria-label="Fil d'Ariane"><ol><li><a href="../">Accueil</a></li><li aria-current="page">Données et méthode</li></ol></nav>
     <div class="marque" lang="en">Data &amp; Methodology</div>
     <h1>Données et méthode</h1>
     <p class="sous-titre">Les sources utilisées, leur licence, leur fiabilité et leurs limites, ainsi que les contrôles appliqués avant chaque publication.</p>
@@ -36,9 +37,44 @@
   </section>
 
   <section>
-    <h2>Contrôles et méthode</h2>
+    <h2>Méthode et contrôles par série</h2>
+    <p class="chapeau">Avant chaque publication, la série passe des contrôles automatiques. Si un contrôle bloquant échoue, rien n'est publié.</p>
+    <p class="aller">Aller à : <a href="#defaillances">Défaillances et survie</a> · <a href="#financement">Financement</a> · <a href="#prix">Prix</a></p>
+
+    <h3 class="sous-section" id="defaillances">Défaillances, survie et fonds de commerce</h3>
+    <p class="chapeau"><a href="../indice1/">Marchés › Défaillances</a></p>
+    <div class="definitions">
+      <div><h3>Sources</h3><p>BODACC (DILA) pour les jugements, Sirene (Insee) pour les entreprises, toutes deux sous Licence Ouverte.</p></div>
+      <div><h3>Unité de compte</h3><p>Une entreprise = un numéro SIREN. Les entreprises en sommeil sont exclues.</p></div>
+      <div><h3>Dernier mois</h3><p>Le dernier mois est une estimation : environ 30 % de ses jugements ne sont pas encore parus au BODACC le jour du calcul, et ses ouvertures sont corrigées du rythme de publication habituel. Testée sur 2016-2026, cette estimation donne le bon sens d'évolution annuelle dans 100 % des cas, un mois avant la Banque de France.</p></div>
+      <div><h3>Survie administrative</h3><p>Une entreprise qui a cessé son activité sans être radiée est comptée vivante : les taux de survie sont un plafond.</p></div>
+      <div><h3>Fonds de commerce</h3><p>Ventes publiées au BODACC. La part des fonds vendus est un plancher et la décote un plafond : voir <a href="../actifs/fonds-de-commerce/#sources">Actifs et garanties › Fonds de commerce</a>.</p></div>
+    </div>
+    <details class="bloc-controles"><summary id="resume-defaillances">Contrôles du mois</summary><ul class="controles" id="controles-defaillances"></ul></details>
+
+    <h3 class="sous-section" id="financement">Financement : tendances sectorielles</h3>
+    <p class="chapeau"><a href="../marches/financement/">Marchés › Financement</a></p>
+    <div class="definitions">
+      <div><h3>Sources</h3><p>Insee (indices de chiffre d'affaires, séries brutes, base 2021), Eurostat (IPCH France), Banque de France (Webstat), indice 1 de CastorQ (défaillances et créations de sociétés commerciales, depuis décembre 2023).</p></div>
+      <div><h3>Calcul</h3><p>L'activité réelle est la variation sur 12 mois du chiffre d'affaires, moins la hausse des prix correspondante, en moyenne des 3 derniers mois. Les seuils des états et des constats ont été fixés avant tout calcul.</p></div>
+      <div><h3>Limites</h3><p>Le crédit est publié par grande section d'activité, plus large que le secteur suivi. Les états décrivent les derniers mois connus : ils ne constituent pas une prévision.</p></div>
+    </div>
+    <details class="bloc-controles"><summary id="resume-financement">Contrôles du mois</summary><ul class="controles" id="controles-financement"></ul></details>
+
+    <h3 class="sous-section" id="prix">Prix : observatoire des prix détaillés</h3>
+    <p class="chapeau"><a href="../ipch/">Marchés › Prix</a></p>
+    <div class="definitions">
+      <div><h3>Source</h3><p>Indice des prix à la consommation harmonisé (IPCH) d'Eurostat, nomenclature ECOICOP version 2, base 2025 = 100. Mise à jour automatique dès qu'Eurostat publie un nouveau mois.</p></div>
+      <div><h3>Paniers</h3><p>Moyenne des postes, pondérée par leur poids dans le budget des ménages du pays (poids officiels d'Eurostat, revus chaque année), chaînée comme l'IPCH. Testée : la méthode retrouve l'agrégat officiel « boissons alcoolisées » à 0,06 point près. Panier non calculé si moins de 80 % de son poids est publié dans le pays.</p></div>
+      <div><h3>Limites</h3><p>Ce sont des prix de vente au consommateur, pas des marges. Certains postes très détaillés (le pain, par exemple) ne sont publiés que par une partie des pays. Le classement exclut les postes de moins de 1 ‰ du budget, trop volatils.</p></div>
+      <div><h3>Réutilisation</h3><p>Données Eurostat en libre réutilisation, avec mention de la source. Code et données de cette page sur <a href="https://github.com/castorq/castorq-research/tree/main/ipch">GitHub</a>.</p></div>
+    </div>
+    <details class="bloc-controles"><summary id="resume-prix">Contrôles du mois</summary><ul class="controles" id="controles-prix"></ul></details>
+  </section>
+
+  <section>
+    <h2>Données et code</h2>
     <div class="cartes">
-      <a class="carte-indice" href="../indice1/#methode"><h3>Contrôles du mois</h3><p>Des contrôles automatiques bloquent la publication en cas d'anomalie dans les sources.</p></a>
       <a class="carte-indice" href="https://github.com/castorq/castorq-research#readme"><h3>Méthode complète</h3><p>Définitions, périmètres, limites et historique des versions.</p></a>
       <a class="carte-indice" href="https://github.com/castorq/castorq-research/tree/main/data"><h3>Données</h3><p>Séries agrégées téléchargeables au format CSV.</p></a>
       <a class="carte-indice" href="https://github.com/castorq/castorq-research"><h3>Code source</h3><p>L'ensemble des traitements, sous licence MIT.</p></a>
@@ -49,11 +85,31 @@
     <p>CastorQ Research publie des mesures à des fins d'information et de recherche. Ce site ne constitue pas un conseil en investissement. Code sous licence MIT · <a href="https://github.com/castorq/castorq-research">Code source</a></p>
   </footer>
 </div>
+<div class="bulle" id="bulle" role="tooltip"></div>
+<script src="../assets/commun.js"></script>
 <script>
 "use strict";
 const lire = f => fetch("../donnees/" + f).then(r => r.json());
-const PAGES = { indice1: ["Défaillances", "../indice1/"], tendances: ["Tendances", "../indice1/#tendances"], ipch: ["Prix", "../ipch/"] };
+// Contrôles : même affichage pour toutes les séries. Codes Eurostat et décimales mis en clair.
+const enClair = x => x.replace("CP021", "boissons alcoolisées").replace("EU27_2020", "Union européenne").replace(", FR)", ", France)")
+  .replace(/(\d)\.(\d)/g, "$1,$2").replace(/-(\d+,\d)/g, "−$1").replace(/(\d)%/g, "$1 %");
+function afficherControles(serie, mois, liste) {
+  const bilan = liste.filter(c => c.ok).length;
+  document.getElementById("resume-" + serie).textContent =
+    `Contrôles du mois (${moisFr(mois)}) : ${bilan} réussi${bilan > 1 ? "s" : ""} sur ${liste.length}`;
+  document.getElementById("controles-" + serie).innerHTML = liste.map(c => {
+    const [cls, mot] = c.ok ? ["ok", "Réussi"] : c.bloquant === false ? ["alerte", "À vérifier"] : ["ko", "Échec"];
+    return `<li><span class="pastille ${cls}">${mot}</span><span><b>${enClair(c.nom || c.controle).replace(/^\d+( bis)?\.\s*/, "")}</b> — ${enClair(c.detail)}</span></li>`;
+  }).join("");
+}
+const PAGES = { indice1: ["Défaillances", "../indice1/"], tendances: ["Financement", "../marches/financement/"], ipch: ["Prix", "../ipch/"] };
 Promise.all([lire("sources.json"), lire("indice1.json"), lire("tendances.json"), lire("ipch.json")]).then(([s, i, t, p]) => {
+  afficherControles("defaillances", i.mois_definitif, i.controles.liste);
+  afficherControles("financement", t.mois, t.controles);
+  const nomsPaniers = x => Object.entries(p.paniers_def).reduce((t, [cle, d]) => t.replace(cle + " ", d.nom + " "), x);
+  afficherControles("prix", p.mois, p.controles.map(c => ({ ...c, detail: nomsPaniers(c.detail) })));
+  // Le tableau et les listes viennent de s'agrandir : on se replace sur la section demandée
+  if (location.hash) document.querySelector(location.hash)?.scrollIntoView();
   const maj = { indice1: i.mise_a_jour, tendances: t.mis_a_jour, ipch: p.mis_a_jour };
   const jour = d => new Date(d).toLocaleDateString("fr-FR");
   document.getElementById("table-sources").innerHTML =

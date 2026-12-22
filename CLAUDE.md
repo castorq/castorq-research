@@ -14,3 +14,7 @@
 - Site : quatre rubriques au menu (Accueil, Actifs et garanties, Marchés, Données et méthode) ; « Recherche » s'ajoute avec la première note. Un chiffre qui porte sur un actif va dans Actifs et garanties, un chiffre qui porte sur un secteur ou une population d'entreprises va dans Marchés. Les rubriques sont une navigation, pas de nouvelles séries. Une classe d'actifs n'a sa page que lorsqu'elle a du contenu ; sinon, elle figure seulement dans le tableau de couverture (`docs/actifs/index.html`).
 - La décote des fonds de commerce ne s'affiche jamais sans la part des fonds vendus : elle ne porte que sur les fonds qui ont trouvé un acheteur.
 - Toute nouvelle source renseigne aussi `couverture`, `fiabilite` (Élevée / Moyenne / Indicative) et `limite` dans `sources_licences.csv`.
+- Structure du site : trois niveaux au maximum (rubrique > page > section), fil d'Ariane partout, un lien annonce où il mène. Dans Actifs et garanties, aucun lien vers Marchés hors du bloc « Contexte de marché » en bas de page.
+- Gabarit d'une page d'actif : copier `docs/actifs/fonds-de-commerce/index.html` ; sections dans le même ordre, une section sans donnée affiche « Non mesuré à ce jour ».
+- Sources, méthode et contrôles de toutes les séries : uniquement dans Données et méthode ; les autres pages y renvoient et ne gardent que les définitions utiles à la lecture.
+- Avant de pousser une branche qui touche à `docs/` : `python outils/test_site.py` doit passer. Une adresse supprimée doit continuer de mener au bon endroit.

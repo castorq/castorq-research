@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Financement : tendances sectorielles — CastorQ Research</title>
+<meta name="description" content="Chaque mois, pour les secteurs suivis en France : activité réelle, crédit bancaire, défaillances et créations de sociétés.">
+<link rel="stylesheet" href="../../assets/castorq.css">
+</head>
+<body>
+<div class="page">
+  <div class="nav">
+    <a class="logo" href="../../">CastorQ Research</a>
+    <nav aria-label="Rubriques du site">
+      <a href="../../">Accueil</a>
+      <a href="../../actifs/">Actifs et garanties</a>
+      <a href="../../marches/" aria-current="page">Marchés</a>
+      <a href="../../donnees-methode/">Données et méthode</a>
+    </nav>
+  </div>
+  <header>
+    <nav class="fil" aria-label="Fil d'Ariane"><ol><li><a href="../../">Accueil</a></li><li><a href="../">Marchés</a></li><li aria-current="page">Financement</li></ol></nav>
+    <h1>Conditions de financement par secteur</h1>
+    <p class="sous-titre">L'activité réelle des secteurs suivis, comparée au crédit bancaire, aux défaillances et aux créations de sociétés en France.</p>
+  </header>
+
+  <section id="tendances">
+    <h2>Tendances sectorielles</h2>
+    <p class="chapeau">Chaque mois, pour les secteurs suivis : l'activité réelle (chiffre d'affaires moins hausse des prix), le crédit bancaire, les défaillances et les créations de sociétés. <b>Cliquez sur un secteur</b> (ou sur « Voir ») pour ouvrir son historique.</p>
+    <p class="avertissement"><b>Un constat, pas une prévision.</b> L'état décrit les derniers mois connus. Nos tests sur 2016-2026 montrent qu'une activité en baisse n'annonce pas, à elle seule, une hausse des défaillances dans les mois suivants : « tension » ne veut pas dire « défaillances à venir ».</p>
+    <p class="meta" id="tend-meta">Chargement…</p>
+    <h3 class="sous-titre-bloc">Constats du mois</h3>
+    <div class="cartes" id="tend-constats"></div>
+    <p class="legende-etats" id="tend-legende"></p>
+    <div class="tableau-defile" style="max-height:none"><table class="prix" id="tend-table"></table></div>
+    <p class="aide">* Crédit : encours des crédits mobilisés et mobilisables de la Banque de France pour la section NAF du secteur (la Banque de France ne publie pas plus fin). Toutes les variations sont sur 12 mois, en moyenne des 3 derniers mois.</p>
+    <h3 class="sous-titre-bloc" style="margin-top:28px">L'état de chaque secteur, mois par mois</h3>
+    <div id="tend-mosaique"></div>
+    <div class="definitions" style="margin-top:24px">
+      <div><h3>Activité réelle</h3><p>Variation sur 12 mois du chiffre d'affaires du secteur (Insee, indice de la division qui pèse le plus dans les défaillances du secteur), moins la hausse du prix du poste correspondant de l'indice des prix (ou de l'inflation d'ensemble pour les secteurs qui ne vendent pas aux ménages).</p></div>
+      <div><h3>Les états</h3><p><b>Expansion</b> : activité réelle d'au moins +2 % sur 12 mois. Elle est <b>financée</b> si le crédit bancaire de la section progresse au moins aussi vite que le chiffre d'affaires moins 3 points, <b>peu financée</b> sinon. <b>Tension</b> : activité réelle de −2 % ou moins. <b>Stable</b> entre les deux. Seuils fixés avant tout calcul.</p></div>
+      <div><h3>Les constats</h3><p>Trois règles fixées avant tout calcul, sur les sociétés commerciales. <b>Défaillances concentrées sur les grandes entreprises</b> : le taux de défaillance en emplois atteint au moins 1,5 fois le taux en nombre, avec au moins 20 défaillances sur 12 mois (les pertes viennent de quelques dossiers lourds en emplois : risque de concentration). <b>Contraction du tissu d'entreprises</b> : défaillances en hausse d'au moins 10 % sur un an et créations en baisse (moins de repreneurs potentiels pour les actifs). <b>Afflux de nouveaux entrants</b> : créations en hausse d'au moins 10 % et d'au moins 15 points de plus que l'activité réelle (une concurrence qui s'intensifie plus vite que la demande). Des constats, pas des prévisions.</p></div>
+      <div><h3>À lire avec prudence</h3><p>Le crédit est mesuré par grand secteur, pas pour le secteur lui-même. Une expansion peu financée par les banques peut être financée autrement (fonds propres, crédit-bail, dette non bancaire). En 2021, les fortes hausses viennent surtout de la comparaison avec 2020 (Covid) : c'est un rebond mécanique.</p></div>
+    </div>
+  </section>
+
+  <section class="contexte">
+    <h2>Méthode et contrôles</h2>
+    <ul>
+      <li><a href="../../donnees-methode/#financement">Données et méthode › Financement</a> : sources, méthode, limites et contrôles du mois.</li>
+    </ul>
+  </section>
+
+  <footer>
+    <p>CastorQ Research publie des mesures à des fins d'information et de recherche. Ce site ne constitue pas un conseil en investissement. Code sous licence MIT · <a href="https://github.com/castorq/castorq-research">Code source</a></p>
+  </footer>
+</div>
+  <dialog id="tend-zoom" class="zoom-tend">
+    <button class="fermer" type="button" aria-label="Fermer" onclick="this.closest('dialog').close()">×</button>
+    <h3 id="tend-zoom-titre"></h3>
+    <p class="quoi" id="tend-zoom-quoi"></p>
+    <div id="tend-zoom-graphe"></div>
+  </dialog>
+<script src="../../assets/tendances.js"></script>
+<script>chargerTendances();</script>
+</body>
+</html>

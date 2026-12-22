@@ -1,5 +1,5 @@
 """
-Onglet « Tendances » de l'indice 1 — étape 3 : contrôles (alarme)
+Tendances sectorielles (Marchés › Financement) — étape 3 : contrôles (alarme)
 =================================================================
 
 Si un contrôle échoue, rien n'est publié (GitHub t'envoie un e-mail).

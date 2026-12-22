@@ -156,7 +156,7 @@
   .bouton-lien { font: inherit; font-size: 14px; color: var(--accent); background: none; border: 1px solid var(--trait-2); border-radius: 8px; padding: 7px 14px; cursor: pointer; }
   body.sans-perimetre .perimetre { display: none; }
 
-/* Onglet « Tendances » de l'indice 1 */
+/* Page Marchés › Financement (tendances sectorielles) */
 .pastille-etat { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; white-space: nowrap; }
 .pastille-etat::before { content: ""; width: 11px; height: 11px; border-radius: 3px; background: var(--c); border: 1px solid rgba(0,0,0,.08); }
 .legende-etats { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 6px 0 12px; }
@@ -167,7 +167,8 @@ table.prix td.n, table.prix th.n { text-align: right; font-variant-numeric: tabu
 tr.ligne-tend { cursor: zoom-in; }
 tr.ligne-tend:hover td { background: var(--fond-2); }
 .nd { color: var(--texte-3); }
-.mosaique { display: grid; gap: 2px; align-items: center; font-size: 12px; }
+.mosaique-defile { overflow-x: auto; padding: 2px; }
+.mosaique { display: grid; grid-template-columns: minmax(150px, 220px) repeat(var(--nb-mois), 1fr); gap: 2px; align-items: center; font-size: 12px; }
 .mos-nom { color: var(--texte-2); padding-right: 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .mos-mois { color: var(--texte-3); font-size: 11px; white-space: nowrap; overflow: visible; height: 16px; }
 .mos-case { height: 18px; border-radius: 2px; }
@@ -200,8 +201,8 @@ button.mos-nom:hover { text-decoration: underline; }
 .legende-bande .legende-etats { margin: 0; }
 .legende-bande .pastille-etat { font-size: 12px; }
 #tend-mosaique > .legende-etats { margin-top: 12px; }
-/* Légende figée sous la barre des onglets (onglet Tendances) */
-#tend-legende { position: sticky; top: var(--haut-barre, 0px); z-index: 4; background: var(--fond);
+/* Légende gardée à l'écran pendant le défilement */
+#tend-legende { position: sticky; top: 0; z-index: 4; background: var(--fond);
   margin: 0; padding: 10px 0; border-bottom: 1px solid var(--trait); }
 #tend-legende::before { content: "Légende"; font-size: 12px; font-weight: 600; color: var(--texte-3);
   text-transform: uppercase; letter-spacing: .06em; margin-right: 6px; align-self: center; }
@@ -240,4 +241,38 @@ table.couverture th { cursor: default; }
   .nav nav { display: flex; flex-wrap: wrap; gap: 6px 16px; }
   .nav nav a { margin-left: 0; }
   table.couverture { min-width: 680px; }
+}
+
+/* Fil d'Ariane : rubrique > page (une page au plus sous chaque rubrique) */
+.fil { font-size: 14px; color: var(--texte-2); margin-bottom: 10px; }
+.fil ol { list-style: none; display: flex; flex-wrap: wrap; margin: 0; padding: 0; }
+.fil li + li::before { content: "›"; margin: 0 8px; color: var(--texte-3); }
+.fil a { color: inherit; }
+.fil [aria-current] { color: var(--texte); }
+
+/* Section d'une page d'actif sans donnée */
+.non-mesure { font-size: 14px; color: var(--texte-2); margin: 0 0 18px; max-width: 80ch; }
+.non-mesure .statut { margin-right: 6px; }
+
+/* Bloc de renvoi en bas de page : contexte de marché, méthode */
+.contexte { border-top: 1px solid var(--trait); padding-top: 24px; font-size: 14px; }
+.contexte h2 { font-size: 17px; }
+.contexte .chapeau { margin-bottom: 8px; }
+.contexte ul { margin: 8px 0 0; padding-left: 18px; color: var(--texte-2); }
+.contexte li { margin: 4px 0; }
+
+/* Contrôles repliables (Données et méthode) */
+.bloc-controles { margin: 14px 0 0; }
+.bloc-controles ul { margin-top: 8px; }
+ul.controles li > span:last-child { min-width: 0; overflow-wrap: anywhere; }
+
+/* Téléphone */
+@media (max-width: 760px) { .masque-mobile { display: none; } }
+@media (max-width: 720px) {
+  .mosaique { grid-template-columns: 128px repeat(var(--nb-mois), 16px); width: max-content; padding-right: 34px; }
+  .mosaique-defile { padding-left: 0; }
+  .mos-coin, button.mos-nom { position: sticky; left: 0; z-index: 1; background: var(--fond); }
+  .mos-coin { height: 16px; }
+  .filtres .choix { width: 100%; }
+  .filtres .choix select { display: block; width: 100%; margin: 4px 0 0; }
 }

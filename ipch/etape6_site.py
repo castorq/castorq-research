@@ -94,6 +94,8 @@ def main():
                 for sens, h in g.groupby("sens")}
         sortie["valeurs"][zone] = z
 
+    # Contrôles du mois (étape 5), affichés dans « Données et méthode »
+    sortie["controles"] = json.loads((DONNEES / "controles.json").read_text())["controles"]
     SITE.parent.mkdir(parents=True, exist_ok=True)
     SITE.write_text(json.dumps(sortie, ensure_ascii=False, separators=(",", ":")))
     print(f"Site : {SITE.relative_to(RACINE)} ({SITE.stat().st_size / 1024:.0f} Ko)")

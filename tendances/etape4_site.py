@@ -1,9 +1,10 @@
 """
-Onglet « Tendances » de l'indice 1 — étape 4 : données du site
+Tendances sectorielles (Marchés › Financement) — étape 4 : données du site
 ==============================================================
 
-Sortie : docs/donnees/tendances.json, lu par l'onglet « Tendances » de
-docs/indice1/index.html (script docs/assets/tendances.js).
+Sortie : docs/donnees/tendances.json, lu par
+docs/marches/financement/index.html (script docs/assets/tendances.js) et, pour les
+contrôles du mois, par docs/donnees-methode/index.html.
 """
 
 import json
@@ -65,6 +66,8 @@ def main():
                 "etat": [e if isinstance(e, str) else None for e in g["etat"]],
                 "constats": [x.split(";") if isinstance(x, str) and x else [] for x in g["constats"]]},
         })
+    # Contrôles du mois (étape 3), affichés dans « Données et méthode »
+    sortie["controles"] = json.loads((D / "controles.json").read_text())["controles"]
     SITE.write_text(json.dumps(sortie, ensure_ascii=False, separators=(",", ":")))
     print(f"Site : {SITE.relative_to(RACINE)} ({SITE.stat().st_size / 1024:.0f} Ko)")
 

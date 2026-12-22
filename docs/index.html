@@ -29,7 +29,7 @@
     <p class="chapeau" id="date-reperes">France.</p>
     <div class="reperes">
       <a class="repere" href="indice1/"><div class="valeur chiffres" id="r-taux">–</div><p>des sociétés commerciales en procédure collective sur 12 mois</p></a>
-      <a class="repere" href="actifs/fonds-de-commerce/"><div class="valeur chiffres" id="r-vendu">–</div><p>des sociétés commerciales liquidées ont vu leur fonds de commerce vendu en 24 mois</p></a>
+      <a class="repere" href="actifs/fonds-de-commerce/"><div class="valeur chiffres" id="r-vendu">–</div><p>des sociétés liquidées qui avaient acheté un fonds de commerce l'ont vu vendu en 24 mois</p></a>
       <a class="repere" href="actifs/fonds-de-commerce/#titre-decote"><div class="valeur chiffres" id="r-decote">–</div><p>de décote médiane sur les fonds de commerce vendus en liquidation</p></a>
       <a class="repere" href="marches/financement/"><div class="valeur chiffres" id="r-tension">–</div><p>secteurs suivis en tension</p></a>
     </div>
@@ -78,9 +78,9 @@ function publier(date, titre, periode, lien) {
     `<tr><td class="chiffres">${new Date(p.date).toLocaleDateString("fr-FR")}</td><td><a href="${p.lien}">${p.titre}</a></td><td>Données à fin ${moisFr(p.periode)}</td></tr>`).join("");
 }
 lire("indice1.json").then(d => {
-  const ens = x => x.secteurs.find(s => s.niveau === "ensemble");
+  const ens = x => x.types.find(s => s.nom === "Ensemble");
   ecrire("r-taux", nf(d.france.societes.taux_12m) + " %");
-  ecrire("r-vendu", nf(ens(d.apres.liquidite.societes).vendu_24m, 1) + " %");
+  ecrire("r-vendu", nf(ens(d.apres.liquidite.societes.fonds_achete).vendu_24m, 1) + " %");
   ecrire("r-decote", "−" + nf(ens(d.apres.decote).decote, 0) + " %");
   ecrire("date-reperes", `France, données à fin ${moisFr(d.mois_definitif)}. Liquidité : liquidations ouvertes de 2015 à 2023. Décote : ventes de 2015 à 2026.`);
   publier(d.mise_a_jour, "Défaillances, survie et fonds de commerce", d.mois_definitif, "indice1/");

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marchés — CastorQ Research</title>
+<meta name="description" content="Défaillances d'entreprises, conditions de financement et prix par secteur : le contexte de marché du crédit adossé à des actifs.">
+<link rel="stylesheet" href="../assets/castorq.css">
+</head>
+<body>
+<div class="page">
+  <div class="nav">
+    <a class="logo" href="../">CastorQ Research</a>
+    <nav aria-label="Rubriques du site">
+      <a href="../">Accueil</a>
+      <a href="../actifs/">Actifs et garanties</a>
+      <a href="../marches/" aria-current="page">Marchés</a>
+      <a href="../donnees-methode/">Données et méthode</a>
+    </nav>
+  </div>
+  <header>
+    <div class="marque" lang="en">Markets</div>
+    <h1>Marchés</h1>
+    <p class="sous-titre">Le contexte dans lequel évoluent les emprunteurs : défaillances, conditions de financement et prix, par secteur et par territoire.</p>
+  </header>
+
+  <section>
+    <h2>Défaillances et procédures</h2>
+    <p class="chapeau" id="m-def">France · mise à jour mensuelle.</p>
+    <div class="cartes">
+      <a class="carte-indice" href="../indice1/"><h3>Taux de défaillance</h3><div class="chiffre chiffres" id="c-taux">–</div><p>des sociétés commerciales sur 12 mois.</p></a>
+      <a class="carte-indice" href="../indice1/#secteurs"><h3>Secteurs</h3><p>Taux, volumes et emplois touchés, avec le détail des secteurs suivis.</p></a>
+      <a class="carte-indice" href="../indice1/#territoires"><h3>Territoires</h3><p>Taux par département, et par secteur dans chaque département.</p></a>
+      <a class="carte-indice" href="../indice1/#survie"><h3>Survie</h3><p>Part des sociétés encore actives 1, 2, 3 et 5 ans après leur création.</p></a>
+      <a class="carte-indice" href="../indice1/#apres"><h3>Suites des procédures</h3><p>Issue des redressements, durée des liquidations, répartition aux créanciers.</p></a>
+      <a class="carte-indice" href="../indice1/#procedures"><h3>Procédures à suivre</h3><p>Sociétés d'au moins 20 salariés en procédure collective, d'après le BODACC.</p></a>
+    </div>
+  </section>
+
+  <section>
+    <h2>Conditions de financement</h2>
+    <p class="chapeau" id="m-tend">France · mise à jour mensuelle.</p>
+    <div class="cartes">
+      <a class="carte-indice" href="../indice1/#tendances"><h3>Tendances sectorielles</h3><p id="c-tend">Activité réelle, crédit bancaire, défaillances et créations pour les secteurs suivis.</p></a>
+    </div>
+  </section>
+
+  <section>
+    <h2>Prix</h2>
+    <p class="chapeau" id="m-prix">30 pays européens · mise à jour mensuelle.</p>
+    <div class="cartes">
+      <a class="carte-indice" href="../ipch/"><h3>Observatoire des prix détaillés</h3><div class="chiffre chiffres" id="c-prix">–</div><p>de hausse des prix sur 12 mois en France. Prix facturés par les secteurs suivis, paniers thématiques et postes en forte variation.</p></a>
+    </div>
+  </section>
+
+  <footer>
+    <p>CastorQ Research publie des mesures à des fins d'information et de recherche. Ce site ne constitue pas un conseil en investissement. Code sous licence MIT · <a href="https://github.com/castorq/castorq-research">Code source</a></p>
+  </footer>
+</div>
+<div class="bulle" id="bulle" role="tooltip"></div>
+<script src="../assets/commun.js"></script>
+<script>
+"use strict";
+const lire = f => fetch("../donnees/" + f).then(r => r.json());
+const ecrire = (id, texte) => { document.getElementById(id).textContent = texte; };
+lire("indice1.json").then(d => {
+  ecrire("c-taux", nf(d.france.societes.taux_12m) + " %");
+  ecrire("m-def", `France · mise à jour mensuelle · données à fin ${moisFr(d.mois_definitif)}.`);
+}).catch(() => {});
+lire("tendances.json").then(d => {
+  const n = e => d.secteurs.filter(s => s.dernier.etat === e).length;
+  ecrire("m-tend", `France · mise à jour mensuelle · données à fin ${moisFr(d.mois)}.`);
+  ecrire("c-tend", `Activité réelle, crédit bancaire, défaillances et créations pour ${d.secteurs.length} secteurs, dont ${n("tension")} en tension et ${n("expansion_peu_financee")} en expansion peu financée.`);
+}).catch(() => {});
+lire("ipch.json").then(d => {
+  ecrire("c-prix", nf(d.valeurs.FR.ensemble.v, 1) + " %");
+  ecrire("m-prix", `30 pays européens · mise à jour mensuelle · données à fin ${moisFr(d.mois)}.`);
+}).catch(() => {});
+</script>
+</body>
+</html>

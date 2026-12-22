@@ -114,6 +114,9 @@ jobs:
       - name: Étape 8 — Données du site public
         run: python indice1/etape8_site.py
 
+      - name: Étape 8 bis — Répertoire des sources du site
+        run: python commun/sources_site.py
+
       - name: Publier les résultats dans le dépôt
         run: |
           git config user.name "castorq-bot"

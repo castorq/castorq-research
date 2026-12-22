@@ -161,7 +161,7 @@ Seuls des agrégats sont publiés. Les données individuelles téléchargées re
 
 ## Site public (`docs/`)
 
-Le site est publié par GitHub Pages depuis le dossier `docs/`, sans dépendance externe : une page d'accueil CastorQ Research (`docs/index.html`), une page par indice (`docs/indice1/`), et une feuille de style commune (`docs/assets/castorq.css`) que remplacera la future identité de marque. La page de l'indice 1 lit deux fichiers préparés à l'avance : `docs/donnees/indice1.json` (écrit chaque mois par `indice1/etape8_site.py`) et `docs/assets/departements.json` (fond de carte, IGN Admin Express, Licence Ouverte, généré une fois par `outils/fond_de_carte.py`). La page ne refait aucun calcul.
+Le site est publié par GitHub Pages depuis le dossier `docs/`, sans dépendance externe : une page d'accueil (`docs/index.html`), les rubriques Actifs et garanties (`docs/actifs/`, dont `fonds-de-commerce/`), Marchés (`docs/marches/`, qui mène à `docs/indice1/` et `docs/ipch/`) et Données et méthode (`docs/donnees-methode/`, répertoire des sources écrit par `commun/sources_site.py`), des fonctions communes (`docs/assets/commun.js`) et une feuille de style commune (`docs/assets/castorq.css`) que remplacera la future identité de marque. La page de l'indice 1 lit deux fichiers préparés à l'avance : `docs/donnees/indice1.json` (écrit chaque mois par `indice1/etape8_site.py`) et `docs/assets/departements.json` (fond de carte, IGN Admin Express, Licence Ouverte, généré une fois par `outils/fond_de_carte.py`). La page ne refait aucun calcul.
 
 Le graphique de survie du site montre toujours les sociétés commerciales : pour l'ensemble des entreprises, la survie est faussée par les radiations massives de micro-entrepreneurs en fin d'année.
 

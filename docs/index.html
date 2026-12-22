@@ -3,87 +3,93 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CastorQ Research — Indicateurs du risque de crédit à partir de données ouvertes</title>
-<meta name="description" content="CastorQ Research publie des indicateurs avancés du risque de crédit sur les actifs servant de garantie, construits à partir de données publiques, avec un code ouvert.">
+<title>CastorQ Research — European Specialty Finance &amp; Credit Research</title>
+<meta name="description" content="Plateforme indépendante de recherche sur la finance spécialisée et le crédit adossé à des actifs en Europe : valeur des garanties, défaillances et conditions de financement.">
 <link rel="stylesheet" href="assets/castorq.css">
 </head>
 <body>
 <div class="page">
   <div class="nav">
     <a class="logo" href="./">CastorQ Research</a>
-    <nav>
+    <nav aria-label="Rubriques du site">
       <a href="./" aria-current="page">Accueil</a>
-      <a href="indice1/">Défaillances et survie</a>
-      <a href="ipch/">Prix détaillés</a>
-      <a href="https://github.com/castorq/castorq-research#readme">Méthode</a>
-      <a href="https://github.com/castorq/castorq-research/tree/main/data">Données</a>
+      <a href="actifs/">Actifs et garanties</a>
+      <a href="marches/">Marchés</a>
+      <a href="donnees-methode/">Données et méthode</a>
     </nav>
   </div>
-
   <header>
-    <h1>Combien vaut une garantie quand l'emprunteur va mal ?</h1>
-    <p class="sous-titre">CastorQ Research publie des indicateurs avancés du risque de crédit sur les actifs qui servent de garantie, construits uniquement à partir de données publiques.</p>
+    <div class="marque" lang="en">European Specialty Finance &amp; Credit Research</div>
+    <h1>Recherche sur la finance spécialisée et le crédit adossé à des actifs</h1>
+    <p class="sous-titre presentation">CastorQ Research est une plateforme indépendante de recherche consacrée aux marchés européens du crédit adossé à des actifs. À partir de registres publics et de données alternatives, elle analyse la valeur des garanties, les défaillances et le recouvrement, ainsi que les conditions de financement, par secteur et par pays. La couverture commence par la France et s'étend progressivement.</p>
   </header>
 
   <section>
-    <h2>Indices</h2>
-    <p class="chapeau">Chaque indice repose sur des sources ouvertes, une méthode publiée et une mise à jour automatique.</p>
-    <div class="cartes">
-      <a class="carte-indice" href="indice1/">
-        <div class="etiquette">Indice 1 · France · mensuel</div>
-        <h3>Défaillances et survie des entreprises</h3>
-        <div class="chiffre chiffres" id="chiffre-societes">–</div>
-        <p id="legende-societes">des sociétés commerciales placées en procédure collective sur 12 mois.</p>
-        <p style="margin-top:10px" id="detail-indice1">Par secteur et par département, avec la survie des entreprises par année de création.</p>
-      </a>
-      <a class="carte-indice" href="ipch/">
-        <div class="etiquette">Série de diffusion · Europe · mensuel</div>
-        <h3>Observatoire des prix détaillés</h3>
-        <div class="chiffre chiffres" id="chiffre-ipch">–</div>
-        <p id="legende-ipch">de hausse des prix sur 12 mois en France.</p>
-        <p style="margin-top:10px">Le prix que facturent nos secteurs, des paniers thématiques et les postes qui bougent le plus, dans 30 pays européens.</p>
-      </a>
-      <div class="carte-indice a-venir">
-        <div class="etiquette">À venir</div>
-        <h3>D'autres indices sont en préparation</h3>
-        <p>Ils suivront la même règle : des données publiques, une méthode publiée, un code ouvert.</p>
-      </div>
+    <h2>Repères</h2>
+    <p class="chapeau" id="date-reperes">France.</p>
+    <div class="reperes">
+      <a class="repere" href="indice1/"><div class="valeur chiffres" id="r-taux">–</div><p>des sociétés commerciales en procédure collective sur 12 mois</p></a>
+      <a class="repere" href="actifs/fonds-de-commerce/"><div class="valeur chiffres" id="r-vendu">–</div><p>des sociétés commerciales liquidées ont vu leur fonds de commerce vendu en 24 mois</p></a>
+      <a class="repere" href="actifs/fonds-de-commerce/#titre-decote"><div class="valeur chiffres" id="r-decote">–</div><p>de décote médiane sur les fonds de commerce vendus en liquidation</p></a>
+      <a class="repere" href="indice1/#tendances"><div class="valeur chiffres" id="r-tension">–</div><p>secteurs suivis en tension</p></a>
     </div>
   </section>
 
   <section>
-    <h2>Nos principes</h2>
-    <div class="definitions" style="grid-template-columns: repeat(auto-fit, minmax(380px, 1fr))">
-      <div><h3>Données ouvertes</h3><p>Uniquement des sources officielles ou publiques, sous licence compatible (Licence Ouverte en priorité).</p></div>
-      <div><h3>Reproductible</h3><p>Le code est public : chaque chiffre peut être recalculé et retracé jusqu'à sa source.</p></div>
-      <div><h3>Contrôlé</h3><p>Avant chaque publication, des contrôles automatiques bloquent la mise en ligne en cas d'anomalie dans les sources.</p></div>
-      <div><h3>Factuel</h3><p>Nous publions des taux, jamais d'interprétation sur un secteur ou un territoire au-delà de ce que disent les chiffres.</p></div>
+    <h2>Rubriques</h2>
+    <div class="cartes" style="margin-top:16px">
+      <a class="carte-indice" href="actifs/"><div class="etiquette" lang="en">Assets &amp; Collateral</div><h3>Actifs et garanties</h3><p>Sept classes d'actifs, du fonds de commerce aux infrastructures : valeur, liquidité et sort après une défaillance.</p></a>
+      <a class="carte-indice" href="marches/"><div class="etiquette" lang="en">Markets</div><h3>Marchés</h3><p>Défaillances et procédures, conditions de financement et prix, par secteur et par territoire.</p></a>
+      <a class="carte-indice" href="donnees-methode/"><div class="etiquette" lang="en">Data &amp; Methodology</div><h3>Données et méthode</h3><p>Répertoire des sources, fiabilité et limites, contrôles, méthode et code source.</p></a>
+    </div>
+  </section>
+
+  <section>
+    <h2>Dernières mises à jour</h2>
+    <table id="mises-a-jour"><tbody></tbody></table>
+  </section>
+
+  <section>
+    <h2>Principes</h2>
+    <div class="definitions" style="margin-top:16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr))">
+      <div><h3>Sources vérifiées</h3><p>Registres publics, statistiques officielles et données alternatives, utilisés dans le respect de leur licence.</p></div>
+      <div><h3>Mesures indirectes signalées</h3><p>Une estimation issue de données alternatives est toujours présentée comme telle, avec son niveau de fiabilité.</p></div>
+      <div><h3>Résultats reproductibles</h3><p>La méthode et le code sont publics. Des contrôles automatiques précèdent chaque publication.</p></div>
+      <div><h3>Lecture factuelle</h3><p>Les limites de chaque mesure sont indiquées. Aucun jugement n'est porté sur une entreprise ou un territoire.</p></div>
     </div>
   </section>
 
   <footer>
-    <p>CastorQ Research · Code sous licence MIT · <a href="https://github.com/castorq/castorq-research">Code source</a></p>
+    <p>CastorQ Research publie des mesures à des fins d'information et de recherche. Ce site ne constitue pas un conseil en investissement. Code sous licence MIT · <a href="https://github.com/castorq/castorq-research">Code source</a></p>
   </footer>
 </div>
+<div class="bulle" id="bulle" role="tooltip"></div>
+<script src="assets/commun.js"></script>
 <script>
 "use strict";
-// Le chiffre du mois de l'indice 1, lu dans le même fichier que sa page
-const MOIS = ["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"];
-fetch("donnees/indice1.json").then(r => r.json()).then(d => {
-  const f = d.france.societes, [a, m] = d.mois_definitif.split("-");
-  document.getElementById("chiffre-societes").textContent =
-    f.taux_12m.toLocaleString("fr-FR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " %";
-  document.getElementById("legende-societes").textContent =
-    `des sociétés commerciales placées en procédure collective sur 12 mois, à fin ${MOIS[+m - 1]} ${a}.`;
+// Chiffres et dates lus dans les mêmes fichiers que les pages détaillées
+const lire = f => fetch("donnees/" + f).then(r => r.json());
+const ecrire = (id, texte) => { document.getElementById(id).textContent = texte; };
+const publications = [];
+function publier(date, titre, periode, lien) {
+  publications.push({ date, titre, periode, lien });
+  publications.sort((a, b) => b.date.localeCompare(a.date) || a.titre.localeCompare(b.titre));
+  document.querySelector("#mises-a-jour tbody").innerHTML = publications.map(p =>
+    `<tr><td class="chiffres">${new Date(p.date).toLocaleDateString("fr-FR")}</td><td><a href="${p.lien}">${p.titre}</a></td><td>Données à fin ${moisFr(p.periode)}</td></tr>`).join("");
+}
+lire("indice1.json").then(d => {
+  const ens = x => x.secteurs.find(s => s.niveau === "ensemble");
+  ecrire("r-taux", nf(d.france.societes.taux_12m) + " %");
+  ecrire("r-vendu", nf(ens(d.apres.liquidite.societes).vendu_24m, 1) + " %");
+  ecrire("r-decote", "−" + nf(ens(d.apres.decote).decote, 0) + " %");
+  ecrire("date-reperes", `France, données à fin ${moisFr(d.mois_definitif)}. Liquidité : liquidations ouvertes de 2015 à 2023. Décote : ventes de 2015 à 2026.`);
+  publier(d.mise_a_jour, "Défaillances, survie et fonds de commerce", d.mois_definitif, "indice1/");
 }).catch(() => {});
-// Le chiffre du mois de l’Observatoire des prix détaillés
-fetch("donnees/ipch.json").then(r => r.json()).then(d => {
-  const v = d.valeurs.FR.ensemble.v, [a, m] = d.mois.split("-");
-  document.getElementById("chiffre-ipch").textContent =
-    v.toLocaleString("fr-FR", { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + " %";
-  document.getElementById("legende-ipch").textContent =
-    `de hausse des prix sur 12 mois en France, à fin ${MOIS[+m - 1]} ${a}.`;
+lire("tendances.json").then(d => {
+  ecrire("r-tension", `${d.secteurs.filter(s => s.dernier.etat === "tension").length} sur ${d.secteurs.length}`);
+  publier(d.mis_a_jour, "Tendances sectorielles", d.mois, "indice1/#tendances");
 }).catch(() => {});
+lire("ipch.json").then(d => publier(d.mis_a_jour, "Observatoire des prix détaillés", d.mois, "ipch/")).catch(() => {});
 </script>
 </body>
 </html>

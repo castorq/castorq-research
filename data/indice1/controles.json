@@ -65,6 +65,13 @@
       "bloquant": true,
       "valeur": 7,
       "detail": "7 sources étiquetées, 6 domaines interrogés, tous connus ; usage commercial à vérifier : Défaillances et crédits (API Webstat) ; Stat Info « Les défaillances d'entreprises » (page web)"
+    },
+    {
+      "controle": "9. Lecture des prix de vente des fonds",
+      "ok": true,
+      "bloquant": true,
+      "valeur": 99.1,
+      "detail": "au moins 99,1 % des prix cités sont lus chaque année depuis 2015 (minimum en 2016 ; limite 95 %)"
     }
   ]
 }

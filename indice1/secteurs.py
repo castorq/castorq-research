@@ -481,6 +481,46 @@ FILIERES = {
 }
 
 
+# ---------------------------------------------------------------------------
+# Types de fonds de commerce (22 décembre 2026) : utilisés UNIQUEMENT pour la page
+# Actifs et garanties › Fonds de commerce (étapes 4d, 4e et 4h). Ce ne sont pas
+# des secteurs suivis : aucun taux de défaillance n'est calculé à ce niveau.
+# Codes rév. 2 retenus : au moins 90 % de leurs sociétés actives tombent dans le
+# type en NAF 2025 (mesuré sur Sirene du 01/12/2026). Tabac et presse sont réunis
+# car la NAF 2025 en regroupe une partie dans un même code (47.92H).
+# Clé : (nom affiché, codes NAF 2025, codes NAF rév. 2).
+# ---------------------------------------------------------------------------
+TYPES_FONDS = {
+    "restaurant": ("Restaurant", ["56.11G", "56.11H"], ["56.10A", "56.10B"]),
+    "restauration_rapide": ("Restauration rapide", ["56.11J"], ["56.10C"]),
+    "bar_cafe": ("Bar, café", ["56.30Y"], ["56.30Z"]),
+    "hotel": ("Hôtel", ["55.10Y"], ["55.10Z"]),
+    "boulangerie": ("Boulangerie, pâtisserie", ["10.71H", "10.71J"], ["10.71C", "10.71D"]),
+    "boucherie": ("Boucherie, charcuterie", ["10.13H", "47.22Y"], ["10.13B", "47.22Z"]),
+    "epicerie": ("Épicerie, supérette", ["47.11G", "47.11H"], ["47.11A", "47.11B", "47.11C"]),
+    "tabac_presse": ("Tabac, presse", ["47.26Y", "47.62Y", "47.92H"], ["47.26Z", "47.62Z"]),
+    "pharmacie": ("Pharmacie", ["47.73Y"], ["47.73Z"]),
+    "habillement": ("Habillement, chaussures", ["47.71Y", "47.72G"], ["47.71Z", "47.72A"]),
+    "fleuriste": ("Fleuriste, animalerie", ["47.76Y"], ["47.76Z"]),
+    "optique": ("Optique", ["47.74G"], ["47.78A"]),
+    "bijouterie": ("Bijouterie, horlogerie", ["47.77Y"], ["47.77Z"]),
+    "coiffure": ("Salon de coiffure", ["96.21G", "96.21H"], ["96.02A"]),
+    "institut_beaute": ("Institut de beauté", ["96.22Y"], ["96.02B"]),
+    "pressing_laverie": ("Pressing, laverie", ["96.10H"], ["96.01B"]),
+    "garage": ("Garage automobile", ["95.31G", "95.31H"], ["45.20A", "45.20B"]),
+    "auto_ecole": ("Auto-école", ["85.53Y"], ["85.53Z"]),
+    "agence_immobiliere": ("Agence immobilière", ["68.31Y"], ["68.31Z"]),
+}
+
+
+def type_fonds_sql(colonne_naf25: str, colonne_rev2: str) -> str:
+    """CASE SQL qui attribue le type de fonds (code NAF 2025 d'abord, rév. 2 à défaut)."""
+    lignes = [f"WHEN {condition_sql(colonne_naf25, n)} THEN '{t}'" for t, (_, n, _) in TYPES_FONDS.items()]
+    lignes += [f"WHEN {colonne_naf25} IS NULL AND {condition_sql(colonne_rev2, r)} THEN '{t}'"
+               for t, (_, _, r) in TYPES_FONDS.items()]
+    return "CASE " + " ".join(lignes) + " ELSE 'autres' END"
+
+
 def condition_sql(colonne: str, codes: list) -> str:
     """Transforme une liste de codes en condition SQL (« 41* » = préfixe)."""
     morceaux = []

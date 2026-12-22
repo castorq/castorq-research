@@ -87,6 +87,9 @@ jobs:
       - name: Étape 4 quinquies — Liquidité des garanties (le fonds trouve-t-il un acheteur ?)
         run: python indice1/etape4e_liquidite.py
 
+      - name: Étape 4 octies — Prix d'achat et de revente d'un même fonds
+        run: python indice1/etape4h_achat_revente.py
+
       - name: Étape 4 sexies — Défaillances pondérées par les effectifs
         run: python indice1/etape4f_effectifs.py
 

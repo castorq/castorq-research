@@ -19,6 +19,8 @@ from pathlib import Path
 
 import pandas as pd
 
+from secteurs import TYPES_FONDS
+
 RACINE = Path(__file__).resolve().parent.parent
 DONNEES = RACINE / "data" / "indice1"
 SORTIE = RACINE / "docs" / "donnees" / "indice1.json"
@@ -234,43 +236,61 @@ def apres_la_defaillance():
                         "repartition_36m": arrondi(100 * g["nb_avec_repartition"].sum() / n, 1)})
         resultat["liquidations"][cle] = {"generations": gens, "secteurs": sec}
 
-    # Décote de cession : un seul périmètre (le vendeur est une entreprise en liquidation)
-    d = pd.read_csv(DONNEES / "decote_cession.csv")
-    periodes = [{"periode": x["periode"], "nb": int(x["nb_ventes_procedure"]),
-                 "decote": arrondi(x["decote_pct"], 1)}
-                for _, x in d[d["niveau"] == "ensemble"].iterrows()]
-    tout = d[d["periode"] == "2015-2026"]
-    sec = []
-    for _, x in tout.iterrows():
-        nom = "Ensemble" if x["niveau"] == "ensemble" else nom_groupe(x["niveau"], x["groupe"])
-        if nom is None or x["nb_ventes_procedure"] < 100:      # moins de 100 ventes : non publié seul
-            continue
-        sec.append({"nom": nom, "niveau": x["niveau"], "nb": int(x["nb_ventes_procedure"]),
-                    "prix_procedure": int(x["prix_median_procedure"]),
-                    "prix_hors_procedure": int(x["prix_median_hors_procedure"]),
-                    "decote": arrondi(x["decote_pct"], 1),
-                    "decote_meme_departement": arrondi(x["decote_meme_departement_pct"], 1)})
-    resultat["decote"] = {"periodes": periodes, "secteurs": sec}
+    # Fonds de commerce (page Actifs et garanties), par type de fonds
+    def nom_type(x):
+        return "Ensemble" if x["niveau"] == "ensemble" else TYPES_FONDS[x["groupe"]][0]
 
-    # Liquidité des garanties : le fonds de l'entreprise liquidée trouve-t-il un acheteur ?
+    # Décote de cession : un seul périmètre (le vendeur est une entreprise en liquidation).
+    # Moins de 100 ventes en procédure : décote non publiée seule.
+    d = pd.read_csv(DONNEES / "decote_cession.csv")
+    d = d[d["niveau"].isin(["ensemble", "type_fonds"])]
+    ens = d[d["niveau"] == "ensemble"]
+    tout = d[(d["periode"] == "2015-2026") & (d["nb_ventes_procedure"] >= 100)]
+    resultat["decote"] = {
+        "periodes": [{"periode": x["periode"], "nb": int(x["nb_ventes_procedure"]),
+                      "decote": arrondi(x["decote_pct"], 1)} for _, x in ens.iterrows()],
+        "types": [{"nom": nom_type(x), "nb": int(x["nb_ventes_procedure"]),
+                   "prix_procedure": int(x["prix_median_procedure"]),
+                   "prix_hors_procedure": int(x["prix_median_hors_procedure"]),
+                   "decote": arrondi(x["decote_pct"], 1),
+                   "decote_meme_departement": arrondi(x["decote_meme_departement_pct"], 1)}
+                  for _, x in tout.iterrows()]}
+
+    # Valeur hors difficulté : prix médian des ventes hors procédure, période récente
+    recent = d[d["periode"] == "2023-2026"]
+    resultat["valeur_fonds"] = {
+        "periode": "2023-2026",
+        "types": [{"nom": nom_type(x), "nb": int(x["nb_ventes_hors_procedure"]),
+                   "prix": int(x["prix_median_hors_procedure"])} for _, x in recent.iterrows()]}
+
+    # Liquidité : le fonds de l'entreprise liquidée trouve-t-il un acheteur ?
+    # Deux populations : toutes les liquidations, et celles où l'achat d'un fonds est prouvé
     lq = pd.read_csv(DONNEES / "liquidite_garanties.csv", dtype={"generation": str})
     resultat["liquidite"] = {}
     for perimetre, cle in PERIMETRES.items():
-        lp = lq[lq["perimetre"] == perimetre]
-        gens = [{"generation": int(x["generation"]), "nb": int(x["nb_liquidations"]),
-                 "vendu_12m": arrondi(x["part_vendue_12m"], 1), "vendu_24m": arrondi(x["part_vendue_24m"], 1),
-                 "delai": None if pd.isna(x["delai_median_jours"]) else int(x["delai_median_jours"])}
-                for _, x in lp[(lp["niveau"] == "ensemble") & (lp["generation"] != "toutes")]
-                .sort_values("generation").iterrows()]
-        sec = []
-        for _, x in lp[lp["generation"] == "toutes"].iterrows():
-            nom = "Ensemble" if x["niveau"] == "ensemble" else nom_groupe(x["niveau"], x["groupe"])
-            if nom is None:
-                continue
-            sec.append({"nom": nom, "niveau": x["niveau"], "nb": int(x["nb_liquidations"]),
+        resultat["liquidite"][cle] = {}
+        for population in ("toutes", "fonds_achete"):
+            lp = lq[(lq["perimetre"] == perimetre) & (lq["population"] == population)
+                    & lq["niveau"].isin(["ensemble", "type_fonds"])]
+
+            def ligne(x):
+                return {"nb": int(x["nb_liquidations"]), "vendu_12m": arrondi(x["part_vendue_12m"], 1),
                         "vendu_24m": arrondi(x["part_vendue_24m"], 1),
-                        "delai": None if pd.isna(x["delai_median_jours"]) else int(x["delai_median_jours"])})
-        resultat["liquidite"][cle] = {"generations": gens, "secteurs": sec}
+                        "vendu_ou_plan": arrondi(x["part_vendue_ou_plan_24m"], 1),
+                        "delai": entier(x["delai_median_jours"])}
+            gens = lp[(lp["niveau"] == "ensemble") & (lp["generation"] != "toutes")].sort_values("generation")
+            resultat["liquidite"][cle][population] = {
+                "generations": [{"generation": int(x["generation"]), **ligne(x)} for _, x in gens.iterrows()],
+                "types": [{"nom": nom_type(x), **ligne(x)} for _, x in lp[lp["generation"] == "toutes"].iterrows()]}
+
+    # Prix de revente d'un même fonds, en part de son prix d'achat
+    ar = pd.read_csv(DONNEES / "fonds_achat_revente.csv")
+    resultat["achat_revente"] = {
+        situation: [{"nom": nom_type(x), "nb": int(x["nb_paires"]), "achat": int(x["prix_median_achat"]),
+                     "vente": int(x["prix_median_vente"]), "q1": arrondi(x["rapport_q1_pct"], 0),
+                     "mediane": arrondi(x["rapport_median_pct"], 0), "q3": arrondi(x["rapport_q3_pct"], 0),
+                     "annees": arrondi(x["duree_mediane_annees"], 1)} for _, x in g.iterrows()]
+        for situation, g in ar.groupby("situation")}
     return resultat
 
 

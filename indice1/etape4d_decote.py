@@ -46,6 +46,7 @@ import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from etape4c_liquidations import debuts_de_liquidation  # noqa: E402
+from secteurs import type_fonds_sql  # noqa: E402
 
 RACINE = Path(__file__).resolve().parent.parent
 CACHE = RACINE / "cache"
@@ -96,10 +97,11 @@ def ventes_avec_statut():
     utiles = pd.DataFrame({"siren": pd.concat([ventes["siren_vendeur"],
                                                ventes["siren_acheteur"]]).dropna().unique()})
     sirene = duckdb.sql(f"""
-        SELECT s.siren, s.secteur, s.grand_secteur, s.departement
+        SELECT s.siren, s.secteur, s.grand_secteur, s.departement,
+               {type_fonds_sql("s.code_naf25", "s.code_rev2")} AS type_fonds
         FROM '{CACHE / "sirene_unites_legales.parquet"}' s JOIN utiles u ON u.siren = s.siren
     """).df().set_index("siren")
-    for col in ["secteur", "grand_secteur"]:
+    for col in ["secteur", "grand_secteur", "type_fonds"]:
         ventes[col] = ventes["siren_vendeur"].map(sirene[col]).fillna(
             ventes["siren_acheteur"].map(sirene[col]))
     ventes["departement"] = ventes["departement_bodacc"]
@@ -140,7 +142,8 @@ def main():
           f"{ventes['procedure'].sum()} ({ventes['procedure'].mean():.1%}) dont repérées par "
           f"le SIREN du vendeur : {ventes['en_liquidation'].sum()}, par le texte seul : "
           f"{(ventes['mention_procedure'] & ~ventes['en_liquidation']).sum()}")
-    lignes = decotes(ventes, None) + decotes(ventes, "secteur") + decotes(ventes, "grand_secteur")
+    lignes = decotes(ventes, None) + decotes(ventes, "secteur") + decotes(ventes, "grand_secteur") \
+        + decotes(ventes, "type_fonds")
     t = pd.DataFrame(lignes)
     t = t[~t["groupe"].isin(["inconnu", "autres"])]
     t.to_csv(DOSSIER / "decote_cession.csv", index=False)

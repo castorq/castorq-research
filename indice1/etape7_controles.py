@@ -337,6 +337,23 @@ def controle_licences():
     return resultat(nom, True, len(t), detail)
 
 
+def controle_lecture_prix():
+    """9. Les prix de vente des fonds cités dans les annonces sont bien lus.
+
+    Ajouté le 22 décembre 2026 : un changement d'écriture des greffes (point décimal)
+    avait fait perdre plus de la moitié des prix depuis 2020 sans aucune alarme."""
+    nom = "9. Lecture des prix de vente des fonds"
+    fichier = DONNEES / "ventes_lecture_prix.csv"
+    if not fichier.exists():
+        return resultat(nom, False, None, "ventes_lecture_prix.csv absent")
+    t = pd.read_csv(fichier)
+    t = t[(t["annee"] >= 2015) & (t["nb_prix_cites"] >= 1000)]   # début janvier : trop peu d'annonces
+    pire = t.loc[t["part_lue_pct"].idxmin()]
+    return resultat(nom, bool(pire["part_lue_pct"] >= 95), float(pire["part_lue_pct"]),
+                    f"au moins {fr(pire['part_lue_pct'], 1)} % des prix cités sont lus chaque année depuis 2015 "
+                    f"(minimum en {int(pire['annee'])} ; limite 95 %)")
+
+
 def main():
     mois = dernier_mois_definitif()
     mensuel = pd.read_csv(DONNEES / "bodacc_ouvertures_mensuelles.csv")
@@ -352,6 +369,7 @@ def main():
         controle_provisoire(),
         controle_filiere(),
         controle_licences(),
+        controle_lecture_prix(),
     ]
     echecs = [r for r in resultats if r["bloquant"] and not r["ok"]]
 

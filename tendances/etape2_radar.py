@@ -1,5 +1,5 @@
 """
-Onglet « Tendances » de l'indice 1 — étape 2 : le radar sectoriel
+Tendances sectorielles (Marchés › Financement) — étape 2 : le radar sectoriel
 =================================================================
 
 Pour chaque secteur et chaque mois m (le dernier mois connu de l'indice de

@@ -57,7 +57,7 @@
   dialog h3 { margin: 0 0 2px; font-size: 19px; }
   dialog .quoi { color: var(--texte-2); font-size: 14px; margin: 0 0 12px; }
   .fermer { float: right; font: inherit; font-size: 22px; line-height: 1; border: 0; background: none; cursor: pointer; color: var(--texte-2); }
-  @media (max-width: 760px) { .colonnes { grid-template-columns: 1fr; } .masque-mobile { display: none; } }
+  @media (max-width: 760px) { .colonnes { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body class="sans-perimetre">
@@ -72,7 +72,7 @@
     </nav>
   </div>
   <header>
-    <div class="marque">Marchés · Prix · Eurostat IPCH</div>
+    <nav class="fil" aria-label="Fil d'Ariane"><ol><li><a href="../">Accueil</a></li><li><a href="../marches/">Marchés</a></li><li aria-current="page">Prix</li></ol></nav>
     <h1>Observatoire des prix détaillés</h1>
     <p class="sous-titre">Chaque mois, dans 30 pays européens : le prix que facturent les secteurs suivis par CastorQ, des paniers thématiques et les postes qui bougent le plus. Chaque prix est comparé à l'inflation d'ensemble du même pays.</p>
     <p class="meta" id="meta">Chargement des données…</p>
@@ -107,7 +107,7 @@
   <section id="secteurs">
     <h2>Le prix que facturent nos secteurs</h2>
     <p class="chapeau" id="chapeau-secteurs"></p>
-    <table class="prix" id="table-secteurs"></table>
+    <div class="tableau-defile" style="max-height:none"><table class="prix" id="table-secteurs"></table></div>
   </section>
 
   <section id="classement">
@@ -123,16 +123,19 @@
     </div>
   </section>
 
-  <section id="methode">
-    <h2>Méthode</h2>
+  <section id="lecture">
+    <h2>Définitions</h2>
     <div class="definitions">
-      <div><h3>Source</h3><p>Indice des prix à la consommation harmonisé (IPCH) d'Eurostat, nomenclature ECOICOP version 2, base 2025 = 100. Mise à jour automatique dès qu'Eurostat publie un nouveau mois.</p></div>
       <div><h3>Variation sur 12 mois</h3><p>Évolution du prix entre le même mois de l'année précédente et le dernier mois publié (par exemple novembre 2026 par rapport à novembre 2025). Ce n'est pas une moyenne annuelle. Nos calculs retrouvent les chiffres d'Eurostat à 0,05 point près.</p></div>
       <div><h3>Écart en points</h3><p>Variation du poste moins l'inflation d'ensemble <b>du même pays</b>. En France, +2 points : le poste augmente 2 points plus vite que l'ensemble des prix en France.</p></div>
-      <div><h3>Paniers</h3><p>Moyenne des postes, pondérée par leur poids dans le budget des ménages du pays (poids officiels d'Eurostat, revus chaque année), chaînée comme l'IPCH. Testée : la méthode retrouve l'agrégat officiel « boissons alcoolisées » à 0,06 point près. Panier non calculé si moins de 80 % de son poids est publié dans le pays.</p></div>
-      <div><h3>Limites</h3><p>Ce sont des prix de vente au consommateur, pas des marges. Certains postes très détaillés (le pain, par exemple) ne sont publiés que par une partie des pays. Le classement exclut les postes de moins de 1 ‰ du budget, trop volatils.</p></div>
-      <div><h3>Réutilisation</h3><p>Données Eurostat en libre réutilisation, avec mention de la source. Code et données de cette page sur <a href="https://github.com/castorq/castorq-research/tree/main/ipch">GitHub</a>.</p></div>
     </div>
+  </section>
+
+  <section id="methode" class="contexte">
+    <h2>Méthode et contrôles</h2>
+    <ul>
+      <li><a href="../donnees-methode/#prix">Données et méthode › Prix</a> : source, calcul des paniers, limites et contrôles du mois.</li>
+    </ul>
   </section>
 
   <footer>

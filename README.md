@@ -161,7 +161,9 @@ Seuls des agrégats sont publiés. Les données individuelles téléchargées re
 
 ## Site public (`docs/`)
 
-Le site est publié par GitHub Pages depuis le dossier `docs/`, sans dépendance externe : une page d'accueil (`docs/index.html`), les rubriques Actifs et garanties (`docs/actifs/`, dont `fonds-de-commerce/`), Marchés (`docs/marches/`, qui mène à `docs/indice1/` et `docs/ipch/`) et Données et méthode (`docs/donnees-methode/`, répertoire des sources écrit par `commun/sources_site.py`), des fonctions communes (`docs/assets/commun.js`) et une feuille de style commune (`docs/assets/castorq.css`) que remplacera la future identité de marque. La page de l'indice 1 lit deux fichiers préparés à l'avance : `docs/donnees/indice1.json` (écrit chaque mois par `indice1/etape8_site.py`) et `docs/assets/departements.json` (fond de carte, IGN Admin Express, Licence Ouverte, généré une fois par `outils/fond_de_carte.py`). La page ne refait aucun calcul.
+Le site est publié par GitHub Pages depuis le dossier `docs/`, sans dépendance externe : une page d'accueil (`docs/index.html`), les rubriques Actifs et garanties (`docs/actifs/`, dont `fonds-de-commerce/`), Marchés (`docs/marches/`, qui mène aux trois thèmes Défaillances `docs/indice1/`, Financement `docs/marches/financement/` et Prix `docs/ipch/`) et Données et méthode (`docs/donnees-methode/` : répertoire des sources écrit par `commun/sources_site.py`, méthode et contrôles du mois de toutes les séries), des fonctions communes (`docs/assets/commun.js`) et une feuille de style commune (`docs/assets/castorq.css`) que remplacera la future identité de marque. La page de l'indice 1 lit deux fichiers préparés à l'avance : `docs/donnees/indice1.json` (écrit chaque mois par `indice1/etape8_site.py`) et `docs/assets/departements.json` (fond de carte, IGN Admin Express, Licence Ouverte, généré une fois par `outils/fond_de_carte.py`). La page ne refait aucun calcul.
+
+Avant de proposer une modification du site : `python outils/test_site.py` (pages, liens, gabarit, anciennes adresses, affichage sur téléphone). Les anciennes adresses `indice1/#tendances` et `indice1/#methode` renvoient vers les nouvelles pages.
 
 Le graphique de survie du site montre toujours les sociétés commerciales : pour l'ensemble des entreprises, la survie est faussée par les radiations massives de micro-entrepreneurs en fin d'année.
 
@@ -182,7 +184,7 @@ L'automatisation mensuelle est décrite dans [`.github/workflows/indice1_mensuel
 
 ## Sources et licences
 
-Chaque source interrogée par le code est étiquetée dans [`sources_licences.csv`](sources_licences.csv) : licence, étiquette (Etalab / ODbL / non commerciale / conditions d'utilisation), usage commercial permis ou non, mention obligatoire, date de vérification. Le contrôle n° 8 bloque la publication si le code interroge un domaine absent de ce fichier. Règle : la vitrine n'utilise que des sources compatibles avec un usage commercial ; une source non commerciale reste au labo. À ce jour, les données de la Banque de France sont signalées « à vérifier » : elles ne servent qu'à un contrôle, à une citation et à l'onglet Tendances, et la licence de leur jeu de données est relevée automatiquement chaque mois.
+Chaque source interrogée par le code est étiquetée dans [`sources_licences.csv`](sources_licences.csv) : licence, étiquette (Etalab / ODbL / non commerciale / conditions d'utilisation), usage commercial permis ou non, mention obligatoire, date de vérification. Le contrôle n° 8 bloque la publication si le code interroge un domaine absent de ce fichier. Règle : la vitrine n'utilise que des sources compatibles avec un usage commercial ; une source non commerciale reste au labo. À ce jour, les données de la Banque de France sont signalées « à vérifier » : elles ne servent qu'à un contrôle, à une citation et à la page Financement, et la licence de leur jeu de données est relevée automatiquement chaque mois.
 
 ## Historique de la méthode
 
@@ -203,7 +205,7 @@ Chaque source interrogée par le code est étiquetée dans [`sources_licences.cs
 
 ---
 
-# Indice 1 — onglet « Tendances » (radar sectoriel)
+# Tendances sectorielles (Marchés › Financement)
 
 Chaque mois, pour les 11 secteurs suivis par l'indice 1 (holdings exclus) : activité réelle, crédit bancaire, défaillances et créations de sociétés, et un état parmi quatre. **Un constat, pas une prévision** : le banc d'essai du 20 décembre 2026 (labo) a montré qu'une activité en baisse n'annonce pas, à elle seule, une hausse des défaillances.
 
@@ -255,10 +257,10 @@ Automatisation : [`.github/workflows/ipch_mensuel.yml`](.github/workflows/ipch_m
 | `indice1/` | Scripts de l'Indice 1, un par étape, commentés en français |
 | `data/indice1/` | Résultats publiés (CSV agrégés) |
 | `graphiques/indice1/` | Graphiques PNG mensuels |
-| `tendances/`, `data/tendances/` | Indice 1, onglet Tendances : scripts et résultats |
+| `tendances/`, `data/tendances/` | Tendances sectorielles (Marchés › Financement) : scripts et résultats |
 | `ipch/`, `data/ipch/`, `graphiques/ipch/` | Série de diffusion IPCH : scripts, résultats, graphiques |
 | `docs/` | Site public (GitHub Pages) |
-| `outils/` | Scripts à lancer une seule fois (fond de carte) |
+| `outils/` | Scripts ponctuels (fond de carte) et test du site (`test_site.py`) |
 | `.github/workflows/` | Calendriers d'exécution automatique |
 
 ## Principes

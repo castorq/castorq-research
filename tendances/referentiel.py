@@ -1,5 +1,5 @@
 """
-Onglet « Tendances » de l'indice 1 — référentiel
+Tendances sectorielles (Marchés › Financement) — référentiel
 ================================================
 
 Pour chaque secteur suivi par l'indice 1 (liste V1.6, holdings exclus) :

@@ -1,5 +1,5 @@
 """
-Onglet « Tendances » de l'indice 1 — étape 1 : téléchargement des sources
+Tendances sectorielles (Marchés › Financement) — étape 1 : téléchargement des sources
 =========================================================================
 
   1. Insee : indices de chiffre d'affaires (séries brutes, base 2021, marché

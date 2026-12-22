@@ -1,7 +1,9 @@
-// Onglet « Tendances » de l'indice 1 : radar sectoriel (données donnees/tendances.json)
+// Page Marchés › Financement : tendances sectorielles (données donnees/tendances.json)
 // Un constat, pas une prévision : l'état dit ce qui se passe, pas ce qui va se passer.
 "use strict";
 (function () {
+  // Adresse des données, calculée à partir de celle de ce script : la page peut changer de dossier
+  const DONNEES = new URL("../donnees/tendances.json", document.currentScript.src);
   const MOIS = ["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"];
   const MOIS_COURT = ["janv.","févr.","mars","avr.","mai","juin","juil.","août","sept.","oct.","nov.","déc."];
   const COULEURS = { expansion_financee: "#0052CC", expansion_peu_financee: "#FF8B00", expansion: "#7aa7e6",
@@ -131,12 +133,14 @@
 
     // Historique des états : 36 derniers mois
     const n = 36, debut = T.mois_liste.length - n, mois = T.mois_liste.slice(debut);
-    let g = `<div class="mosaique" style="grid-template-columns: minmax(150px, 220px) repeat(${n}, 1fr)"><div></div>` +
+    let g = `<div class="mosaique-defile"><div class="mosaique" style="--nb-mois:${n}"><div class="mos-coin"></div>` +
       mois.map((m, i) => `<div class="mos-mois">${(i % 6 === 0 || i === n - 1) ? moisCourt(m) : ""}</div>`).join("");
     T.secteurs.forEach((s, k) => { g += `<button type="button" class="mos-nom" data-k="${k}" title="Voir l'historique">${s.libelle} ›</button>` + s.hist.etat.slice(debut).map((e, i) =>
       `<div class="mos-case" data-k="${k}" data-i="${debut + i}" style="background:${e ? COULEURS[e] : "#fff"}"></div>`).join(""); });
-    $("tend-mosaique").innerHTML = g + "</div>" + '<div class="info-mosaique" hidden></div>';
+    $("tend-mosaique").innerHTML = g + "</div></div>" + '<div class="info-mosaique" hidden></div>';
     document.querySelectorAll(".mos-nom").forEach(b => b.addEventListener("click", () => zoom(T.secteurs[+b.dataset.k])));
+    // Sur téléphone la mosaïque défile : on part des mois les plus récents
+    const defile = document.querySelector(".mosaique-defile"); defile.scrollLeft = defile.scrollWidth;
     // Bulle au survol : toutes les données du secteur pour ce mois
     const bulle = document.querySelector(".info-mosaique");
     const ligne = (nom, v, gras) => `<span>${nom}<b class="${gras ? "fort" : ""}">${pct(v)}</b></span>`;
@@ -171,17 +175,9 @@
     window.addEventListener("scroll", () => { bulle.hidden = true; }, { passive: true });
   }
 
-  // La légende reste visible sous la barre des onglets pendant le défilement
-  function hauteurBarre() {
-    const b = document.querySelector(".barre");
-    document.documentElement.style.setProperty("--haut-barre", (b ? b.offsetHeight : 0) + "px");
-  }
-  window.addEventListener("resize", hauteurBarre);
-
   window.chargerTendances = function () {
-    hauteurBarre();
     if (T) return;
-    fetch("../donnees/tendances.json").then(r => r.json()).then(d => {
+    fetch(DONNEES).then(r => r.json()).then(d => {
       T = d; afficher();
       $("tend-zoom").addEventListener("click", e => { if (e.target === $("tend-zoom")) $("tend-zoom").close(); });
     }).catch(() => { $("tend-meta").textContent = "Les données n'ont pas pu être chargées."; });

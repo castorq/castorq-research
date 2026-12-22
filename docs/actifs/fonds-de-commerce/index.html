@@ -39,10 +39,10 @@
   <section id="actif">
     <h2>1. L'actif</h2>
     <p class="chapeau">Un fonds de commerce réunit les éléments qui permettent d'exploiter une activité commerciale : la clientèle, le droit au bail, le nom, le matériel et les marchandises. Les murs, les créances et les dettes n'en font pas partie. Il appartient à l'entrepreneur ou à la société qui exploite le commerce, sauf en location-gérance.</p>
-    <h3 class="sous-section">Entreprises dont l'achat d'un fonds est prouvé</h3>
+    <h3 class="sous-section">Sociétés ayant acheté leur fonds de commerce</h3>
     <p class="chapeau">Sirene recense les entreprises, pas les fonds qu'elles possèdent. La mesure retient donc celles dont le BODACC a publié l'achat d'un fonds dans les 7 ans avant leur liquidation, sans revente publiée entre-temps. <span id="texte-achat"></span></p>
     <div class="tableau-defile" style="max-height:none"><table id="table-achat"></table></div>
-    <p class="aide" style="margin-top:10px">Ce groupe ne comprend pas les fonds créés par l'entreprise elle-même, ni ceux achetés plus de 7 ans avant. Il se rapproche du cas d'un prêteur qui a financé l'achat d'un fonds.</p>
+    <p class="avertissement" style="margin-top:14px"><b>Deux exclusions.</b> Les fonds créés par l'entreprise elle-même, et ceux achetés plus de 7 ans avant la liquidation, ne sont pas repérés. La limite de 7 ans tient à la source : les annonces de vente en ligne commencent en 2008, et la même durée est appliquée à toutes les années. Ce groupe se rapproche du cas d'un prêteur qui a financé l'achat d'un fonds.</p>
     <p class="non-mesure"><span class="statut">Non mesuré à ce jour</span> Nombre total d'entreprises qui détiennent un fonds.</p>
   </section>
 
@@ -63,7 +63,7 @@
     <h2 id="titre-liquidite">4. Liquidité</h2>
     <p class="chapeau">Part des entreprises liquidées dont le fonds est vendu dans les 24 mois, liquidations ouvertes de 2015 à 2023. Ventes publiées au BODACC, avec ou sans prix.</p>
     <div style="display:flex; flex-wrap:wrap; gap:10px; margin-bottom:12px">
-      <div class="bascule" id="bascule-population" role="group" aria-label="Entreprises retenues"><button type="button" data-population="fonds_achete" aria-pressed="true">Achat d'un fonds prouvé</button><button type="button" data-population="toutes" aria-pressed="false">Toutes les liquidations</button></div>
+      <div class="bascule" id="bascule-population" role="group" aria-label="Entreprises retenues"><button type="button" data-population="fonds_achete" aria-pressed="true">Ayant acheté leur fonds de commerce</button><button type="button" data-population="toutes" aria-pressed="false">Toutes les liquidations</button></div>
       <div class="bascule" id="bascule-perimetre" role="group" aria-label="Périmètre"><button type="button" data-perimetre="societes" aria-pressed="true">Sociétés commerciales</button><button type="button" data-perimetre="toutes" aria-pressed="false">Toutes entreprises</button></div>
     </div>
     <div class="graphique" id="graph-liquidite"></div>
@@ -91,7 +91,7 @@
     <div class="tableau-defile" style="max-height:none; margin-bottom:20px"><table class="couverture" id="table-sources"></table></div>
     <div class="definitions">
       <div><h3>Part vendue : un plancher</h3><p>Seules les ventes publiées au BODACC sont comptées. Sur toutes les liquidations, le calcul inclut aussi des entreprises qui n'avaient pas de fonds à céder.</p></div>
-      <div><h3>Achat prouvé : une partie des détenteurs</h3><p>Un fonds acheté a déjà trouvé un acheteur une fois : il se revend sans doute mieux qu'un fonds créé. Ces chiffres ne s'étendent pas à tous les fonds.</p></div>
+      <div><h3>Fonds achetés : une partie des détenteurs</h3><p>Un fonds acheté a déjà trouvé un acheteur une fois : il se revend sans doute mieux qu'un fonds créé. Ces chiffres ne s'étendent pas à tous les fonds.</p></div>
       <div><h3>Même fonds : très probable</h3><p>Le BODACC ne numérote pas les fonds. Sont comparées les entreprises qui ont un seul achat et une seule vente, dans le même département. Prix non corrigés de l'inflation.</p></div>
       <div><h3>Décote : un plafond</h3><p>Le BODACC ne donne ni la taille ni le chiffre d'affaires du fonds. Une partie de l'écart de prix vient de fonds plus petits ou moins rentables.</p></div>
       <div><h3>Types de fonds</h3><p>D'après l'activité principale du vendeur dans Sirene. Un type n'est affiché qu'à partir de 100 cas (300 pour l'ensemble des liquidations).</p></div>
@@ -145,7 +145,7 @@ function dessinerActif() {
   ecrire("texte-achat", `De 2015 à 2023, c'est le cas de ${ent(a.nb)} sociétés commerciales liquidées sur ${ent(t.nb)}, soit ${pct(100 * a.nb / t.nb, 1)}.`);
   const lignes = sans(achete).map(x => ({ ...x, base: tous.find(y => y.nom === x.nom) })).filter(x => x.base)
     .map(x => ({ ...x, part: 100 * x.nb / x.base.nb })).sort((x, y) => y.part - x.part);
-  document.getElementById("table-achat").innerHTML = "<thead><tr><th>Type de fonds</th><th>Sociétés liquidées</th><th>dont achat d'un fonds prouvé</th><th>Part</th></tr></thead><tbody>" +
+  document.getElementById("table-achat").innerHTML = "<thead><tr><th>Type de fonds</th><th>Sociétés liquidées</th><th>dont ayant acheté leur fonds</th><th>Part</th></tr></thead><tbody>" +
     lignes.map(x => `<tr><td>${x.nom}</td><td class="chiffres">${ent(x.base.nb)}</td><td class="chiffres">${ent(x.nb)}</td><td class="chiffres">${pct(x.part, 0)}</td></tr>`).join("") + "</tbody>";
 }
 
@@ -183,7 +183,7 @@ function dessinerReperes() {
   const l = donnees.apres.liquidite.societes, a = ensemble(l.fonds_achete.types), t = ensemble(l.toutes.types);
   ecrire("r-vendu", pct(a.vendu_24m, 1));
   ecrire("r-delai", jours(a.delai));
-  ecrire("texte-lecture", `Même quand l'achat d'un fonds est prouvé, ${pct(100 - a.vendu_24m, 0)} des sociétés liquidées n'ont aucune vente publiée dans les 24 mois. Les prix ne portent que sur les fonds vendus : lus seuls, ils donnent une image trop favorable de la garantie. Sur l'ensemble des sociétés liquidées, y compris celles qui n'ont pas de fonds, la part vendue est de ${pct(t.vendu_24m, 1)}.`);
+  ecrire("texte-lecture", `Parmi les sociétés liquidées qui avaient acheté leur fonds de commerce, ${pct(100 - a.vendu_24m, 0)} n'ont aucune vente publiée dans les 24 mois. Les prix ne portent que sur les fonds vendus : lus seuls, ils donnent une image trop favorable de la garantie. Sur l'ensemble des sociétés liquidées, y compris celles qui n'ont pas de fonds, la part vendue est de ${pct(t.vendu_24m, 1)}.`);
 }
 
 function activer(id, attribut, action) {

@@ -17,6 +17,11 @@
       "detail": "dernier mois 2026-10 (retard 0 mois), encours des 6 sections 642 Md€, sections manquantes : aucune"
     },
     {
+      "controle": "Prix propres à chaque secteur",
+      "ok": true,
+      "detail": "hausse des prix de -0.9 à 7.0 % ; prix prolongé : Énergie et infrastructures ; série trop ancienne : aucune"
+    },
+    {
       "controle": "Seuils",
       "ok": true,
       "detail": "expansion ≥ 2.0 %, tension ≤ -2.0 %, écart 3.0 pts"

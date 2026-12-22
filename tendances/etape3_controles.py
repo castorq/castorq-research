@@ -5,10 +5,12 @@ Tendances sectorielles (Marchés › Financement) — étape 3 : contrôles (ala
 Si un contrôle échoue, rien n'est publié (GitHub t'envoie un e-mail).
   1. le mois de l'Insee n'est pas plus ancien que celui déjà en ligne ;
   2. tous les secteurs ont une activité réelle le dernier mois ;
-  3. crédit : si le fichier existe, les 5 sections sont présentes, le dernier
+  3. crédit : si le fichier existe, les sections sont présentes, le dernier
      mois de crédit a au plus 4 mois de retard sur l'Insee, et l'encours total
      des sections est plausible (entre 200 et 2 000 milliards d'euros) ;
-  4. les seuils publiés sont ceux du référentiel (pas de seuil modifié en douce).
+  4. prix propres au secteur : volumes à jour, prix de production avec au plus deux
+     mois de retard, et hausse des prix obtenue plausible (entre −15 et +25 %) ;
+  5. les seuils publiés sont ceux du référentiel (pas de seuil modifié en douce).
 
 Sortie : data/tendances/controles.json
 """
@@ -55,6 +57,14 @@ def main():
                  f"encours des {c.section.nunique()} sections {total:,.0f} Md€, sections manquantes : {manquantes or 'aucune'}")
     else:
         controle("Crédit bancaire (Banque de France)", True, "non disponible (clé absente) : signalé, non bloquant")
+
+    c = pd.read_csv(D / "correction_prix.csv").groupby(["secteur", "type"]).mois.max().reset_index()
+    c["retard"] = [(pd.Period(dernier, "M") - pd.Period(m, "M")).n for m in c.mois]
+    trop = c[c.retard > c.type.map({"volume": 0, "prix": R.PROLONGATION_PRIX})]
+    en_retard = c[(c.retard > 0) & ~c.secteur.isin(trop.secteur)].secteur.map(lambda s: R.SECTEURS[s][0]).tolist()
+    controle("Prix propres à chaque secteur", trop.empty and der.prix.between(-15, 25).all(),
+             f"hausse des prix de {der.prix.min():.1f} à {der.prix.max():.1f} % ; prix prolongé : "
+             f"{', '.join(en_retard) or 'aucun'} ; série trop ancienne : {', '.join(trop.secteur) or 'aucune'}")
 
     controle("Seuils", (R.SEUIL_EXPANSION, R.SEUIL_TENSION, R.ECART_FINANCEMENT) == (2.0, -2.0, 3.0),
              f"expansion ≥ {R.SEUIL_EXPANSION} %, tension ≤ {R.SEUIL_TENSION} %, écart {R.ECART_FINANCEMENT} pts")

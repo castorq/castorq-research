@@ -12,7 +12,9 @@ un navigateur invisible, en largeur ordinateur (1280 px) et téléphone (375 et
   5. rubrique Actifs : aucun lien vers Marchés hors du bloc « Contexte de marché » ;
   6. chaque page d'actif suit le gabarit, dans l'ordre ;
   7. les anciennes adresses mènent toujours au bon endroit ;
-  8. les contrôles de toutes les séries sont affichés dans Données et méthode.
+  8. les fichiers de style et de script portent leur numéro de version ;
+  9. la mosaïque des secteurs reste compacte ;
+  10. les contrôles de toutes les séries sont affichés dans Données et méthode.
 
 Préparation (une fois) :  pip install playwright && playwright install chromium
 Lancement              :  python outils/test_site.py
@@ -27,6 +29,8 @@ from pathlib import Path
 from urllib.parse import urldefrag, urljoin
 
 from playwright.sync_api import sync_playwright
+
+from version_fichiers import pages_perimees
 
 DOCS = Path(__file__).resolve().parents[1] / "docs"
 LARGEURS = [1280, 375, 320]
@@ -63,7 +67,7 @@ class Silencieux(http.server.SimpleHTTPRequestHandler):
 
 
 def main():
-    problemes = []
+    problemes = [f"{p.relative_to(DOCS)} : version périmée, lancer python outils/version_fichiers.py" for p in pages_perimees()]
     serveur = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Silencieux, directory=str(DOCS)))
     threading.Thread(target=serveur.serve_forever, daemon=True).start()
     base = f"http://127.0.0.1:{serveur.server_port}/"
@@ -94,6 +98,9 @@ def main():
                   return r.left < 0 || r.right > document.documentElement.clientWidth; }).length""")
                 if caches:
                     problemes.append(f"{vue} ({largeur} px) : {caches} onglet(s) ou nom(s) de secteur hors écran")
+                mosaique = page.locator(".mosaique")
+                if mosaique.count() and mosaique.bounding_box()["height"] > 400:
+                    problemes.append(f"{vue} ({largeur} px) : mosaïque trop haute")
                 if largeur == LARGEURS[0]:
                     texte = page.inner_text("body")
                     for signe in ("Chargement", "n'ont pas pu être chargées", "undefined", "NaN"):

@@ -134,7 +134,7 @@
     // Historique des états : 36 derniers mois
     const n = 36, debut = T.mois_liste.length - n, mois = T.mois_liste.slice(debut);
     let g = `<div class="mosaique-defile"><div class="mosaique" style="--nb-mois:${n}"><div class="mos-coin"></div>` +
-      mois.map((m, i) => `<div class="mos-mois">${(i % 6 === 0 || i === n - 1) ? moisCourt(m) : ""}</div>`).join("");
+      mois.map((m, i) => `<div class="mos-mois${i === n - 1 ? " dernier" : ""}">${(i % 6 === 0 || i === n - 1) ? moisCourt(m) : ""}</div>`).join("");
     T.secteurs.forEach((s, k) => { g += `<button type="button" class="mos-nom" data-k="${k}" title="Voir l'historique">${s.libelle} ›</button>` + s.hist.etat.slice(debut).map((e, i) =>
       `<div class="mos-case" data-k="${k}" data-i="${debut + i}" style="background:${e ? COULEURS[e] : "#fff"}"></div>`).join(""); });
     $("tend-mosaique").innerHTML = g + "</div></div>" + '<div class="info-mosaique" hidden></div>';

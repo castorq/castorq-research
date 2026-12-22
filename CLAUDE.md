@@ -17,4 +17,5 @@
 - Structure du site : trois niveaux au maximum (rubrique > page > section), fil d'Ariane partout, un lien annonce où il mène. Dans Actifs et garanties, aucun lien vers Marchés hors du bloc « Contexte de marché » en bas de page.
 - Gabarit d'une page d'actif : copier `docs/actifs/fonds-de-commerce/index.html` ; sections dans le même ordre, une section sans donnée affiche « Non mesuré à ce jour ».
 - Sources, méthode et contrôles de toutes les séries : uniquement dans Données et méthode ; les autres pages y renvoient et ne gardent que les définitions utiles à la lecture.
+- Après toute modification de `docs/assets/` : `python outils/version_fichiers.py` (sinon le navigateur peut mêler nouvelle page et ancien style).
 - Avant de pousser une branche qui touche à `docs/` : `python outils/test_site.py` doit passer. Une adresse supprimée doit continuer de mener au bon endroit.

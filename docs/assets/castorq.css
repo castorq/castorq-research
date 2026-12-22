@@ -168,9 +168,10 @@ tr.ligne-tend { cursor: zoom-in; }
 tr.ligne-tend:hover td { background: var(--fond-2); }
 .nd { color: var(--texte-3); }
 .mosaique-defile { overflow-x: auto; padding: 2px; }
-.mosaique { display: grid; grid-template-columns: minmax(150px, 220px) repeat(var(--nb-mois), 1fr); gap: 2px; align-items: center; font-size: 12px; }
+.mosaique { display: grid; grid-template-columns: minmax(150px, 220px) repeat(var(--nb-mois), minmax(0, 1fr)); gap: 2px; align-items: center; font-size: 12px; }
 .mos-nom { color: var(--texte-2); padding-right: 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .mos-mois { color: var(--texte-3); font-size: 11px; white-space: nowrap; overflow: visible; height: 16px; }
+.mos-mois.dernier { justify-self: end; }
 .mos-case { height: 18px; border-radius: 2px; }
 .periodes { display: inline-flex; border: 1px solid var(--trait-2); border-radius: 8px; overflow: hidden; margin-bottom: 8px; }
 .periodes button { font: inherit; font-size: 13px; border: 0; background: var(--fond); color: var(--texte); padding: 5px 11px; cursor: pointer; }
@@ -269,7 +270,7 @@ ul.controles li > span:last-child { min-width: 0; overflow-wrap: anywhere; }
 /* Téléphone */
 @media (max-width: 760px) { .masque-mobile { display: none; } }
 @media (max-width: 720px) {
-  .mosaique { grid-template-columns: 128px repeat(var(--nb-mois), 16px); width: max-content; padding-right: 34px; }
+  .mosaique { grid-template-columns: 128px repeat(var(--nb-mois), 16px); width: max-content; }
   .mosaique-defile { padding-left: 0; }
   .mos-coin, button.mos-nom { position: sticky; left: 0; z-index: 1; background: var(--fond); }
   .mos-coin { height: 16px; }

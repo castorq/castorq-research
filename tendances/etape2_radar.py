@@ -5,10 +5,12 @@ Tendances sectorielles (Marchés › Financement) — étape 2 : le radar sector
 Pour chaque secteur et chaque mois m (le dernier mois connu de l'indice de
 chiffre d'affaires de l'Insee) :
   - chiffre d'affaires : variation sur 12 mois, en %, moyenne des mois m, m−1, m−2 ;
-  - prix : variation sur 12 mois du prix du poste (ou de l'inflation d'ensemble
-    pour les secteurs qui ne vendent pas aux ménages), même moyenne ;
-  - activité réelle = chiffre d'affaires − prix ;
-  - prix relatif = prix du poste − inflation d'ensemble (secteurs qui vendent
+  - activité réelle = chiffre d'affaires corrigé des prix du secteur
+    (ACTIVITE_REELLE dans referentiel.py) : volume de l'Insee pour les services,
+    chiffre d'affaires − prix de production pour l'industrie et le génie civil,
+    chiffre d'affaires − prix du pain pour la boulangerie ;
+  - prix = chiffre d'affaires − activité réelle (hausse des prix du secteur) ;
+  - prix relatif = prix à la consommation du poste − inflation d'ensemble (secteurs qui vendent
     aux ménages seulement) ;
   - crédit bancaire de la section : variation sur 12 mois de l'encours, même moyenne ;
   - défaillances et créations de sociétés commerciales du secteur : cumul
@@ -53,6 +55,17 @@ def mensuel(df, col_mois, col_val, mois):
     return s.groupby(level=0).sum().reindex(mois)
 
 
+def activite_reelle(secteur, ca, poste_prix, correction, mois):
+    """Variation du chiffre d'affaires corrigée des prix du secteur."""
+    nature = R.ACTIVITE_REELLE[secteur][0]
+    if nature == "ipch":
+        return ca - poste_prix
+    v = var12(mensuel(correction[correction.secteur == secteur], "mois", "indice", mois))
+    if nature == "volume":
+        return v
+    return ca - v.ffill(limit=R.PROLONGATION_PRIX)
+
+
 def etat(reel, ca, credit):
     if pd.isna(reel):
         return None
@@ -84,6 +97,7 @@ def constats(ligne, nb_defaillances):
 def main():
     ica = pd.read_csv(D / "ica.csv")
     ipch = pd.read_csv(D / "ipch.csv")
+    correction = pd.read_csv(D / "correction_prix.csv")
     credit = pd.read_csv(D / "credit.csv") if (D / "credit.csv").exists() else pd.DataFrame(
         columns=["section", "mois", "encours_mds"])
     taux = pd.read_csv(INDICE1 / "taux_secteurs.csv")
@@ -99,7 +113,9 @@ def main():
     lignes = []
     for secteur, (libelle, _j, _c, poste, section, libelle_section) in R.SECTEURS.items():
         ca = var12(mensuel(ica[ica.secteur == secteur], "mois", "ica", mois))
-        prix = var12(mensuel(ipch[ipch.poste == poste], "mois", "indice", mois)) if poste else inflation
+        poste_prix = var12(mensuel(ipch[ipch.poste == poste], "mois", "indice", mois)) if poste else None
+        reelle = activite_reelle(secteur, ca, poste_prix, correction, mois)
+        prix = ca - reelle
         cr = var12(mensuel(credit[credit.section == section], "mois", "encours_mds", mois)) \
             if (credit.section == section).any() else pd.Series(np.nan, index=mois)
         # défaillances et créations de sociétés commerciales (indice 1, depuis décembre 2023)
@@ -117,11 +133,11 @@ def main():
         tnb = mensuel(t, "mois", "taux_12m", mois)
         n12 = mensuel(t, "mois", "nb_ouvertures_12m", mois)
         for m in mois[mois >= pd.Period("2015-01", "M")]:
-            reel = ca[m] - prix[m] if pd.notna(ca[m]) and pd.notna(prix[m]) else np.nan
+            reel = reelle[m]
             ligne = {
                 "secteur": secteur, "libelle": libelle, "mois": str(m),
                 "chiffre_affaires": ca[m], "prix": prix[m], "activite_reelle": reel,
-                "prix_relatif": prix[m] - inflation[m] if poste else np.nan,
+                "prix_relatif": poste_prix[m] - inflation[m] if poste else np.nan,
                 "credit_section": section, "credit_libelle": libelle_section,
                 "credit": cr[m],
                 "defaillances_12m": d12.get(m, np.nan),

@@ -5,8 +5,11 @@ Tendances sectorielles (Marchés › Financement) — référentiel
 Pour chaque secteur suivi par l'indice 1 (liste V1.6, holdings exclus) :
   - l'indice de chiffre d'affaires de l'Insee (séries brutes, base 2021) de la
     division qui pèse le plus dans les défaillances du secteur ;
+  - de quoi corriger ce chiffre d'affaires de la hausse des prix DU SECTEUR
+    (voir ACTIVITE_REELLE) ;
   - le prix à la consommation (IPCH France) du poste correspondant, pour les
-    secteurs qui vendent aux ménages ; sinon l'inflation d'ensemble ;
+    secteurs qui vendent aux ménages : il sert au prix relatif, et à l'activité
+    réelle de la boulangerie seulement ;
   - l'encours de crédit bancaire de la Banque de France pour la section NAF
     du secteur (la Banque de France ne publie pas plus fin).
 
@@ -27,6 +30,36 @@ SECTEURS = {
     "tourisme_loisirs": ("Tourisme et loisirs", "ICA-2021-SERVICES", "93", "CP0946", "PS", "Enseignement, santé, action sociale et services aux ménages"),
     "biens_equipement": ("Biens d'équipement", "ICA-2021-IND-CONS", "A88-28", None, "C", "Industrie manufacturière"),
 }
+
+# Activité réelle : comment le chiffre d'affaires est corrigé des prix.
+# Correction du 22 décembre 2026. Avant, on retirait un prix à la consommation,
+# parfois sans rapport avec ce que le secteur vend (programmation informatique
+# corrigée du prix des forfaits mobiles des ménages).
+#   volume : services. Indice de production dans les services de l'Insee, même
+#            division : c'est le chiffre d'affaires déjà corrigé par l'Insee des
+#            prix de production.
+#   prix   : industrie et génie civil. Chiffre d'affaires moins prix de production
+#            (ou coût de production pour le génie civil) de la même activité.
+#            L'indice de production industrielle est écarté : il vient d'une autre
+#            enquête, et contredit parfois le chiffre d'affaires comparé au crédit.
+#   ipch   : boulangerie. Le poste « pain et viennoiseries » est le produit vendu.
+# (type, jeu Insee, code NAF ou identifiant Insee de la série)
+ACTIVITE_REELLE = {
+    "hebergement_restauration": ("volume", "IPS-2021-SERVICES", "56"),
+    "boulangerie_patisserie": ("ipch", None, None),
+    "films_tv_musique": ("volume", "IPS-2021-SERVICES", "59"),
+    "edition": ("volume", "IPS-2021-SERVICES", "58"),
+    "publicite_medias_en_ligne": ("volume", "IPS-2021-SERVICES", "73-1"),
+    "telecoms_informatique": ("volume", "IPS-2021-SERVICES", "62"),
+    "location_materiel": ("volume", "IPS-2021-SERVICES", "77"),
+    "energie_infrastructures": ("prix", "IC-PROD-CONS-2021", "011800492"),  # coût de production, génie civil (42)
+    "naval_aeronautique": ("prix", "IPPI-2021", "010763982"),               # prix de production, réparation (33.1), marché français
+    "tourisme_loisirs": ("volume", "IPS-2021-SERVICES", "93"),
+    "biens_equipement": ("prix", "IPPI-2021", "010765083"),                 # prix de production, machines (28), tous marchés
+}
+# L'indice de coût du génie civil paraît un mois après le chiffre d'affaires : la
+# dernière hausse annuelle connue est prolongée, de deux mois au plus.
+PROLONGATION_PRIX = 2
 
 # Série Banque de France : crédits mobilisés et mobilisables, encours, brut, toutes tailles
 SERIE_CREDIT = "DIREN.M.FR.CR.LME.EN.01.N.{section}.TT"

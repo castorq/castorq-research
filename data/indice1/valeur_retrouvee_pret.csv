@@ -1,0 +1,9 @@
+annees_apres_achat,nb_dossiers,dette_restante_moyenne_pct_prix,nb_vendus_prix,rapport_median_si_vendu_pct,dette_couverte_moyenne_si_vendu_pct,part_dette_entierement_couverte_si_vendu_pct,dette_couverte_moyenne_tous_pct
+ensemble,26057,37.9,4171,33.3,74.6,45.7,13.8
+0-1,1823,64.4,336,36.7,59.9,22.0,11.7
+1-2,4583,56.7,825,32.8,61.2,24.4,11.9
+2-3,5186,47.6,850,34.4,68.8,34.1,12.7
+3-4,4695,37.9,738,32.0,75.0,40.8,13.9
+4-5,4179,27.8,651,32.2,82.3,57.1,15.3
+5-6,3094,17.3,428,35.1,91.7,78.7,15.4
+6-7,2497,6.3,343,31.7,98.9,96.5,16.7

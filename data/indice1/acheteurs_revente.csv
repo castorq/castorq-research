@@ -1,0 +1,3 @@
+achat,nb_acheteurs,nb_reventes,part_revendue_5_ans_pct,prix_achat_median,prix_revente_median,rapport_q1,rapport_median,rapport_q3
+hors_procedure,140556,12484,8.9,80000,90000,0.86,1.09,1.5
+en_procedure,6950,839,12.1,35000,75000,1.25,2.0,3.33

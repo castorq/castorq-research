@@ -35,7 +35,7 @@ from version_fichiers import pages_perimees
 DOCS = Path(__file__).resolve().parents[1] / "docs"
 LARGEURS = [1280, 375, 320]
 ONGLETS = ["ensemble", "secteurs", "territoires", "survie", "apres", "procedures"]
-MENU = ["Accueil", "Actifs et garanties", "Marchés", "Données et méthode"]
+MENU = ["Accueil", "Actifs et garanties", "Marchés", "Recherche", "Données et méthode"]
 GABARIT = ["Chiffres clés", "1. L'actif", "2. Valeur hors difficulté", "3. Nantissement", "4. Liquidité",
            "5. Valeur récupérée", "Sources, limites et fiabilité", "Contexte de marché"]
 ANCIENNES = {
@@ -149,6 +149,8 @@ def main():
     internes = {(v, h) for v, h in liens if h.startswith(base)}
     for vue, href in sorted(internes):
         adresse, ancre = urldefrag(urljoin(base, href)[len(base):])
+        if adresse.endswith(".pdf") and (DOCS / adresse).is_file():
+            continue
         if adresse not in ancres:
             problemes.append(f"{vue or 'accueil'} : lien vers une page absente — {adresse}")
         elif ancre and ancre not in ancres[adresse]:

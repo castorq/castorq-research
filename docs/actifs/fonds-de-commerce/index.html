@@ -28,7 +28,7 @@
   <section id="chiffres-cles">
     <h2>Chiffres clés</h2>
     <div class="reperes" style="margin-top:16px">
-      <div class="repere"><div class="valeur chiffres" id="r-vendu">–</div><p>des sociétés liquidées qui avaient acheté un fonds l'ont vu vendu dans les 24 mois.</p></div>
+      <div class="repere"><div class="valeur chiffres" id="r-vendu">–</div><p>des sociétés liquidées qui avaient acheté un fonds l'ont vu vendu dans les 24 mois après l'ouverture de la liquidation.</p></div>
       <div class="repere"><div class="valeur chiffres" id="r-achat">–</div><p>du prix d'achat retrouvé à la revente (médiane), pour les seuls fonds vendus.</p></div>
       <div class="repere"><div class="valeur chiffres" id="r-decote">–</div><p>de décote médiane par rapport aux fonds vendus hors procédure.</p></div>
       <div class="repere"><div class="valeur chiffres" id="r-delai">–</div><p>de délai médian entre l'ouverture de la liquidation et la vente.</p></div>
@@ -61,11 +61,12 @@
 
   <section id="liquidite">
     <h2 id="titre-liquidite">4. Liquidité</h2>
-    <p class="chapeau">Part des entreprises liquidées dont le fonds est vendu dans les 24 mois, liquidations ouvertes de 2015 à 2023. Ventes publiées au BODACC, avec ou sans prix.</p>
+    <p class="chapeau">Part des entreprises liquidées dont le fonds est vendu dans les 24 mois qui suivent l'ouverture de la liquidation. Liquidations ouvertes de 2015 à 2023. Ventes publiées au BODACC, avec ou sans prix.</p>
     <div style="display:flex; flex-wrap:wrap; gap:10px; margin-bottom:12px">
       <div class="bascule" id="bascule-population" role="group" aria-label="Entreprises retenues"><button type="button" data-population="fonds_achete" aria-pressed="true">Ayant acheté leur fonds de commerce</button><button type="button" data-population="toutes" aria-pressed="false">Toutes les liquidations</button></div>
       <div class="bascule" id="bascule-perimetre" role="group" aria-label="Périmètre"><button type="button" data-perimetre="societes" aria-pressed="true">Sociétés commerciales</button><button type="button" data-perimetre="toutes" aria-pressed="false">Toutes entreprises</button></div>
     </div>
+    <p class="avertissement" id="note-population" hidden></p>
     <div class="graphique" id="graph-liquidite"></div>
     <p class="avertissement" style="margin-top:14px"><b>Un plancher.</b> Une vente décidée dans un plan de cession est dispensée d'annonce de vente (article L. 642-5 du code de commerce) : <span id="texte-plan"></span> Le matériel vendu aux enchères, les stocks et les actifs vendus à l'unité n'apparaissent pas non plus.</p>
     <h3 class="sous-section">Par année d'ouverture de la liquidation</h3>
@@ -129,13 +130,16 @@ const ecrire = (id, t) => { document.getElementById(id).textContent = t; };
 function dessinerLiquidite() {
   const l = donnees.apres.liquidite[perimetre][population], ens = ensemble(l.types);
   document.getElementById("table-liquidite").innerHTML =
-    "<thead><tr><th>Liquidations ouvertes en</th><th>Liquidations</th><th>Fonds vendu en 1 an</th><th>en 2 ans</th><th>en 2 ans, plans de cession compris</th><th>Délai médian</th></tr></thead><tbody>" +
+    "<thead><tr><th>Liquidations ouvertes en</th><th>Liquidations</th><th>Fonds vendu dans l'année après l'ouverture</th><th>dans les 2 ans</th><th>dans les 2 ans, plans de cession compris</th><th>Délai médian</th></tr></thead><tbody>" +
     l.generations.map(g => `<tr><td>${g.generation}</td><td class="chiffres">${ent(g.nb)}</td><td class="chiffres">${pct(g.vendu_12m, 1)}</td><td class="chiffres">${pct(g.vendu_24m, 1)}</td><td class="chiffres">${pct(g.vendu_ou_plan, 1)}</td><td class="chiffres">${jours(g.delai)}</td></tr>`).join("") + "</tbody>";
   barres(document.getElementById("graph-liquidite"), sans(l.types).sort((a, b) => b.vendu_24m - a.vendu_24m), {
     valeur: x => x.vendu_24m, etiquette: (v, d) => pct(v, d === undefined ? 1 : d),
-    bulleHtml: x => `<b>${x.nom}</b> (${ent(x.nb)} liquidations)<br>Fonds vendu dans les 2 ans : ${pct(x.vendu_24m, 1)}<br>Plans de cession compris : ${pct(x.vendu_ou_plan, 1)}<br>Délai médian : ${jours(x.delai)}`,
+    bulleHtml: x => `<b>${x.nom}</b> (${ent(x.nb)} liquidations)<br>Fonds vendu dans les 2 ans après l'ouverture : ${pct(x.vendu_24m, 1)}<br>Plans de cession compris : ${pct(x.vendu_ou_plan, 1)}<br>Délai médian : ${jours(x.delai)}`,
     reference: { valeur: ens.vendu_24m, texte: `Tous types ${pct(ens.vendu_24m, 1)}` },
   });
+  const note = document.getElementById("note-population");
+  note.hidden = population !== "toutes";
+  note.innerHTML = `<b>Un total qui englobe des ${perimetre === "societes" ? "sociétés" : "entreprises"} sans fonds de commerce.</b> Les ${pct(ens.vendu_24m, 1)} portent sur toutes les liquidations, y compris celles d'entreprises qui n'avaient aucun fonds à vendre. Ce chiffre ne mesure donc pas la probabilité de vendre un fonds.`;
   ecrire("texte-plan", `en les ajoutant, la part passe de ${pct(ens.vendu_24m, 1)} à ${pct(ens.vendu_ou_plan, 1)}.`);
 }
 
@@ -183,7 +187,7 @@ function dessinerReperes() {
   const l = donnees.apres.liquidite.societes, a = ensemble(l.fonds_achete.types), t = ensemble(l.toutes.types);
   ecrire("r-vendu", pct(a.vendu_24m, 1));
   ecrire("r-delai", jours(a.delai));
-  ecrire("texte-lecture", `Parmi les sociétés liquidées qui avaient acheté leur fonds de commerce, ${pct(100 - a.vendu_24m, 0)} n'ont aucune vente publiée dans les 24 mois. Les prix ne portent que sur les fonds vendus : lus seuls, ils donnent une image trop favorable de la garantie. Sur l'ensemble des sociétés liquidées, y compris celles qui n'ont pas de fonds, la part vendue est de ${pct(t.vendu_24m, 1)}.`);
+  ecrire("texte-lecture", `Parmi les sociétés liquidées qui avaient acheté leur fonds de commerce, ${pct(100 - a.vendu_24m, 0)} n'ont aucune vente publiée dans les 24 mois. Les prix ne portent que sur les fonds vendus : lus seuls, ils donnent une image trop favorable de la garantie. Sur l'ensemble des sociétés liquidées, y compris celles qui n'ont pas de fonds de commerce à vendre, la part vendue est de ${pct(t.vendu_24m, 1)}.`);
 }
 
 function activer(id, attribut, action) {

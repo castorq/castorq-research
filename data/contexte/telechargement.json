@@ -1,0 +1,30 @@
+{
+ "euribor_3m": {
+  "ok": true,
+  "detail": "143 points"
+ },
+ "etat_10ans_fr": {
+  "ok": true,
+  "detail": "143 points"
+ },
+ "cout_credit_fr": {
+  "ok": true,
+  "detail": "142 points"
+ },
+ "faillites_fr": {
+  "ok": true,
+  "detail": "47 points"
+ },
+ "faillites_ue": {
+  "ok": true,
+  "detail": "47 points"
+ },
+ "contrainte_industrie_fr": {
+  "ok": true,
+  "detail": "48 points"
+ },
+ "contrainte_services_fr": {
+  "ok": true,
+  "detail": "48 points"
+ }
+}

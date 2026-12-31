@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Observatoire des prix détaillés — CastorQ Research</title>
 <meta name="description" content="Chaque mois, à partir de l'indice des prix harmonisé d'Eurostat : le prix que facturent les secteurs suivis par CastorQ, des paniers thématiques et les postes qui bougent le plus, dans 30 pays européens.">
-<link rel="stylesheet" href="../assets/castorq.css?v=0183012c">
+<link rel="stylesheet" href="../assets/castorq.css?v=82822ff0">
 <style>
   .paniers { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
   .panier { border: 1px solid var(--trait); border-radius: 12px; padding: 16px 18px; }
@@ -36,22 +36,6 @@
   ol.rang .v { font-weight: 700; font-variant-numeric: tabular-nums; text-align: right; }
   ol.rang .d { grid-column: 1 / -1; font-size: 12px; color: var(--texte-2); }
   svg.mini { display: block; }
-  .legende-mini { font-size: 12px; color: var(--texte-2); margin-top: 6px; }
-  .legende-mini i { display: inline-block; width: 16px; height: 0; border-top: 2px solid; vertical-align: middle; margin: 0 5px 0 10px; }
-  .legende-mini i:first-child { margin-left: 0; }
-  .legende-mini i.tirets { border-top-style: dashed; }
-  /* Graphique interactif */
-  .periodes { display: inline-flex; border: 1px solid var(--trait-2); border-radius: 8px; overflow: hidden; margin-bottom: 8px; }
-  .periodes button { font: inherit; font-size: 13px; border: 0; background: var(--fond); color: var(--texte); padding: 5px 11px; cursor: pointer; }
-  .periodes button + button { border-left: 1px solid var(--trait-2); }
-  .periodes button[aria-pressed="true"] { background: var(--texte); color: #fff; }
-  .graphe { position: relative; }
-  .graphe svg text { font-size: 12px; fill: var(--texte-2); }
-  .info-graphe { position: absolute; pointer-events: none; background: #fff; border: 1px solid var(--trait-2); border-radius: 8px;
-           padding: 8px 10px; font-size: 13px; box-shadow: 0 4px 14px rgba(0,0,0,.08); white-space: nowrap; z-index: 3; }
-  .info-graphe b { display: block; margin-bottom: 3px; }
-  .info-graphe span { display: block; font-variant-numeric: tabular-nums; }
-  .info-graphe i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; }
   dialog { border: 0; border-radius: 14px; padding: 22px 24px; width: min(860px, 94vw); box-shadow: 0 20px 60px rgba(0,0,0,.25); }
   dialog::backdrop { background: rgba(23,43,77,.35); }
   dialog h3 { margin: 0 0 2px; font-size: 19px; }
@@ -79,11 +63,21 @@
     <p class="meta" id="meta">Chargement des données…</p>
   </header>
 
+  <nav class="themes" aria-label="Thèmes de la rubrique Marchés">
+    <a href="../marches/">Vue d'ensemble</a>
+    <a href="../indice1/">Défaillances</a>
+    <a href="../marches/financement/">Financement</a>
+    <a href="../ipch/" aria-current="page">Prix</a>
+    <a href="../marches/taux/">Taux <span class="etiquette-contexte">contexte</span></a>
+    <a href="../marches/credit/">Crédit <span class="etiquette-contexte">contexte</span></a>
+  </nav>
+
   <div class="barre">
     <label class="choix">Pays
       <select id="zone"></select>
     </label>
     <span class="aide" id="aide-zone"></span>
+    <button type="button" class="bouton-lien petit" data-copier-lien>Copier le lien de cette vue</button>
   </div>
 
   <section id="une">
@@ -151,14 +145,14 @@
   <div id="zoom-graphe"></div>
 </dialog>
 
+<div class="bulle" id="bulle" role="tooltip"></div>
+<script src="../assets/commun.js?v=c5ea1c20"></script>
+<script src="../assets/composants.js?v=a6e4fc39"></script>
 <script>
 "use strict";
-const MOIS = ["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"];
-const MOIS_COURT = ["janv.","févr.","mars","avr.","mai","juin","juil.","août","sept.","oct.","nov.","déc."];
 const BLEU = "#0052CC", AMBRE = "#FF8B00", GRIS = "#8a94a3";
-const PERIODES = [["3m", 3], ["6m", 6], ["1a", 12], ["2a", 24], ["5a", 60], ["10a", 120]];
 const $ = id => document.getElementById(id);
-let D = null, zone = "FR", perimetre = "hors_energie", periodeChoisie = 60;
+let D = null, zone = "FR", perimetre = "hors_energie";
 
 const nb = (x, signe = false) => {
   if (x === null || x === undefined) return "n.d.";
@@ -167,8 +161,7 @@ const nb = (x, signe = false) => {
 };
 const pct = (x, signe = true) => x === null || x === undefined ? '<span class="nd">n.d.</span>' : nb(x, signe) + " %";
 const pts = x => x === null || x === undefined ? '<span class="nd">n.d.</span>' : `${nb(x, true)} pt`;
-const moisTexte = m => { const [a, n] = m.split("-"); return `${MOIS[+n - 1]} ${a}`; };
-const moisCourt = m => { const [a, n] = m.split("-"); return `${MOIS_COURT[+n - 1]} ${a}`; };
+const moisTexte = moisFr;
 const anneeAvant = m => { const [a, n] = m.split("-"); return `${MOIS[+n - 1]} ${+a - 1}`; };
 const ecartTexte = (e, pays, ens) => e === null || e === undefined ? "" :
   Math.abs(e) < 0.05 ? `Au même rythme que l'inflation ${pays} (${nb(ens)} %)` :
@@ -189,64 +182,9 @@ function mini(serie, reference, largeur, hauteur) {
     trace(r, AMBRE, 1.3) + trace(s, BLEU, 1.8) + "</svg>";
 }
 
-// Graphique interactif : choix de la période et valeurs au survol
-// series : [{ nom, couleur, valeurs, tirets }]
-function graphe(conteneur, series, hauteur = 260) {
-  conteneur.innerHTML = `<div class="periodes" role="group" aria-label="Période">${PERIODES.map(([l, n]) =>
-    `<button type="button" data-n="${n}" aria-pressed="${n === periodeChoisie}">${l}</button>`).join("")}</div>
-    <div class="graphe"></div><div class="legende-mini">${series.map(s =>
-    `<i class="${s.tirets ? "tirets" : ""}" style="border-color:${s.couleur}"></i>${s.nom}`).join("")}</div>`;
-  const zoneG = conteneur.querySelector(".graphe");
-  const dessiner = n => {
-    const total = D.mois_liste.length, debut = Math.max(0, total - n - 1);
-    const mois = D.mois_liste.slice(debut), S = series.map(s => ({ ...s, v: s.valeurs.slice(debut) }));
-    const largeur = Math.max(320, zoneG.clientWidth || 620), g = 44, d = 10, h0 = 14, bas = 26;
-    const tous = S.flatMap(s => s.v).filter(v => v !== null);
-    let min = Math.min(0, ...tous), max = Math.max(0, ...tous);
-    const marge = Math.max(0.5, (max - min) * 0.08); min -= marge; max += marge;
-    const x = i => g + i * (largeur - g - d) / Math.max(1, mois.length - 1);
-    const y = v => h0 + (hauteur - h0 - bas) * (1 - (v - min) / (max - min));
-    let svg = `<svg viewBox="0 0 ${largeur} ${hauteur}" width="100%" height="${hauteur}" role="img">`;
-    const pas = [0.5, 1, 2, 5, 10, 20].find(p => (max - min) / p <= 6) || 50;
-    for (let v = Math.ceil(min / pas) * pas; v <= max; v += pas)
-      svg += `<line x1="${g}" x2="${largeur - d}" y1="${y(v)}" y2="${y(v)}" stroke="${Math.abs(v) < 1e-9 ? "#cfd6df" : "#eef1f5"}"/>` +
-             `<text x="${g - 6}" y="${y(v) + 4}" text-anchor="end">${nb(v).replace(",0", "")} %</text>`;
-    const pasX = mois.length <= 7 ? 1 : mois.length <= 13 ? 2 : mois.length <= 25 ? 6 : 12;
-    mois.forEach((m, i) => { const ok = mois.length <= 25 ? (mois.length - 1 - i) % pasX === 0 : m.endsWith("-01");
-      if (ok) svg += `<text x="${x(i)}" y="${hauteur - 6}" text-anchor="${i === mois.length - 1 ? "end" : i === 0 ? "start" : "middle"}">${mois.length <= 25 ? moisCourt(m) : m.slice(0, 4)}</text>`; });
-    S.forEach(s => { let p = "", stylo = false;
-      s.v.forEach((v, i) => { if (v === null) { stylo = false; return; } p += (stylo ? "L" : "M") + x(i).toFixed(1) + "," + y(v).toFixed(1); stylo = true; });
-      svg += `<path d="${p}" fill="none" stroke="${s.couleur}" stroke-width="${s.tirets ? 1.6 : 2.2}" ${s.tirets ? 'stroke-dasharray="5 4"' : ""} stroke-linejoin="round"/>`; });
-    svg += `<line class="curseur" y1="${h0}" y2="${hauteur - bas}" stroke="#5e6c84" stroke-width="1" visibility="hidden"/>`;
-    S.forEach((s, k) => svg += `<circle class="point" data-k="${k}" r="4" fill="${s.couleur}" stroke="#fff" stroke-width="1.5" visibility="hidden"/>`);
-    svg += `<rect x="${g}" y="0" width="${largeur - g - d}" height="${hauteur}" fill="transparent"/></svg><div class="info-graphe" hidden></div>`;
-    zoneG.innerHTML = svg;
-    const el = zoneG.querySelector("svg"), bulle = zoneG.querySelector(".info-graphe"), curseur = el.querySelector(".curseur");
-    const montrer = evt => {
-      const r = el.getBoundingClientRect(), px = (evt.touches ? evt.touches[0].clientX : evt.clientX) - r.left;
-      const echelle = largeur / r.width, i = Math.round(((px * echelle) - g) / ((largeur - g - d) / Math.max(1, mois.length - 1)));
-      if (i < 0 || i >= mois.length) return;
-      curseur.setAttribute("x1", x(i)); curseur.setAttribute("x2", x(i)); curseur.setAttribute("visibility", "visible");
-      el.querySelectorAll(".point").forEach(c => { const v = S[c.dataset.k].v[i];
-        if (v === null) c.setAttribute("visibility", "hidden");
-        else { c.setAttribute("cx", x(i)); c.setAttribute("cy", y(v)); c.setAttribute("visibility", "visible"); } });
-      bulle.innerHTML = `<b>${moisTexte(mois[i])}</b>` + S.map(s => `<span><i style="background:${s.couleur}"></i>${s.nom} : ${pct(s.v[i])}</span>`).join("");
-      bulle.hidden = false;
-      const xp = x(i) / echelle, w = bulle.offsetWidth;
-      bulle.style.left = (xp + 14 + w > r.width ? xp - w - 14 : xp + 14) + "px"; bulle.style.top = "8px";
-    };
-    const cacher = () => { bulle.hidden = true; curseur.setAttribute("visibility", "hidden");
-      el.querySelectorAll(".point").forEach(c => c.setAttribute("visibility", "hidden")); };
-    el.addEventListener("mousemove", montrer); el.addEventListener("touchstart", montrer, { passive: true });
-    el.addEventListener("touchmove", montrer, { passive: true }); el.addEventListener("mouseleave", cacher);
-  };
-  conteneur.querySelectorAll(".periodes button").forEach(b => b.addEventListener("click", () => {
-    periodeChoisie = +b.dataset.n;
-    conteneur.querySelectorAll(".periodes button").forEach(x => x.setAttribute("aria-pressed", x === b));
-    dessiner(periodeChoisie);
-  }));
-  dessiner(periodeChoisie);
-  return dessiner;
+// Graphique interactif commun à tout le site (assets/composants.js)
+function graphe(conteneur, series, titre, hauteur = 260) {
+  CQ.blocCourbe(conteneur, { titre, series, hauteur, mois: D.mois_liste, source: "Eurostat (IPCH), calculs CastorQ", format: v => nb(v) + " %", axe: v => nb(v).replace(",0", "") + " %" });
 }
 
 // Zoom sur un poste ou un panier
@@ -258,7 +196,7 @@ function zoomer(titre, quoi, valeursZone, valeursUe) {
                   { nom: `Inflation d'ensemble — ${nomZone}`, couleur: AMBRE, valeurs: V.ensemble.hist }];
   if (zone !== D.ue && valeursUe) series.push({ nom: `${titre} — Union européenne`, couleur: GRIS, valeurs: valeursUe, tirets: true });
   $("zoom").showModal();
-  graphe($("zoom-graphe"), series, 320);
+  graphe($("zoom-graphe"), series, `${titre} : hausse des prix sur 12 mois, ${nomZone}`, 320);
 }
 
 function afficher() {
@@ -274,7 +212,7 @@ function afficher() {
   $("poste-mois").innerHTML = c && c.length ? `Plus forte hausse hors énergie : <b>${c[0].libelle}</b>, ${pct(c[0].v)} sur 12 mois.` : "";
   const sE = [{ nom, couleur: BLEU, valeurs: ens.hist }];
   if (zone !== D.ue) sE.push({ nom: "Union européenne", couleur: AMBRE, valeurs: U.ensemble.hist });
-  graphe($("graphe-ensemble"), sE);
+  graphe($("graphe-ensemble"), sE, `Inflation d'ensemble sur 12 mois, ${nom}`);
 
   // Paniers
   $("chapeau-paniers").innerHTML = `Pour chaque panier : la hausse de ses prix sur 12 mois (${moisTexte(D.mois)} par rapport à ${anneeAvant(D.mois)}), comparée à l'inflation ${pays}. Chaque poste pèse selon sa place dans le budget des ménages du pays. Cliquez sur une courbe pour l'agrandir.`;
@@ -333,10 +271,12 @@ function afficher() {
 
 fetch("../donnees/ipch.json").then(r => r.json()).then(d => {
   D = d;
-  $("meta").textContent = `Dernier mois publié par Eurostat : ${moisTexte(d.mois)} · mis à jour le ${new Date(d.mis_a_jour).toLocaleDateString("fr-FR")}`;
+  $("meta").innerHTML = CQ.badge("ipch", d.mois);
+  if (d.zones[CQ.adresse.lire("pays")]) zone = CQ.adresse.lire("pays");
   const ordre = Object.keys(d.zones).sort((a, b) => a === "FR" ? -1 : b === "FR" ? 1 : a === d.ue ? -1 : b === d.ue ? 1 : d.zones[a].localeCompare(d.zones[b], "fr"));
   $("zone").innerHTML = ordre.map(z => `<option value="${z}">${d.zones[z]}</option>`).join("");
-  $("zone").addEventListener("change", e => { zone = e.target.value; afficher(); });
+  $("zone").value = zone;
+  $("zone").addEventListener("change", e => { zone = e.target.value; CQ.adresse.ecrire({ pays: zone === "FR" ? null : zone }); afficher(); });
   document.querySelectorAll("#bascule-energie button").forEach(b => b.addEventListener("click", () => {
     perimetre = b.dataset.p;
     document.querySelectorAll("#bascule-energie button").forEach(x => x.setAttribute("aria-pressed", x === b));

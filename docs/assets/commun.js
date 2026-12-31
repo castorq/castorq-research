@@ -39,7 +39,7 @@ function graduations(maxBrut) {
 // ---------------------------------------------------------------------------
 // Barres horizontales (grands secteurs et zoom)
 // ---------------------------------------------------------------------------
-function barres(zone, lignes, { valeur, etiquette, bulleHtml, reference, clic }) {
+function barres(zone, lignes, { valeur, etiquette, bulleHtml, reference, clic, actif }) {
   zone.innerHTML = "";
   const L = 900, pas = 30, haut = 44, g = 300, d = 80, H = haut + lignes.length * pas + 10;
   const svg = el("svg", { viewBox: `0 0 ${L} ${H}`, role: "img" }, zone);
@@ -51,7 +51,7 @@ function barres(zone, lignes, { valeur, etiquette, bulleHtml, reference, clic })
   }
   lignes.forEach((s, i) => {
     const y = haut + i * pas, detail = s.niveau === "detail", v = valeur(s);
-    const groupe = el("g", s.ouvrable ? { class: "ouvrable" } : {}, svg);
+    const groupe = el("g", { ...(s.ouvrable ? { class: "ouvrable" } : {}), ...(actif && !actif(s) ? { opacity: 0.35 } : {}) }, svg);
     el("text", { x: g - 10, y: y + pas / 2 + 4, "text-anchor": "end", class: "lib" + (detail ? " detail" : "") }, groupe)
       .textContent = (s.ouvrable ? (s.ouvert ? "▾ " : "▸ ") : "") + s.nom;
     el("rect", { x: g, y: y + (detail ? 9 : 6), width: Math.max(2, X(v) - g), height: detail ? pas - 18 : pas - 12, rx: 3,

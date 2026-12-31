@@ -165,7 +165,13 @@ Seuls des agrégats sont publiés. Les données individuelles téléchargées re
 
 ## Site public (`docs/`)
 
-Le site est publié par GitHub Pages depuis le dossier `docs/`, sans dépendance externe : une page d'accueil (`docs/index.html`), les rubriques Actifs et garanties (`docs/actifs/`, dont `fonds-de-commerce/`), Marchés (`docs/marches/`, qui mène aux trois thèmes Défaillances `docs/indice1/`, Financement `docs/marches/financement/` et Prix `docs/ipch/`) et Données et méthode (`docs/donnees-methode/` : répertoire des sources écrit par `commun/sources_site.py`, méthode et contrôles du mois de toutes les séries), des fonctions communes (`docs/assets/commun.js`) et une feuille de style commune (`docs/assets/castorq.css`) que remplacera la future identité de marque. La page de l'indice 1 lit deux fichiers préparés à l'avance : `docs/donnees/indice1.json` (écrit chaque mois par `indice1/etape8_site.py`) et `docs/assets/departements.json` (fond de carte, IGN Admin Express, Licence Ouverte, généré une fois par `outils/fond_de_carte.py`). La page ne refait aucun calcul.
+Le site est publié par GitHub Pages depuis le dossier `docs/`, sans dépendance externe : une page d'accueil (`docs/index.html`), les rubriques Actifs et garanties (`docs/actifs/`, dont `fonds-de-commerce/`), Marchés (`docs/marches/`, qui mène aux trois thèmes Défaillances `docs/indice1/`, Financement `docs/marches/financement/` et Prix `docs/ipch/`, puis à deux pages de contexte, `taux/` et `credit/`) et Données et méthode (`docs/donnees-methode/` : répertoire des sources écrit par `commun/sources_site.py`, méthode et contrôles du mois de toutes les séries), des fonctions communes (`docs/assets/commun.js`) et une feuille de style commune (`docs/assets/castorq.css`) que remplacera la future identité de marque. La page de l'indice 1 lit deux fichiers préparés à l'avance : `docs/donnees/indice1.json` (écrit chaque mois par `indice1/etape8_site.py`) et `docs/assets/departements.json` (fond de carte, IGN Admin Express, Licence Ouverte, généré une fois par `outils/fond_de_carte.py`). La page ne refait aucun calcul.
+
+**Composants communs** (`docs/assets/composants.js`, objet `CQ`) : bloc graphique / tableau / carte avec source, CSV et PNG ; badge « données au … / prochaine publication » ; filtres dans l'adresse (`?secteur=`, `departement`, `periode`, `perimetre`, `pays`) ; courbes avec événements repérés ; séries de contexte.
+
+**Séries de contexte** (`contexte/`, `data/contexte/`) : séries d'Eurostat et de la BCE, reprises sans modification et affichées à côté d'une série CastorQ. Liste dans `contexte/referentiel.py`, mise à jour les 8 et 22 de chaque mois par [`.github/workflows/contexte_bimensuel.yml`](.github/workflows/contexte_bimensuel.yml).
+
+**Chronologie des événements** (`docs/donnees/evenements.csv`) : tenue à la main. Une ligne par événement, quatre colonnes séparées par des points-virgules : date (AAAA-MM-JJ), catégorie (Droit, Soutien public, Politique monétaire, Choc économique), une phrase de 140 signes au plus sans point-virgule, lien officiel.
 
 Avant de proposer une modification du site : `python outils/test_site.py` (pages, liens, gabarit, anciennes adresses, affichage sur téléphone). Les anciennes adresses `indice1/#tendances` et `indice1/#methode` renvoient vers les nouvelles pages.
 
@@ -263,6 +269,7 @@ Automatisation : [`.github/workflows/ipch_mensuel.yml`](.github/workflows/ipch_m
 | `graphiques/indice1/` | Graphiques PNG mensuels |
 | `tendances/`, `data/tendances/` | Tendances sectorielles (Marchés › Financement) : scripts et résultats |
 | `ipch/`, `data/ipch/`, `graphiques/ipch/` | Série de diffusion IPCH : scripts, résultats, graphiques |
+| `contexte/`, `data/contexte/` | Séries externes affichées en contexte : scripts et résultats |
 | `docs/` | Site public (GitHub Pages) |
 | `outils/` | Scripts ponctuels (fond de carte) et test du site (`test_site.py`) |
 | `.github/workflows/` | Calendriers d'exécution automatique |

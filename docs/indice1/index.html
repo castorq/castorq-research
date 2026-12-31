@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Défaillances et survie des entreprises en France — CastorQ Research</title>
 <meta name="description" content="Indice mensuel des défaillances d'entreprises par secteur et par département, et survie des entreprises par génération. Données ouvertes BODACC et Sirene.">
-<link rel="stylesheet" href="../assets/castorq.css?v=0183012c">
+<link rel="stylesheet" href="../assets/castorq.css?v=82822ff0">
 <script>
 // Anciennes adresses : ces deux onglets ont changé de page le 22 décembre 2026
 const DEPLACEES = { "#tendances": "../marches/financement/", "#methode": "../donnees-methode/#defaillances" };
 function suivreAncienneAdresse() {
-  if (DEPLACEES[location.hash]) location.replace(DEPLACEES[location.hash]);
+  if (DEPLACEES[location.hash]) location.replace(DEPLACEES[location.hash].replace(/(#.*)?$/, location.search + "$1"));
 }
 suivreAncienneAdresse();
 </script>
@@ -34,6 +34,15 @@ suivreAncienneAdresse();
     <p class="meta" id="meta">Chargement des données…</p>
   </header>
 
+  <nav class="themes" aria-label="Thèmes de la rubrique Marchés">
+    <a href="../marches/">Vue d'ensemble</a>
+    <a href="../indice1/" aria-current="page">Défaillances</a>
+    <a href="../marches/financement/">Financement</a>
+    <a href="../ipch/">Prix</a>
+    <a href="../marches/taux/">Taux <span class="etiquette-contexte">contexte</span></a>
+    <a href="../marches/credit/">Crédit <span class="etiquette-contexte">contexte</span></a>
+  </nav>
+
   <div class="barre">
     <nav class="onglets" aria-label="Rubriques de l'indice">
       <a href="#ensemble" data-vue="ensemble">Vue d'ensemble</a>
@@ -50,6 +59,7 @@ suivreAncienneAdresse();
       </div>
       <span class="aide" id="aide-perimetre"></span>
     </div>
+    <button type="button" class="bouton-lien petit" data-copier-lien>Copier le lien de cette vue</button>
   </div>
 
   <div class="vue" data-vue="ensemble">
@@ -62,7 +72,7 @@ suivreAncienneAdresse();
         <div class="evolution chiffres" id="evolution"></div>
         <div class="detail-une chiffres" id="detail-une"></div>
       </div>
-      <div class="graphique" id="tendance"></div>
+      <div id="tendance"></div>
     </div>
     <div class="explication" id="explication"></div>
   </section>
@@ -73,6 +83,24 @@ suivreAncienneAdresse();
     <p class="aller">Aller plus loin : <a href="#secteurs">par secteur</a> · <a href="#territoires">par département</a> · <a href="#apres">ce que deviennent les entreprises défaillantes</a></p>
   </section>
 
+  <section id="historique">
+    <h2>Historique et comparaison européenne</h2>
+    <div class="paire">
+      <div class="bloc-castorq">
+        <div class="origine">Série CastorQ</div>
+        <h3>Ouvertures de procédures sur 12 mois, France</h3>
+        <div id="graph-historique"></div>
+        <p class="aide">Toutes entreprises. Jugements publiés au BODACC, y compris ceux parus sans numéro SIREN : total supérieur de 0,3 % environ à celui utilisé pour le taux.</p>
+      </div>
+      <div class="bloc-externe">
+        <div class="origine">Contexte · source externe</div>
+        <h3>Indice des faillites, 2021 = 100</h3>
+        <div id="graph-faillites"></div>
+        <p class="aide">Données trimestrielles corrigées des variations saisonnières. 2021 est une année exceptionnellement basse. Les définitions nationales diffèrent : comparer les évolutions, pas les niveaux.</p>
+        <p class="place-badge"></p>
+      </div>
+    </div>
+  </section>
 
   <section id="definitions">
     <h2>Définitions</h2>
@@ -100,16 +128,17 @@ suivreAncienneAdresse();
       <button type="button" data-critere="nombre" aria-pressed="false">Par nombre de défaillances</button>
       <button type="button" data-critere="emplois" aria-pressed="false">Par emplois touchés</button>
     </div>
-    <div class="graphique" id="graph-grands" style="margin-top:12px"></div>
+    <div id="graph-grands" style="margin-top:12px"></div>
 
     <h3 class="sous-titre-bloc">Zoom : les secteurs suivis</h3>
     <p class="chapeau">Les secteurs suivis par CastorQ : ceux où le fonds de commerce sert de garantie (restauration, boulangerie), ceux dont la valeur tient à des droits ou des revenus récurrents (médias, édition, télécoms, logiciels) et ceux qui reposent sur des actifs physiques (matériel loué, énergie, infrastructures, navires, avions). Cliquez sur un secteur marqué ▸ pour voir son détail. Un taux n'est affiché qu'à partir de 20 défaillances sur 12 mois. Le trait gris indique l'ensemble de l'économie.</p>
+    <label class="choix">Secteur <select id="choix-secteur"></select></label><br>
     <div class="barre-locale bascule" id="bascule-mesure" role="group" aria-label="Mesure">
       <button type="button" data-mesure="nombre" aria-pressed="true">En nombre d'entreprises</button>
       <button type="button" data-mesure="emplois" aria-pressed="false">En emplois</button>
     </div>
     <p class="note" id="note-emplois"></p>
-    <div class="graphique" id="graph-secteurs"></div>
+    <div id="graph-secteurs"></div>
   </section>
 
   <section id="anciennete">
@@ -117,31 +146,25 @@ suivreAncienneAdresse();
     <p class="chapeau">Taux de défaillance sur 12 mois selon l'ancienneté de l'entreprise au moment du jugement. Le risque est faible la première année, culmine entre 2 et 5 ans, puis redescend.</p>
     <label class="aide" for="choix-age">Secteur : </label>
     <select id="choix-age" style="font:inherit;font-size:14px;padding:5px 8px;border:1px solid var(--trait-2);border-radius:6px"></select>
-    <div class="graphique" id="graph-age" style="margin-top:12px"></div>
+    <div id="graph-age" style="margin-top:12px"></div>
   </section>
   </div>
 
   <div class="vue" data-vue="territoires">
   <section id="carte">
     <h2>Par département</h2>
-    <p class="chapeau">Taux de défaillance sur 12 mois, tous secteurs. Survolez ou touchez un département. Département du siège de l'entreprise.</p>
+    <p class="chapeau">Taux de défaillance sur 12 mois, tous secteurs. Choisissez un département dans la liste ou sur la carte. Département du siège de l'entreprise.</p>
+    <label class="choix">Département <select id="choix-departement"></select></label>
     <div class="carte-bloc">
-      <div>
-        <svg class="carte" id="svg-carte" role="img" aria-label="Carte des taux de défaillance par département"></svg>
-        <div class="legende" id="legende"></div>
-      </div>
-      <div class="fiche" id="fiche"><p>Survolez un département pour voir son détail.</p></div>
+      <div id="graph-departements"></div>
+      <div class="fiche" id="fiche"></div>
     </div>
-    <details>
-      <summary>Voir le tableau des départements</summary>
-      <div class="tableau-defile"><table id="table-deps"></table></div>
-    </details>
   </section>
   <section id="secteur-departements">
     <h2>Un secteur, par département</h2>
     <p class="chapeau">Choisissez un secteur suivi : taux de défaillance sur 12 mois dans chaque département. Un département n'apparaît que s'il compte au moins 1&nbsp;000 entreprises du secteur ; en sociétés commerciales, beaucoup de secteurs n'en ont que dans quelques départements.</p>
-    <label class="filtre">Secteur <select id="choix-secteur-dep"></select></label>
-    <div class="tableau-defile"><table id="table-secteur-dep"></table></div>
+    <label class="choix">Secteur <select id="choix-secteur-dep"></select></label>
+    <div id="graph-secteur-dep"></div>
     <p class="note" id="note-secteur-dep"></p>
   </section>
   </div>
@@ -150,7 +173,7 @@ suivreAncienneAdresse();
     <h2>Survie par année de création</h2>
     <p class="chapeau">Part des <b>sociétés commerciales</b> encore en vie 1, 2, 3 et 5 ans après leur création. En gris, les générations 2016 à 2021 ; en pointillé, la moyenne d'avant 2020 (2016-2019). Ce graphique ne suit pas le sélecteur : pour l'ensemble des entreprises, la survie est faussée par les radiations massives de micro-entrepreneurs chaque fin d'année.</p>
     <p class="avertissement"><b>Survie administrative.</b> Une entreprise qui a cessé son activité mais n'a jamais été radiée est comptée vivante : ces taux sont un plafond. Décès = radiation dans Sirene ou jugement de liquidation au BODACC, au premier des deux.</p>
-    <div class="graphique" id="graph-survie"></div>
+    <div id="graph-survie"></div>
   </section>
   </div>
 
@@ -158,28 +181,28 @@ suivreAncienneAdresse();
   <section id="apres">
     <h2>Suites des procédures</h2>
     <p class="chapeau">Ce que deviennent les entreprises une fois le jugement prononcé : combien se redressent, combien de temps dure une liquidation, s'il reste de l'argent pour les créanciers, et à quel prix se vendent les fonds de commerce.</p>
-    <p class="aller" id="sommaire-apres">Aller à : <button type="button" data-cible="titre-redressements">Redressements</button> · <button type="button" data-cible="titre-liquidations">Durée des liquidations</button> · <button type="button" data-cible="titre-repartition">Argent pour les créanciers</button> · <button type="button" data-cible="titre-liquidite">Le fonds trouve-t-il un acheteur ?</button> · <button type="button" data-cible="titre-decote">Décote des fonds de commerce</button></p>
+    <p class="aller" id="sommaire-apres">Aller à : <button type="button" data-cible="titre-redressements">Redressements</button> · <button type="button" data-cible="titre-liquidations">Durée des liquidations</button> · <button type="button" data-cible="titre-repartition">Répartition aux créanciers</button> · <button type="button" data-cible="titre-liquidite">Vente des fonds de commerce</button> · <button type="button" data-cible="titre-decote">Décote des fonds de commerce</button></p>
 
-    <h3 class="sous-section" id="titre-redressements">Que deviennent les redressements judiciaires ?</h3>
+    <h3 class="sous-section" id="titre-redressements">Issue des redressements judiciaires</h3>
     <p class="chapeau">Situation 18 mois après l'ouverture d'un redressement judiciaire, par année d'ouverture. <b>Plan</b> : le tribunal a adopté un plan de redressement, l'entreprise continue. <b>Cession</b> : l'entreprise a été vendue à un repreneur. <b>Liquidation</b> : le redressement a échoué.</p>
-    <div class="graphique" id="graph-redressements"></div>
+    <div id="graph-redressements"></div>
     <div class="legende" id="legende-redressements"></div>
     <p class="chapeau" style="margin-top:22px">Par secteur (redressements ouverts de 2019 à 2022), part terminée par un plan, 18 mois après l'ouverture :</p>
     <div class="bascule" id="bascule-redr" role="group" aria-label="Niveau de secteur"><button data-niveau="grand_secteur" aria-pressed="true">Grands secteurs</button><button data-niveau="secteur" aria-pressed="false">Secteurs suivis</button></div>
-    <div class="graphique" id="graph-redr-secteurs" style="margin-top:10px"></div>
+    <div id="graph-redr-secteurs" style="margin-top:10px"></div>
     <p class="chapeau" style="margin-top:22px" id="texte-rechute"></p>
-    <div class="graphique" id="graph-rechute"></div>
+    <div id="graph-rechute"></div>
 
-    <h3 class="sous-section" id="titre-liquidations">Combien de temps dure une liquidation ?</h3>
+    <h3 class="sous-section" id="titre-liquidations">Durée des liquidations</h3>
     <p class="chapeau">Part des liquidations judiciaires clôturées 1, 2 et 3 ans après leur ouverture, par année d'ouverture. Une liquidation ouverte doit attendre que le liquidateur ait vendu les biens, vérifié les créances et payé ce qui pouvait l'être.</p>
-    <div class="tableau-defile" style="max-height:none"><table id="table-liquidations"></table></div>
+    <div id="graph-liquidations"></div>
 
-    <h3 class="sous-section" id="titre-repartition">Reste-t-il de l'argent pour les créanciers ?</h3>
+    <h3 class="sous-section" id="titre-repartition">Répartition aux créanciers</h3>
     <p class="chapeau">Part des liquidations pour lesquelles un <b>projet de répartition</b> a été déposé dans les 3 ans (liquidations ouvertes de 2016 à 2019). Le projet de répartition est le document du liquidateur qui indique combien chaque créancier va toucher, une fois les biens vendus et les frais payés. Son dépôt prouve qu'il restait de l'argent à distribuer ; il ne dit pas combien.</p>
     <div class="bascule" id="bascule-liq" role="group" aria-label="Niveau de secteur"><button data-niveau="grand_secteur" aria-pressed="true">Grands secteurs</button><button data-niveau="secteur" aria-pressed="false">Secteurs suivis</button></div>
-    <div class="graphique" id="graph-liq-secteurs" style="margin-top:10px"></div>
+    <div id="graph-liq-secteurs" style="margin-top:10px"></div>
 
-    <h3 class="sous-section" id="titre-liquidite">Le fonds de commerce trouve-t-il un acheteur, et à quel prix ?</h3>
+    <h3 class="sous-section" id="titre-liquidite">Vente des fonds de commerce</h3>
     <p class="chapeau" id="titre-decote">La part des fonds vendus après une liquidation, le délai de vente et la décote sont présentés dans la rubrique Actifs et garanties : <a href="../actifs/fonds-de-commerce/">Fonds de commerce</a>.</p>
   </section>
   </div>
@@ -221,14 +244,15 @@ suivreAncienneAdresse();
 </div>
 <div class="bulle" id="bulle" role="tooltip"></div>
 
-<script src="../assets/commun.js?v=d0fa46d4"></script>
+<script src="../assets/commun.js?v=c5ea1c20"></script>
+<script src="../assets/composants.js?v=a6e4fc39"></script>
 <script>
 "use strict";
 // ---------------------------------------------------------------------------
 // Tout est calculé à l'avance (indice1/etape8_site.py) : la page ne fait
 // qu'afficher le fichier donnees/indice1.json.
 // ---------------------------------------------------------------------------
-const etat = { perimetre: "toutes", critere: "taux", mesure: "nombre", ouverts: new Set(), donnees: null, carte: null, depActif: null };
+const etat = { perimetre: CQ.adresse.lire("perimetre") === "societes" ? "societes" : "toutes", secteur: null, critere: "taux", mesure: "nombre", ouverts: new Set(), donnees: null, carte: null, depActif: null };
 const NOMS_PERIMETRE = { toutes: "toutes entreprises", societes: "sociétés commerciales" };
 const AIDE = {
   toutes: "Inclut les entrepreneurs individuels et micro-entrepreneurs.",
@@ -253,11 +277,29 @@ function dessinerUne() {
   document.getElementById("explication").innerHTML = etat.perimetre === "toutes"
     ? `<b>Comment lire ce chiffre.</b> ${variation} Le taux « toutes entreprises » est bas et bouge peu, car son dénominateur compte des millions d'entrepreneurs individuels et de micro-entrepreneurs, dont beaucoup n'ont plus d'activité : ils s'arrêtent sans passer par le tribunal. Pour mesurer le risque d'un prêteur, regardez plutôt le taux des <b>sociétés commerciales</b> : ${nf(autre.taux_12m)} %, soit près de ${Math.round(autre.taux_12m / f.taux_12m)} fois plus.`
     : `<b>Comment lire ce chiffre.</b> ${variation} Les sociétés commerciales (SARL, SAS, SA…) portent l'essentiel des fonds de commerce et des crédits aux entreprises. Leur taux est plus élevé que celui de l'ensemble des entreprises (${nf(autre.taux_12m)} %), qui est tiré vers le bas par les entrepreneurs individuels et micro-entrepreneurs : la plupart cessent leur activité par une simple radiation, sans passer par le tribunal.`;
-  dessinerTendance(f.serie);
+  const deps = d.departements, per = etat.perimetre;
+  bloc1("tendance", {
+    titre: `Taux de défaillance sur 12 mois, ${NOMS_PERIMETRE[per]}, France`, lignes: [...f.serie].reverse(),
+    colonnes: [{ t: "Mois", v: p => p.mois }, { t: "Taux", v: p => p.taux_12m, d: 2, u: " %" }, { t: "Statut", v: p => p.provisoire ? "estimation" : "définitif" }],
+    graphique: z => dessinerTendance(z, f.serie), carte: carteDeps() });
 }
 
-function dessinerTendance(serie) {
-  const zone = document.getElementById("tendance"); zone.innerHTML = "";
+const SOURCE = "DILA (BODACC), Insee (Sirene)";
+// Bloc commun de cette page : même source, même date
+function bloc1(id, o) { CQ.bloc(document.getElementById(id), { source: SOURCE, mois: etat.donnees.mois_definitif, ...o }); }
+const COLONNES_TAUX = premiere => [premiere, { t: "Taux sur 12 mois", v: l => l.v.taux_12m, d: 2, u: " %" }, { t: "Défaillances", v: l => l.v.defaillances_12m, d: 0 }, { t: "Entreprises", v: l => l.v.entreprises, d: 0 }];
+
+function dessinerHistorique() {
+  const h = etat.donnees.historique_long, zone = document.getElementById("graph-historique");
+  CQ.chargerContexte().then(d => d.series.faillites_fr).catch(() => null).then(x => {
+    const fin = [h.mois[h.mois.length - 1], x ? x.mois[x.mois.length - 1] : ""].sort().pop();
+    CQ.blocCourbe(zone, { titre: "Ouvertures de procédures collectives sur 12 mois, France", source: "CastorQ, d'après DILA (BODACC)", mois: h.mois, fin, periode: 120, unite: "", decimales: 0,
+      format: v => ent(Math.round(v)), series: [{ nom: "Ouvertures sur 12 mois", couleur: "#0052CC", valeurs: h.cumul_12m }] });
+    CQ.blocContexte(document.getElementById("graph-faillites"), ["faillites_fr", "faillites_ue"], { titre: "Indice des faillites d'entreprises, 2021 = 100", fin, periode: 120, unite: "", format: v => nf(v, 0) });
+  });
+}
+
+function dessinerTendance(zone, serie) {
   const L = 620, H = 230, g = 48, d = 16, h = 14, b = 34;
   const svg = el("svg", { viewBox: `0 0 ${L} ${H}`, role: "img",
     "aria-label": "Évolution du taux de défaillance sur 12 mois" }, zone);
@@ -313,61 +355,55 @@ function dessinerTendance(serie) {
 }
 
 // ---------------------------------------------------------------------------
-// Carte des départements
+// Départements : carte, classement et tableau
 // ---------------------------------------------------------------------------
-const COULEURS = ["var(--c1)", "var(--c2)", "var(--c3)", "var(--c4)", "var(--c5)"];
-function seuils(valeurs) {          // 5 classes de même effectif (quintiles)
-  const v = [...valeurs].sort((a, b) => a - b);
-  return [0.2, 0.4, 0.6, 0.8].map(q => v[Math.floor(q * (v.length - 1))]);
+const nomDep = code => { const d = etat.carte.departements.find(x => x.code === code); return d ? d.nom : code; };
+function carteDeps() {
+  const per = etat.perimetre, valeurs = {};
+  for (const [code, d] of Object.entries(etat.donnees.departements)) if (d[per])
+    valeurs[code] = { v: d[per].taux_12m, note: d.note, html: `${nf(d[per].taux_12m)} % sur 12 mois${d.note ? "<br>" + d.note : ""}` };
+  return { titre: "Carte des taux de défaillance par département", valeurs, etiquette: v => nf(v) + " %", actif: etat.depActif,
+    survoler: code => fiche(code || etat.depActif), choisir: choisirDepartement };
 }
-function classe(v, s) { let i = 0; while (i < s.length && v > s[i]) i++; return i; }
-
-function dessinerCarte() {
-  const svg = document.getElementById("svg-carte"), carte = etat.carte, deps = etat.donnees.departements;
-  svg.setAttribute("viewBox", `0 0 ${carte.largeur} ${carte.hauteur}`);
-  svg.innerHTML = "";
-  const defs = el("defs", {}, svg);
-  const motif = el("pattern", { id: "hachures", width: 6, height: 6, patternUnits: "userSpaceOnUse", patternTransform: "rotate(45)" }, defs);
-  el("rect", { width: 6, height: 6, fill: "#f5f7fa" }, motif);
-  el("line", { x1: 0, y1: 0, x2: 0, y2: 6, stroke: "#8a94a3", "stroke-width": 2 }, motif);
-
-  for (const e of carte.encarts || []) {
-    el("rect", { x: e.x - 4, y: e.y, width: e.largeur + 8, height: e.hauteur, rx: 4, fill: "none", stroke: "#e4e8ee" }, svg);
-    el("text", { x: e.x + e.largeur / 2, y: e.y + e.hauteur - 4, "text-anchor": "middle", "font-size": 9, fill: "#5f6b7a" }, svg).textContent = e.nom;
+// Le département choisi se retrouve sur la carte, dans les listes et dans l'adresse
+function choisirDepartement(code) {
+  etat.depActif = code || null; CQ.adresse.ecrire({ departement: etat.depActif });
+  document.getElementById("choix-departement").value = etat.depActif || "";
+  dessinerDepartements(); secteurDeps(); dessinerUne();
+  const f = document.getElementById("filtre-departement");
+  if ([...f.options].some(o => o.value === (code || ""))) { f.value = code || ""; f.dispatchEvent(new Event("change")); }
+}
+// Classement : les 10 taux les plus élevés, les 10 plus bas, et le département choisi
+function extremes(lignes) {
+  const t = [...lignes].sort((a, b) => b.v.taux_12m - a.v.taux_12m);
+  return t.length <= 24 ? t : t.filter((l, i) => i < 10 || i >= t.length - 10 || l.code === etat.depActif);
+}
+function blocDeps(id, titre, lignes, reference, carte) {
+  const g = extremes(lignes);
+  bloc1(id, { titre, vue: "carte", carte, lignes: lignes.map(l => ({ ...l, actif: l.code === etat.depActif })).sort((a, b) => b.v.taux_12m - a.v.taux_12m),
+    colonnes: [{ t: "Code", v: l => l.code }, ...COLONNES_TAUX({ t: "Département", v: l => l.nom })],
+    graphique: z => { const zone = document.createElement("div");
+      if (g.length < lignes.length) z.insertAdjacentHTML("beforeend", `<p class="aide">Les 10 taux les plus élevés et les 10 plus bas. Tous les départements sont dans le tableau.</p>`);
+      z.appendChild(zone);
+      barres(zone, g.map(l => ({ ...l, nom: `${l.nom} (${l.code})`, niveau: "secteur" })), { valeur: l => l.v.taux_12m, etiquette: pct, reference,
+        actif: etat.depActif && g.some(l => l.code === etat.depActif) ? l => l.code === etat.depActif : null,
+        bulleHtml: l => `<b>${l.nom}</b><br>${nf(l.v.taux_12m)} % sur 12 mois<br>${ent(l.v.defaillances_12m)} défaillances · ${ent(l.v.entreprises)} entreprises` }); } });
+}
+function dessinerDepartements() {
+  const per = etat.perimetre, sel = document.getElementById("choix-departement"), fr = etat.donnees.france[per];
+  if (!sel.options.length) {
+    sel.innerHTML = `<option value="">Toute la France</option>` + etat.carte.departements.map(d => `<option value="${d.code}">${d.code} — ${d.nom}</option>`).join("");
+    sel.value = etat.depActif || ""; sel.addEventListener("change", () => choisirDepartement(sel.value));
   }
-  const valeurs = Object.entries(deps).filter(([c, d]) => !d.note && d[etat.perimetre])
-    .map(([, d]) => d[etat.perimetre].taux_12m);
-  const s = seuils(valeurs);
-  for (const dep of carte.departements) {
-    const d = deps[dep.code], v = d && d[etat.perimetre];
-    const p = el("path", { d: dep.d, fill: !v ? "#eef1f5" : d.note ? "url(#hachures)" : COULEURS[classe(v.taux_12m, s)] }, svg);
-    p.dataset.code = dep.code;
-    if (dep.code === etat.depActif) p.classList.add("actif");
-    const infos = ev => {
-      montrer(`<b>${dep.nom} (${dep.code})</b><br>${v ? nf(v.taux_12m) + " % sur 12 mois" : "pas de données"}${d && d.note ? "<br>" + d.note : ""}`, ev);
-      fiche(dep, d);
-    };
-    p.addEventListener("mousemove", infos);
-    p.addEventListener("click", infos);
-    p.addEventListener("mouseleave", cacher);
-  }
-  // Légende
-  const leg = document.getElementById("legende"); leg.innerHTML = "";
-  const bornes = [Math.min(...valeurs), ...s, Math.max(...valeurs)];
-  COULEURS.forEach((c, i) => {
-    leg.insertAdjacentHTML("beforeend", `<span><i style="background:${c}"></i>${nf(bornes[i])} – ${nf(bornes[i + 1])} %</span>`);
-  });
-  leg.insertAdjacentHTML("beforeend", `<span><i style="background:repeating-linear-gradient(45deg,#8a94a3 0 2px,#f5f7fa 2px 5px)"></i>couverture incertaine</span>`);
-  if (etat.depActif) {
-    const dep = carte.departements.find(x => x.code === etat.depActif);
-    fiche(dep, deps[dep.code]);
-  }
+  const lignes = Object.entries(etat.donnees.departements).filter(([, d]) => d[per]).map(([code, d]) => ({ code, nom: nomDep(code) + (d.note ? " *" : ""), v: d[per] }));
+  blocDeps("graph-departements", `Taux de défaillance par département, ${NOMS_PERIMETRE[per]}`, lignes, { valeur: fr.taux_12m, texte: `France ${nf(fr.taux_12m)} %` }, carteDeps());
+  fiche(etat.depActif);
 }
 
-function fiche(dep, d) {
-  etat.depActif = dep.code;
-  document.querySelectorAll("svg.carte path").forEach(p => p.classList.toggle("actif", p.dataset.code === dep.code));
-  const v = d && d[etat.perimetre], fr = etat.donnees.france[etat.perimetre];
+function fiche(code) {
+  const fr = etat.donnees.france[etat.perimetre];
+  if (!code) { document.getElementById("fiche").innerHTML = `<h3>France</h3><div class="valeur chiffres">${nf(fr.taux_12m)} %</div><p class="chiffres">${ent(fr.defaillances_12m)} défaillances sur 12 mois, pour ${ent(fr.entreprises)} entreprises actives en moyenne.</p><p>Choisissez un département pour afficher son détail.</p>`; return; }
+  const dep = { code, nom: nomDep(code) }, d = etat.donnees.departements[code], v = d && d[etat.perimetre];
   document.getElementById("fiche").innerHTML = !v ? `<h3>${dep.nom}</h3><p>Pas de données.</p>` : `
     <h3>${dep.nom} (${dep.code})</h3>
     <div class="valeur chiffres">${nf(v.taux_12m)} %</div>
@@ -379,40 +415,35 @@ function fiche(dep, d) {
     <p style="font-size:12px">Le taux n'est indiqué que si le secteur compte au moins 1 000 entreprises dans le département.</p>` : ""}`;
 }
 
-function tableDeps() {
-  const t = document.getElementById("table-deps"), deps = etat.donnees.departements, carte = etat.carte;
-  const lignes = carte.departements.map(dep => ({ code: dep.code, nom: dep.nom, v: (deps[dep.code] || {})[etat.perimetre] }))
-    .filter(l => l.v);
-  let tri = t.dataset.tri || "taux", sens = +(t.dataset.sens || -1);
-  const cle = { code: l => l.code, nom: l => l.nom, taux: l => l.v.taux_12m, def: l => l.v.defaillances_12m, ent: l => l.v.entreprises };
-  lignes.sort((a, b) => (cle[tri](a) > cle[tri](b) ? 1 : -1) * sens);
-  t.innerHTML = `<thead><tr><th data-t="code">Code</th><th data-t="nom">Département</th>
-    <th class="n" data-t="taux">Taux 12 mois (%)</th><th class="n" data-t="def">Défaillances</th><th class="n" data-t="ent">Entreprises</th></tr></thead>
-    <tbody>${lignes.map(l => `<tr><td>${l.code}</td><td>${l.nom}${deps[l.code].note ? " *" : ""}</td>
-      <td class="n">${nf(l.v.taux_12m)}</td><td class="n">${ent(l.v.defaillances_12m)}</td><td class="n">${ent(l.v.entreprises)}</td></tr>`).join("")}</tbody>`;
-  t.querySelectorAll("th").forEach(th => th.addEventListener("click", () => {
-    t.dataset.sens = th.dataset.t === tri ? -sens : (th.dataset.t === "nom" || th.dataset.t === "code" ? 1 : -1);
-    t.dataset.tri = th.dataset.t; tableDeps();
-  }));
-}
-
-function tableSecteurDeps() {
-  const sd = etat.donnees.secteurs_departements || {}, sel = document.getElementById("choix-secteur-dep");
+// Un secteur suivi, par département : non publié sous 1 000 entreprises
+function secteurDeps() {
+  const sd = etat.donnees.secteurs_departements || {}, sel = document.getElementById("choix-secteur-dep"), per = etat.perimetre;
   if (!sel.options.length) {
     sel.innerHTML = Object.entries(sd).map(([c, v]) => `<option value="${c}">${v.nom}</option>`).join("");
-    sel.addEventListener("change", tableSecteurDeps);
+    if (etat.secteur) sel.value = etat.secteur;
+    sel.addEventListener("change", () => choisirSecteur(sel.value));
   }
-  const choix = sd[sel.value] || { departements: {} }, t = document.getElementById("table-secteur-dep");
-  const nom = code => { const d = etat.carte.departements.find(x => x.code === code); return d ? d.nom : code; };
-  const lignes = Object.entries(choix.departements).filter(([, v]) => v[etat.perimetre] && v[etat.perimetre].taux_12m != null)
-    .map(([code, v]) => ({ code, v: v[etat.perimetre] })).sort((a, b) => b.v.taux_12m - a.v.taux_12m);
-  const fr = (etat.donnees.secteurs.find(s => s.secteur === sel.value && s.niveau === "secteur") || {})[etat.perimetre];
-  t.innerHTML = `<thead><tr><th>Code</th><th>Département</th><th class="n">Taux 12 mois (%)</th><th class="n">Défaillances</th><th class="n">Entreprises</th></tr></thead>
-    <tbody>${lignes.map(l => `<tr><td>${l.code}</td><td>${nom(l.code)}</td><td class="n">${nf(l.v.taux_12m)}</td><td class="n">${ent(l.v.defaillances_12m)}</td><td class="n">${ent(l.v.entreprises)}</td></tr>`).join("")}
-    ${fr && fr.taux_12m != null ? `<tr class="total"><td></td><td>France entière</td><td class="n">${nf(fr.taux_12m)}</td><td class="n">${ent(fr.defaillances_12m)}</td><td class="n">${ent(fr.entreprises)}</td></tr>` : ""}</tbody>`;
+  const choix = sd[sel.value] || { departements: {}, nom: "" };
+  const lignes = Object.entries(choix.departements).filter(([, v]) => v[per] && v[per].taux_12m != null).map(([code, v]) => ({ code, nom: nomDep(code), v: v[per] }));
+  const fr = (etat.donnees.secteurs.find(s => s.secteur === sel.value && s.niveau === "secteur") || {})[per];
+  const zone = document.getElementById("graph-secteur-dep"); zone.hidden = !lignes.length;
+  if (lignes.length) blocDeps("graph-secteur-dep", `${choix.nom} : taux de défaillance par département, ${NOMS_PERIMETRE[per]}`, lignes,
+    fr && fr.taux_12m != null ? { valeur: fr.taux_12m, texte: `France ${nf(fr.taux_12m)} %` } : null,
+    { titre: `${choix.nom} : carte des taux de défaillance`, etiquette: v => nf(v) + " %", actif: etat.depActif, choisir: choisirDepartement, absent: "non publié (moins de 1 000 entreprises)",
+      valeurs: Object.fromEntries(lignes.map(l => [l.code, { v: l.v.taux_12m, html: `${nf(l.v.taux_12m)} % sur 12 mois<br>${ent(l.v.defaillances_12m)} défaillances · ${ent(l.v.entreprises)} entreprises` }])) });
   document.getElementById("note-secteur-dep").textContent = lignes.length
-    ? `${lignes.length} département${lignes.length > 1 ? "s" : ""} publié${lignes.length > 1 ? "s" : ""} (${NOMS_PERIMETRE[etat.perimetre]}), classés du taux le plus élevé au plus bas.`
-    : `Aucun département ne compte 1 000 ${NOMS_PERIMETRE[etat.perimetre]} de ce secteur : seul le chiffre national est publié.`;
+    ? `${lignes.length} département${lignes.length > 1 ? "s" : ""} publié${lignes.length > 1 ? "s" : ""} (${NOMS_PERIMETRE[per]}).` + (fr && fr.taux_12m != null ? ` France entière : ${nf(fr.taux_12m)} %, ${ent(fr.defaillances_12m)} défaillances.` : "")
+    : `Aucun département ne compte 1 000 ${NOMS_PERIMETRE[per]} de ce secteur : seul le chiffre national est publié.`;
+}
+
+// Le secteur choisi pilote les trois blocs de la page et l'adresse
+function choisirSecteur(code) {
+  etat.secteur = code && code !== "ensemble" ? code : null; CQ.adresse.ecrire({ secteur: etat.secteur });
+  if (etat.secteur) etat.ouverts.add(etat.secteur);
+  document.getElementById("choix-secteur").value = etat.secteur || "";
+  document.getElementById("choix-age").value = etat.secteur || "ensemble";
+  if (etat.secteur) document.getElementById("choix-secteur-dep").value = etat.secteur;
+  dessinerSecteurs(); dessinerAnciennete(); secteurDeps();
 }
 
 const pct = (v, decimalesAxe) => nf(v, decimalesAxe === undefined ? 2 : decimalesAxe) + " %";
@@ -426,15 +457,22 @@ function dessinerGrandsSecteurs() {
   const valeur = s => parNombre ? s[per].defaillances_12m : parEmplois ? s[per].emplois.taux_12m : s[per].taux_12m;
   lignes.sort((a, b) => valeur(b) - valeur(a));
   const fr = etat.donnees.france[per], ens = parEmplois && fr.emplois ? fr.emplois.taux_12m : fr.taux_12m;
-  barres(document.getElementById("graph-grands"), lignes, {
+  const COL = [...COLONNES_TAUX({ t: "Secteur", v: l => l.nom.replace(/^dont /, "") }), { t: "Taux en emplois", v: l => l.v.emplois ? l.v.emplois.taux_12m : null, d: 2, u: " %" }];
+  bloc1("graph-grands", { titre: `Défaillances par grand secteur, ${NOMS_PERIMETRE[per]}, ${parNombre ? "nombre sur 12 mois" : parEmplois ? "part des emplois touchés" : "taux sur 12 mois"}`,
+    colonnes: COL, lignes: lignes.map(s => ({ nom: s.nom, v: s[per] })), graphique: z => barres(z, lignes, {
     valeur,
     etiquette: (v, decimalesAxe) => parNombre ? ent(Math.round(v)) : pct(v, decimalesAxe),
     bulleHtml: s => bulleSecteur(s, per),
     reference: parNombre ? null : { valeur: ens, texte: `Ensemble ${nf(ens)} %` },
-  });
+  }) });
 }
 
 function dessinerSecteurs() {
+  const choix = document.getElementById("choix-secteur");
+  if (!choix.options.length) {
+    choix.innerHTML = `<option value="">Tous les secteurs suivis</option>` + etat.donnees.secteurs.filter(s => s.niveau === "secteur").map(s => `<option value="${s.secteur}">${s.nom}</option>`).join("");
+    choix.value = etat.secteur || ""; choix.addEventListener("change", () => choisirSecteur(choix.value));
+  }
   const per = etat.perimetre, enEmplois = etat.mesure === "emplois";
   const tous = etat.donnees.secteurs.filter(s => s[per] && s[per].taux_12m != null && (!enEmplois || s[per].emplois));
   const lignes = [];
@@ -450,13 +488,16 @@ function dessinerSecteurs() {
   document.getElementById("note-emplois").innerHTML = enEmplois && fr.emplois
     ? `En emplois : part des salariés du secteur employés par une entreprise entrée en procédure sur 12 mois (effectif Sirene, en général de l'année N-2 : les emplois exposés avant les difficultés ; milieu de tranche : ${ent(fr.emplois.emplois_12m)} emplois pour l'ensemble, ${ent(fr.emplois.emplois_bas_12m)} au plancher). Pour le poids des défaillances dans le crédit bancaire, voir la série de la Banque de France${b && b.valeur_pct != null ? ` (${nf(b.valeur_pct)} % des encours à fin ${moisFr(b.mois)})` : ""} : <a href="${b ? b.lien : "https://www.banque-france.fr/fr/statistiques/entreprises/defaillances-dentreprises"}">Stat Info « Les défaillances d'entreprises »</a>.`
     : "";
-  barres(document.getElementById("graph-secteurs"), lignes, {
+  bloc1("graph-secteurs", { titre: `Défaillances des secteurs suivis, ${NOMS_PERIMETRE[per]}, ${enEmplois ? "part des emplois touchés" : "taux sur 12 mois"}`,
+    colonnes: [...COLONNES_TAUX({ t: "Secteur", v: l => l.nom }), { t: "Taux en emplois", v: l => l.v.emplois ? l.v.emplois.taux_12m : null, d: 2, u: " %" }],
+    lignes: tous.filter(s => s.niveau === "secteur" || etat.ouverts.has(s.secteur)).map(s => ({ nom: s.nom, v: s[per], actif: s.secteur === etat.secteur })), graphique: z => barres(z, lignes, {
+    actif: etat.secteur ? s => s.secteur === etat.secteur : null,
     valeur: s => enEmplois ? s[per].emplois.taux_12m : s[per].taux_12m,
     etiquette: pct,
     bulleHtml: s => bulleSecteur(s, per) + (s.ouvrable ? `<br><i>Cliquez pour ${s.ouvert ? "masquer" : "voir"} le détail</i>` : ""),
     reference: { valeur: ens, texte: `Ensemble ${nf(ens)} %` },
     clic: s => { etat.ouverts.has(s.secteur) ? etat.ouverts.delete(s.secteur) : etat.ouverts.add(s.secteur); dessinerSecteurs(); },
-  });
+  }) });
 }
 
 // ---------------------------------------------------------------------------
@@ -466,10 +507,14 @@ function dessinerAnciennete() {
   const choix = document.getElementById("choix-age");
   if (!choix.options.length) {
     etat.donnees.anciennete.forEach(a => choix.add(new Option(a.nom, a.secteur)));
-    choix.addEventListener("change", dessinerAnciennete);
+    if (etat.secteur) choix.value = etat.secteur;
+    choix.addEventListener("change", () => choisirSecteur(choix.value));
   }
   const serie = etat.donnees.anciennete.find(a => a.secteur === choix.value)[etat.perimetre];
-  const zone = document.getElementById("graph-age"); zone.innerHTML = "";
+  bloc1("graph-age", { titre: `Taux de défaillance selon l'âge de l'entreprise, ${choix.selectedOptions[0].text.toLowerCase()}, ${NOMS_PERIMETRE[etat.perimetre]}`,
+    colonnes: COLONNES_TAUX({ t: "Âge", v: l => l.v.classe }), lignes: serie.map(v => ({ v })), graphique: z => barresAge(z, serie) });
+}
+function barresAge(zone, serie) {
   const L = 900, H = 300, g = 50, d = 10, h = 24, b = 34;
   const svg = el("svg", { viewBox: `0 0 ${L} ${H}`, role: "img", "aria-label": "Taux de défaillance par ancienneté" }, zone);
   const axe = graduations(Math.max(...serie.map(c => c.taux_12m)) * 1.08);
@@ -494,7 +539,12 @@ function dessinerAnciennete() {
 // Survie par génération
 // ---------------------------------------------------------------------------
 function dessinerSurvie() {
-  const zone = document.getElementById("graph-survie"); zone.innerHTML = "";
+  const h = [["12m", "1 an"], ["24m", "2 ans"], ["36m", "3 ans"], ["60m", "5 ans"]];
+  bloc1("graph-survie", { titre: "Survie des sociétés commerciales par année de création", graphique: courbesSurvie,
+    lignes: Object.entries(etat.donnees.survie).filter(([, g]) => g.societes && g.societes["12m"] != null).map(([an, g]) => ({ an, g: g.societes })),
+    colonnes: [{ t: "Année de création", v: l => l.an }, { t: "Créations", v: l => l.g.creations, d: 0 }, ...h.map(([c, t]) => ({ t: `En vie à ${t}`, v: l => l.g[c], d: 1, u: " %" }))] });
+}
+function courbesSurvie(zone) {
   // Toujours les sociétés commerciales : en « toutes entreprises », la survie est faussée
   // par les radiations massives de micro-entrepreneurs chaque fin d'année.
   const gens = etat.donnees.survie, per = "societes";
@@ -585,15 +635,17 @@ function bascules() {
 
 function dessinerRedressements() {
   const a = etat.donnees.apres.redressements[etat.perimetre];
-  empile(document.getElementById("graph-redressements"), a.generations, ISSUES);
+  bloc1("graph-redressements", { titre: `Issue des redressements judiciaires après 18 mois, ${NOMS_PERIMETRE[etat.perimetre]}`, lignes: a.generations, graphique: z => empile(z, a.generations, ISSUES),
+    colonnes: [{ t: "Ouverts en", v: l => String(l.generation) }, { t: "Redressements", v: l => l.nb, d: 0 }, ...ISSUES.map(p => ({ t: p.nom, v: l => l[p.cle], d: 1, u: " %" }))] });
   document.getElementById("legende-redressements").innerHTML =
     ISSUES.map(p => `<span><i style="background:${p.couleur}"></i>${p.nom}</span>`).join("");
   const rc = etat.donnees.apres.rechute[etat.perimetre];
-  document.getElementById("texte-rechute").innerHTML = "<b>Et après un plan ?</b> Part des entreprises placées en liquidation dans les 3 ans qui suivent l'adoption de leur plan de redressement ou de sauvegarde, par année d'adoption :";
-  barres(document.getElementById("graph-rechute"), rc.map(r => ({ ...r, nom: `Plans adoptés en ${r.generation}`, niveau: "secteur" })), {
+  document.getElementById("texte-rechute").innerHTML = "<b>Liquidation après un plan.</b> Part des entreprises placées en liquidation dans les 3 ans qui suivent l'adoption de leur plan de redressement ou de sauvegarde, par année d'adoption :";
+  bloc1("graph-rechute", { titre: `Liquidation dans les 3 ans qui suivent un plan, ${NOMS_PERIMETRE[etat.perimetre]}`, lignes: rc,
+    colonnes: [{ t: "Plans adoptés en", v: l => String(l.generation) }, { t: "Plans suivis", v: l => l.nb, d: 0 }, { t: "En liquidation dans les 3 ans", v: l => l.part, d: 1, u: " %" }], graphique: z => barres(z, rc.map(r => ({ ...r, nom: `Plans adoptés en ${r.generation}`, niveau: "secteur" })), {
     valeur: r => r.part, etiquette: (v, d) => nf(v, d === undefined ? 1 : d) + " %",
     bulleHtml: r => `<b>Plans adoptés en ${r.generation}</b><br>${nf(r.part, 1)} % en liquidation dans les 3 ans<br>${ent(r.nb)} plans suivis`,
-  });
+  }) });
 }
 
 function dessinerRedrSecteurs() {
@@ -601,30 +653,33 @@ function dessinerRedrSecteurs() {
   const lignes = a.secteurs.filter(s => s.niveau === niveaux.redr).map(s => ({ ...s, niveau: "secteur" })).sort((x, y) => y.plan - x.plan);
   const ens = a.generations.filter(g => g.generation >= 2019 && g.generation <= 2022);
   const moy = ens.reduce((t, g) => t + g.plan * g.nb, 0) / ens.reduce((t, g) => t + g.nb, 0);
-  barres(document.getElementById("graph-redr-secteurs"), lignes, {
+  bloc1("graph-redr-secteurs", { titre: `Redressements terminés par un plan, par secteur, ${NOMS_PERIMETRE[etat.perimetre]}`, lignes,
+    colonnes: [{ t: "Secteur", v: l => l.nom }, { t: "Redressements", v: l => l.nb, d: 0 }, { t: "Plan", v: l => l.plan, d: 1, u: " %" }, { t: "Cession", v: l => l.cession, d: 1, u: " %" }, { t: "Liquidation", v: l => l.liquidation, d: 1, u: " %" }], graphique: z => barres(z, lignes, {
     valeur: s => s.plan, etiquette: (v, d) => nf(v, d === undefined ? 1 : d) + " %",
     bulleHtml: s => `<b>${s.nom}</b> (${ent(s.nb)} redressements)<br>Plan : ${nf(s.plan, 1)} %<br>Cession : ${nf(s.cession, 1)} %<br>Liquidation : ${nf(s.liquidation, 1)} %`,
     reference: { valeur: moy, texte: `Ensemble ${nf(moy, 1)} %` },
-  });
+  }) });
 }
 
 function dessinerLiquidations() {
   const gens = etat.donnees.apres.liquidations[etat.perimetre].generations;
-  const c = v => v == null ? '<td class="chiffres" style="color:var(--texte-3)">pas encore</td>' : `<td class="chiffres">${nf(v, 0)} %</td>`;
-  document.getElementById("table-liquidations").innerHTML =
-    "<thead><tr><th>Ouverte en</th><th>Liquidations</th><th>Clôturées en 1 an</th><th>en 2 ans</th><th>en 3 ans</th><th>Avec répartition (3 ans)</th></tr></thead><tbody>" +
-    gens.map(g => `<tr><td>${g.generation}</td><td class="chiffres">${ent(g.nb)}</td>${c(g.clot_12m)}${c(g.clot_24m)}${c(g.clot_36m)}${c(g.repartition_36m)}</tr>`).join("") + "</tbody>";
+  const gr = gens.filter(g => g.clot_24m != null).map(g => ({ ...g, nom: `Ouvertes en ${g.generation}`, niveau: "secteur" }));
+  bloc1("graph-liquidations", { titre: `Liquidations clôturées selon leur année d'ouverture, ${NOMS_PERIMETRE[etat.perimetre]}`, vue: "tableau", lignes: gens,
+    colonnes: [{ t: "Ouvertes en", v: l => String(l.generation) }, { t: "Liquidations", v: l => l.nb, d: 0 }, { t: "Clôturées en 1 an", v: l => l.clot_12m, d: 0, u: " %" }, { t: "en 2 ans", v: l => l.clot_24m, d: 0, u: " %" }, { t: "en 3 ans", v: l => l.clot_36m, d: 0, u: " %" }, { t: "Avec répartition (3 ans)", v: l => l.repartition_36m, d: 0, u: " %" }],
+    graphique: z => { z.insertAdjacentHTML("beforeend", '<p class="aide">Part des liquidations clôturées 2 ans après leur ouverture.</p>'); const g = z.appendChild(document.createElement("div"));
+      barres(g, gr, { valeur: x => x.clot_24m, etiquette: v => nf(v, 0) + " %", bulleHtml: x => `<b>${x.nom}</b> (${ent(x.nb)})<br>En 1 an : ${nf(x.clot_12m, 0)} %<br>En 2 ans : ${nf(x.clot_24m, 0)} %${x.clot_36m == null ? "" : `<br>En 3 ans : ${nf(x.clot_36m, 0)} %`}` }); } });
 }
 
 function dessinerLiqSecteurs() {
   const s = etat.donnees.apres.liquidations[etat.perimetre].secteurs;
   const ens = s.find(x => x.niveau === "ensemble");
   const lignes = s.filter(x => x.niveau === niveaux.liq).map(x => ({ ...x, niveau: "secteur" })).sort((a, b) => b.repartition_36m - a.repartition_36m);
-  barres(document.getElementById("graph-liq-secteurs"), lignes, {
+  bloc1("graph-liq-secteurs", { titre: `Liquidations avec répartition aux créanciers dans les 3 ans, par secteur, ${NOMS_PERIMETRE[etat.perimetre]}`, lignes,
+    colonnes: [{ t: "Secteur", v: l => l.nom }, { t: "Liquidations", v: l => l.nb, d: 0 }, { t: "Avec répartition", v: l => l.repartition_36m, d: 1, u: " %" }, { t: "Clôturées en 3 ans", v: l => l.clot_36m, d: 1, u: " %" }], graphique: z => barres(z, lignes, {
     valeur: x => x.repartition_36m, etiquette: (v, d) => nf(v, d === undefined ? 1 : d) + " %",
     bulleHtml: x => `<b>${x.nom}</b> (${ent(x.nb)} liquidations)<br>Avec répartition : ${nf(x.repartition_36m, 1)} %<br>Clôturées en 3 ans : ${nf(x.clot_36m, 1)} %`,
     reference: ens ? { valeur: ens.repartition_36m, texte: `Ensemble ${nf(ens.repartition_36m, 1)} %` } : null,
-  });
+  }) });
 }
 
 
@@ -644,6 +699,7 @@ function afficherVue() {
   const barre = document.querySelector(".onglets"), actif = barre.querySelector('[aria-current="page"]');
   barre.scrollLeft += actif.getBoundingClientRect().left - barre.getBoundingClientRect().left - 40;
   window.scrollTo(0, 0);
+  CQ.redessinerCourbes();
 }
 window.addEventListener("hashchange", afficherVue);
 document.querySelectorAll("[data-cible]").forEach(b => b.addEventListener("click", () => {
@@ -675,9 +731,13 @@ function dessinerProcedures(pr) {
         selT = document.getElementById("filtre-taille"), bouton = document.getElementById("voir-tout");
   const secteurs = [...new Set(pr.liste.map(p => p.sec))].sort((a, b) => a.localeCompare(b, "fr"));
   selS.innerHTML = `<option value="">Tous les secteurs</option>` + secteurs.map(s => `<option>${s}</option>`).join("");
-  const nomDep = code => { const dep = etat.carte.departements.find(x => x.code === code); return dep ? `${code} — ${dep.nom}` : code; };
+  const lu = CQ.adresse.lire;
   const deps = [...new Set(pr.liste.map(p => p.dep).filter(Boolean))].sort();
-  selD.innerHTML = `<option value="">Toute la France</option>` + deps.map(d => `<option value="${d}">${nomDep(d)}</option>`).join("");
+  selD.innerHTML = `<option value="">Toute la France</option>` + deps.map(d => `<option value="${d}">${d} — ${nomDep(d)}</option>`).join("");
+  // Filtres repris de l'adresse, puis réécrits à chaque choix
+  if (secteurs.includes(lu("activite"))) selS.value = lu("activite");
+  if (etat.depActif && deps.includes(etat.depActif)) selD.value = etat.depActif;
+  if ([...selT.options].some(o => o.value === lu("taille"))) selT.value = lu("taille");
   const maj = () => {
     const choisis = pr.liste.filter(p => (!selS.value || p.sec === selS.value) && (!selD.value || p.dep === selD.value) && p.t >= +selT.value);
     const montres = filtreProc.tout ? choisis : choisis.slice(0, 10);
@@ -688,7 +748,11 @@ function dessinerProcedures(pr) {
     bouton.hidden = choisis.length <= 10;
     bouton.textContent = filtreProc.tout ? "Afficher seulement les 10 premières" : `Afficher les ${ent(choisis.length)}`;
   };
-  [selS, selD, selT].forEach(x => x.addEventListener("change", () => { filtreProc.tout = false; maj(); }));
+  [selS, selD, selT].forEach(x => x.addEventListener("change", () => {
+    filtreProc.tout = false; maj();
+    CQ.adresse.ecrire({ activite: selS.value, taille: selT.value === "32" ? null : selT.value });
+    if (x === selD && (selD.value || null) !== etat.depActif) choisirDepartement(selD.value);
+  }));
   bouton.addEventListener("click", () => { filtreProc.tout = !filtreProc.tout; maj(); });
   maj();
 }
@@ -701,14 +765,14 @@ function dessinerFaits() {
   const grands = d.grands_secteurs.filter(g => g[p] && g[p].entreprises >= 10000).sort((a, b) => b[p].taux_12m - a[p].taux_12m);
   const deps = Object.entries(d.departements).filter(([, v]) => v[p] && v[p].entreprises >= 10000)
     .sort((a, b) => b[1][p].taux_12m - a[1][p].taux_12m);
-  const nomDep = code => { const dep = etat.carte.departements.find(x => x.code === code); return dep ? `${dep.nom} (${code})` : code; };
+  const depEtCode = code => `${nomDep(code)} (${code})`;
   const ecartPts = nf(Math.abs(ecart), 2);
   const faits = [
     { titre: `${nf(f.taux_12m)} % des ${NOMS_PERIMETRE[p]} en défaillance sur 12 mois`,
       texte: `Taux ${sens} sur un an (${nf(f.taux_12m_an_passe)} % un an plus tôt${sens === "stable" ? "" : `, soit ${ecart > 0 ? "+" : "−"}${ecartPts} point`}). ${ent(f.defaillances_12m)} défaillances.` },
     grands.length ? { titre: `Secteur le plus touché : ${grands[0].nom.toLowerCase()}`,
       texte: `${nf(grands[0][p].taux_12m)} % sur 12 mois, devant ${grands[1].nom.toLowerCase()} à ${nf(grands[1][p].taux_12m)} % et ${grands[2].nom.toLowerCase()} à ${nf(grands[2][p].taux_12m)} %.`, lien: "#secteurs" } : null,
-    deps.length ? { titre: `Département le plus touché : ${nomDep(deps[0][0])}`,
+    deps.length ? { titre: `Département le plus touché : ${depEtCode(deps[0][0])}`,
       texte: `${nf(deps[0][1][p].taux_12m)} % sur 12 mois, contre ${nf(f.taux_12m)} % en France. Départements d'au moins 10 000 entreprises.`, lien: "#territoires" } : null,
     f.concentration ? { titre: `${nf(f.concentration.part_emplois, 0)} % des emplois touchés dans ${nf(f.concentration.part_nombre, 1)} % des défaillances`,
       texte: `${ent(f.concentration.grandes_12m)} défaillances d'entreprises de 50 salariés et plus sur 12 mois. En emplois, le taux est de ${nf(f.emplois.taux_12m)} % des salariés (${ent(f.emplois.emplois_12m)} emplois).`, lien: "#secteurs" } : null,
@@ -720,7 +784,7 @@ function dessinerFaits() {
 // ---------------------------------------------------------------------------
 function toutDessiner() {
   document.getElementById("aide-perimetre").textContent = AIDE[etat.perimetre];
-  dessinerUne(); dessinerFaits(); dessinerCarte(); tableDeps(); tableSecteurDeps(); dessinerGrandsSecteurs(); dessinerSecteurs(); dessinerAnciennete(); dessinerSurvie();
+  dessinerUne(); dessinerFaits(); dessinerDepartements(); secteurDeps(); dessinerGrandsSecteurs(); dessinerSecteurs(); dessinerAnciennete(); dessinerSurvie();
   dessinerRedressements(); dessinerRedrSecteurs(); dessinerLiquidations(); dessinerLiqSecteurs();
 }
 
@@ -737,7 +801,7 @@ document.querySelectorAll("#bascule-critere button").forEach(b => b.addEventList
 }));
 
 document.querySelectorAll(".barre .bascule button").forEach(b => b.addEventListener("click", () => {
-  etat.perimetre = b.dataset.perimetre;
+  etat.perimetre = b.dataset.perimetre; CQ.adresse.ecrire({ perimetre: etat.perimetre === "toutes" ? null : etat.perimetre });
   document.querySelectorAll(".barre .bascule button").forEach(x => x.setAttribute("aria-pressed", x === b));
   toutDessiner();
 }));
@@ -746,9 +810,13 @@ Promise.all([fetch("../donnees/indice1.json").then(r => r.json()), fetch("../ass
   .then(([donnees, carte]) => {
     etat.donnees = donnees; etat.carte = carte;
     const maj = new Date(donnees.mise_a_jour).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" });
-    document.getElementById("meta").textContent =
-      `Données à fin ${moisFr(donnees.mois_definitif)} · ${moisFr(donnees.mois_provisoire)} estimé · mis à jour le ${maj}`;
-    afficherVue(); bascules(); toutDessiner();
+    document.getElementById("meta").innerHTML = CQ.badge("indice1", donnees.mois_definitif) + ` ${moisFr(donnees.mois_provisoire)} : estimation. Mis à jour le ${maj}.`;
+    // Vue demandée par l'adresse ; une valeur inconnue est ignorée
+    const s = CQ.adresse.lire("secteur"), dep = CQ.adresse.lire("departement");
+    if (donnees.secteurs.some(x => x.secteur === s)) { etat.secteur = s; etat.ouverts.add(s); }
+    if (donnees.departements[dep]) etat.depActif = dep;
+    document.querySelectorAll("#bascule-perimetre button").forEach(b => b.setAttribute("aria-pressed", b.dataset.perimetre === etat.perimetre));
+    afficherVue(); bascules(); toutDessiner(); dessinerHistorique();
     fetch("../donnees/procedures.json").then(r => r.json()).then(dessinerProcedures)
       .catch(() => { document.getElementById("proc-chapeau").textContent = "La liste n'a pas pu être chargée."; });
   })

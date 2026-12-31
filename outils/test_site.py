@@ -14,19 +14,29 @@ un navigateur invisible, en largeur ordinateur (1280 px) et téléphone (375 et
   7. les anciennes adresses mènent toujours au bon endroit ;
   8. les fichiers de style et de script portent leur numéro de version ;
   9. la mosaïque des secteurs reste compacte ;
-  10. les contrôles de toutes les séries sont affichés dans Données et méthode.
+  10. les contrôles de toutes les séries sont affichés dans Données et méthode ;
+  11. chaque bloc : chaque vue s'affiche, le CSV et le PNG se téléchargent ;
+  12. une vue partagée par son adresse s'ouvre avec les bons filtres ;
+  13. page d'actif : le sélecteur de type pilote tous les blocs ;
+  14. une série externe est toujours à côté d'une série CastorQ, avec source et licence ;
+  15. la chronologie est bien remplie (date, catégorie, phrase courte, lien officiel) ;
+  16. les dates de prochaine publication suivent les calendriers GitHub.
 
 Préparation (une fois) :  pip install playwright && playwright install chromium
 Lancement              :  python outils/test_site.py
 Sortie : la liste des problèmes et un code d'erreur s'il y en a.
 """
 
+import csv
 import functools
 import http.server
+import json
+import re
 import sys
+import tempfile
 import threading
 from pathlib import Path
-from urllib.parse import urldefrag, urljoin
+from urllib.parse import urldefrag, urljoin, urlparse
 
 from playwright.sync_api import sync_playwright
 
@@ -44,7 +54,21 @@ ANCIENNES = {
     "ipch/#methode": "ipch/#methode",
     "actifs/fonds-de-commerce/#titre-decote": "actifs/fonds-de-commerce/#titre-decote",
 }
-SERIES = ["defaillances", "financement", "prix"]
+SERIES = ["defaillances", "financement", "prix", "contexte"]
+THEMES = ["Vue d'ensemble", "Défaillances", "Financement", "Prix", "Taux contexte", "Crédit contexte"]
+RUBRIQUE_MARCHES = ("marches/", "indice1/", "ipch/")
+# Vues partagées par un lien : (adresse, ce que la page doit afficher)
+VUES_PARTAGEES = [
+    ("indice1/?departement=75&perimetre=societes#territoires", "document.querySelector('#fiche h3').textContent.includes('Paris') && document.querySelector('[data-perimetre=societes]').ariaPressed === 'true'"),
+    ("indice1/?secteur=edition#secteurs", "document.getElementById('choix-secteur').value === 'edition' && document.getElementById('choix-age').value === 'edition'"),
+    ("indice1/?departement=59&taille=21#procedures", "document.getElementById('filtre-departement').value === '59' && document.getElementById('filtre-taille').value === '21'"),
+    ("indice1/?secteur=inconnu&departement=zz", "document.getElementById('grand').textContent.includes('%')"),
+    ("marches/financement/?secteur=edition&periode=60", "document.getElementById('tend-zoom').open && document.querySelector('.periodes [data-n=\"60\"]').ariaPressed === 'true'"),
+    ("marches/credit/?secteur=edition", "document.getElementById('nom-secteur').textContent === 'Édition'"),
+    ("ipch/?pays=DE", "document.getElementById('zone').value === 'DE' && document.getElementById('compare-ue').textContent.includes('Allemagne')"),
+]
+CATEGORIES = {"Droit", "Soutien public", "Politique monétaire", "Choc économique"}
+OFFICIELS = ("gouv.fr", "vie-publique.fr", "ccomptes.fr", "ecb.europa.eu", "europa.eu", "banque-france.fr", "insee.fr", "senat.fr", "assemblee-nationale.fr")
 
 # Éléments qui dépassent à droite, sauf dans une zone prévue pour défiler
 DEBORDEMENT = """() => {
@@ -66,6 +90,67 @@ class Silencieux(http.server.SimpleHTTPRequestHandler):
         pass
 
 
+def verifier_chronologie(problemes):
+    with open(DOCS / "donnees" / "evenements.csv", encoding="utf-8", newline="") as f:
+        lignes = list(csv.reader(f, delimiter=";"))
+    if lignes[0] != ["date", "categorie", "phrase", "lien"]:
+        problemes.append("evenements.csv : première ligne modifiée")
+    for n, x in enumerate(lignes[1:], 2):
+        if len(x) != 4:
+            problemes.append(f"evenements.csv, ligne {n} : il faut 4 colonnes (pas de point-virgule dans la phrase)")
+            continue
+        hote = urlparse(x[3]).hostname or ""
+        if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", x[0]) or x[1] not in CATEGORIES or not 0 < len(x[2]) <= 140 \
+                or not any(hote == d or hote.endswith("." + d) for d in OFFICIELS):
+            problemes.append(f"evenements.csv, ligne {n} : date, catégorie, longueur (140 signes) ou lien officiel à corriger")
+
+
+def verifier_calendrier(problemes):
+    code = (DOCS / "assets" / "composants.js").read_text(encoding="utf-8")
+    dossier = DOCS.parent / ".github" / "workflows"
+    for serie, fichier in (("indice1", "indice1_mensuel"), ("tendances", "tendances_mensuel"), ("ipch", "ipch_mensuel"), ("contexte", "contexte_bimensuel")):
+        jours = re.search(r'cron: "\S+ \S+ (\S+) ', (dossier / f"{fichier}.yml").read_text(encoding="utf-8"))[1]
+        ligne = re.search(rf"^    {serie}: (.*)$", code, re.M)[1]
+        if serie == "contexte":
+            ok = [int(j) for j in jours.split(",")] == json.loads(re.search(r"jours: (\[.*?\])", ligne)[1])
+        else:
+            de, a = (jours.split("-") * 2)[:2]
+            ok = f"de: {de}, a: {a} " in ligne
+        if not ok:
+            problemes.append(f"calendrier de {serie} : composants.js et {fichier}.yml ne donnent pas les mêmes jours")
+
+
+def verifier_blocs(page, vue, problemes, dossier):
+    """Ouvre chaque vue de chaque bloc visible et télécharge ses fichiers."""
+    nb = 0
+    for bloc in page.locator(".bloc-vues:visible").all():
+        nb += 1
+        nom = f"{vue} #{bloc.get_attribute('id')}"
+        for bouton in bloc.locator(".vues button").all():
+            bouton.click()
+            v = bouton.get_attribute("data-vue")
+            attendu = {"tableau": ".bloc-zone tbody tr", "carte": ".bloc-zone svg.carte path", "graphique": ".bloc-zone svg"}[v]
+            try:
+                bloc.locator(attendu).first.wait_for(state="attached", timeout=4000)
+            except Exception:
+                problemes.append(f"{nom} : vue {v} vide")
+                continue
+            for extension in ("csv",) if v == "tableau" else ("png",):
+                with page.expect_download(timeout=8000) as t:
+                    bloc.locator(f"[data-f={extension}]").click()
+                chemin = Path(dossier) / t.value.suggested_filename
+                t.value.save_as(chemin)
+                if extension == "png" and (chemin.read_bytes()[:4] != b"\x89PNG" or chemin.stat().st_size < 8000):
+                    problemes.append(f"{nom} : PNG vide")
+                if extension == "csv":
+                    lignes = list(csv.reader(chemin.read_text(encoding="utf-8-sig").splitlines(), delimiter=";"))
+                    if len(lignes) < 2 or lignes[0][-1] != "Source" or not lignes[1][-1] or len({len(x) for x in lignes}) != 1:
+                        problemes.append(f"{nom} : CSV incomplet")
+        if "Source :" not in bloc.locator(".bloc-pied").inner_text():
+            problemes.append(f"{nom} : source absente")
+    return nb
+
+
 def main():
     problemes = [f"{p.relative_to(DOCS)} : version périmée, lancer python outils/version_fichiers.py" for p in pages_perimees()]
     serveur = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Silencieux, directory=str(DOCS)))
@@ -73,9 +158,12 @@ def main():
     base = f"http://127.0.0.1:{serveur.server_port}/"
     pages = sorted(str(p.parent.relative_to(DOCS)).replace(".", "", 1) for p in DOCS.rglob("index.html"))
     pages = [p + "/" if p else "" for p in pages]
+    verifier_chronologie(problemes)
+    verifier_calendrier(problemes)
     vues = [v for p in pages for v in ([p + "#" + o for o in ONGLETS] if p == "indice1/" else [p])]
     liens, ancres = [], {}
 
+    nb_blocs, telechargements = 0, tempfile.mkdtemp()
     with sync_playwright() as pw:
         navigateur = pw.chromium.launch()
 
@@ -93,7 +181,7 @@ def main():
                 d = page.evaluate(DEBORDEMENT)
                 if d["exces"] > 0 or d["premier"]:
                     problemes.append(f"{vue or 'accueil'} ({largeur} px) : déborde de {d['exces']} px ({d['premier']})")
-                caches = page.evaluate("""() => [...document.querySelectorAll('.onglets [aria-current="page"], .mos-nom')].filter(e => {
+                caches = page.evaluate("""() => [...document.querySelectorAll('.onglets [aria-current="page"], .themes [aria-current="page"], .mos-nom')].filter(e => {
                   const r = e.getBoundingClientRect();
                   return r.left < 0 || r.right > document.documentElement.clientWidth; }).length""")
                 if caches:
@@ -126,6 +214,23 @@ def main():
                             problemes.append(f"{vue} : il faut un seul bloc « Contexte de marché »")
                         if adresse != "actifs/" and page.locator("h2").all_inner_texts() != GABARIT:
                             problemes.append(f"{vue} : gabarit d'actif non respecté")
+                    if adresse.startswith(RUBRIQUE_MARCHES):
+                        if page.locator(".themes a").all_inner_texts() != THEMES or page.locator('.themes [aria-current="page"]').count() != 1:
+                            problemes.append(f"{vue} : onglets de Marchés différents")
+                    externes = page.evaluate("""() => [...document.querySelectorAll('.bloc-externe')].filter(e => !e.hidden && e.offsetParent).map(e =>
+                      !!e.closest('.paire')?.querySelector('.bloc-castorq svg, .bloc-castorq table') && /Source :/.test(e.textContent) && /Licence :/.test(e.textContent)
+                      && !!e.querySelector('.fraicheur') && getComputedStyle(e).borderTopStyle === 'dashed')""")
+                    dates = page.evaluate("""() => [...document.querySelectorAll('.bloc-externe')].filter(e => !e.hidden && e.offsetParent).every(e =>
+                      e.querySelector('.bloc-pied').textContent.toLowerCase().endsWith(e.querySelector('.fraicheur b').textContent.toLowerCase()))""")
+                    if not dates:
+                        problemes.append(f"{vue} : le badge et le pied du bloc de contexte n'ont pas la même date")
+                    if not all(externes):
+                        problemes.append(f"{vue} : série externe seule, ou sans source, licence ou date")
+                    if adresse in ("marches/taux/", "marches/credit/") and not externes:
+                        problemes.append(f"{vue} : bloc de contexte absent")
+                    if adresse.startswith(("indice1/", "marches/", "ipch/", "actifs/fonds")) and not page.locator(".fraicheur").count():
+                        problemes.append(f"{vue} : date des données absente")
+                    nb_blocs += verifier_blocs(page, vue, problemes, telechargements)
                     if adresse == "donnees-methode/":
                         for s in SERIES:
                             if not page.locator(f"#controles-{s} li").count():
@@ -144,11 +249,30 @@ def main():
             page.wait_for_url(base + ANCIENNES["indice1/#tendances"], timeout=5000)
         except Exception:
             problemes.append("indice1/ : #tendances sans rechargement ne redirige pas")
+        for partagee, condition in VUES_PARTAGEES:
+            page = ouvrir(partagee)
+            if not page.evaluate(f"!!({condition})"):
+                problemes.append(f"vue partagée {partagee} : filtres non repris")
+            page.close()
+        # Sélecteur unique : les chiffres et chaque bloc doivent réagir, et l'adresse aussi
+        page = ouvrir("actifs/fonds-de-commerce/")
+        etat = "[...document.querySelectorAll('.reperes .valeur')].map(e => e.textContent).join() "
+        avant = page.evaluate(etat)
+        page.select_option("#choix-type", "restaurant")
+        attenues = page.evaluate("[...document.querySelectorAll('#graph-valeur, #graph-liquidite, #graph-achat-revente, #graph-decote')].filter(b => b.querySelectorAll('g[opacity]').length).length")
+        if page.evaluate(etat) == avant or attenues != 4 or "secteur=restaurant" not in page.url \
+                or "Restaurant" not in page.inner_text("#note-annees") or not page.locator("#graph-achat tr.actif").count():
+            problemes.append("actifs/fonds-de-commerce/ : le sélecteur ne pilote pas tous les blocs")
+        page.select_option("#choix-type", "optique")   # type absent de certaines mesures
+        if "n.p." not in page.evaluate(etat) or not page.locator(".absence:visible").count():
+            problemes.append("actifs/fonds-de-commerce/ : un type non publié doit être signalé")
+        page.close()
         navigateur.close()
 
     internes = {(v, h) for v, h in liens if h.startswith(base)}
     for vue, href in sorted(internes):
         adresse, ancre = urldefrag(urljoin(base, href)[len(base):])
+        adresse = adresse.split("?")[0]
         if adresse.endswith(".pdf") and (DOCS / adresse).is_file():
             continue
         if adresse not in ancres:
@@ -157,7 +281,7 @@ def main():
             problemes.append(f"{vue or 'accueil'} : lien vers une section absente — {adresse}#{ancre}")
 
     serveur.shutdown()
-    print(f"{len(vues)} vues × {len(LARGEURS)} largeurs, {len(internes)} liens internes, {len(ANCIENNES)} anciennes adresses.")
+    print(f"{len(vues)} vues × {len(LARGEURS)} largeurs, {nb_blocs} blocs, {len(internes)} liens internes, {len(ANCIENNES)} anciennes adresses.")
     if problemes:
         print("\n".join(f"[ÉCHEC] {p}" for p in dict.fromkeys(problemes)))
         sys.exit(1)

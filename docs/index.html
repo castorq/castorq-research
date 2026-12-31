@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CastorQ Research — European Specialty Finance &amp; Credit Research</title>
 <meta name="description" content="Plateforme indépendante de recherche sur la finance spécialisée et le crédit adossé à des actifs en Europe : valeur des garanties, défaillances et conditions de financement.">
-<link rel="stylesheet" href="assets/castorq.css?v=0183012c">
+<link rel="stylesheet" href="assets/castorq.css?v=82822ff0">
 </head>
 <body>
 <div class="page">
@@ -48,7 +48,7 @@
 
   <section>
     <h2>Dernières mises à jour</h2>
-    <table id="mises-a-jour"><tbody></tbody></table>
+    <div class="tableau-defile" style="max-height:none"><table id="mises-a-jour"><tbody></tbody></table></div>
   </section>
 
   <section>
@@ -66,18 +66,19 @@
   </footer>
 </div>
 <div class="bulle" id="bulle" role="tooltip"></div>
-<script src="assets/commun.js?v=d0fa46d4"></script>
+<script src="assets/commun.js?v=c5ea1c20"></script>
+<script src="assets/composants.js?v=a6e4fc39"></script>
 <script>
 "use strict";
 // Chiffres et dates lus dans les mêmes fichiers que les pages détaillées
 const lire = f => fetch("donnees/" + f).then(r => r.json());
 const ecrire = (id, texte) => { document.getElementById(id).textContent = texte; };
 const publications = [];
-function publier(date, titre, periode, lien) {
-  publications.push({ date, titre, periode, lien });
+function publier(serie, date, titre, periode, lien) {
+  publications.push({ serie, date, titre, periode, lien });
   publications.sort((a, b) => b.date.localeCompare(a.date) || a.titre.localeCompare(b.titre));
   document.querySelector("#mises-a-jour tbody").innerHTML = publications.map(p =>
-    `<tr><td class="chiffres">${new Date(p.date).toLocaleDateString("fr-FR")}</td><td><a href="${p.lien}">${p.titre}</a></td><td>Données à fin ${moisFr(p.periode)}</td></tr>`).join("");
+    `<tr><td class="chiffres">${new Date(p.date).toLocaleDateString("fr-FR")}</td><td><a href="${p.lien}">${p.titre}</a></td><td>${CQ.badge(p.serie, p.periode)}</td></tr>`).join("");
 }
 lire("indice1.json").then(d => {
   const ens = x => x.types.find(s => s.nom === "Ensemble");
@@ -85,13 +86,13 @@ lire("indice1.json").then(d => {
   ecrire("r-vendu", nf(ens(d.apres.liquidite.societes.fonds_achete).vendu_24m, 1) + " %");
   ecrire("r-decote", "−" + nf(ens(d.apres.decote).decote, 0) + " %");
   ecrire("date-reperes", `France, données à fin ${moisFr(d.mois_definitif)}. Liquidité : liquidations ouvertes de 2015 à 2023. Décote : ventes de 2015 à 2026.`);
-  publier(d.mise_a_jour, "Défaillances, survie et fonds de commerce", d.mois_definitif, "indice1/");
+  publier("indice1", d.mise_a_jour, "Défaillances, survie et fonds de commerce", d.mois_definitif, "indice1/");
 }).catch(() => {});
 lire("tendances.json").then(d => {
   ecrire("r-tension", `${d.secteurs.filter(s => s.dernier.etat === "tension").length} sur ${d.secteurs.length}`);
-  publier(d.mis_a_jour, "Tendances sectorielles", d.mois, "marches/financement/");
+  publier("tendances", d.mis_a_jour, "Tendances sectorielles", d.mois, "marches/financement/");
 }).catch(() => {});
-lire("ipch.json").then(d => publier(d.mis_a_jour, "Observatoire des prix détaillés", d.mois, "ipch/")).catch(() => {});
+lire("ipch.json").then(d => publier("ipch", d.mis_a_jour, "Observatoire des prix détaillés", d.mois, "ipch/")).catch(() => {});
 </script>
 </body>
 </html>

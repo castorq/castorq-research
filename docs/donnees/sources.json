@@ -49,16 +49,17 @@
    ]
   },
   {
-   "source": "Indice des prix à la consommation harmonisé (IPCH) et pondérations",
+   "source": "Prix à la consommation (IPCH), taux d'intérêt, faillites et enquêtes de conjoncture",
    "producteur": "Eurostat",
-   "couverture": "30 pays européens",
+   "couverture": "30 pays européens (contexte : France et Union européenne)",
    "fiabilite": "Élevée",
-   "limite": "Prix payés par les ménages, et non par les entreprises",
+   "limite": "Prix payés par les ménages, et non par les entreprises ; indice des faillites non comparable en niveau d'un pays à l'autre",
    "etiquette": "conditions d'utilisation",
    "lien_licence": "https://ec.europa.eu/eurostat/help/copyright-notice",
    "utilisee_par": [
     "ipch",
-    "tendances"
+    "tendances",
+    "contexte"
    ]
   },
   {
@@ -84,6 +85,18 @@
    "lien_licence": "https://www.banque-france.fr",
    "utilisee_par": [
     "indice1"
+   ]
+  },
+  {
+   "source": "Coût du crédit bancaire aux entreprises (statistiques MIR)",
+   "producteur": "Banque centrale européenne",
+   "couverture": "France",
+   "fiabilite": "Élevée",
+   "limite": "Moyenne de tous les nouveaux crédits aux entreprises, sans distinction de taille ni de secteur",
+   "etiquette": "conditions d'utilisation",
+   "lien_licence": "https://www.ecb.europa.eu/stats/ecb_statistics/governance_and_quality_framework/html/usage_policy.en.html",
+   "utilisee_par": [
+    "contexte"
    ]
   }
  ]

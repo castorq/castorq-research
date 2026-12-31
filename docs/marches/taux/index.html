@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taux et défaillances — CastorQ Research</title>
+<meta name="description" content="Ouvertures de procédures collectives sur 12 mois en France, à côté des taux de marché et du coût du crédit bancaire aux entreprises.">
+<link rel="stylesheet" href="../../assets/castorq.css?v=82822ff0">
+</head>
+<body>
+<div class="page">
+  <div class="nav">
+    <a class="logo" href="../../">CastorQ Research</a>
+    <nav aria-label="Rubriques du site">
+      <a href="../../">Accueil</a>
+      <a href="../../actifs/">Actifs et garanties</a>
+      <a href="../../marches/" aria-current="page">Marchés</a>
+      <a href="../../recherche/">Recherche</a>
+      <a href="../../donnees-methode/">Données et méthode</a>
+    </nav>
+  </div>
+  <header>
+    <nav class="fil" aria-label="Fil d'Ariane"><ol><li><a href="../../">Accueil</a></li><li><a href="../">Marchés</a></li><li aria-current="page">Taux</li></ol></nav>
+    <h1>Taux et ouvertures de procédures</h1>
+    <p class="sous-titre">Les ouvertures de procédures collectives en France, à côté des taux auxquels les entreprises se financent.</p>
+  </header>
+
+  <nav class="themes" aria-label="Thèmes de la rubrique Marchés">
+    <a href="../../marches/">Vue d'ensemble</a>
+    <a href="../../indice1/">Défaillances</a>
+    <a href="../../marches/financement/">Financement</a>
+    <a href="../../ipch/">Prix</a>
+    <a href="../../marches/taux/" aria-current="page">Taux <span class="etiquette-contexte">contexte</span></a>
+    <a href="../../marches/credit/">Crédit <span class="etiquette-contexte">contexte</span></a>
+  </nav>
+
+  <section>
+    <p class="avertissement"><b>Deux séries côte à côte, sans lien de cause établi.</b> Les défaillances dépendent aussi de l'activité, des aides publiques et du calendrier des tribunaux. Aucun test d'avance n'a été fait entre ces séries.</p>
+    <p><button type="button" class="bouton-lien petit" data-copier-lien>Copier le lien de cette vue</button></p>
+    <div class="paire">
+      <div class="bloc-castorq">
+        <div class="origine">Série CastorQ</div>
+        <h2>Ouvertures de procédures sur 12 mois, France</h2>
+        <div id="graph-castorq"></div>
+        <p class="aide">Toutes entreprises. Jugements publiés au BODACC, y compris ceux parus sans numéro SIREN.</p>
+        <p class="place-badge" id="badge-castorq"></p>
+      </div>
+      <div class="bloc-externe">
+        <div class="origine">Contexte · source externe</div>
+        <h2>Taux d'intérêt</h2>
+        <div id="graph-contexte"></div>
+        <p class="aide">Euribor 3 mois : référence des crédits à taux variable. Emprunt d'État à 10 ans : référence des crédits longs.<span id="note-cout" hidden> Coût du crédit bancaire : taux moyen des nouveaux crédits aux entreprises, calculé par la BCE.</span></p>
+        <p class="place-badge"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="contexte">
+    <h2>Méthode et contrôles</h2>
+    <ul>
+      <li><a href="../../donnees-methode/#contexte">Données et méthode › Séries de contexte</a> : sources, licences et contrôles.</li>
+      <li><a href="../../donnees-methode/#chronologie">Données et méthode › Chronologie des événements</a></li>
+    </ul>
+  </section>
+
+  <footer>
+    <p>CastorQ Research publie des mesures à des fins d'information et de recherche. Ce site ne constitue pas un conseil en investissement. Code sous licence MIT · <a href="https://github.com/castorq/castorq-research">Code source</a></p>
+  </footer>
+</div>
+<div class="bulle" id="bulle" role="tooltip"></div>
+<script src="../../assets/commun.js?v=c5ea1c20"></script>
+<script src="../../assets/composants.js?v=a6e4fc39"></script>
+<script>
+"use strict";
+// Période et repères communs aux deux graphiques
+fetch("../../donnees/indice1.json").then(r => r.json()).then(d => CQ.chargerContexte().then(c => {
+  const h = d.historique_long, fin = [h.mois[h.mois.length - 1], ...["euribor_3m", "etat_10ans_fr"].filter(k => c.series[k]).map(k => c.series[k].mois.slice(-1)[0])].sort().pop();
+  CQ.blocCourbe(document.getElementById("graph-castorq"), { titre: "Ouvertures de procédures collectives sur 12 mois, France", source: "CastorQ, d'après DILA (BODACC)", mois: h.mois, fin, periode: 120, unite: "", decimales: 0,
+    format: v => ent(Math.round(v)), series: [{ nom: "Ouvertures sur 12 mois", couleur: "#0052CC", valeurs: h.cumul_12m }] });
+  document.getElementById("badge-castorq").innerHTML = CQ.badge("indice1", d.mois_definitif);
+  document.getElementById("note-cout").hidden = !c.series.cout_credit_fr;
+  CQ.blocContexte(document.getElementById("graph-contexte"), ["euribor_3m", "etat_10ans_fr", "cout_credit_fr"], { titre: "Taux d'intérêt, France et zone euro", fin, periode: 120, format: v => nf(v, 2) + " %", axe: v => nf(v, 1) + " %", decimales: 2 });
+})).catch(() => { document.getElementById("graph-castorq").textContent = "Les données n'ont pas pu être chargées."; });
+</script>
+</body>
+</html>

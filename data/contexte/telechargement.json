@@ -8,8 +8,8 @@
   "detail": "143 points"
  },
  "cout_credit_fr": {
-  "ok": false,
-  "detail": "téléchargement impossible (ProxyError)"
+  "ok": true,
+  "detail": "142 points"
  },
  "faillites_fr": {
   "ok": true,

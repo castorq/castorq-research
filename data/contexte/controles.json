@@ -14,9 +14,9 @@
   },
   {
    "controle": "BCE : MIR, Coût du crédit bancaire aux entreprises en France",
-   "ok": false,
+   "ok": true,
    "bloquant": false,
-   "detail": "téléchargement impossible (ProxyError)"
+   "detail": "142 points, dernier point 2026-10"
   },
   {
    "controle": "Eurostat : sts_rb_q, France",

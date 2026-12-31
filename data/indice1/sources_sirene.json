@@ -1,20 +1,20 @@
 {
   "unites_legales": {
-    "titre": "Sirene : Fichier StockUniteLegale - 01 décembre 2026 (format parquet)",
-    "url": "https://static.data.gouv.fr/resources/base-sirene-des-entreprises-et-de-leurs-etablissements-siren-siret/20261201-075253/stock-stockunitelegale-parquet.parquet",
-    "date": "2026-12-01",
-    "taille_octets": 721795292
+    "titre": "Sirene : Fichier StockUniteLegale - 01 janvier 2027 (format parquet) (provisoire)",
+    "url": "https://static.data.gouv.fr/resources/base-sirene-des-entreprises-et-de-leurs-etablissements-siren-siret/350182c9-148a-46e0-8389-76c2ec1374a3/20261231-080944/stock-stockunitelegale-parquet.parquet",
+    "date": "2026-12-31",
+    "taille_octets": 725898148
   },
   "historique": {
-    "titre": "Sirene : Fichier StockUniteLegaleHistorique - 01 décembre 2026 (format parquet)",
-    "url": "https://static.data.gouv.fr/resources/base-sirene-des-entreprises-et-de-leurs-etablissements-siren-siret/20261201-075430/stock-stockunitelegalehistorique-parquet.parquet",
-    "date": "2026-12-01",
-    "taille_octets": 871289374
+    "titre": "Sirene : Fichier StockUniteLegaleHistorique - 01 janvier 2027 (format parquet) (provisoire)",
+    "url": "https://static.data.gouv.fr/resources/base-sirene-des-entreprises-et-de-leurs-etablissements-siren-siret/1b9290ed-d0bc-461f-ba31-0250a99cc140/20261231-081038/stock-stockunitelegalehistorique-parquet.parquet",
+    "date": "2026-12-31",
+    "taille_octets": 875187252
   },
   "etablissements": {
-    "titre": "Sirene : Fichier StockEtablissement - 01 décembre 2026 (format parquet)",
-    "url": "https://static.data.gouv.fr/resources/base-sirene-des-entreprises-et-de-leurs-etablissements-siren-siret/20261201-075748/stock-stocketablissement-parquet.parquet",
-    "date": "2026-12-01",
-    "taille_octets": 2241313003
+    "titre": "Sirene : Fichier StockEtablissement - 01 janvier 2027 (format parquet) (provisoire)",
+    "url": "https://static.data.gouv.fr/resources/base-sirene-des-entreprises-et-de-leurs-etablissements-siren-siret/a29c1297-1f92-4e2a-8f6b-8c902ce96c5f/20261231-081127/stock-stocketablissement-parquet.parquet",
+    "date": "2026-12-31",
+    "taille_octets": 2250934777
   }
 }

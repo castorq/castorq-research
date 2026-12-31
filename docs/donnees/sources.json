@@ -88,14 +88,28 @@
    ]
   },
   {
-   "source": "Coût du crédit bancaire aux entreprises (statistiques MIR)",
+   "source": "Coût du crédit aux entreprises (MIR) et enquête sur la distribution du crédit bancaire (BLS)",
    "producteur": "Banque centrale européenne",
    "couverture": "France",
    "fiabilite": "Élevée",
-   "limite": "Moyenne de tous les nouveaux crédits aux entreprises, sans distinction de taille ni de secteur",
+   "limite": "MIR : moyenne de tous les nouveaux crédits, sans distinction de taille ni de secteur. BLS : enquête d'opinion auprès d'un échantillon de banques, un solde et non un volume",
    "etiquette": "conditions d'utilisation",
    "lien_licence": "https://www.ecb.europa.eu/stats/ecb_statistics/governance_and_quality_framework/html/usage_policy.en.html",
    "utilisee_par": [
+    "indice1",
+    "contexte"
+   ]
+  },
+  {
+   "source": "Procédures collectives, France entière (séries trimestrielles)",
+   "producteur": "Urssaf Caisse nationale",
+   "couverture": "France, entreprises employeuses du régime général, depuis 2004",
+   "fiabilite": "Élevée",
+   "limite": "Entreprises employeuses seulement ; trimestrielle, publiée environ 20 jours après la fin du trimestre",
+   "etiquette": "ODbL",
+   "lien_licence": "https://opendatacommons.org/licenses/odbl/1-0/",
+   "utilisee_par": [
+    "indice1",
     "contexte"
    ]
   }

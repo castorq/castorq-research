@@ -6,8 +6,10 @@ Contrôle chaque série : téléchargement réussi, dernier point assez récent,
 valeurs plausibles, licence enregistrée pour un usage commercial. Une série qui
 échoue garde sa dernière version publiée ; les autres sont mises à jour.
 
-Entrées :  data/contexte/series.csv, telechargement.json, sources_licences.csv
-Sorties :  docs/donnees/contexte.json, data/contexte/controles.json
+Entrées :  data/contexte/series.csv, urssaf_procedures.csv, telechargement.json,
+           sources_licences.csv
+Sorties :  docs/donnees/contexte.json, data/contexte/controles.json ;
+           séries sous ODbL (Urssaf) : docs/donnees/contexte_urssaf.json, à part
 Lancement :  python contexte/etape2_site.py
              python contexte/etape2_site.py --verdict   (dernière étape du
              calendrier : échoue si un contrôle a échoué, GitHub envoie un e-mail)
@@ -24,7 +26,10 @@ import referentiel as R
 RACINE = Path(__file__).resolve().parents[1]
 D = RACINE / "data" / "contexte"
 SITE = RACINE / "docs" / "donnees" / "contexte.json"
-PRODUCTEUR = {"Eurostat": "Eurostat", "BCE": "Banque centrale européenne"}
+# Une série sous ODbL va dans son propre fichier, jamais mêlée aux autres
+SITES = {None: SITE, "urssaf": RACINE / "docs" / "donnees" / "contexte_urssaf.json"}
+SOURCES = {None: D / "series.csv", "urssaf": D / "urssaf_procedures.csv"}
+PRODUCTEUR = {"Eurostat": "Eurostat", "BCE": "Banque centrale européenne", "Urssaf": "Urssaf Caisse nationale"}
 
 
 def nombre(mois):
@@ -39,13 +44,19 @@ def main():
             raise SystemExit("Contrôle(s) en échec : " + " ; ".join(f"{c['controle']} ({c['detail']})" for c in echecs))
         return
     series = {}
-    with open(D / "series.csv", encoding="utf-8", newline="") as f:
-        for x in csv.DictReader(f):
-            series.setdefault(x["serie"], []).append((x["mois"], float(x["valeur"])))
+    for fichier in SOURCES.values():
+        if not fichier.exists():
+            continue
+        with open(fichier, encoding="utf-8", newline="") as f:
+            for x in csv.DictReader(f):
+                series.setdefault(x["serie"], []).append((x["mois"], float(x["valeur"])))
     with open(RACINE / "sources_licences.csv", encoding="utf-8", newline="") as f:
         licences = {x["producteur"]: x for x in csv.DictReader(f) if "contexte" in x["utilisee_par"].split(";")}
     telecharge = json.loads((D / "telechargement.json").read_text(encoding="utf-8"))
-    ancien = json.loads(SITE.read_text(encoding="utf-8")) if SITE.exists() else {"series": {}}
+    ancien = {"series": {}}
+    for site in SITES.values():
+        if site.exists():
+            ancien["series"].update(json.loads(site.read_text(encoding="utf-8"))["series"])
     aujourdhui = date.today().isoformat()
     sortie, controles = {}, []
     for code, s in R.SERIES.items():
@@ -56,6 +67,8 @@ def main():
             probleme = telecharge[code]["detail"]
         elif not licence or licence["usage_commercial"] != "oui":
             probleme = "licence absente ou incompatible avec un usage commercial"
+        elif not points:
+            probleme = "aucune valeur"
         elif retard > s["retard"]:
             probleme = f"dernier point {points[-1][0]}, trop ancien"
         elif not all(bas <= v <= haut for _, v in points):
@@ -79,10 +92,14 @@ def main():
         sortie[code] = nouveau | {"mis_a_jour": avant["mis_a_jour"] if meme else aujourdhui}
     for c in controles:
         print(f"[{'OK' if c['ok'] else 'ÉCHEC'}] {c['controle']} — {c['detail']}")
-    SITE.write_text(json.dumps({"series": sortie, "controles": controles}, ensure_ascii=False, separators=(",", ":")),
-                    encoding="utf-8")
+    for cle, site in SITES.items():
+        part = {c: v for c, v in sortie.items() if R.SERIES[c].get("fichier") == cle}
+        contenu = {"series": part, "controles": controles} if cle is None else {"series": part}
+        site.write_text(json.dumps(contenu, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     (D / "controles.json").write_text(json.dumps({"controles": controles}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    print(f"{len(sortie)} séries sur {len(R.SERIES)} écrites dans {SITE.relative_to(RACINE)}")
+    for cle, site in SITES.items():
+        n = sum(1 for c in sortie if R.SERIES[c].get("fichier") == cle)
+        print(f"{n} série(s) écrite(s) dans {site.relative_to(RACINE)}")
 
 
 if __name__ == "__main__":

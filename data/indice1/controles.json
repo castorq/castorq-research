@@ -1,5 +1,5 @@
 {
-  "date_controle": "2026-12-20",
+  "date_controle": "2026-12-31",
   "mois_definitif": "2026-10",
   "publication_autorisee": true,
   "controles": [
@@ -8,7 +8,7 @@
       "ok": true,
       "bloquant": true,
       "valeur": -0.0006,
-      "detail": "cumul 12 mois à fin 2026-10 : 69 754, variation sur un mois −0,1 % (limite ±5 %)"
+      "detail": "cumul 12 mois à fin 2026-10 : 69 756, variation sur un mois −0,1 % (limite ±5 %)"
     },
     {
       "controle": "1 bis. Mois isolé (vs un an avant)",
@@ -35,22 +35,22 @@
       "controle": "4. Stock Sirene",
       "ok": true,
       "bloquant": true,
-      "valeur": 0.0034,
-      "detail": "15 382 041 entreprises actives au 2026-12-01, variation +0,3 % (limite ±5 %)"
+      "valeur": 0.0041,
+      "detail": "15 390 916 entreprises actives au 2026-12-01, variation +0,4 % (limite ±5 %)"
     },
     {
       "controle": "5. Rapport CastorQ / Banque de France",
       "ok": true,
       "bloquant": true,
       "valeur": 0.9611,
-      "detail": "fin 2026-10 : CastorQ 68 386 / Banque de France 71 153 = 96,1 % (fourchette 93 %–99 %) — source : API Webstat, série DIREN.M.FR.DE.UL.DF.03.N.ZZ.TT"
+      "detail": "fin 2026-10 : CastorQ 68 388 / Banque de France 71 153 = 96,1 % (fourchette 93 %–99 %) — source : API Webstat, série DIREN.M.FR.DE.UL.DF.03.N.ZZ.TT"
     },
     {
       "controle": "6. Correction du mois provisoire",
       "ok": true,
       "bloquant": false,
-      "valeur": 0.9783,
-      "detail": "2026-11 : 98 % des jugements déjà parus au 2026-12-20 (habituel ; extrêmes sur 24 mois 93 %–100 %) ; ouvertures du mois divisées par ce taux"
+      "valeur": 0.9885,
+      "detail": "2026-11 : 99 % des jugements déjà parus au 2026-12-31 (habituel ; extrêmes sur 24 mois 95 %–100 %) ; ouvertures du mois divisées par ce taux"
     },
     {
       "controle": "7. Filière médias : table de passage",
@@ -63,8 +63,8 @@
       "controle": "8. Licences des sources",
       "ok": true,
       "bloquant": true,
-      "valeur": 7,
-      "detail": "7 sources étiquetées, 6 domaines interrogés, tous connus ; usage commercial à vérifier : Défaillances et crédits (API Webstat) ; Stat Info « Les défaillances d'entreprises » (page web)"
+      "valeur": 9,
+      "detail": "9 sources étiquetées, 9 domaines interrogés, tous connus ; usage commercial à vérifier : Défaillances et crédits (API Webstat) ; Stat Info « Les défaillances d'entreprises » (page web)"
     },
     {
       "controle": "9. Lecture des prix de vente des fonds",

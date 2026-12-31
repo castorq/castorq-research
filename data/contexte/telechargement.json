@@ -26,5 +26,21 @@
  "contrainte_services_fr": {
   "ok": true,
   "detail": "48 points"
+ },
+ "criteres_credit_fr": {
+  "ok": true,
+  "detail": "48 points"
+ },
+ "urssaf_liquidations": {
+  "ok": true,
+  "detail": "47 points"
+ },
+ "urssaf_redressements": {
+  "ok": true,
+  "detail": "47 points"
+ },
+ "urssaf_sauvegardes": {
+  "ok": true,
+  "detail": "47 points"
  }
 }

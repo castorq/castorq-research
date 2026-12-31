@@ -31,15 +31,17 @@ jobs:
           cache: pip
       - name: Installer les bibliothèques
         run: pip install -r requirements.txt
-      - name: Étape 1 — Téléchargement
-        run: python contexte/etape1_sources.py
+      - name: Étape 1 — Téléchargement (après le test de lecture du fichier de l'Urssaf)
+        run: |
+          python contexte/test_urssaf.py
+          python contexte/etape1_sources.py
       - name: Étape 2 — Contrôles et données du site
         run: python contexte/etape2_site.py
       - name: Publier les résultats dans le dépôt
         run: |
           git config user.name "castorq-bot"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/contexte docs/donnees/contexte.json
+          git add data/contexte docs/donnees/contexte.json docs/donnees/contexte_urssaf.json
           if git diff --cached --quiet; then echo "Aucun changement."; else
             git commit -m "Contexte : mise à jour du $(date +%d/%m/%Y)"
             git pull --rebase && git push

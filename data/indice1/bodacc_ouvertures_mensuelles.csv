@@ -31984,7 +31984,7 @@ mois,departement_bodacc,type,nb_ouvertures
 2026-04,93,liquidation,154
 2026-04,93,redressement,72
 2026-04,93,sauvegarde,1
-2026-04,94,liquidation,83
+2026-04,94,liquidation,84
 2026-04,94,redressement,11
 2026-04,95,liquidation,89
 2026-04,95,redressement,6
@@ -33139,7 +33139,7 @@ mois,departement_bodacc,type,nb_ouvertures
 2026-09,90,sauvegarde,1
 2026-09,91,liquidation,132
 2026-09,91,redressement,25
-2026-09,92,liquidation,151
+2026-09,92,liquidation,152
 2026-09,92,redressement,26
 2026-09,93,liquidation,203
 2026-09,93,redressement,69
@@ -33419,7 +33419,7 @@ mois,departement_bodacc,type,nb_ouvertures
 2026-11,05,liquidation,5
 2026-11,05,redressement,1
 2026-11,06,liquidation,74
-2026-11,06,redressement,64
+2026-11,06,redressement,65
 2026-11,07,liquidation,12
 2026-11,07,redressement,13
 2026-11,08,liquidation,7
@@ -33435,7 +33435,7 @@ mois,departement_bodacc,type,nb_ouvertures
 2026-11,13,liquidation,114
 2026-11,13,redressement,84
 2026-11,13,sauvegarde,8
-2026-11,14,liquidation,28
+2026-11,14,liquidation,30
 2026-11,14,redressement,35
 2026-11,14,sauvegarde,4
 2026-11,15,liquidation,10
@@ -33489,11 +33489,11 @@ mois,departement_bodacc,type,nb_ouvertures
 2026-11,32,liquidation,8
 2026-11,32,redressement,3
 2026-11,32,sauvegarde,1
-2026-11,33,liquidation,100
+2026-11,33,liquidation,103
 2026-11,33,redressement,65
 2026-11,33,sauvegarde,8
 2026-11,34,liquidation,100
-2026-11,34,redressement,84
+2026-11,34,redressement,85
 2026-11,34,sauvegarde,4
 2026-11,35,liquidation,44
 2026-11,35,redressement,31
@@ -33549,8 +33549,8 @@ mois,departement_bodacc,type,nb_ouvertures
 2026-11,56,liquidation,33
 2026-11,56,redressement,10
 2026-11,56,sauvegarde,1
-2026-11,57,liquidation,33
-2026-11,57,redressement,16
+2026-11,57,liquidation,39
+2026-11,57,redressement,19
 2026-11,58,liquidation,8
 2026-11,58,redressement,16
 2026-11,59,liquidation,241
@@ -33559,7 +33559,7 @@ mois,departement_bodacc,type,nb_ouvertures
 2026-11,60,liquidation,94
 2026-11,60,redressement,32
 2026-11,60,sauvegarde,1
-2026-11,61,liquidation,5
+2026-11,61,liquidation,10
 2026-11,61,redressement,3
 2026-11,62,liquidation,49
 2026-11,62,redressement,57
@@ -33574,9 +33574,9 @@ mois,departement_bodacc,type,nb_ouvertures
 2026-11,66,liquidation,34
 2026-11,66,redressement,14
 2026-11,66,sauvegarde,3
-2026-11,67,liquidation,83
+2026-11,67,liquidation,84
 2026-11,67,redressement,31
-2026-11,68,liquidation,42
+2026-11,68,liquidation,48
 2026-11,68,redressement,25
 2026-11,69,liquidation,168
 2026-11,69,redressement,30
@@ -33617,8 +33617,8 @@ mois,departement_bodacc,type,nb_ouvertures
 2026-11,83,liquidation,67
 2026-11,83,redressement,46
 2026-11,83,sauvegarde,3
-2026-11,84,liquidation,41
-2026-11,84,redressement,33
+2026-11,84,liquidation,42
+2026-11,84,redressement,34
 2026-11,85,liquidation,36
 2026-11,85,redressement,37
 2026-11,85,sauvegarde,5

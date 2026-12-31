@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Défaillances et survie des entreprises en France — CastorQ Research</title>
 <meta name="description" content="Indice mensuel des défaillances d'entreprises par secteur et par département, et survie des entreprises par génération. Données ouvertes BODACC et Sirene.">
-<link rel="stylesheet" href="../assets/castorq.css?v=82822ff0">
+<link rel="stylesheet" href="../assets/castorq.css?v=1474376c">
 <script>
 // Anciennes adresses : ces deux onglets ont changé de page le 22 décembre 2026
 const DEPLACEES = { "#tendances": "../marches/financement/", "#methode": "../donnees-methode/#defaillances" };
@@ -96,6 +96,54 @@ suivreAncienneAdresse();
         <h3>Indice des faillites, 2021 = 100</h3>
         <div id="graph-faillites"></div>
         <p class="aide">Données trimestrielles corrigées des variations saisonnières. 2021 est une année exceptionnellement basse. Les définitions nationales diffèrent : comparer les évolutions, pas les niveaux.</p>
+        <p class="place-badge"></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="reperes">
+    <h2>Repères officiels</h2>
+    <p class="chapeau">Trois sources publiques placées à côté des séries CastorQ qu'elles éclairent. Leurs chiffres sont repris sans modification ; leur champ n'est pas celui de CastorQ, ce sont des points de comparaison, pas des validations.</p>
+    <div class="paire">
+      <div class="bloc-castorq">
+        <div class="origine">Série CastorQ</div>
+        <h3>Ouvertures de procédures par trimestre, France</h3>
+        <div id="graph-trim-castorq"></div>
+        <p class="aide">Toutes entreprises, une ouverture par entreprise et par épisode.</p>
+      </div>
+      <div class="bloc-externe">
+        <div class="origine">Contexte · source externe</div>
+        <h3>Procédures collectives des entreprises employeuses (Urssaf)</h3>
+        <div id="graph-urssaf"></div>
+        <p class="aide" id="aide-urssaf">Entreprises employeuses du régime général, données brutes.</p>
+        <p class="place-badge"></p>
+      </div>
+    </div>
+    <div class="paire">
+      <div class="bloc-castorq">
+        <div class="origine">Série CastorQ</div>
+        <h3>Redressements et liquidations ouverts par trimestre</h3>
+        <div id="graph-rjlj-castorq"></div>
+      </div>
+      <div class="bloc-externe">
+        <div class="origine">Contexte · source externe</div>
+        <h3>Critères d'octroi de crédit aux entreprises, France (BCE)</h3>
+        <div id="graph-bls"></div>
+        <p class="aide">Solde net des banques interrogées : part de celles qui durcissent leurs critères moins part de celles qui les assouplissent ; positif = crédit plus difficile à obtenir. La BCE date chaque enquête du trimestre où elle est publiée ; les réponses portent sur les trois mois précédents.</p>
+        <p class="place-badge"></p>
+      </div>
+    </div>
+    <div class="paire">
+      <div class="bloc-castorq">
+        <div class="origine">Série CastorQ</div>
+        <h3>Défaillances et emplois touchés sur 12 mois</h3>
+        <div id="table-bdf-castorq"></div>
+      </div>
+      <div class="bloc-externe">
+        <div class="origine">Contexte · source externe</div>
+        <h3>Chiffres de la Banque de France, cités</h3>
+        <div id="table-bdf"></div>
+        <p class="aide">Dernière valeur publiée, jamais recalculée. Le poids en crédits et la part des emplois ne se comparent pas terme à terme : l'un compte des encours, l'autre des salariés.</p>
         <p class="place-badge"></p>
       </div>
     </div>
@@ -244,7 +292,7 @@ suivreAncienneAdresse();
 <div class="bulle" id="bulle" role="tooltip"></div>
 
 <script src="../assets/commun.js?v=c5ea1c20"></script>
-<script src="../assets/composants.js?v=f27c52f1"></script>
+<script src="../assets/composants.js?v=2945211c"></script>
 <script>
 "use strict";
 // ---------------------------------------------------------------------------
@@ -287,6 +335,51 @@ const SOURCE = "DILA (BODACC), Insee (Sirene)";
 // Bloc commun de cette page : même source, même date
 function bloc1(id, o) { CQ.bloc(document.getElementById(id), { source: SOURCE, mois: etat.donnees.mois_definitif, ...o }); }
 const COLONNES_TAUX = premiere => [premiere, { t: "Taux sur 12 mois", v: l => l.v.taux_12m, d: 2, u: " %" }, { t: "Défaillances", v: l => l.v.defaillances_12m, d: 0 }, { t: "Entreprises", v: l => l.v.entreprises, d: 0 }];
+
+// Repères officiels : chaque série externe à côté de la série CastorQ qu'elle éclaire
+function dessinerReperes() {
+  const t = etat.donnees.trimestriel, rjlj = t.mois.map((m, i) => t.liquidation[i] + t.redressement[i]);
+  CQ.chargerContexte().catch(() => ({ series: {} })).then(d => {
+    const derniers = ["urssaf_liquidations", "criteres_credit_fr"].map(c => d.series[c]).filter(Boolean).map(x => x.mois[x.mois.length - 1]);
+    const fin = [t.mois[t.mois.length - 1], ...derniers].sort().pop();
+    const opt = { mois: t.mois, fin, periode: 120, unite: "", decimales: 0, trimestriel: true, format: v => ent(Math.round(v)) };
+    CQ.blocCourbe(document.getElementById("graph-trim-castorq"), { ...opt, titre: "Ouvertures par trimestre et par procédure, France", source: "CastorQ, d'après DILA (BODACC)",
+      series: [{ nom: "Liquidations judiciaires", couleur: "#0052CC", valeurs: t.liquidation }, { nom: "Redressements judiciaires", couleur: "#4C9AFF", valeurs: t.redressement, tirets: true },
+               { nom: "Sauvegardes", couleur: "#9DB8E6", valeurs: t.sauvegarde }] });
+    CQ.blocContexte(document.getElementById("graph-urssaf"), ["urssaf_liquidations", "urssaf_redressements", "urssaf_sauvegardes"],
+      { titre: "Procédures collectives des entreprises employeuses, par trimestre (Urssaf)", fin, periode: 120, unite: "", decimales: 0, format: v => ent(Math.round(v)) });
+    CQ.blocCourbe(document.getElementById("graph-rjlj-castorq"), { ...opt, titre: "Redressements et liquidations ouverts par trimestre, France", source: "CastorQ, d'après DILA (BODACC)",
+      series: [{ nom: "Redressements et liquidations", couleur: "#0052CC", valeurs: rjlj }] });
+    CQ.blocContexte(document.getElementById("graph-bls"), ["criteres_credit_fr"], { titre: "Critères d'octroi de crédit aux entreprises, France, solde net (BCE)", fin, periode: 120 });
+    // Rapport des niveaux Urssaf / CastorQ (lecture seulement, rien n'est publié comme série)
+    const L = d.series.urssaf_liquidations, R = d.series.urssaf_redressements, S = d.series.urssaf_sauvegardes;
+    if (L && R && S) {
+      const val = (x, m) => { const i = x.mois.indexOf(m); return i < 0 ? null : x.valeurs[i]; };
+      const parts = t.mois.map((m, i) => { const u = [L, R, S].map(x => val(x, m)); return u.includes(null) ? null : [m, 100 * (u[0] + u[1] + u[2]) / (t.liquidation[i] + t.redressement[i] + t.sauvegarde[i])]; }).filter(Boolean);
+      if (parts.length) {
+        const v = parts.map(x => x[1]), der = parts[parts.length - 1];
+        document.getElementById("aide-urssaf").textContent = `Entreprises employeuses du régime général, données brutes. Rapport Urssaf / CastorQ, toutes procédures : ${nf(der[1], 0)} % au T${+der[0].slice(5) / 3} ${der[0].slice(0, 4)}, entre ${nf(Math.min(...v), 0)} % et ${nf(Math.max(...v), 0)} % depuis ${parts[0][0].slice(0, 4)}. Les deux séries évoluent ensemble ; les écarts de niveau ne sont pas expliqués à ce jour.`;
+      }
+    }
+  });
+  // Banque de France : chiffres cités (dernière valeur), à côté des chiffres CastorQ
+  const b = etat.donnees.banque_de_france_encours, f = etat.donnees.france.toutes, md = etat.donnees.mois_definitif;
+  const col = [{ t: "Mesure", v: l => l.m }, { t: "Valeur", v: l => l.v }, { t: "À fin de", v: l => l.d }];
+  const lc = [], lb = [];
+  if (b && b.defaillances_12m && b.castorq_rj_lj_12m) {
+    lc.push({ m: "Redressements et liquidations sur 12 mois", v: ent(b.castorq_rj_lj_12m), d: moisFr(b.mois_defaillances) });
+    lb.push({ m: "Défaillances sur 12 mois", v: ent(b.defaillances_12m), d: moisFr(b.mois_defaillances) });
+  }
+  if (f.emplois) lc.push({ m: "Part des salariés employés par une entreprise défaillante (12 mois)", v: nf(f.emplois.taux_12m) + " %", d: moisFr(md) });
+  if (b && b.valeur_pct != null) lb.push({ m: "Poids des défaillances en crédits mobilisés (12 mois)", v: nf(b.valeur_pct) + " %", d: moisFr(b.mois) });
+  CQ.bloc(document.getElementById("table-bdf-castorq"), { titre: "Défaillances et emplois touchés sur 12 mois (CastorQ)", source: "CastorQ, d'après DILA (BODACC) et Insee (Sirene)", mois: md, colonnes: col, lignes: lc });
+  const externe = document.getElementById("table-bdf").closest(".bloc-externe");
+  if (!lb.length) { externe.hidden = true; return; }
+  const mb = (b.mois_defaillances || b.mois);
+  CQ.bloc(document.getElementById("table-bdf"), { titre: "Chiffres de la Banque de France, cités", source: "Banque de France, Webstat", mois: mb, colonnes: col, lignes: lb,
+    liens: `<a href="${b.lien}">Banque de France, Webstat (série DIREN)</a> · Licence : conditions d'utilisation de Webstat (licence du jeu non indiquée) · chiffres cités sans modification` });
+  externe.querySelector(".place-badge").innerHTML = CQ.badge("indice1", mb);
+}
 
 function dessinerHistorique() {
   const h = etat.donnees.historique_long, zone = document.getElementById("graph-historique");
@@ -815,7 +908,7 @@ Promise.all([fetch("../donnees/indice1.json").then(r => r.json()), fetch("../ass
     if (donnees.secteurs.some(x => x.secteur === s)) { etat.secteur = s; etat.ouverts.add(s); }
     if (donnees.departements[dep]) etat.depActif = dep;
     document.querySelectorAll("#bascule-perimetre button").forEach(b => b.setAttribute("aria-pressed", b.dataset.perimetre === etat.perimetre));
-    afficherVue(); bascules(); toutDessiner(); dessinerHistorique();
+    afficherVue(); bascules(); toutDessiner(); dessinerHistorique(); dessinerReperes();
     fetch("../donnees/procedures.json").then(r => r.json()).then(dessinerProcedures)
       .catch(() => { document.getElementById("proc-chapeau").textContent = "La liste n'a pas pu être chargée."; });
   })

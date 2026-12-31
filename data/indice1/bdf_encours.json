@@ -1,10 +1,13 @@
 {
-  "date": "2026-12-20",
+  "date": "2026-12-31",
   "lien": "https://www.banque-france.fr/fr/statistiques/entreprises/defaillances-dentreprises",
   "serie": "DIREN.M.FR.DE.UL.PC.03.N.ZZ.TT",
   "valeur_pct": 0.53,
   "mois": "2026-10",
   "etat": "ok",
   "licence_jeu": "non indiquée",
-  "titre": "France - Poids économique des défaillances en termes de crédits mobilisés d'entreprises cumulé sur 12 mois - Tous secteurs - Brut"
+  "titre": "France - Poids économique des défaillances en termes de crédits mobilisés d'entreprises cumulé sur 12 mois - Tous secteurs - Brut",
+  "serie_nombre": "DIREN.M.FR.DE.UL.DF.03.N.ZZ.TT",
+  "mois_defaillances": "2026-10",
+  "defaillances_12m": 71153
 }

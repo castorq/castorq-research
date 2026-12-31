@@ -41,6 +41,30 @@
    "ok": true,
    "bloquant": false,
    "detail": "48 points, dernier point 2026-12"
+  },
+  {
+   "controle": "BCE : BLS, Critères d'octroi aux entreprises (solde net)",
+   "ok": true,
+   "bloquant": false,
+   "detail": "48 points, dernier point 2026-12"
+  },
+  {
+   "controle": "Urssaf : procedures-collectives-france-entiere, Liquidations judiciaires",
+   "ok": true,
+   "bloquant": false,
+   "detail": "47 points, dernier point 2026-09"
+  },
+  {
+   "controle": "Urssaf : procedures-collectives-france-entiere, Redressements judiciaires",
+   "ok": true,
+   "bloquant": false,
+   "detail": "47 points, dernier point 2026-09"
+  },
+  {
+   "controle": "Urssaf : procedures-collectives-france-entiere, Sauvegardes",
+   "ok": true,
+   "bloquant": false,
+   "detail": "47 points, dernier point 2026-09"
   }
  ]
 }

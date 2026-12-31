@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Données et méthode — CastorQ Research</title>
 <meta name="description" content="Répertoire des sources de CastorQ Research : couverture, licence, fiabilité, limites et date de mise à jour. Contrôles, méthode et code source.">
-<link rel="stylesheet" href="../assets/castorq.css?v=0183012c">
+<link rel="stylesheet" href="../assets/castorq.css?v=82822ff0">
 </head>
 <body>
 <div class="page">
@@ -39,7 +39,7 @@
   <section>
     <h2>Méthode et contrôles par série</h2>
     <p class="chapeau">Avant chaque publication, la série passe des contrôles automatiques. Si un contrôle bloquant échoue, rien n'est publié.</p>
-    <p class="aller">Aller à : <a href="#defaillances">Défaillances et survie</a> · <a href="#financement">Financement</a> · <a href="#prix">Prix</a></p>
+    <p class="aller">Aller à : <a href="#defaillances">Défaillances et survie</a> · <a href="#financement">Financement</a> · <a href="#prix">Prix</a> · <a href="#contexte">Séries de contexte</a></p>
 
     <h3 class="sous-section" id="defaillances">Défaillances, survie et fonds de commerce</h3>
     <p class="chapeau"><a href="../indice1/">Marchés › Défaillances</a></p>
@@ -70,6 +70,21 @@
       <div><h3>Réutilisation</h3><p>Données Eurostat en libre réutilisation, avec mention de la source. Code et données de cette page sur <a href="https://github.com/castorq/castorq-research/tree/main/ipch">GitHub</a>.</p></div>
     </div>
     <details class="bloc-controles"><summary id="resume-prix">Contrôles du mois</summary><ul class="controles" id="controles-prix"></ul></details>
+
+    <h3 class="sous-section" id="contexte">Séries de contexte</h3>
+    <p class="chapeau"><a href="../marches/taux/">Marchés › Taux</a> · <a href="../marches/credit/">Marchés › Crédit</a> · <a href="../indice1/#ensemble">Marchés › Défaillances</a></p>
+    <div class="definitions">
+      <div><h3>Principe</h3><p>Une série d'un autre organisme est affichée à côté d'une série CastorQ qu'elle éclaire, jamais seule. Elle porte sa source et sa licence, et sa présentation est distincte.</p></div>
+      <div><h3>Traitement</h3><p>Aucun : les valeurs sont celles que publie l'organisme. Un trimestre est placé sur son dernier mois.</p></div>
+      <div><h3>Mise à jour</h3><p>Automatique, les 8 et 22 de chaque mois. Une série qui échoue à un contrôle garde sa dernière version publiée.</p></div>
+    </div>
+    <details class="bloc-controles"><summary id="resume-contexte">Contrôles</summary><ul class="controles" id="controles-contexte"></ul></details>
+  </section>
+
+  <section>
+    <h2 id="chronologie">Chronologie des événements</h2>
+    <p class="chapeau">Dates qui aident à lire les séries, repérées sur les graphiques. Leur présence n'établit pas de lien de cause. Liste tenue à la main, chaque entrée renvoie à une source officielle.</p>
+    <ol class="chronologie" id="liste-chronologie"></ol>
   </section>
 
   <section>
@@ -86,7 +101,8 @@
   </footer>
 </div>
 <div class="bulle" id="bulle" role="tooltip"></div>
-<script src="../assets/commun.js?v=d0fa46d4"></script>
+<script src="../assets/commun.js?v=c5ea1c20"></script>
+<script src="../assets/composants.js?v=f27c52f1"></script>
 <script>
 "use strict";
 const lire = f => fetch("../donnees/" + f).then(r => r.json());
@@ -96,26 +112,31 @@ const enClair = x => x.replace("CP021", "boissons alcoolisées").replace("EU27_2
 function afficherControles(serie, mois, liste) {
   const bilan = liste.filter(c => c.ok).length;
   document.getElementById("resume-" + serie).textContent =
-    `Contrôles du mois (${moisFr(mois)}) : ${bilan} réussi${bilan > 1 ? "s" : ""} sur ${liste.length}`;
+    `Contrôles${mois ? ` du mois (${moisFr(mois)})` : ""} : ${bilan} réussi${bilan > 1 ? "s" : ""} sur ${liste.length}`;
   document.getElementById("controles-" + serie).innerHTML = liste.map(c => {
     const [cls, mot] = c.ok ? ["ok", "Réussi"] : c.bloquant === false ? ["alerte", "À vérifier"] : ["ko", "Échec"];
     return `<li><span class="pastille ${cls}">${mot}</span><span><b>${enClair(c.nom || c.controle).replace(/^\d+( bis)?\.\s*/, "")}</b> — ${enClair(c.detail)}</span></li>`;
   }).join("");
 }
-const PAGES = { indice1: ["Défaillances", "../indice1/"], tendances: ["Financement", "../marches/financement/"], ipch: ["Prix", "../ipch/"] };
-Promise.all([lire("sources.json"), lire("indice1.json"), lire("tendances.json"), lire("ipch.json")]).then(([s, i, t, p]) => {
+const PAGES = { indice1: ["Défaillances", "../indice1/"], tendances: ["Financement", "../marches/financement/"], ipch: ["Prix", "../ipch/"], contexte: ["Contexte", "../marches/taux/"] };
+Promise.all([lire("sources.json"), lire("indice1.json"), lire("tendances.json"), lire("ipch.json"), lire("contexte.json"), CQ.chronologie]).then(([s, i, t, p, c, ev]) => {
   afficherControles("defaillances", i.mois_definitif, i.controles.liste);
   afficherControles("financement", t.mois, t.controles);
   const nomsPaniers = x => Object.entries(p.paniers_def).reduce((t, [cle, d]) => t.replace(cle + " ", d.nom + " "), x);
   afficherControles("prix", p.mois, p.controles.map(c => ({ ...c, detail: nomsPaniers(c.detail) })));
+  afficherControles("contexte", null, c.controles);
+  document.getElementById("liste-chronologie").innerHTML = [...ev].reverse().map(e => `<li>${CQ.htmlEvenement(e)}</li>`).join("");
   // Le tableau et les listes viennent de s'agrandir : on se replace sur la section demandée
   if (location.hash) document.querySelector(location.hash)?.scrollIntoView();
-  const maj = { indice1: i.mise_a_jour, tendances: t.mis_a_jour, ipch: p.mis_a_jour };
+  const mois = { indice1: i.mois_definitif, tendances: t.mois, ipch: p.mois };
+  for (const [serie, zone] of [["indice1", "defaillances"], ["tendances", "financement"], ["ipch", "prix"]])
+    document.getElementById("resume-" + zone).closest("details").insertAdjacentHTML("beforebegin", `<p class="place-badge">${CQ.badge(serie, mois[serie])}</p>`);
+  const maj = { indice1: i.mise_a_jour, tendances: t.mis_a_jour, ipch: p.mis_a_jour, contexte: Object.values(c.series).map(x => x.mis_a_jour).sort().pop() };
   const jour = d => new Date(d).toLocaleDateString("fr-FR");
   document.getElementById("table-sources").innerHTML =
     "<thead><tr><th>Source</th><th>Couverture</th><th>Fiabilité</th><th>Limite principale</th><th>Licence</th><th>Utilisée dans</th></tr></thead><tbody>" +
     s.sources.map(x => `<tr><td><b>${x.source}</b><br><span class="aide">${x.producteur}</span></td><td>${x.couverture}</td><td><span class="statut ${x.fiabilite === "Élevée" ? "publie" : "recherche"}">${x.fiabilite}</span></td><td>${x.limite}</td><td><a href="${x.lien_licence}">${x.etiquette}</a></td><td>` +
-      x.utilisee_par.map(u => `<a href="${PAGES[u][1]}">${PAGES[u][0]}</a><br><span class="aide">publié le ${jour(maj[u])}</span>`).join("<br>") + "</td></tr>").join("") + "</tbody>";
+      x.utilisee_par.map(u => `<a href="${PAGES[u][1]}">${PAGES[u][0]}</a><br><span class="aide">mis à jour le ${jour(maj[u])}</span>`).join("<br>") + "</td></tr>").join("") + "</tbody>";
 }).catch(() => { document.getElementById("table-sources").innerHTML = "<tbody><tr><td>Les données n'ont pas pu être chargées.</td></tr></tbody>"; });
 </script>
 </body>

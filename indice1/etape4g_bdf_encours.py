@@ -15,6 +15,8 @@ comparant au Stat Info ; le site affiche alors le lien seul, jamais un chiffre
 deviné.
 
 Clé API : secret GitHub WEBSTAT_CLE (jamais dans le code).
+Cite aussi le nombre de défaillances sur 12 mois (SERIE_NOMBRE), dernière valeur.
+
 Sortie : data/indice1/bdf_encours.json (et la liste des candidates)
 """
 
@@ -35,6 +37,10 @@ URL_WEBSTAT = ("https://webstat.banque-france.fr/api/explore/v2.1/catalog/datase
 # (titre vérifié le 20/12/2026 : « Poids économique des défaillances en termes de
 # crédits mobilisés d'entreprises cumulé sur 12 mois - Tous secteurs - Brut »).
 SERIE_ENCOURS = "DIREN.M.FR.DE.UL.PC.03.N.ZZ.TT"
+# Nombre de défaillances cumulé sur 12 mois, tous secteurs, toutes tailles : même
+# série que le contrôle n° 5. Citée sur le site à côté du chiffre CastorQ
+# « redressements + liquidations » du même mois (couche de contexte, 31/12/2026).
+SERIE_NOMBRE = "DIREN.M.FR.DE.UL.DF.03.N.ZZ.TT"
 LIEN_PUBLICATION = "https://www.banque-france.fr/fr/statistiques/entreprises/defaillances-dentreprises"
 
 
@@ -94,6 +100,13 @@ def main():
                     sortie["etat"] = "titre inattendu, valeur non publiée : lien seul"
                 else:
                     sortie["etat"] = "série vide : lien seul"
+                # Nombre de défaillances sur 12 mois : dernière valeur, citée telle quelle
+                lignes = interroger(f'series_key="{SERIE_NOMBRE}"', cle)
+                obs = sorted((str(l.get("time_period") or l.get("time_period_start"))[:7],
+                              l.get("obs_value")) for l in lignes if l.get("obs_value") not in (None, ""))
+                if obs:
+                    sortie["serie_nombre"] = SERIE_NOMBRE
+                    sortie["mois_defaillances"], sortie["defaillances_12m"] = obs[-1][0], int(float(obs[-1][1]))
         except (requests.RequestException, ValueError) as e:
             sortie["etat"] = f"Webstat injoignable ({type(e).__name__}) : lien seul"
     (DOSSIER / "bdf_encours.json").write_text(json.dumps(sortie, ensure_ascii=False, indent=2),

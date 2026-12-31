@@ -21,6 +21,6 @@
 - Avant de pousser une branche qui touche à `docs/` : `python outils/test_site.py` doit passer. Une adresse supprimée doit continuer de mener au bon endroit.
 - Graphiques du site : toujours par `CQ.bloc` ou `CQ.blocCourbe` (`docs/assets/composants.js`), jamais un graphique isolé. Une valeur inconnue dans l'adresse est ignorée sans erreur.
 - Page d'actif : un seul sélecteur (type ou secteur) pilote tous les blocs ; un type non publié est signalé, jamais masqué en silence.
-- Série externe : licence compatible avec un usage commercial, mise à jour automatique (`contexte/referentiel.py`), affichée dans un `.bloc-externe` à côté d'une série CastorQ, sans modification. Ne pas suggérer de lien de cause non testé.
+- Série externe : licence compatible avec un usage commercial, mise à jour automatique (`contexte/referentiel.py`), affichée dans un `.bloc-externe` à côté d'une série CastorQ, sans modification. Ne pas suggérer de lien de cause non testé. Série sous ODbL (Urssaf) : `"fichier": "urssaf"`, fichiers à part, jamais mêlée aux autres. Banque de France : citée, jamais recalculée.
 - Rubrique Marchés : six onglets identiques sur toutes les pages (Vue d'ensemble, Défaillances, Financement, Prix, puis Taux et Crédit en contexte).
 - Chronologie (`docs/donnees/evenements.csv`) : faits datés, une phrase dans nos mots, lien officiel vérifié. Pas de presse.

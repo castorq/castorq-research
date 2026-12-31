@@ -318,7 +318,10 @@ const CQ = (() => {
   // -------------------------------------------------------------------------
   const TONS = ["#6b5b45", "#b08a4f", "#8a94a3"];
   let contexte = null;
-  const chargerContexte = () => contexte || (contexte = lire("contexte.json").then(r => r.json()));
+  // Les séries sous ODbL (Urssaf) sont publiées dans leur propre fichier : réunies ici, à l'affichage seulement
+  const chargerContexte = () => contexte || (contexte = Promise.all([lire("contexte.json").then(r => r.json()),
+    lire("contexte_urssaf.json").then(r => r.json()).catch(() => ({ series: {} }))])
+    .then(([d, u]) => ({ ...d, series: { ...d.series, ...u.series } })));
   function blocContexte(zone, codes, o) {
     return chargerContexte().then(d => {
       const S = codes.filter(c => d.series[c]).map(c => d.series[c]);

@@ -307,6 +307,32 @@ def historique_long(mois_definitif):
     return {"mois": list(cumul.index), "cumul_12m": [int(v) for v in cumul]}
 
 
+def trimestriel(mois_definitif):
+    """Ouvertures par trimestre complet et par procédure, pour les repères officiels.
+    Un trimestre est daté de son dernier mois (même convention que les séries de contexte)."""
+    b = pd.read_csv(DONNEES / "bodacc_ouvertures_mensuelles.csv")
+    b = b[b["mois"] <= mois_definitif]
+    m = b.pivot_table(index="mois", columns="type", values="nb_ouvertures", aggfunc="sum").fillna(0)
+    m["fin"] = [f"{x[:4]}-{((int(x[5:]) - 1) // 3 + 1) * 3:02d}" for x in m.index]
+    q = m.groupby("fin").agg(n=("liquidation", "size"), liquidation=("liquidation", "sum"),
+                             redressement=("redressement", "sum"), sauvegarde=("sauvegarde", "sum"))
+    q = q[q["n"] == 3]
+    return {"mois": list(q.index), **{p: [int(v) for v in q[p]] for p in ("liquidation", "redressement", "sauvegarde")}}
+
+
+def citation_bdf(bdf):
+    """Chiffres de la Banque de France cités tels quels, avec le chiffre CastorQ du même mois."""
+    if not bdf:
+        return None
+    sortie = {k: bdf.get(k) for k in ("lien", "valeur_pct", "mois", "defaillances_12m", "mois_defaillances")}
+    m = bdf.get("mois_defaillances")
+    if m:
+        b = pd.read_csv(DONNEES / "bodacc_ouvertures_mensuelles.csv")
+        rjlj = b[b["type"].isin(["redressement", "liquidation"])].groupby("mois")["nb_ouvertures"].sum().rolling(12).sum()
+        sortie["castorq_rj_lj_12m"] = int(rjlj[m]) if m in rjlj.dropna().index else None
+    return sortie
+
+
 def main():
     secteurs = pd.read_csv(DONNEES / "taux_secteurs.csv")
     deps = pd.read_csv(DONNEES / "taux_departements.csv", dtype={"departement": str})
@@ -450,8 +476,8 @@ def main():
         "fichier_sirene": sirene["unites_legales"]["date"],
         "france": france,
         "historique_long": historique_long(mois),
-        "banque_de_france_encours": {k: bdf.get(k) for k in ("lien", "valeur_pct", "mois")}
-        if bdf else None,
+        "trimestriel": trimestriel(mois),
+        "banque_de_france_encours": citation_bdf(bdf),
         "departements": carte,
         "secteurs_departements": secteurs_deps,
         "secteurs": liste,

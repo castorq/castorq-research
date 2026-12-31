@@ -8,84 +8,18 @@
   const MOIS_COURT = ["janv.","févr.","mars","avr.","mai","juin","juil.","août","sept.","oct.","nov.","déc."];
   const COULEURS = { expansion_financee: "#0052CC", expansion_peu_financee: "#FF8B00", expansion: "#7aa7e6",
                      stable: "#dfe3ea", tension: "#5e6c84" };
-  const PERIODES = [["6m", 6], ["1a", 12], ["2a", 24], ["5a", 60], ["10a", 120]];
-  let T = null, periode = 24;   // 2 ans par défaut : le rebond mécanique de 2021 écrase l'échelle sur 5 ans
+  let T = null;
   const $ = id => document.getElementById(id);
   const nb = x => { if (x === null || x === undefined) return "n.d."; if (Math.abs(x) < 0.05) x = 0;
     return (x > 0 ? "+" : "") + x.toLocaleString("fr-FR", { minimumFractionDigits: 1, maximumFractionDigits: 1 }); };
   const pct = x => x === null || x === undefined ? '<span class="nd">n.d.</span>' : nb(x) + " %";
   const moisTexte = m => { const [a, n] = m.split("-"); return `${MOIS[+n - 1]} ${a}`; };
-  const moisCourt = m => { const [a, n] = m.split("-"); return `${MOIS_COURT[+n - 1]} ${a}`; };
   const legendeEtats = () => '<div class="legende-etats">' + Object.keys(COULEURS)
     .filter(e => e !== "expansion" || T.secteurs.some(x => x.hist.etat.includes("expansion")))
     .map(e => pastille(e)).join("") + "</div>";
   const conc = x => x === null || x === undefined ? '<span class="nd">n.d.</span>' : "×" + x.toFixed(1).replace(".", ",");
   const etiquettes = l => (l || []).map(c => `<span class="constat">${T.constats[c]}</span>`).join(" ");
   const pastille = e => e ? `<span class="pastille-etat" style="--c:${COULEURS[e]}">${T.etats[e]}</span>` : '<span class="nd">n.d.</span>';
-
-  // Graphique : choix de période, valeurs au survol
-  function graphe(conteneur, series, hauteur = 300) {
-    conteneur.innerHTML = `<div class="periodes">${PERIODES.map(([l, n]) =>
-      `<button type="button" data-n="${n}" aria-pressed="${n === periode}">${l}</button>`).join("")}</div>
-      <div class="graphe-t"></div><div class="legende-mini">${series.map(s =>
-      `<i class="${s.tirets ? "tirets" : ""}" style="border-color:${s.couleur}"></i>${s.nom}`).join("")}</div>
-      <div class="legende-bande"><span>Bande sous le graphique : état du secteur chaque mois</span>${legendeEtats()}</div>`;
-    const zoneG = conteneur.querySelector(".graphe-t");
-    const dessiner = n => {
-      const total = T.mois_liste.length, debut = Math.max(0, total - n);
-      const mois = T.mois_liste.slice(debut), S = series.map(s => ({ ...s, v: s.valeurs.slice(debut) }));
-      const etats = T._etats.slice(debut);
-      const largeur = Math.max(320, zoneG.clientWidth || 640), g = 44, d = 10, h0 = 12, bas = 40;
-      const tous = S.flatMap(s => s.v).filter(v => v !== null);
-      let min = Math.min(0, ...tous), max = Math.max(0, ...tous);
-      const marge = Math.max(0.5, (max - min) * 0.08); min -= marge; max += marge;
-      const x = i => g + i * (largeur - g - d) / Math.max(1, mois.length - 1);
-      const y = v => h0 + (hauteur - h0 - bas) * (1 - (v - min) / (max - min));
-      let svg = `<svg viewBox="0 0 ${largeur} ${hauteur}" width="100%" height="${hauteur}">`;
-      const pas = [1, 2, 5, 10, 20, 50].find(p => (max - min) / p <= 7) || 100;
-      for (let v = Math.ceil(min / pas) * pas; v <= max; v += pas)
-        svg += `<line x1="${g}" x2="${largeur - d}" y1="${y(v)}" y2="${y(v)}" stroke="${v === 0 ? "#cfd6df" : "#eef1f5"}"/>` +
-               `<text x="${g - 6}" y="${y(v) + 4}" text-anchor="end">${v} %</text>`;
-      // bande des états sous le graphique
-      const lb = (largeur - g - d) / Math.max(1, mois.length - 1);
-      etats.forEach((e, i) => { if (e) svg += `<rect x="${x(i) - lb / 2}" y="${hauteur - bas + 6}" width="${lb + 0.5}" height="8" fill="${COULEURS[e]}"/>`; });
-      const pasX = mois.length <= 13 ? 2 : mois.length <= 25 ? 6 : 12;
-      mois.forEach((m, i) => { const ok = mois.length <= 25 ? (mois.length - 1 - i) % pasX === 0 : m.endsWith("-01");
-        if (ok) svg += `<text x="${x(i)}" y="${hauteur - 4}" text-anchor="${i === mois.length - 1 ? "end" : i === 0 ? "start" : "middle"}">${mois.length <= 25 ? moisCourt(m) : m.slice(0, 4)}</text>`; });
-      S.forEach(s => { let p = "", stylo = false;
-        s.v.forEach((v, i) => { if (v === null) { stylo = false; return; } p += (stylo ? "L" : "M") + x(i).toFixed(1) + "," + y(v).toFixed(1); stylo = true; });
-        svg += `<path d="${p}" fill="none" stroke="${s.couleur}" stroke-width="${s.tirets ? 1.6 : 2.2}" ${s.tirets ? 'stroke-dasharray="5 4"' : ""}/>`; });
-      svg += `<line class="curseur" y1="${h0}" y2="${hauteur - bas}" stroke="#5e6c84" visibility="hidden"/>`;
-      S.forEach((s, k) => svg += `<circle class="point" data-k="${k}" r="4" fill="${s.couleur}" stroke="#fff" stroke-width="1.5" visibility="hidden"/>`);
-      svg += `<rect x="${g}" y="0" width="${largeur - g - d}" height="${hauteur}" fill="transparent"/></svg><div class="info-graphe" hidden></div>`;
-      zoneG.innerHTML = svg;
-      const el = zoneG.querySelector("svg"), info = zoneG.querySelector(".info-graphe"), cur = el.querySelector(".curseur");
-      const montrer = evt => {
-        const r = el.getBoundingClientRect(), px = (evt.touches ? evt.touches[0].clientX : evt.clientX) - r.left;
-        const ech = largeur / r.width, i = Math.round((px * ech - g) / ((largeur - g - d) / Math.max(1, mois.length - 1)));
-        if (i < 0 || i >= mois.length) return;
-        cur.setAttribute("x1", x(i)); cur.setAttribute("x2", x(i)); cur.setAttribute("visibility", "visible");
-        el.querySelectorAll(".point").forEach(c => { const v = S[c.dataset.k].v[i];
-          if (v === null) c.setAttribute("visibility", "hidden");
-          else { c.setAttribute("cx", x(i)); c.setAttribute("cy", y(v)); c.setAttribute("visibility", "visible"); } });
-        info.innerHTML = `<b>${moisTexte(mois[i])}</b>` + S.map(s => `<span><i style="background:${s.couleur}"></i>${s.nom} : ${pct(s.v[i])}</span>`).join("") +
-          `<span>État : ${etats[i] ? T.etats[etats[i]] : "n.d."}</span>`;
-        info.hidden = false;
-        const xp = x(i) / ech, w = info.offsetWidth;
-        info.style.left = (xp + 14 + w > r.width ? xp - w - 14 : xp + 14) + "px"; info.style.top = "6px";
-      };
-      el.addEventListener("mousemove", montrer); el.addEventListener("touchstart", montrer, { passive: true });
-      el.addEventListener("touchmove", montrer, { passive: true });
-      el.addEventListener("mouseleave", () => { info.hidden = true; cur.setAttribute("visibility", "hidden");
-        el.querySelectorAll(".point").forEach(c => c.setAttribute("visibility", "hidden")); });
-    };
-    conteneur.querySelectorAll(".periodes button").forEach(b => b.addEventListener("click", () => {
-      periode = +b.dataset.n;
-      conteneur.querySelectorAll(".periodes button").forEach(x => x.setAttribute("aria-pressed", x === b));
-      dessiner(periode);
-    }));
-    dessiner(periode);
-  }
 
   function mini(v) {
     const s = v.slice(-24), ok = s.filter(x => x !== null);
@@ -100,18 +34,22 @@
   function zoom(s) {
     $("tend-zoom-titre").textContent = s.libelle;
     $("tend-zoom-quoi").textContent = `Variations sur 12 mois, en %, moyenne des 3 derniers mois. Crédit : section « ${s.credit_libelle} » de la Banque de France. La bande colorée sous le graphique montre l'état de chaque mois.`;
-    T._etats = s.hist.etat;
-    const series = [
-      { nom: "Activité réelle", couleur: "#0052CC", valeurs: s.hist.activite_reelle },
-      { nom: `Crédit bancaire (${s.credit_libelle.toLowerCase()})`, couleur: "#FF8B00", valeurs: s.hist.credit },
-      { nom: "Chiffre d'affaires", couleur: "#8a94a3", valeurs: s.hist.chiffre_affaires, tirets: true },
-    ];
+    $("tend-choix").value = s.secteur; CQ.adresse.ecrire({ secteur: s.secteur });
     $("tend-zoom").showModal();
-    graphe($("tend-zoom-graphe"), series);
+    CQ.blocCourbe($("tend-zoom-graphe"), {
+      titre: `${s.libelle} : activité réelle et crédit bancaire, variation sur 12 mois`, mois: T.mois_liste, hauteur: 300,
+      periode: 24,   // 2 ans par défaut : le rebond mécanique de 2021 écrase l'échelle sur 5 ans
+      source: "CastorQ, d'après Insee, Eurostat et Banque de France", format: v => nb(v) + " %", axe: v => nf(v, 0) + " %",
+      bande: { valeurs: s.hist.etat, couleurs: COULEURS, noms: T.etats },
+      sousGraphe: `<div class="legende-bande"><span>Bande sous le graphique : état du secteur chaque mois</span>${legendeEtats()}</div>`,
+      series: [
+        { nom: "Activité réelle", couleur: "#0052CC", valeurs: s.hist.activite_reelle },
+        { nom: `Crédit bancaire (${s.credit_libelle.toLowerCase()})`, couleur: "#FF8B00", valeurs: s.hist.credit },
+        { nom: "Chiffre d'affaires", couleur: "#8a94a3", valeurs: s.hist.chiffre_affaires, tirets: true }] });
   }
 
   function afficher() {
-    $("tend-meta").textContent = `Dernier mois connu : ${moisTexte(T.mois)} (chiffre d'affaires de l'Insee)` +
+    $("tend-meta").innerHTML = CQ.badge("tendances", T.mois) +
       (T.credit_dernier_mois ? ` · crédit bancaire : ${moisTexte(T.credit_dernier_mois)}` : " · crédit bancaire non disponible");
     $("tend-legende").innerHTML = Object.keys(COULEURS).filter(e => e !== "expansion" || T.secteurs.some(s => s.dernier.etat === "expansion"))
       .map(e => pastille(e)).join(" ");
@@ -124,6 +62,12 @@
         <td class="n">${pct(d.credit)}</td><td class="n">${pct(d.defaillances_var)}</td><td class="n">${pct(d.creations_var)}</td><td class="n">${d.concentration != null && d.concentration >= T.regles_constats.concentration ? "<b>" + conc(d.concentration) + "</b>" : conc(d.concentration)}</td>
         <td class="masque-mobile"><button type="button" class="voir-historique" aria-label="Voir l'historique : ${s.libelle}">${mini(s.hist.activite_reelle)}<span>Voir ›</span></button></td></tr>`; });
     $("tend-table").innerHTML = h + "</tbody>";
+    $("tend-choix").innerHTML = '<option value="">Ouvrir l\'historique d\'un secteur</option>' + T.secteurs.map(s => `<option value="${s.secteur}">${s.libelle}</option>`).join("");
+    $("tend-choix").addEventListener("change", e => { const s = T.secteurs.find(x => x.secteur === e.target.value); if (s) zoom(s); });
+    $("tend-csv").addEventListener("click", () => CQ.exporterCsv({ titre: "Tendances sectorielles", mois: T.mois, source: "CastorQ, d'après Insee, Eurostat et Banque de France", lignes: T.secteurs,
+      colonnes: [{ t: "Secteur", v: s => s.libelle }, { t: "État", v: s => T.etats[s.dernier.etat] },
+        ...[["Chiffre d'affaires", "chiffre_affaires"], ["Prix", "prix"], ["Activité réelle", "activite_reelle"], ["Crédit bancaire", "credit"], ["Défaillances sur 12 mois", "defaillances_var"], ["Créations sur 12 mois", "creations_var"]].map(([t, c]) => ({ t, v: s => s.dernier[c], u: " %" })),
+        { t: "Emplois / nombre", v: s => s.dernier.concentration }] }));
     // Constats du mois, regroupés
     $("tend-constats").innerHTML = Object.keys(T.constats).map(c => {
       const qui = T.secteurs.filter(s => s.dernier.constats.includes(c)).map(s => s.libelle);
@@ -179,6 +123,8 @@
     if (T) return;
     fetch(DONNEES).then(r => r.json()).then(d => {
       T = d; afficher();
+      const demande = T.secteurs.find(s => s.secteur === CQ.adresse.lire("secteur")); if (demande) zoom(demande);
+      $("tend-zoom").addEventListener("close", () => { CQ.adresse.ecrire({ secteur: null }); $("tend-choix").value = ""; });
       $("tend-zoom").addEventListener("click", e => { if (e.target === $("tend-zoom")) $("tend-zoom").close(); });
     }).catch(() => { $("tend-meta").textContent = "Les données n'ont pas pu être chargées."; });
   };

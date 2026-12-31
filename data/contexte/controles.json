@@ -1,0 +1,46 @@
+{
+ "controles": [
+  {
+   "controle": "Eurostat : irt_st_m, Euribor 3 mois",
+   "ok": true,
+   "bloquant": false,
+   "detail": "143 points, dernier point 2026-11"
+  },
+  {
+   "controle": "Eurostat : irt_lt_mcby_m, Emprunt d'État français à 10 ans",
+   "ok": true,
+   "bloquant": false,
+   "detail": "143 points, dernier point 2026-11"
+  },
+  {
+   "controle": "BCE : MIR, Coût du crédit bancaire aux entreprises en France",
+   "ok": false,
+   "bloquant": false,
+   "detail": "téléchargement impossible (ProxyError)"
+  },
+  {
+   "controle": "Eurostat : sts_rb_q, France",
+   "ok": true,
+   "bloquant": false,
+   "detail": "47 points, dernier point 2026-09"
+  },
+  {
+   "controle": "Eurostat : sts_rb_q, Union européenne",
+   "ok": true,
+   "bloquant": false,
+   "detail": "47 points, dernier point 2026-09"
+  },
+  {
+   "controle": "Eurostat : ei_bsin_q_r2, Industrie",
+   "ok": true,
+   "bloquant": false,
+   "detail": "48 points, dernier point 2026-12"
+  },
+  {
+   "controle": "Eurostat : ei_bsse_q_r2, Services",
+   "ok": true,
+   "bloquant": false,
+   "detail": "48 points, dernier point 2026-12"
+  }
+ ]
+}

@@ -1,0 +1,48 @@
+# Séries de contexte (Eurostat, BCE) — mise à jour les 8 et 22 de chaque mois
+#
+# Une source qui ne répond pas n'empêche pas la mise à jour des autres : sa série
+# garde ses dernières valeurs, et GitHub t'envoie un e-mail (dernière étape).
+#
+# Lancement manuel : onglet « Actions » > « Contexte — mise à jour » > « Run workflow ».
+
+name: Contexte — mise à jour
+
+on:
+  schedule:
+    - cron: "23 7 8,22 * *"   # les 8 et 22 de chaque mois, à 7 h 23 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: contexte
+  cancel-in-progress: false
+
+jobs:
+  mise-a-jour:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Installer les bibliothèques
+        run: pip install -r requirements.txt
+      - name: Étape 1 — Téléchargement
+        run: python contexte/etape1_sources.py
+      - name: Étape 2 — Contrôles et données du site
+        run: python contexte/etape2_site.py
+      - name: Publier les résultats dans le dépôt
+        run: |
+          git config user.name "castorq-bot"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/contexte docs/donnees/contexte.json
+          if git diff --cached --quiet; then echo "Aucun changement."; else
+            git commit -m "Contexte : mise à jour du $(date +%d/%m/%Y)"
+            git pull --rebase && git push
+          fi
+      - name: Verdict (e-mail si un contrôle a échoué)
+        run: python contexte/etape2_site.py --verdict

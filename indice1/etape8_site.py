@@ -26,6 +26,7 @@ DONNEES = RACINE / "data" / "indice1"
 SORTIE = RACINE / "docs" / "donnees" / "indice1.json"
 
 PERIMETRES = {"toutes_entreprises": "toutes", "societes_commerciales": "societes"}
+SEUIL_ANNEE_TYPE = 100   # liquidations par an sous lesquelles un type de fonds n'est pas affiché (même seuil que les types)
 
 # Ordre d'affichage : (secteur, sous-secteur, nom affiché). « total » = le secteur entier.
 SECTEURS_AFFICHES = [
@@ -281,7 +282,12 @@ def apres_la_defaillance():
             gens = lp[(lp["niveau"] == "ensemble") & (lp["generation"] != "toutes")].sort_values("generation")
             resultat["liquidite"][cle][population] = {
                 "generations": [{"generation": int(x["generation"]), **ligne(x)} for _, x in gens.iterrows()],
-                "types": [{"nom": nom_type(x), **ligne(x)} for _, x in lp[lp["generation"] == "toutes"].iterrows()]}
+                "types": [{"nom": nom_type(x), **ligne(x)} for _, x in lp[lp["generation"] == "toutes"].iterrows()],
+                "generations_types": {
+                    nom_type(g.iloc[0]): [{"generation": int(x["generation"]), **ligne(x)}
+                                          for _, x in g.sort_values("generation").iterrows()
+                                          if x["nb_liquidations"] >= SEUIL_ANNEE_TYPE]
+                    for _, g in lp[(lp["niveau"] == "type_fonds") & (lp["generation"] != "toutes")].groupby("groupe")}}
 
     # Prix de revente d'un même fonds, en part de son prix d'achat
     ar = pd.read_csv(DONNEES / "fonds_achat_revente.csv")
@@ -292,6 +298,13 @@ def apres_la_defaillance():
                      "annees": arrondi(x["duree_mediane_annees"], 1)} for _, x in g.iterrows()]
         for situation, g in ar.groupby("situation")}
     return resultat
+
+
+def historique_long(mois_definitif):
+    """Jugements d'ouverture publiés au BODACC, cumul 12 mois, depuis décembre 2015."""
+    b = pd.read_csv(DONNEES / "bodacc_ouvertures_mensuelles.csv")
+    cumul = b[b["mois"] <= mois_definitif].groupby("mois")["nb_ouvertures"].sum().rolling(12).sum().dropna()
+    return {"mois": list(cumul.index), "cumul_12m": [int(v) for v in cumul]}
 
 
 def main():
@@ -436,6 +449,7 @@ def main():
         "mois_provisoire": provisoire,
         "fichier_sirene": sirene["unites_legales"]["date"],
         "france": france,
+        "historique_long": historique_long(mois),
         "banque_de_france_encours": {k: bdf.get(k) for k in ("lien", "valeur_pct", "mois")}
         if bdf else None,
         "departements": carte,

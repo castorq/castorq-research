@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Financement : tendances sectorielles — CastorQ Research</title>
 <meta name="description" content="Chaque mois, pour les secteurs suivis en France : activité réelle, crédit bancaire, défaillances et créations de sociétés.">
-<link rel="stylesheet" href="../../assets/castorq.css?v=0183012c">
+<link rel="stylesheet" href="../../assets/castorq.css?v=82822ff0">
 </head>
 <body>
 <div class="page">
@@ -24,15 +24,26 @@
     <p class="sous-titre">L'activité réelle des secteurs suivis, comparée au crédit bancaire, aux défaillances et aux créations de sociétés en France.</p>
   </header>
 
+  <nav class="themes" aria-label="Thèmes de la rubrique Marchés">
+    <a href="../../marches/">Vue d'ensemble</a>
+    <a href="../../indice1/">Défaillances</a>
+    <a href="../../marches/financement/" aria-current="page">Financement</a>
+    <a href="../../ipch/">Prix</a>
+    <a href="../../marches/taux/">Taux <span class="etiquette-contexte">contexte</span></a>
+    <a href="../../marches/credit/">Crédit <span class="etiquette-contexte">contexte</span></a>
+  </nav>
+
   <section id="tendances">
     <h2>Tendances sectorielles</h2>
     <p class="chapeau">Chaque mois, pour les secteurs suivis : l'activité réelle (chiffre d'affaires corrigé de la hausse des prix du secteur), le crédit bancaire, les défaillances et les créations de sociétés. <b>Cliquez sur un secteur</b> (ou sur « Voir ») pour ouvrir son historique.</p>
     <p class="avertissement"><b>Un constat, pas une prévision.</b> L'état décrit les derniers mois connus. Nos tests sur 2016-2026 montrent qu'une activité en baisse n'annonce pas, à elle seule, une hausse des défaillances dans les mois suivants : « tension » ne veut pas dire « défaillances à venir ».</p>
     <p class="meta" id="tend-meta">Chargement…</p>
+    <label class="choix">Secteur <select id="tend-choix"></select></label>
     <h3 class="sous-titre-bloc">Constats du mois</h3>
     <div class="cartes" id="tend-constats"></div>
     <p class="legende-etats" id="tend-legende"></p>
     <div class="tableau-defile" style="max-height:none"><table class="prix" id="tend-table"></table></div>
+    <p><button type="button" class="bouton-lien petit" id="tend-csv">Télécharger le tableau (CSV)</button></p>
     <p class="aide">* Crédit : encours des crédits mobilisés et mobilisables de la Banque de France pour la section NAF du secteur (la Banque de France ne publie pas plus fin). Toutes les variations sont sur 12 mois, en moyenne des 3 derniers mois.</p>
     <h3 class="sous-titre-bloc" style="margin-top:28px">L'état de chaque secteur, mois par mois</h3>
     <div id="tend-mosaique"></div>
@@ -61,8 +72,12 @@
     <h3 id="tend-zoom-titre"></h3>
     <p class="quoi" id="tend-zoom-quoi"></p>
     <div id="tend-zoom-graphe"></div>
+    <p><button type="button" class="bouton-lien petit" data-copier-lien>Copier le lien de cette vue</button></p>
   </dialog>
-<script src="../../assets/tendances.js?v=143b1da2"></script>
+<div class="bulle" id="bulle" role="tooltip"></div>
+<script src="../../assets/commun.js?v=c5ea1c20"></script>
+<script src="../../assets/composants.js?v=f27c52f1"></script>
+<script src="../../assets/tendances.js?v=89e2296c"></script>
 <script>chargerTendances();</script>
 </body>
 </html>

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Défaillances et survie des entreprises en France — CastorQ Research</title>
 <meta name="description" content="Indice mensuel des défaillances d'entreprises par secteur et par département, et survie des entreprises par génération. Données ouvertes BODACC et Sirene.">
-<link rel="stylesheet" href="../assets/castorq.css?v=82822ff0">
+<link rel="stylesheet" href="../assets/castorq.css?v=1474376c">
 <script>
 // Anciennes adresses : ces deux onglets ont changé de page le 22 décembre 2026
 const DEPLACEES = { "#tendances": "../marches/financement/", "#methode": "../donnees-methode/#defaillances" };
@@ -345,7 +345,7 @@ function dessinerReperes() {
     const opt = { mois: t.mois, fin, periode: 120, unite: "", decimales: 0, trimestriel: true, format: v => ent(Math.round(v)) };
     CQ.blocCourbe(document.getElementById("graph-trim-castorq"), { ...opt, titre: "Ouvertures par trimestre et par procédure, France", source: "CastorQ, d'après DILA (BODACC)",
       series: [{ nom: "Liquidations judiciaires", couleur: "#0052CC", valeurs: t.liquidation }, { nom: "Redressements judiciaires", couleur: "#4C9AFF", valeurs: t.redressement, tirets: true },
-               { nom: "Sauvegardes", couleur: "#0B3D91", valeurs: t.sauvegarde }] });
+               { nom: "Sauvegardes", couleur: "#9DB8E6", valeurs: t.sauvegarde }] });
     CQ.blocContexte(document.getElementById("graph-urssaf"), ["urssaf_liquidations", "urssaf_redressements", "urssaf_sauvegardes"],
       { titre: "Procédures collectives des entreprises employeuses, par trimestre (Urssaf)", fin, periode: 120, unite: "", decimales: 0, format: v => ent(Math.round(v)) });
     CQ.blocCourbe(document.getElementById("graph-rjlj-castorq"), { ...opt, titre: "Redressements et liquidations ouverts par trimestre, France", source: "CastorQ, d'après DILA (BODACC)",

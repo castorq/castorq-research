@@ -97,7 +97,9 @@ def main():
         contenu = {"series": part, "controles": controles} if cle is None else {"series": part}
         site.write_text(json.dumps(contenu, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     (D / "controles.json").write_text(json.dumps({"controles": controles}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    print(f"{len(sortie)} séries sur {len(R.SERIES)} écrites dans {SITE.relative_to(RACINE)}")
+    for cle, site in SITES.items():
+        n = sum(1 for c in sortie if R.SERIES[c].get("fichier") == cle)
+        print(f"{n} série(s) écrite(s) dans {site.relative_to(RACINE)}")
 
 
 if __name__ == "__main__":

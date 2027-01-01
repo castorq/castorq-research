@@ -112,6 +112,30 @@
     "indice1",
     "contexte"
    ]
+  },
+  {
+   "source": "Copernicus Sentinel-2 (images L2A)",
+   "producteur": "Commission européenne / ESA",
+   "couverture": "Maurice (Frontier)",
+   "fiabilite": "Moyenne",
+   "limite": "10 m par pixel ; nuages ; la surface d'eau n'est pas un volume, calage sur les taux officiels à venir",
+   "etiquette": "Copernicus",
+   "lien_licence": "https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice",
+   "utilisee_par": [
+    "frontier"
+   ]
+  },
+  {
+   "source": "Natural Earth (contours des pays)",
+   "producteur": "Natural Earth",
+   "couverture": "Monde, échelle 1:10 000 000",
+   "fiabilite": "Élevée",
+   "limite": "Contour simplifié, sans valeur de mesure",
+   "etiquette": "Domaine public",
+   "lien_licence": "https://www.naturalearthdata.com/about/terms-of-use/",
+   "utilisee_par": [
+    "frontier"
+   ]
   }
  ]
 }

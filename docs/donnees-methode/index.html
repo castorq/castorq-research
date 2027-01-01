@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Données et méthode — CastorQ Research</title>
 <meta name="description" content="Répertoire des sources de CastorQ Research : couverture, licence, fiabilité, limites et date de mise à jour. Contrôles, méthode et code source.">
-<link rel="stylesheet" href="../assets/castorq.css?v=1474376c">
+<link rel="stylesheet" href="../assets/castorq.css?v=c807e567">
 </head>
 <body>
 <div class="page">
@@ -101,6 +101,7 @@
   </footer>
 </div>
 <div class="bulle" id="bulle" role="tooltip"></div>
+<script src="../assets/entete.js?v=8785952c"></script>
 <script src="../assets/commun.js?v=c5ea1c20"></script>
 <script src="../assets/composants.js?v=2945211c"></script>
 <script>
@@ -118,7 +119,7 @@ function afficherControles(serie, mois, liste) {
     return `<li><span class="pastille ${cls}">${mot}</span><span><b>${enClair(c.nom || c.controle).replace(/^\d+( bis)?\.\s*/, "")}</b> — ${enClair(c.detail)}</span></li>`;
   }).join("");
 }
-const PAGES = { indice1: ["Défaillances", "../indice1/"], tendances: ["Financement", "../marches/financement/"], ipch: ["Prix", "../ipch/"], contexte: ["Contexte", "../marches/taux/"] };
+const PAGES = { indice1: ["Défaillances", "../indice1/"], tendances: ["Financement", "../marches/financement/"], ipch: ["Prix", "../ipch/"], contexte: ["Contexte", "../marches/taux/"], frontier: ["Frontier (accueil)", "../#frontier"] };
 Promise.all([lire("sources.json"), lire("indice1.json"), lire("tendances.json"), lire("ipch.json"), lire("contexte.json"), CQ.chronologie]).then(([s, i, t, p, c, ev]) => {
   afficherControles("defaillances", i.mois_definitif, i.controles.liste);
   afficherControles("financement", t.mois, t.controles);
@@ -136,7 +137,7 @@ Promise.all([lire("sources.json"), lire("indice1.json"), lire("tendances.json"),
   document.getElementById("table-sources").innerHTML =
     "<thead><tr><th>Source</th><th>Couverture</th><th>Fiabilité</th><th>Limite principale</th><th>Licence</th><th>Utilisée dans</th></tr></thead><tbody>" +
     s.sources.map(x => `<tr><td><b>${x.source}</b><br><span class="aide">${x.producteur}</span></td><td>${x.couverture}</td><td><span class="statut ${x.fiabilite === "Élevée" ? "publie" : "recherche"}">${x.fiabilite}</span></td><td>${x.limite}</td><td><a href="${x.lien_licence}">${x.etiquette}</a></td><td>` +
-      x.utilisee_par.map(u => `<a href="${PAGES[u][1]}">${PAGES[u][0]}</a><br><span class="aide">mis à jour le ${jour(maj[u])}</span>`).join("<br>") + "</td></tr>").join("") + "</tbody>";
+      x.utilisee_par.map(u => `<a href="${PAGES[u][1]}">${PAGES[u][0]}</a>` + (maj[u] ? `<br><span class="aide">mis à jour le ${jour(maj[u])}</span>` : "")).join("<br>") + "</td></tr>").join("") + "</tbody>";
 }).catch(() => { document.getElementById("table-sources").innerHTML = "<tbody><tr><td>Les données n'ont pas pu être chargées.</td></tr></tbody>"; });
 </script>
 </body>

@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CastorQ Research — European Specialty Finance &amp; Credit Research</title>
-<meta name="description" content="Plateforme indépendante de recherche sur la finance spécialisée et le crédit adossé à des actifs en Europe : valeur des garanties, défaillances et conditions de financement.">
-<link rel="stylesheet" href="assets/castorq.css?v=1474376c">
+<title>CastorQ Research — Projet de recherche indépendant</title>
+<meta name="description" content="Measuring what secures credit, and where capital is missing. Projet de recherche indépendant sur les garanties, le crédit et les besoins de marché, en Europe et dans l'océan Indien.">
+<link rel="stylesheet" href="assets/castorq.css?v=c807e567">
 </head>
-<body>
+<body class="accueil">
 <div class="page">
   <div class="nav">
     <a class="logo" href="./">CastorQ Research</a>
@@ -18,79 +18,187 @@
       <a href="donnees-methode/">Données et méthode</a>
     </nav>
   </div>
-  <header>
-    <div class="marque" lang="en">European Specialty Finance &amp; Credit Research</div>
-    <h1>Recherche sur la finance spécialisée et le crédit adossé à des actifs</h1>
-    <p class="sous-titre presentation">CastorQ Research est une plateforme indépendante de recherche consacrée aux marchés européens du crédit adossé à des actifs. À partir de registres publics et de données alternatives, elle analyse la valeur des garanties, les défaillances et le recouvrement, ainsi que les conditions de financement, par secteur et par pays. La couverture commence par la France et s'étend progressivement.</p>
-  </header>
 
-  <section>
-    <h2>Repères</h2>
-    <p class="chapeau" id="date-reperes">France.</p>
-    <div class="reperes">
-      <a class="repere" href="indice1/"><div class="valeur chiffres" id="r-taux">–</div><p>des sociétés commerciales en procédure collective sur 12 mois</p></a>
-      <a class="repere" href="actifs/fonds-de-commerce/"><div class="valeur chiffres" id="r-vendu">–</div><p>des sociétés liquidées qui avaient acheté un fonds de commerce l'ont vu vendu en 24 mois</p></a>
-      <a class="repere" href="actifs/fonds-de-commerce/#titre-decote"><div class="valeur chiffres" id="r-decote">–</div><p>de décote médiane sur les fonds de commerce vendus en liquidation</p></a>
-      <a class="repere" href="marches/financement/"><div class="valeur chiffres" id="r-tension">–</div><p>secteurs suivis en tension</p></a>
+  <section class="une-v3" style="margin-top:12px">
+    <div>
+      <div class="surtitre" style="color:var(--accent)" data-en="Independent research project">Projet de recherche indépendant</div>
+      <h1 data-en="Collateral, credit and market needs, measured from the ground up">Garanties, crédit et besoins de marché, mesurés à la source</h1>
+      <p class="lead" data-en="CastorQ Research studies where capital is needed, what secures it, and when it breaks. In Europe, it turns public registers into credit signals. On the Frontier, starting with Mauritius, it builds the measures that do not yet exist.">CastorQ Research étudie où le capital manque, ce qui le garantit et quand il casse. En Europe, le projet transforme les registres publics en signaux de crédit. Sur la Frontier, en commençant par Maurice, il construit les mesures qui n'existent pas encore.</p>
+      <div class="boutons">
+        <a class="bouton plein" href="indice1/" data-en="Europe: Credit Monitor">Europe : Credit Monitor</a>
+        <a class="bouton frontier" href="#frontier" data-en="Frontier: Water Stress Index">Frontier : Water Stress Index</a>
+        <a class="bouton" href="donnees-methode/" data-en="Data &amp; Methodology">Données et méthode</a>
+      </div>
+    </div>
+    <a class="note-une" href="actifs/fonds-de-commerce/">
+      <div>
+        <div class="surtitre" data-en="Collateral &amp; Recovery · France">Collateral &amp; Recovery · France</div>
+        <h3 data-en="Goodwill sold in liquidation: a deep discount, and few buyers">Fonds de commerce vendus en liquidation : une forte décote, et peu d'acheteurs</h3>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:16px;margin:14px 0 10px">
+          <div><div class="valeur chiffres" id="r-decote" style="font:600 44px/1 var(--cond);color:var(--accent)">–</div><p data-en="median discount on goodwill that found a buyer">de décote médiane sur les fonds qui ont trouvé un acheteur</p></div>
+          <div><div class="valeur chiffres" id="r-vendu" style="font:600 44px/1 var(--cond)">–</div><p data-en="of liquidated companies that owned goodwill saw it sold within 24 months">des sociétés liquidées qui avaient acheté un fonds l'ont vu vendu en 24 mois</p></div>
+        </div>
+        <p id="date-decote"></p>
+      </div>
+    </a>
+  </section>
+
+  <section class="questions" style="margin:0">
+    <div><div class="surtitre">01 · Need</div><h3 data-en="Market needs and financing gaps">Besoins de marché et écarts de financement</h3>
+      <p data-en="Where real activity grows and credit does not follow. Where a problem keeps coming back and someone already pays for a fix.">Là où l'activité réelle progresse sans que le crédit suive. Là où un problème revient souvent et où quelqu'un paie déjà une solution de fortune.</p>
+      <div class="mono"><span style="color:var(--accent)">EU</span> Financing Conditions · <span style="color:var(--frontier)">FR</span> <span data-en="Market needs map">Carte des besoins</span></div></div>
+    <div><div class="surtitre">02 · Value</div><h3 data-en="Collateral and recovery">Garanties et récupération</h3>
+      <p data-en="What an asset is, who owns it, what it is worth, and what is left after default.">Ce qu'est un actif, à qui il appartient, ce qu'il vaut, et ce qu'il en reste après un défaut.</p>
+      <div class="mono"><span style="color:var(--accent)">EU</span> Collateral &amp; Recovery · <span style="color:var(--frontier)">FR</span> Land Shift</div></div>
+    <div><div class="surtitre">03 · Stress</div><h3 data-en="Defaults, outages and delays">Défaillances, pannes et retards</h3>
+      <p data-en="Early signs that a sector, a site or a borrower is deteriorating, before official statistics.">Les premiers signes qu'un secteur, un site ou un emprunteur se dégrade, avant les statistiques officielles.</p>
+      <div class="mono"><span style="color:var(--accent)">EU</span> Credit Monitor · <span style="color:var(--frontier)">FR</span> Water Stress, Build Tracker</div></div>
+  </section>
+
+  <section class="chiffres-v3">
+    <a href="indice1/"><div class="valeur chiffres" id="r-taux">–</div><p data-en="of French commercial companies entered insolvency proceedings in the last 12 months">des sociétés commerciales françaises en procédure collective sur 12 mois</p></a>
+    <a href="indice1/"><div class="valeur chiffres" id="r-toutes">–</div><p data-en="of all French businesses, sole traders included, over the same period">de l'ensemble des entreprises françaises, entrepreneurs individuels compris, sur la même période</p></a>
+    <a href="marches/financement/"><div class="valeur chiffres" id="r-tension">–</div><p data-en="tracked sectors under stress">secteurs suivis en tension</p></a>
+    <a href="#frontier"><div class="valeur chiffres" style="color:var(--frontier)">−44 %</div><p data-en="water surface of Mare aux Vacoas, Mauritius, November 2026 vs May 2023">surface en eau de Mare aux Vacoas (Maurice), novembre 2026 contre mai 2023</p></a>
+  </section>
+
+  <section id="secteurs-accueil">
+    <div class="titre-bloc"><h2 data-en="Default rate by sector and by département">Taux de défaillance par secteur et par département</h2><span class="mono">EUROPE · FRANCE · CREDIT MONITOR</span></div>
+    <p class="chapeau" id="chapeau-secteurs" style="margin-top:4px"></p>
+    <div id="bloc-secteurs" class="graphique"></div>
+    <p class="source" data-en="The ten sector families are a CastorQ classification built from NAF codes. This first mapping works at NAF section level: all of manufacturing sits in Industrials, and Consumer Staples holds agriculture only. The final mapping will work at NAF 2025 class level. Materials rests on few cases.">Les dix familles de secteurs sont une classification CastorQ établie à partir de la NAF. Cette première table de passage travaille au niveau des sections : toute l'industrie manufacturière est rangée dans Industrials, et Consumer Staples ne compte que l'agriculture. La version définitive travaillera au niveau des classes NAF 2025. Materials repose sur peu de cas.</p>
+  </section>
+
+  <section class="bande-frontier" id="frontier">
+    <div class="dedans">
+      <div>
+        <div class="surtitre" style="color:#6fdc8c">Frontier · <span data-en="Mauritius">Maurice</span> · V1</div>
+        <h2>Water Stress Index</h2>
+        <p data-en="Mauritius reservoirs measured from Sentinel-2 satellite images, one clear image a month. First published measure: the water surface of Mare aux Vacoas, the island's largest reservoir. Not yet calibrated against official fill rates.">Les réservoirs de Maurice mesurés à partir des images satellite Sentinel-2, une image claire par mois. Première mesure publiée : la surface en eau de Mare aux Vacoas, le plus grand réservoir de l'île. Pas encore calée sur les taux de remplissage officiels.</p>
+        <img src="assets/frontier/mauritius.svg" alt="Carte de Maurice : quatre réservoirs suivis et grands chantiers" data-en-alt="Map of Mauritius: four tracked reservoirs and large build sites" style="width:100%;max-width:360px;display:block;margin-top:14px">
+        <p class="mono" style="font-size:11px;margin-top:8px"><span style="color:#e8590c">●</span> <span data-en="severe">sévère</span> &nbsp; <span style="color:#f1c21b">●</span> <span data-en="low">bas</span> &nbsp; <span style="color:#3ddbd9">□</span> <span data-en="build site (Build Tracker, prototype)">chantier (Build Tracker, prototype)</span></p>
+      </div>
+      <div>
+        <div class="paire-img">
+          <figure><img src="assets/frontier/mav-2023-05-18.jpg" alt="Mare aux Vacoas, image Sentinel-2 du 18 mai 2023" data-en-alt="Mare aux Vacoas, Sentinel-2 image, 18 May 2023"><figcaption data-en="18 MAY 2023 · 4.82 km²">18 MAI 2023 · 4,82 km²</figcaption></figure>
+          <figure><img src="assets/frontier/mav-2026-11-28.jpg" alt="Mare aux Vacoas, image Sentinel-2 du 28 novembre 2026" data-en-alt="Mare aux Vacoas, Sentinel-2 image, 28 November 2026"><figcaption style="color:#a2191f" data-en="28 NOV 2026 · 2.72 km² · −44%">28 NOV. 2026 · 2,72 km² · −44 %</figcaption></figure>
+        </div>
+        <p class="source" data-en="Surface, not volume: the index will be calibrated against official fill rates. Prototype measure, uncalibrated; margin of error being assessed. Contains modified Copernicus Sentinel data 2023–2026. Outline of Mauritius: Natural Earth.">Surface, pas volume : l'indice sera calé sur les taux de remplissage officiels. Mesure prototype, non calibrée ; marge d'erreur en cours d'évaluation. Contains modified Copernicus Sentinel data 2023–2026. Contour de Maurice : Natural Earth.</p>
+      </div>
     </div>
   </section>
 
   <section>
-    <h2>Rubriques</h2>
-    <div class="cartes" style="margin-top:16px">
-      <a class="carte-indice" href="actifs/"><div class="etiquette" lang="en">Assets &amp; Collateral</div><h3>Actifs et garanties</h3><p>Sept classes d'actifs, du fonds de commerce aux infrastructures : valeur, liquidité et sort après une défaillance.</p></a>
-      <a class="carte-indice" href="marches/"><div class="etiquette" lang="en">Markets</div><h3>Marchés</h3><p>Défaillances et procédures, conditions de financement et prix, par secteur et par territoire.</p></a>
-      <a class="carte-indice" href="donnees-methode/"><div class="etiquette" lang="en">Data &amp; Methodology</div><h3>Données et méthode</h3><p>Répertoire des sources, fiabilité et limites, contrôles, méthode et code source.</p></a>
-    </div>
-  </section>
-
-  <section>
-    <h2>Dernières mises à jour</h2>
+    <h2 data-en="Latest updates">Dernières mises à jour</h2>
     <div class="tableau-defile" style="max-height:none"><table id="mises-a-jour"><tbody></tbody></table></div>
   </section>
 
-  <section>
-    <h2>Principes</h2>
-    <div class="definitions" style="margin-top:16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr))">
-      <div><h3>Sources vérifiées</h3><p>Registres publics, statistiques officielles et données alternatives, utilisés dans le respect de leur licence.</p></div>
-      <div><h3>Mesures indirectes signalées</h3><p>Une estimation issue de données alternatives est toujours présentée comme telle, avec son niveau de fiabilité.</p></div>
-      <div><h3>Résultats reproductibles</h3><p>La méthode et le code sont publics. Des contrôles automatiques précèdent chaque publication.</p></div>
-      <div><h3>Lecture factuelle</h3><p>Les limites de chaque mesure sont indiquées. Aucun jugement n'est porté sur une entreprise ou un territoire.</p></div>
-    </div>
-  </section>
-
   <footer>
-    <p>CastorQ Research publie des mesures à des fins d'information et de recherche. Ce site ne constitue pas un conseil en investissement. Code sous licence MIT · <a href="https://github.com/castorq/castorq-research">Code source</a></p>
+    <p data-en="CastorQ Research publishes measures for information and research purposes. This site is not investment advice. Code under MIT licence · ">CastorQ Research publie des mesures à des fins d'information et de recherche. Ce site ne constitue pas un conseil en investissement. Code sous licence MIT · </p><p style="margin-top:0"><a href="https://github.com/castorq/castorq-research" data-en="Source code">Code source</a></p>
   </footer>
 </div>
 <div class="bulle" id="bulle" role="tooltip"></div>
+<script src="assets/entete.js?v=8785952c"></script>
 <script src="assets/commun.js?v=c5ea1c20"></script>
 <script src="assets/composants.js?v=2945211c"></script>
 <script>
 "use strict";
-// Chiffres et dates lus dans les mêmes fichiers que les pages détaillées
+// ---------------------------------------------------------------------------
+// Accueil : chiffres et graphiques lus dans les mêmes fichiers que les pages détaillées.
+// Textes en français ; la version anglaise est dans l'attribut data-en (bascule FR · EN de l'en-tête).
+// ---------------------------------------------------------------------------
+const T = (fr, en) => CQ_ENTETE.T(fr, en);
+const moisEn = m => new Date(m + "-01T12:00").toLocaleDateString("en-GB", { month: "long", year: "numeric" });
 const lire = f => fetch("donnees/" + f).then(r => r.json());
 const ecrire = (id, texte) => { document.getElementById(id).textContent = texte; };
+
+// Bascule de langue des textes fixes
+function traduire(langue) {
+  document.documentElement.lang = langue;
+  document.querySelectorAll("[data-en]").forEach(e => {
+    if (e.dataset.fr === undefined) e.dataset.fr = e.innerHTML;
+    e.innerHTML = langue === "en" ? e.dataset.en : e.dataset.fr;
+  });
+  document.querySelectorAll("[data-en-alt]").forEach(e => {
+    if (e.dataset.frAlt === undefined) e.dataset.frAlt = e.alt;
+    e.alt = langue === "en" ? e.dataset.enAlt : e.dataset.frAlt;
+  });
+}
+
+// Dernières mises à jour
 const publications = [];
 function publier(serie, date, titre, periode, lien) {
   publications.push({ serie, date, titre, periode, lien });
-  publications.sort((a, b) => b.date.localeCompare(a.date) || a.titre.localeCompare(b.titre));
-  document.querySelector("#mises-a-jour tbody").innerHTML = publications.map(p =>
-    `<tr><td class="chiffres">${new Date(p.date).toLocaleDateString("fr-FR")}</td><td><a href="${p.lien}">${p.titre}</a></td><td>${CQ.badge(p.serie, p.periode)}</td></tr>`).join("");
+  afficherPublications();
 }
-lire("indice1.json").then(d => {
-  const ens = x => x.types.find(s => s.nom === "Ensemble");
+function afficherPublications() {
+  publications.sort((a, b) => b.date.localeCompare(a.date) || a.titre[0].localeCompare(b.titre[0]));
+  document.querySelector("#mises-a-jour tbody").innerHTML = publications.map(p =>
+    `<tr><td class="chiffres">${new Date(p.date).toLocaleDateString(T("fr-FR", "en-GB"))}</td><td><a href="${p.lien}">${T(...p.titre)}</a></td><td>${CQ.badge(p.serie, p.periode)}</td></tr>`).join("");
+}
+
+let indice1 = null, tendances = null;
+function chiffres() {
+  const d = indice1, ens = x => x.types.find(s => s.nom === "Ensemble");
   ecrire("r-taux", nf(d.france.societes.taux_12m) + " %");
+  ecrire("r-toutes", nf(d.france.toutes.taux_12m) + " %");
   ecrire("r-vendu", nf(ens(d.apres.liquidite.societes.fonds_achete).vendu_24m, 1) + " %");
   ecrire("r-decote", "−" + nf(ens(d.apres.decote).decote, 0) + " %");
-  ecrire("date-reperes", `France, données à fin ${moisFr(d.mois_definitif)}. Liquidité : liquidations ouvertes de 2015 à 2023. Décote : ventes de 2015 à 2026.`);
-  publier("indice1", d.mise_a_jour, "Défaillances, survie et fonds de commerce", d.mois_definitif, "indice1/");
+  ecrire("date-decote", T(`Décote : ventes de 2015 à 2026. Part vendue : liquidations ouvertes de 2015 à 2023. Taux de défaillance à fin ${moisFr(d.mois_definitif)}.`,
+    `Discount: sales from 2015 to 2026. Share sold: liquidations opened 2015 to 2023. Default rates to end ${moisEn(d.mois_definitif)}.`));
+}
+
+// Bloc secteurs (graphique, tableau) et départements (carte)
+function blocSecteurs() {
+  const d = indice1, familles = CQ_ENTETE.tauxFamilles(d).sort((a, b) => b.taux - a.taux);
+  const moyenne = d.france.societes.taux_12m;
+  ecrire("chapeau-secteurs", T(`Sociétés commerciales, 12 mois à fin ${moisFr(d.mois_definitif)}. Ensemble : ${nf(moyenne)} %.`,
+    `Commercial companies, 12 months to ${moisEn(d.mois_definitif)}. All sectors: ${nf(moyenne)}%.`));
+  const valeurs = {};
+  for (const [code, x] of Object.entries(d.departements)) {
+    const s = x.societes;
+    if (s && s.taux_12m != null) valeurs[code] = { v: s.taux_12m, html: `${nf(s.taux_12m)} % · ${ent(s.defaillances_12m)} ${T("défaillances sur 12 mois", "defaults over 12 months")}` };
+  }
+  CQ.bloc(document.getElementById("bloc-secteurs"), {
+    titre: T("Taux de défaillance des sociétés commerciales par secteur", "Default rate of commercial companies by sector"),
+    serie: "indice1", mois: d.mois_definitif,
+    source: "DILA (BODACC), Insee (Sirene), calculs CastorQ",
+    graphique: zone => barres(zone, familles, {
+      valeur: f => f.taux,
+      etiquette: (v, dec) => nf(v, dec === undefined ? 2 : dec) + " %",
+      bulleHtml: f => `<b>${f.nom}</b><br>${nf(f.taux)} % · ${ent(f.defaillances)} ${T("défaillances sur 12 mois", "defaults over 12 months")}`,
+      reference: { valeur: moyenne, texte: T("ensemble", "all sectors") },
+    }),
+    carte: { titre: T("Taux de défaillance des sociétés commerciales par département", "Default rate of commercial companies by département"),
+      valeurs, etiquette: v => nf(v) + " %" },
+    colonnes: [
+      { t: T("Famille de secteurs", "Sector family"), v: f => f.nom },
+      { t: T("Taux sur 12 mois", "12-month rate"), v: f => f.taux, d: 2, u: " %" },
+      { t: T("Défaillances sur 12 mois", "Defaults over 12 months"), v: f => f.defaillances, d: 0 },
+    ],
+    lignes: familles,
+  });
+}
+
+function toutAfficher() {
+  traduire(CQ_ENTETE.langue());
+  if (indice1) { chiffres(); blocSecteurs(); }
+  if (tendances) ecrire("r-tension", T(`${tendances.secteurs.filter(s => s.dernier.etat === "tension").length} sur ${tendances.secteurs.length}`,
+    `${tendances.secteurs.filter(s => s.dernier.etat === "tension").length} of ${tendances.secteurs.length}`));
+  afficherPublications();
+}
+document.addEventListener("cq-langue", toutAfficher);
+traduire(CQ_ENTETE.langue());
+
+lire("indice1.json").then(d => {
+  indice1 = d; chiffres(); blocSecteurs();
+  publier("indice1", d.mise_a_jour, ["Défaillances, survie et fonds de commerce", "Defaults, survival and goodwill"], d.mois_definitif, "indice1/");
 }).catch(() => {});
 lire("tendances.json").then(d => {
-  ecrire("r-tension", `${d.secteurs.filter(s => s.dernier.etat === "tension").length} sur ${d.secteurs.length}`);
-  publier("tendances", d.mis_a_jour, "Tendances sectorielles", d.mois, "marches/financement/");
+  tendances = d; toutAfficher();
+  publier("tendances", d.mis_a_jour, ["Tendances sectorielles", "Sector trends"], d.mois, "marches/financement/");
 }).catch(() => {});
-lire("ipch.json").then(d => publier("ipch", d.mis_a_jour, "Observatoire des prix détaillés", d.mois, "ipch/")).catch(() => {});
+lire("ipch.json").then(d => publier("ipch", d.mis_a_jour, ["Observatoire des prix détaillés", "Price Observatory"], d.mois, "ipch/")).catch(() => {});
 </script>
 </body>
 </html>

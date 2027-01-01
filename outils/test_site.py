@@ -8,7 +8,7 @@ un navigateur invisible, en largeur ordinateur (1280 px) et téléphone (375 et
   1. chaque page s'affiche sans erreur et sans donnée manquante ;
   2. aucun débordement horizontal ; sur téléphone, onglet ouvert et noms de secteurs visibles ;
   3. chaque lien interne mène à une page et à une section qui existent ;
-  4. même menu partout, fil d'Ariane partout (sauf l'accueil) ;
+  4. même en-tête et même menu partout, fil d'Ariane partout (sauf l'accueil) ;
   5. rubrique Actifs : aucun lien vers Marchés hors du bloc « Contexte de marché » ;
   6. chaque page d'actif suit le gabarit, dans l'ordre ;
   7. les anciennes adresses mènent toujours au bon endroit ;
@@ -45,7 +45,7 @@ from version_fichiers import pages_perimees
 DOCS = Path(__file__).resolve().parents[1] / "docs"
 LARGEURS = [1280, 375, 320]
 ONGLETS = ["ensemble", "secteurs", "territoires", "survie", "apres", "procedures"]
-MENU = ["Accueil", "Actifs et garanties", "Marchés", "Données et méthode"]
+MENU = ["Accueil", "Europe", "Frontier", "Données et méthode"]   # en-tête V3 (assets/entete.js)
 GABARIT = ["Chiffres clés", "1. L'actif", "2. Valeur hors difficulté", "3. Nantissement", "4. Liquidité",
            "5. Valeur récupérée", "Sources, limites et fiabilité", "Contexte de marché"]
 ANCIENNES = {
@@ -202,12 +202,12 @@ def main():
                     ancres.setdefault(adresse, set()).update(
                         page.evaluate("[...document.querySelectorAll('[id], [data-vue]')].flatMap(e => [e.id, e.dataset.vue]).filter(Boolean)"))
                     liens += [(vue, h) for h in page.evaluate("[...document.querySelectorAll('a[href]')].map(a => a.href)")]
-                    if page.locator(".nav nav a").all_inner_texts() != MENU:
+                    if [t.strip() for t in page.locator(".hdr nav .it > :is(a, button)").all_inner_texts()] != MENU:
                         problemes.append(f"{vue or 'accueil'} : menu différent")
                     if adresse and page.locator("nav.fil li").count() < 2:
                         problemes.append(f"{vue} : fil d'Ariane absent")
                     if adresse.startswith("actifs/"):
-                        dehors = page.evaluate("[...document.querySelectorAll('.page a')].filter(a => !a.closest('.nav, .contexte')"
+                        dehors = page.evaluate("[...document.querySelectorAll('.page a')].filter(a => !a.closest('.nav, .hdr, .contexte')"
                                                " && /\\/(marches|indice1|ipch)\\//.test(a.pathname)).map(a => a.textContent)")
                         problemes += [f"{vue} : lien vers Marchés hors du bloc de contexte — {t}" for t in dehors]
                         if page.locator(".contexte").count() != 1:

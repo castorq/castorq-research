@@ -151,6 +151,34 @@ def verifier_blocs(page, vue, problemes, dossier):
     return nb
 
 
+# --- Contrôle de la version anglaise : aucune phrase française ne doit rester ---
+MOTS_FR = set("le la les des du une et pour sur avec dans est sont aux par ou pas qui que au ces cette entre depuis selon mois taux jours données chiffres".split())
+# Noms propres et titres officiels laissés en français (lieux, sources, licences)
+NOMS_PROPRES = ["Banque de France", "Licence Ouverte", "Licence ouverte", "Journal officiel", "Rivière du Rempart", "Rivière des Anguilles",
+    "Rivière Noire", "Rivière", "Trou aux Biches", "Trou d'Eau Douce", "Baie du Tombeau", "Centre de Flacq", "Pointe aux Piments", "Mare aux Vacoas",
+    "Côte d'Or", "Flic-en-Flac", "Le Morne", "La Gaulette", "La Ferme", "La Cambuse", "Saint-Pierre", "Saint Pierre", "Grande Rivière Sud-Est",
+    "Bel Ombre", "Bel Air", "Chemin Grenier", "Quartier Militaire", "Roches Noires", "Poste Lafayette", "Terre Rouge", "Petite Rivière", "Plaines Wilhems",
+    "Répertoire des entreprises", "Bulletin officiel des annonces civiles et commerciales", "Fichier des entreprises", "Données et méthode", "La Réunion", "Réunion"]
+def phrases_francaises(texte):
+    """Lignes de la version anglaise qui ressemblent à du français."""
+    trouvees = []
+    for ligne in texte.splitlines():
+        brut = ligne
+        if re.match(r"^\s*\d+[AB]?\s+—\s", ligne):      # liste des départements : noms propres
+            continue
+        ligne = re.sub(r"[A-ZÀ-Ý][\w'’]*(?:-[\w'’]+)+", " ", ligne)   # noms composés : Seine-et-Marne, Bouches-du-Rhône
+        for n in NOMS_PROPRES:
+            ligne = ligne.replace(n, " ")
+        if re.search(r"https?://", ligne):
+            continue
+        mots = re.findall(r"[a-zàâçéèêëîïôûùüÿœ']+", ligne.lower())
+        fr = [m for m in mots if m in MOTS_FR]
+        accents = [m for m in mots if re.search(r"[àâçéèêëîïôûùüœ]", m)]
+        if len(fr) >= 2 or (fr and accents) or len(accents) >= 2:
+            trouvees.append(brut.strip()[:90])
+    return trouvees
+
+
 def main():
     problemes = [f"{p.relative_to(DOCS)} : version périmée, lancer python outils/version_fichiers.py" for p in pages_perimees()]
     serveur = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Silencieux, directory=str(DOCS)))
@@ -201,7 +229,7 @@ def main():
                     adresse = urldefrag(vue)[0]
                     ancres.setdefault(adresse, set()).update(
                         page.evaluate("[...document.querySelectorAll('[id], [data-vue]')].flatMap(e => [e.id, e.dataset.vue]).filter(Boolean)"))
-                    liens += [(vue, h) for h in page.evaluate("[...document.querySelectorAll('a[href]')].map(a => a.href)")]
+                    liens += [(vue, h) for h in page.evaluate("[...document.querySelectorAll('a[href]')].map(a => new URL(a.getAttribute('href'), location.href).href)")]
                     if [t.strip() for t in page.locator(".hdr nav .it > :is(a, button)").all_inner_texts()] != MENU:
                         problemes.append(f"{vue or 'accueil'} : menu différent")
                     if adresse and page.locator("nav.fil li").count() < 2:
@@ -232,6 +260,15 @@ def main():
                             if not page.locator(f"#controles-{s} li").count():
                                 problemes.append(f"{vue} : contrôles absents — {s}")
                 page.close()
+            # Version anglaise de la même vue (?lang=en), à la largeur ordinateur
+            adresse, ancre = urldefrag(vue)
+            page = ouvrir(adresse + "?lang=en" + ("#" + ancre if ancre else ""))
+            if page.evaluate("document.documentElement.lang") != "en":
+                problemes.append(f"{vue or 'accueil'} (EN) : la page ne passe pas en anglais")
+            problemes += [f"{vue or 'accueil'} (EN) : reste en français — {t}" for t in phrases_francaises(page.inner_text("body"))]
+            problemes += [f"{vue or 'accueil'} (EN) : libellé non traduit — {t}" for t in page.evaluate("typeof MANQUANTS === 'undefined' ? [] : [...MANQUANTS]")]
+            page.evaluate("localStorage.removeItem('cq-langue')")   # la vue suivante repart en français
+            page.close()
 
         for ancienne, attendue in ANCIENNES.items():
             page = ouvrir(ancienne)

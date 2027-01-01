@@ -3,27 +3,26 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Observatoire des prix détaillés — CastorQ Research</title>
-<meta name="description" content="Chaque mois, à partir de l'indice des prix harmonisé d'Eurostat : le prix que facturent les secteurs suivis par CastorQ, des paniers thématiques et les postes qui bougent le plus, dans 30 pays européens.">
-<link rel="stylesheet" href="../assets/castorq.css?v=c807e567">
+<title data-en="Price Observatory — CastorQ Research">Observatoire des prix détaillés — CastorQ Research</title>
+<meta name="description" content="Chaque mois, à partir de l'indice des prix harmonisé d'Eurostat : le prix que facturent les secteurs suivis par CastorQ, des paniers thématiques et les postes qui bougent le plus, dans 30 pays européens." data-en="Each month, from Eurostat's harmonised index of consumer prices: the prices charged by the sectors CastorQ tracks, themed baskets and the items moving most, in 30 European countries.">
+<link rel="stylesheet" href="../assets/castorq.css?v=2bbd8a21">
 <style>
   .paniers { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
-  .panier { border: 1px solid var(--trait); border-radius: 12px; padding: 16px 18px; }
+  .panier { border: 1px solid var(--trait); border-top: 3px solid var(--accent); padding: 16px 18px; }
   .panier h3 { margin: 0 0 2px; font-size: 17px; }
   .panier .quoi { font-size: 13px; color: var(--texte-2); margin: 0 0 8px; }
-  .panier .valeur { font-size: 34px; font-weight: 700; line-height: 1.1; }
+  .panier .valeur { font-family: var(--cond); font-size: 36px; font-weight: 600; line-height: 1.1; }
   .panier .ligne { font-size: 13px; color: var(--texte-2); margin: 3px 0; }
   .panier table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 6px; }
   .panier td { padding: 3px 0; border-top: 1px solid var(--trait); color: var(--texte-2); }
   .panier td.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; padding-left: 10px; }
   .panier details { margin-top: 8px; font-size: 13px; }
   .panier summary { cursor: pointer; color: var(--accent); }
-  .saison { font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--alerte); }
-  .zoomable { cursor: zoom-in; border-radius: 6px; }
+  .saison { font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--alerte); }
+  .zoomable { cursor: zoom-in; }
   .zoomable:hover { background: var(--fond-2); }
   table.prix { width: 100%; border-collapse: collapse; font-size: 14px; }
-  table.prix th { text-align: left; font-weight: 600; color: var(--texte-2); font-size: 12px;
-                  letter-spacing: .02em; padding: 8px 6px; border-bottom: 1px solid var(--trait-2); vertical-align: bottom; }
+  table.prix th { text-align: left; padding: 8px 6px; vertical-align: bottom; }
   table.prix td { padding: 7px 6px; border-bottom: 1px solid var(--trait); vertical-align: middle; }
   table.prix td.n, table.prix th.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
   table.prix tr.groupe td { font-weight: 700; padding-top: 18px; border-bottom: 0; }
@@ -36,7 +35,7 @@
   ol.rang .v { font-weight: 700; font-variant-numeric: tabular-nums; text-align: right; }
   ol.rang .d { grid-column: 1 / -1; font-size: 12px; color: var(--texte-2); }
   svg.mini { display: block; }
-  dialog { border: 0; border-radius: 14px; padding: 22px 24px; width: min(860px, 94vw); box-shadow: 0 20px 60px rgba(0,0,0,.25); }
+  dialog { border: 0; padding: 22px 24px; width: min(860px, 94vw); box-shadow: 0 20px 60px rgba(18,22,25,.25); }
   dialog::backdrop { background: rgba(23,43,77,.35); }
   dialog h3 { margin: 0 0 2px; font-size: 19px; }
   dialog .quoi { color: var(--texte-2); font-size: 14px; margin: 0 0 12px; }
@@ -56,32 +55,33 @@
     </nav>
   </div>
   <header>
-    <nav class="fil" aria-label="Fil d'Ariane"><ol><li><a href="../">Accueil</a></li><li><a href="../marches/">Marchés</a></li><li aria-current="page">Prix</li></ol></nav>
-    <h1>Observatoire des prix détaillés</h1>
-    <p class="sous-titre">Chaque mois, dans 30 pays européens : le prix que facturent les secteurs suivis par CastorQ, des paniers thématiques et les postes qui bougent le plus. Chaque prix est comparé à l'inflation d'ensemble du même pays.</p>
-    <p class="meta" id="meta">Chargement des données…</p>
+    <nav class="fil" aria-label="Fil d'Ariane" data-en-aria-label="Breadcrumb"><ol><li><a href="../" data-en="Home">Accueil</a></li><li><a href="../marches/" data-en="Markets">Marchés</a></li><li aria-current="page" data-en="Prices">Prix</li></ol></nav>
+    <div class="marque">Europe · Price Observatory</div>
+    <h1 data-en="Price Observatory">Observatoire des prix détaillés</h1>
+    <p class="sous-titre" data-en="Each month, in 30 European countries: the prices charged by the sectors CastorQ tracks, themed baskets and the items moving most. Every price is compared with headline inflation in the same country.">Chaque mois, dans 30 pays européens : le prix que facturent les secteurs suivis par CastorQ, des paniers thématiques et les postes qui bougent le plus. Chaque prix est comparé à l'inflation d'ensemble du même pays.</p>
+    <p class="meta" id="meta" data-en="Loading data…">Chargement des données…</p>
   </header>
 
-  <nav class="themes" aria-label="Thèmes de la rubrique Marchés">
-    <a href="../marches/">Vue d'ensemble</a>
-    <a href="../indice1/">Défaillances</a>
-    <a href="../marches/financement/">Financement</a>
-    <a href="../ipch/" aria-current="page">Prix</a>
-    <a href="../marches/taux/">Taux <span class="etiquette-contexte">contexte</span></a>
-    <a href="../marches/credit/">Crédit <span class="etiquette-contexte">contexte</span></a>
+  <nav class="themes" aria-label="Thèmes de la rubrique Marchés" data-en-aria-label="Markets sections">
+    <a href="../marches/" data-en="Overview">Vue d'ensemble</a>
+    <a href="../indice1/" data-en="Defaults">Défaillances</a>
+    <a href="../marches/financement/" data-en="Financing">Financement</a>
+    <a href="../ipch/" aria-current="page" data-en="Prices">Prix</a>
+    <a href="../marches/taux/" data-en="Rates <span class=&quot;etiquette-contexte&quot;>context</span>">Taux <span class="etiquette-contexte">contexte</span></a>
+    <a href="../marches/credit/" data-en="Credit <span class=&quot;etiquette-contexte&quot;>context</span>">Crédit <span class="etiquette-contexte">contexte</span></a>
   </nav>
 
   <div class="barre">
-    <label class="choix">Pays
+    <label class="choix"><span data-en="Country">Pays</span>
       <select id="zone"></select>
     </label>
     <span class="aide" id="aide-zone"></span>
-    <button type="button" class="bouton-lien petit" data-copier-lien>Copier le lien de cette vue</button>
+    <button type="button" class="bouton-lien petit" data-copier-lien data-en="Copy link to this view">Copier le lien de cette vue</button>
   </div>
 
   <section id="une">
-    <h2>L'inflation d'ensemble</h2>
-    <p class="chapeau">Hausse de l'ensemble des prix à la consommation sur 12 mois. C'est la référence de toute la page : chaque poste est comparé à l'inflation de son propre pays.</p>
+    <h2 data-en="Headline inflation">L'inflation d'ensemble</h2>
+    <p class="chapeau" data-en="12-month rise in all consumer prices. It is the reference for the whole page: every item is compared with inflation in its own country.">Hausse de l'ensemble des prix à la consommation sur 12 mois. C'est la référence de toute la page : chaque poste est comparé à l'inflation de son propre pays.</p>
     <div class="une">
       <div>
         <div class="grand chiffres" id="grand"></div>
@@ -93,80 +93,86 @@
   </section>
 
   <section id="paniers">
-    <h2>Paniers thématiques</h2>
+    <h2 data-en="Themed baskets">Paniers thématiques</h2>
     <p class="chapeau" id="chapeau-paniers"></p>
     <div class="paniers" id="liste-paniers"></div>
   </section>
 
   <section id="secteurs">
-    <h2>Le prix que facturent nos secteurs</h2>
+    <h2 data-en="The prices our sectors charge">Le prix que facturent nos secteurs</h2>
     <p class="chapeau" id="chapeau-secteurs"></p>
     <div class="tableau-defile" style="max-height:none"><table class="prix" id="table-secteurs"></table></div>
   </section>
 
   <section id="classement">
-    <h2>Les postes qui bougent le plus</h2>
-    <p class="chapeau">Hausse des prix sur 12 mois, parmi les postes détaillés qui pèsent au moins 1 ‰ du budget des ménages du pays. Pour l'Union européenne, seuls les postes publiés dans au moins 25 pays sont retenus.</p>
-    <div class="bascule" id="bascule-energie" role="group" aria-label="Périmètre du classement">
-      <button type="button" data-p="hors_energie" aria-pressed="true">Hors énergie</button>
-      <button type="button" data-p="tous" aria-pressed="false">Tous les postes</button>
+    <h2 data-en="The items moving most">Les postes qui bougent le plus</h2>
+    <p class="chapeau" data-en="12-month price rise, among detailed items weighing at least 1‰ of the country's household budget. For the European Union, only items published in at least 25 countries are kept.">Hausse des prix sur 12 mois, parmi les postes détaillés qui pèsent au moins 1 ‰ du budget des ménages du pays. Pour l'Union européenne, seuls les postes publiés dans au moins 25 pays sont retenus.</p>
+    <div class="bascule" id="bascule-energie" role="group" aria-label="Périmètre du classement" data-en-aria-label="Ranking scope">
+      <button type="button" data-p="hors_energie" aria-pressed="true" data-en="Excluding energy">Hors énergie</button>
+      <button type="button" data-p="tous" aria-pressed="false" data-en="All items">Tous les postes</button>
     </div>
     <div class="colonnes" style="margin-top:16px">
-      <div><h3 class="sous-titre-bloc">Plus fortes hausses</h3><ol class="rang" id="hausses"></ol></div>
-      <div><h3 class="sous-titre-bloc">Plus fortes baisses</h3><ol class="rang" id="baisses"></ol></div>
+      <div><h3 class="sous-titre-bloc" data-en="Largest rises">Plus fortes hausses</h3><ol class="rang" id="hausses"></ol></div>
+      <div><h3 class="sous-titre-bloc" data-en="Largest falls">Plus fortes baisses</h3><ol class="rang" id="baisses"></ol></div>
     </div>
   </section>
 
   <section id="lecture">
-    <h2>Définitions</h2>
+    <h2 data-en="Definitions">Définitions</h2>
     <div class="definitions">
-      <div><h3>Variation sur 12 mois</h3><p>Évolution du prix entre le même mois de l'année précédente et le dernier mois publié (par exemple novembre 2026 par rapport à novembre 2025). Ce n'est pas une moyenne annuelle. Nos calculs retrouvent les chiffres d'Eurostat à 0,05 point près.</p></div>
-      <div><h3>Écart en points</h3><p>Variation du poste moins l'inflation d'ensemble <b>du même pays</b>. En France, +2 points : le poste augmente 2 points plus vite que l'ensemble des prix en France.</p></div>
+      <div><h3 data-en="12-month change">Variation sur 12 mois</h3><p data-en="Price change between the same month of the previous year and the latest published month (for example November 2026 against November 2025). It is not an annual average. Our calculations match Eurostat's figures to within 0.05 point.">Évolution du prix entre le même mois de l'année précédente et le dernier mois publié (par exemple novembre 2026 par rapport à novembre 2025). Ce n'est pas une moyenne annuelle. Nos calculs retrouvent les chiffres d'Eurostat à 0,05 point près.</p></div>
+      <div><h3 data-en="Gap in points">Écart en points</h3><p data-en="The item's change minus headline inflation <b>in the same country</b>. In France, +2 points: the item rises 2 points faster than all prices in France.">Variation du poste moins l'inflation d'ensemble <b>du même pays</b>. En France, +2 points : le poste augmente 2 points plus vite que l'ensemble des prix en France.</p></div>
     </div>
   </section>
 
   <section id="methode" class="contexte">
-    <h2>Méthode et contrôles</h2>
+    <h2 data-en="Method and controls">Méthode et contrôles</h2>
     <ul>
-      <li><a href="../donnees-methode/#prix">Données et méthode › Prix</a> : source, calcul des paniers, limites et contrôles du mois.</li>
+      <li data-en="<a href=&quot;../donnees-methode/#prix&quot;>Data &amp; Methodology › Prices</a>: source, basket calculation, limits and this month's controls."><a href="../donnees-methode/#prix">Données et méthode › Prix</a> : source, calcul des paniers, limites et contrôles du mois.</li>
     </ul>
   </section>
 
   <footer>
-    <p>CastorQ Research · Source : Eurostat, IPCH · Code sous licence MIT · <a href="https://github.com/castorq/castorq-research">Code source</a></p>
+    <p><span data-en="CastorQ Research · Source: Eurostat, HICP · Not investment advice · Code under MIT licence">CastorQ Research · Source : Eurostat, IPCH · Ce site ne constitue pas un conseil en investissement · Code sous licence MIT</span> · <a href="https://github.com/castorq/castorq-research" data-en="Source code">Code source</a></p>
   </footer>
 </div>
 
 <dialog id="zoom">
-  <button class="fermer" type="button" aria-label="Fermer" onclick="this.closest('dialog').close()">×</button>
+  <button class="fermer" type="button" aria-label="Fermer" data-en-aria-label="Close" onclick="this.closest('dialog').close()">×</button>
   <h3 id="zoom-titre"></h3>
   <p class="quoi" id="zoom-quoi"></p>
   <div id="zoom-graphe"></div>
 </dialog>
 
 <div class="bulle" id="bulle" role="tooltip"></div>
-<script src="../assets/entete.js?v=8785952c"></script>
-<script src="../assets/commun.js?v=c5ea1c20"></script>
-<script src="../assets/composants.js?v=2945211c"></script>
+<script src="../assets/langue.js?v=ee2d2d89"></script>
+<script src="../assets/dico_en.js?v=7a4e4872"></script>
+<script src="../assets/entete.js?v=af169a29"></script>
+<script src="../assets/commun.js?v=49739142"></script>
+<script src="../assets/composants.js?v=fe1c666d"></script>
 <script>
 "use strict";
-const BLEU = "#0052CC", AMBRE = "#FF8B00", GRIS = "#8a94a3";
+const BLEU = "#0F62FE", AMBRE = "#FF832B", GRIS = "#8a94a3";
 const $ = id => document.getElementById(id);
 let D = null, zone = "FR", perimetre = "hors_energie";
 
+const ND = tr("n.d.", "n/a");
 const nb = (x, signe = false) => {
-  if (x === null || x === undefined) return "n.d.";
+  if (x === null || x === undefined) return ND;
   if (Math.abs(x) < 0.05) x = 0;                      // pas de « -0,0 »
-  return (signe && x > 0 ? "+" : "") + x.toLocaleString("fr-FR", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+  return (signe && x > 0 ? "+" : "") + x.toLocaleString(LOC, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 };
-const pct = (x, signe = true) => x === null || x === undefined ? '<span class="nd">n.d.</span>' : nb(x, signe) + " %";
-const pts = x => x === null || x === undefined ? '<span class="nd">n.d.</span>' : `${nb(x, true)} pt`;
+const pct = (x, signe = true) => x === null || x === undefined ? `<span class="nd">${ND}</span>` : nb(x, signe) + PCT;
+const pts = x => x === null || x === undefined ? `<span class="nd">${ND}</span>` : `${nb(x, true)} pt`;
 const moisTexte = moisFr;
 const anneeAvant = m => { const [a, n] = m.split("-"); return `${MOIS[+n - 1]} ${+a - 1}`; };
-const ecartTexte = (e, pays, ens) => e === null || e === undefined ? "" :
-  Math.abs(e) < 0.05 ? `Au même rythme que l'inflation ${pays} (${nb(ens)} %)` :
-  `${nb(Math.abs(e))} point${Math.abs(e) >= 2 ? "s" : ""} ${e > 0 ? "de plus" : "de moins"} que l'inflation ${pays} (${nb(ens)} %)`;
-const dePays = z => z === D.ue ? "de l'Union européenne" : z === "FR" ? "en France" : `en ${D.zones[z]}`;
+const nomZone = z => lbl(D.zones[z]);
+const libelle = r => (EN && r.libelle_en) ? r.libelle_en : lbl(r.libelle);
+const ecartTexte = (e, pays, ens) => e === null || e === undefined ? "" : EN
+  ? (Math.abs(e) < 0.05 ? `In line with inflation ${pays} (${nb(ens)}%)` : `${nb(Math.abs(e))} point${Math.abs(e) >= 2 ? "s" : ""} ${e > 0 ? "above" : "below"} inflation ${pays} (${nb(ens)}%)`)
+  : (Math.abs(e) < 0.05 ? `Au même rythme que l'inflation ${pays} (${nb(ens)} %)` : `${nb(Math.abs(e))} point${Math.abs(e) >= 2 ? "s" : ""} ${e > 0 ? "de plus" : "de moins"} que l'inflation ${pays} (${nb(ens)} %)`);
+const dePays = z => EN ? (z === D.ue ? "in the European Union" : `in ${nomZone(z)}`)
+  : (z === D.ue ? "de l'Union européenne" : z === "FR" ? "en France" : `en ${D.zones[z]}`);
 
 // Petite courbe statique (cartes, tableau) : 5 dernières années
 function mini(serie, reference, largeur, hauteur) {
@@ -184,38 +190,39 @@ function mini(serie, reference, largeur, hauteur) {
 
 // Graphique interactif commun à tout le site (assets/composants.js)
 function graphe(conteneur, series, titre, hauteur = 260) {
-  CQ.blocCourbe(conteneur, { titre, series, hauteur, mois: D.mois_liste, source: "Eurostat (IPCH), calculs CastorQ", format: v => nb(v) + " %", axe: v => nb(v).replace(",0", "") + " %" });
+  CQ.blocCourbe(conteneur, { titre, series, hauteur, mois: D.mois_liste, source: tr("Eurostat (IPCH), calculs CastorQ", "Eurostat (HICP), CastorQ calculations"), format: v => nb(v) + PCT, axe: v => nb(v).replace(/[,.]0$/, "") + PCT });
 }
 
 // Zoom sur un poste ou un panier
 function zoomer(titre, quoi, valeursZone, valeursUe) {
-  const V = D.valeurs[zone], nomZone = D.zones[zone];
+  const V = D.valeurs[zone], nz = nomZone(zone);
   $("zoom-titre").textContent = titre;
   $("zoom-quoi").textContent = quoi;
-  const series = [{ nom: `${titre} — ${nomZone}`, couleur: BLEU, valeurs: valeursZone },
-                  { nom: `Inflation d'ensemble — ${nomZone}`, couleur: AMBRE, valeurs: V.ensemble.hist }];
-  if (zone !== D.ue && valeursUe) series.push({ nom: `${titre} — Union européenne`, couleur: GRIS, valeurs: valeursUe, tirets: true });
+  const series = [{ nom: `${titre} — ${nz}`, couleur: BLEU, valeurs: valeursZone },
+                  { nom: `${tr("Inflation d'ensemble", "Headline inflation")} — ${nz}`, couleur: AMBRE, valeurs: V.ensemble.hist }];
+  if (zone !== D.ue && valeursUe) series.push({ nom: `${titre} — ${tr("Union européenne", "European Union")}`, couleur: GRIS, valeurs: valeursUe, tirets: true });
   $("zoom").showModal();
-  graphe($("zoom-graphe"), series, `${titre} : hausse des prix sur 12 mois, ${nomZone}`, 320);
+  graphe($("zoom-graphe"), series, tr(`${titre} : hausse des prix sur 12 mois, ${nz}`, `${titre}: 12-month price rise, ${nz}`), 320);
 }
 
 function afficher() {
-  const V = D.valeurs[zone], U = D.valeurs[D.ue], nom = D.zones[zone];
-  const ens = V.ensemble, pays = dePays(zone);
-  $("aide-zone").textContent = zone === D.ue ? "Agrégat calculé par Eurostat" : `Union européenne : ${nb(U.ensemble.v)} % sur 12 mois`;
+  const V = D.valeurs[zone], U = D.valeurs[D.ue], nom = nomZone(zone);
+  const ens = V.ensemble, pays = dePays(zone), UE = tr("Union européenne", "European Union");
+  $("aide-zone").textContent = zone === D.ue ? tr("Agrégat calculé par Eurostat", "Aggregate calculated by Eurostat") : tr(`Union européenne : ${nb(U.ensemble.v)} % sur 12 mois`, `European Union: ${nb(U.ensemble.v)}% over 12 months`);
 
   // L'inflation d'ensemble
-  $("grand").innerHTML = `${nb(ens.v)}<small> %</small>`;
-  $("compare-ue").textContent = `${nom}, ${moisTexte(D.mois)} par rapport à ${anneeAvant(D.mois)}` +
-    (zone === D.ue ? "" : ` · Union européenne : ${nb(U.ensemble.v)} %`);
+  $("grand").innerHTML = `${nb(ens.v)}<small>${PCT}</small>`;
+  $("compare-ue").textContent = tr(`${nom}, ${moisTexte(D.mois)} par rapport à ${anneeAvant(D.mois)}`, `${nom}, ${moisTexte(D.mois)} against ${anneeAvant(D.mois)}`) +
+    (zone === D.ue ? "" : ` · ${UE}${tr(" : ", ": ")}${nb(U.ensemble.v)}${PCT}`);
   const c = (V.classement.hors_energie || {}).hausse;
-  $("poste-mois").innerHTML = c && c.length ? `Plus forte hausse hors énergie : <b>${c[0].libelle}</b>, ${pct(c[0].v)} sur 12 mois.` : "";
+  $("poste-mois").innerHTML = c && c.length ? tr(`Plus forte hausse hors énergie : <b>${libelle(c[0])}</b>, ${pct(c[0].v)} sur 12 mois.`, `Largest rise excluding energy: <b>${libelle(c[0])}</b>, ${pct(c[0].v)} over 12 months.`) : "";
   const sE = [{ nom, couleur: BLEU, valeurs: ens.hist }];
-  if (zone !== D.ue) sE.push({ nom: "Union européenne", couleur: AMBRE, valeurs: U.ensemble.hist });
-  graphe($("graphe-ensemble"), sE, `Inflation d'ensemble sur 12 mois, ${nom}`);
+  if (zone !== D.ue) sE.push({ nom: UE, couleur: AMBRE, valeurs: U.ensemble.hist });
+  graphe($("graphe-ensemble"), sE, tr(`Inflation d'ensemble sur 12 mois, ${nom}`, `12-month headline inflation, ${nom}`));
 
   // Paniers
-  $("chapeau-paniers").innerHTML = `Pour chaque panier : la hausse de ses prix sur 12 mois (${moisTexte(D.mois)} par rapport à ${anneeAvant(D.mois)}), comparée à l'inflation ${pays}. Chaque poste pèse selon sa place dans le budget des ménages du pays. Cliquez sur une courbe pour l'agrandir.`;
+  $("chapeau-paniers").innerHTML = tr(`Pour chaque panier : la hausse de ses prix sur 12 mois (${moisTexte(D.mois)} par rapport à ${anneeAvant(D.mois)}), comparée à l'inflation ${pays}. Chaque poste pèse selon sa place dans le budget des ménages du pays. Cliquez sur une courbe pour l'agrandir.`,
+    `For each basket: the 12-month rise in its prices (${moisTexte(D.mois)} against ${anneeAvant(D.mois)}), compared with inflation ${pays}. Each item is weighted by its share of the country's household budget. Click a curve to enlarge it.`);
   const finAnnee = ["11", "12"].includes(D.mois.slice(5));
   $("liste-paniers").innerHTML = Object.entries(D.paniers_def)
     .filter(([k, p]) => !p.saisonnier || finAnnee)
@@ -223,33 +230,37 @@ function afficher() {
       const v = V.paniers[k] || {}, u = U.paniers[k] || {}, parts = v.parts || {};
       const postes = Object.entries(p.postes).sort((a, b) => (parts[b[0]] || 0) - (parts[a[0]] || 0));
       return `<div class="panier">
-        ${p.saisonnier ? '<div class="saison">De saison</div>' : ""}
-        <h3>${p.nom}</h3>
-        <p class="quoi">Prix de : ${postes.map(([c, l]) => l.toLowerCase()).join(", ")}</p>
+        ${p.saisonnier ? `<div class="saison">${tr("De saison", "Seasonal")}</div>` : ""}
+        <h3>${lbl(p.nom)}</h3>
+        <p class="quoi">${tr("Prix de : ", "Prices of: ")}${postes.map(([c, l]) => lbl(l).toLowerCase()).join(", ")}</p>
         <div class="valeur chiffres">${pct(v.v)}</div>
-        <div class="ligne">sur 12 mois · ${ecartTexte(v.e, pays, ens.v)}</div>
-        ${zone === D.ue ? "" : `<div class="ligne">Union européenne : ${pct(u.v)}</div>`}
-        ${v.hist ? `<div class="zoomable" data-panier="${k}" title="Agrandir">${mini(v.hist, ens.hist, 300, 60)}</div>
-        <div class="legende-mini"><i style="border-color:${BLEU}"></i>panier<i style="border-color:${AMBRE}"></i>inflation d'ensemble · 5 ans</div>` : ""}
-        <details><summary>Composition et poids</summary><table>${postes.map(([c, l]) =>
-          `<tr><td>${l}</td><td class="n">${parts[c] !== undefined ? parts[c] + " %" : "n.d."}</td></tr>`).join("")}</table></details>
+        <div class="ligne">${tr("sur 12 mois", "over 12 months")} · ${ecartTexte(v.e, pays, ens.v)}</div>
+        ${zone === D.ue ? "" : `<div class="ligne">${UE}${tr(" : ", ": ")}${pct(u.v)}</div>`}
+        ${v.hist ? `<div class="zoomable" data-panier="${k}" title="${tr("Agrandir", "Enlarge")}">${mini(v.hist, ens.hist, 300, 60)}</div>
+        <div class="legende-mini"><i style="border-color:${BLEU}"></i>${tr("panier", "basket")}<i style="border-color:${AMBRE}"></i>${tr("inflation d'ensemble · 5 ans", "headline inflation · 5 years")}</div>` : ""}
+        <details><summary>${tr("Composition et poids", "Composition and weights")}</summary><table>${postes.map(([c, l]) =>
+          `<tr><td>${lbl(l)}</td><td class="n">${parts[c] !== undefined ? parts[c] + PCT : ND}</td></tr>`).join("")}</table></details>
       </div>`; }).join("");
   document.querySelectorAll("[data-panier]").forEach(e => e.addEventListener("click", () => {
     const k = e.dataset.panier, p = D.paniers_def[k];
-    zoomer(p.nom, `Hausse des prix sur 12 mois, en %. Panier : ${Object.values(p.postes).join(", ").toLowerCase()}.`,
+    zoomer(lbl(p.nom), tr(`Hausse des prix sur 12 mois, en %. Panier : ${Object.values(p.postes).join(", ").toLowerCase()}.`, `12-month price rise, in %. Basket: ${Object.values(p.postes).map(lbl).join(", ").toLowerCase()}.`),
       V.paniers[k].hist, (U.paniers[k] || {}).hist);
   }));
 
   // Secteurs
-  $("chapeau-secteurs").innerHTML = `Les secteurs suivis par l'<a href="../indice1/">indice des défaillances</a>, vus côté prix de vente au consommateur. Hausse des prix sur 12 mois, et écart avec l'inflation ${pays} (${nb(ens.v)} %). Un secteur qui augmente ses prix moins vite que l'inflation a moins de marge de manœuvre face à ses coûts, mais ce sont des prix de vente, pas des marges. Cliquez sur une ligne pour agrandir la courbe.`;
-  let html = `<tr><th>Poste</th><th class="n">Prix sur 12 mois<br>${zone === D.ue ? "UE" : nom}</th>` +
+  $("chapeau-secteurs").innerHTML = tr(`Les secteurs suivis par l'<a href="../indice1/">indice des défaillances</a>, vus côté prix de vente au consommateur. Hausse des prix sur 12 mois, et écart avec l'inflation ${pays} (${nb(ens.v)} %). Un secteur qui augmente ses prix moins vite que l'inflation a moins de marge de manœuvre face à ses coûts, mais ce sont des prix de vente, pas des marges. Cliquez sur une ligne pour agrandir la courbe.`,
+    `The sectors tracked by the <a href="../indice1/">default index</a>, seen through consumer selling prices. 12-month price rise, and gap with inflation ${pays} (${nb(ens.v)}%). A sector raising its prices more slowly than inflation has less room to absorb its costs, but these are selling prices, not margins. Click a row to enlarge the curve.`);
+  let html = EN ? `<tr><th>Item</th><th class="n">Prices over 12 months<br>${zone === D.ue ? "EU" : nom}</th>` +
+    `<th class="n">Gap with inflation<br>${zone === D.ue ? "in the EU" : "in the country"}</th>` +
+    (zone === D.ue ? "" : `<th class="n masque-mobile">Prices over 12 months<br>EU</th>`) + `<th class="masque-mobile">5 years</th></tr>`
+    : `<tr><th>Poste</th><th class="n">Prix sur 12 mois<br>${zone === D.ue ? "UE" : nom}</th>` +
     `<th class="n">Écart avec l'inflation<br>${zone === D.ue ? "de l'UE" : nom === "France" ? "en France" : "du pays"}</th>` +
     (zone === D.ue ? "" : `<th class="n masque-mobile">Prix sur 12 mois<br>UE</th>`) + `<th class="masque-mobile">5 ans</th></tr>`;
   let groupe = "";
   D.secteurs_def.forEach(s => {
-    if (s.secteur !== groupe) { groupe = s.secteur; html += `<tr class="groupe"><td colspan="5">${groupe}</td></tr>`; }
+    if (s.secteur !== groupe) { groupe = s.secteur; html += `<tr class="groupe"><td colspan="5">${lbl(groupe)}</td></tr>`; }
     const v = V.secteurs[s.poste] || {}, u = U.secteurs[s.poste] || {};
-    html += `<tr class="ligne-poste" data-poste="${s.poste}" title="Agrandir la courbe"><td>${s.libelle}</td><td class="n">${pct(v.v)}</td><td class="n">${pts(v.e)}</td>` +
+    html += `<tr class="ligne-poste" data-poste="${s.poste}" title="${tr("Agrandir la courbe", "Enlarge the curve")}"><td>${lbl(s.libelle)}</td><td class="n">${pct(v.v)}</td><td class="n">${pts(v.e)}</td>` +
       (zone === D.ue ? "" : `<td class="n masque-mobile">${pct(u.v)}</td>`) +
       `<td class="masque-mobile" style="width:150px">${v.hist ? mini(v.hist, ens.hist, 150, 34) : ""}</td></tr>`;
   });
@@ -257,14 +268,14 @@ function afficher() {
   document.querySelectorAll("tr.ligne-poste").forEach(tr => tr.addEventListener("click", () => {
     const s = D.secteurs_def.find(x => x.poste === tr.dataset.poste), v = V.secteurs[s.poste];
     if (!v) return;
-    zoomer(s.libelle, `${s.secteur} · hausse des prix sur 12 mois, en %.`, v.hist, (U.secteurs[s.poste] || {}).hist);
+    zoomer(lbl(s.libelle), tr(`${s.secteur} · hausse des prix sur 12 mois, en %.`, `${lbl(s.secteur)} · 12-month price rise, in %.`), v.hist, (U.secteurs[s.poste] || {}).hist);
   }));
 
   // Classement
   const cl = V.classement[perimetre] || {};
-  const liste = l => (l || []).map(r => `<li><span>${r.libelle}</span><span class="v">${pct(r.v)}</span>
-      <span class="d">${pts(r.e)} par rapport à l'inflation ${pays} · ${nb(r.poids)} ‰ du budget${zone === D.ue ? ` · publié dans ${r.pays} pays` : ""}</span></li>`).join("")
-      || '<li class="nd">Non disponible</li>';
+  const liste = l => (l || []).map(r => `<li><span>${libelle(r)}</span><span class="v">${pct(r.v)}</span>
+      <span class="d">${tr(`${pts(r.e)} par rapport à l'inflation ${pays} · ${nb(r.poids)} ‰ du budget${zone === D.ue ? ` · publié dans ${r.pays} pays` : ""}`, `${pts(r.e)} against inflation ${pays} · ${nb(r.poids)}‰ of the budget${zone === D.ue ? ` · published in ${r.pays} countries` : ""}`)}</span></li>`).join("")
+      || `<li class="nd">${tr("Non disponible", "Not available")}</li>`;
   $("hausses").innerHTML = liste(cl.hausse);
   $("baisses").innerHTML = liste(cl.baisse);
 }
@@ -273,8 +284,8 @@ fetch("../donnees/ipch.json").then(r => r.json()).then(d => {
   D = d;
   $("meta").innerHTML = CQ.badge("ipch", d.mois);
   if (d.zones[CQ.adresse.lire("pays")]) zone = CQ.adresse.lire("pays");
-  const ordre = Object.keys(d.zones).sort((a, b) => a === "FR" ? -1 : b === "FR" ? 1 : a === d.ue ? -1 : b === d.ue ? 1 : d.zones[a].localeCompare(d.zones[b], "fr"));
-  $("zone").innerHTML = ordre.map(z => `<option value="${z}">${d.zones[z]}</option>`).join("");
+  const ordre = Object.keys(d.zones).sort((a, b) => a === "FR" ? -1 : b === "FR" ? 1 : a === d.ue ? -1 : b === d.ue ? 1 : lbl(d.zones[a]).localeCompare(lbl(d.zones[b]), LOC));
+  $("zone").innerHTML = ordre.map(z => `<option value="${z}">${lbl(d.zones[z])}</option>`).join("");
   $("zone").value = zone;
   $("zone").addEventListener("change", e => { zone = e.target.value; CQ.adresse.ecrire({ pays: zone === "FR" ? null : zone }); afficher(); });
   document.querySelectorAll("#bascule-energie button").forEach(b => b.addEventListener("click", () => {
@@ -284,7 +295,7 @@ fetch("../donnees/ipch.json").then(r => r.json()).then(d => {
   }));
   $("zoom").addEventListener("click", e => { if (e.target === $("zoom")) $("zoom").close(); });
   afficher();
-}).catch(() => { $("meta").textContent = "Les données n'ont pas pu être chargées."; });
+}).catch(() => { $("meta").textContent = tr("Les données n'ont pas pu être chargées.", "The data could not be loaded."); });
 </script>
 </body>
 </html>

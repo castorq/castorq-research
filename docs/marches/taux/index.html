@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Taux et défaillances — CastorQ Research</title>
-<meta name="description" content="Ouvertures de procédures collectives sur 12 mois en France, à côté des taux de marché et du coût du crédit bancaire aux entreprises.">
-<link rel="stylesheet" href="../../assets/castorq.css?v=c807e567">
+<title data-en="Rates and defaults — CastorQ Research">Taux et défaillances — CastorQ Research</title>
+<meta name="description" content="Ouvertures de procédures collectives sur 12 mois en France, à côté des taux de marché et du coût du crédit bancaire aux entreprises." data-en="Insolvency proceedings opened over 12 months in France, next to market rates and the cost of bank credit to companies.">
+<link rel="stylesheet" href="../../assets/castorq.css?v=2bbd8a21">
 </head>
 <body>
 <div class="page">
@@ -19,68 +19,71 @@
     </nav>
   </div>
   <header>
-    <nav class="fil" aria-label="Fil d'Ariane"><ol><li><a href="../../">Accueil</a></li><li><a href="../">Marchés</a></li><li aria-current="page">Taux</li></ol></nav>
-    <h1>Taux et ouvertures de procédures</h1>
-    <p class="sous-titre">Les ouvertures de procédures collectives en France, à côté des taux auxquels les entreprises se financent.</p>
+    <nav class="fil" aria-label="Fil d'Ariane" data-en-aria-label="Breadcrumb"><ol><li><a href="../../" data-en="Home">Accueil</a></li><li><a href="../" data-en="Markets">Marchés</a></li><li aria-current="page" data-en="Rates">Taux</li></ol></nav>
+    <div class="marque" data-en="Europe · Markets · Context">Europe · Marchés · Contexte</div>
+    <h1 data-en="Rates and proceedings opened">Taux et ouvertures de procédures</h1>
+    <p class="sous-titre" data-en="Insolvency proceedings opened in France, next to the rates at which businesses borrow.">Les ouvertures de procédures collectives en France, à côté des taux auxquels les entreprises se financent.</p>
   </header>
 
-  <nav class="themes" aria-label="Thèmes de la rubrique Marchés">
-    <a href="../../marches/">Vue d'ensemble</a>
-    <a href="../../indice1/">Défaillances</a>
-    <a href="../../marches/financement/">Financement</a>
-    <a href="../../ipch/">Prix</a>
-    <a href="../../marches/taux/" aria-current="page">Taux <span class="etiquette-contexte">contexte</span></a>
-    <a href="../../marches/credit/">Crédit <span class="etiquette-contexte">contexte</span></a>
+  <nav class="themes" aria-label="Thèmes de la rubrique Marchés" data-en-aria-label="Markets sections">
+    <a href="../../marches/" data-en="Overview">Vue d'ensemble</a>
+    <a href="../../indice1/" data-en="Defaults">Défaillances</a>
+    <a href="../../marches/financement/" data-en="Financing">Financement</a>
+    <a href="../../ipch/" data-en="Prices">Prix</a>
+    <a href="../../marches/taux/" aria-current="page" data-en="Rates <span class=&quot;etiquette-contexte&quot;>context</span>">Taux <span class="etiquette-contexte">contexte</span></a>
+    <a href="../../marches/credit/" data-en="Credit <span class=&quot;etiquette-contexte&quot;>context</span>">Crédit <span class="etiquette-contexte">contexte</span></a>
   </nav>
 
   <section>
-    <p class="avertissement"><b>Deux séries côte à côte, sans lien de cause établi.</b> Les défaillances dépendent aussi de l'activité, des aides publiques et du calendrier des tribunaux. Aucun test d'avance n'a été fait entre ces séries.</p>
-    <p><button type="button" class="bouton-lien petit" data-copier-lien>Copier le lien de cette vue</button></p>
+    <p class="avertissement" data-en="<b>Two series side by side, with no established causal link.</b> Defaults also depend on activity, public support and the courts' calendar. No lead test has been run between these series."><b>Deux séries côte à côte, sans lien de cause établi.</b> Les défaillances dépendent aussi de l'activité, des aides publiques et du calendrier des tribunaux. Aucun test d'avance n'a été fait entre ces séries.</p>
+    <p><button type="button" class="bouton-lien petit" data-copier-lien data-en="Copy link to this view">Copier le lien de cette vue</button></p>
     <div class="paire">
       <div class="bloc-castorq">
-        <div class="origine">Série CastorQ</div>
-        <h2>Ouvertures de procédures sur 12 mois, France</h2>
+        <div class="origine" data-en="CastorQ series">Série CastorQ</div>
+        <h2 data-en="Proceedings opened over 12 months, France">Ouvertures de procédures sur 12 mois, France</h2>
         <div id="graph-castorq"></div>
-        <p class="aide">Toutes entreprises. Jugements publiés au BODACC, y compris ceux parus sans numéro SIREN.</p>
+        <p class="aide" data-en="All businesses. Judgments published in the BODACC, including those without a SIREN number.">Toutes entreprises. Jugements publiés au BODACC, y compris ceux parus sans numéro SIREN.</p>
         <p class="place-badge" id="badge-castorq"></p>
       </div>
       <div class="bloc-externe">
-        <div class="origine">Contexte · source externe</div>
-        <h2>Taux d'intérêt</h2>
+        <div class="origine" data-en="Context · external source">Contexte · source externe</div>
+        <h2 data-en="Interest rates">Taux d'intérêt</h2>
         <div id="graph-contexte"></div>
-        <p class="aide">Euribor 3 mois : référence des crédits à taux variable. Emprunt d'État à 10 ans : référence des crédits longs.<span id="note-cout" hidden> Coût du crédit bancaire : taux moyen des nouveaux crédits aux entreprises, calculé par la BCE.</span></p>
+        <p class="aide"><span data-en="3-month Euribor: benchmark for floating-rate loans. 10-year government bond: benchmark for long-term loans.">Euribor 3 mois : référence des crédits à taux variable. Emprunt d'État à 10 ans : référence des crédits longs.</span><span id="note-cout" hidden data-en=" Cost of bank credit: average rate on new loans to companies, calculated by the ECB."> Coût du crédit bancaire : taux moyen des nouveaux crédits aux entreprises, calculé par la BCE.</span></p>
         <p class="place-badge"></p>
       </div>
     </div>
   </section>
 
   <section class="contexte">
-    <h2>Méthode et contrôles</h2>
+    <h2 data-en="Method and controls">Méthode et contrôles</h2>
     <ul>
-      <li><a href="../../donnees-methode/#contexte">Données et méthode › Séries de contexte</a> : sources, licences et contrôles.</li>
-      <li><a href="../../donnees-methode/#chronologie">Données et méthode › Chronologie des événements</a></li>
+      <li data-en="<a href=&quot;../../donnees-methode/#contexte&quot;>Data &amp; Methodology › Context series</a>: sources, licences and controls."><a href="../../donnees-methode/#contexte">Données et méthode › Séries de contexte</a> : sources, licences et contrôles.</li>
+      <li><a href="../../donnees-methode/#chronologie" data-en="Data &amp; Methodology › Timeline of events">Données et méthode › Chronologie des événements</a></li>
     </ul>
   </section>
 
   <footer>
-    <p>CastorQ Research publie des mesures à des fins d'information et de recherche. Ce site ne constitue pas un conseil en investissement. Code sous licence MIT · <a href="https://github.com/castorq/castorq-research">Code source</a></p>
+    <p><span data-en="CastorQ Research publishes measures for information and research purposes. This site is not investment advice.">CastorQ Research publie des mesures à des fins d'information et de recherche. Ce site ne constitue pas un conseil en investissement.</span> <span data-en="Code under MIT licence">Code sous licence MIT</span> · <a href="https://github.com/castorq/castorq-research" data-en="Source code">Code source</a></p>
   </footer>
 </div>
 <div class="bulle" id="bulle" role="tooltip"></div>
-<script src="../../assets/entete.js?v=8785952c"></script>
-<script src="../../assets/commun.js?v=c5ea1c20"></script>
-<script src="../../assets/composants.js?v=2945211c"></script>
+<script src="../../assets/langue.js?v=ee2d2d89"></script>
+<script src="../../assets/dico_en.js?v=7a4e4872"></script>
+<script src="../../assets/entete.js?v=af169a29"></script>
+<script src="../../assets/commun.js?v=49739142"></script>
+<script src="../../assets/composants.js?v=fe1c666d"></script>
 <script>
 "use strict";
 // Période et repères communs aux deux graphiques
 fetch("../../donnees/indice1.json").then(r => r.json()).then(d => CQ.chargerContexte().then(c => {
   const h = d.historique_long, fin = [h.mois[h.mois.length - 1], ...["euribor_3m", "etat_10ans_fr"].filter(k => c.series[k]).map(k => c.series[k].mois.slice(-1)[0])].sort().pop();
-  CQ.blocCourbe(document.getElementById("graph-castorq"), { titre: "Ouvertures de procédures collectives sur 12 mois, France", source: "CastorQ, d'après DILA (BODACC)", mois: h.mois, fin, periode: 120, unite: "", decimales: 0,
-    format: v => ent(Math.round(v)), series: [{ nom: "Ouvertures sur 12 mois", couleur: "#0052CC", valeurs: h.cumul_12m }] });
+  CQ.blocCourbe(document.getElementById("graph-castorq"), { titre: tr("Ouvertures de procédures collectives sur 12 mois, France", "Insolvency proceedings opened over 12 months, France"), source: tr("CastorQ, d'après DILA (BODACC)", "CastorQ, based on DILA (BODACC)"), mois: h.mois, fin, periode: 120, unite: "", decimales: 0,
+    format: v => ent(Math.round(v)), series: [{ nom: tr("Ouvertures sur 12 mois", "Openings over 12 months"), couleur: "#0F62FE", valeurs: h.cumul_12m }] });
   document.getElementById("badge-castorq").innerHTML = CQ.badge("indice1", d.mois_definitif);
   document.getElementById("note-cout").hidden = !c.series.cout_credit_fr;
-  CQ.blocContexte(document.getElementById("graph-contexte"), ["euribor_3m", "etat_10ans_fr", "cout_credit_fr"], { titre: "Taux d'intérêt, France et zone euro", fin, periode: 120, format: v => nf(v, 2) + " %", axe: v => nf(v, 1) + " %", decimales: 2 });
-})).catch(() => { document.getElementById("graph-castorq").textContent = "Les données n'ont pas pu être chargées."; });
+  CQ.blocContexte(document.getElementById("graph-contexte"), ["euribor_3m", "etat_10ans_fr", "cout_credit_fr"], { titre: tr("Taux d'intérêt, France et zone euro", "Interest rates, France and euro area"), fin, periode: 120, format: v => pc(v, 2), axe: v => pc(v, 1), decimales: 2 });
+})).catch(() => { document.getElementById("graph-castorq").textContent = tr("Les données n'ont pas pu être chargées.", "The data could not be loaded."); });
 </script>
 </body>
 </html>

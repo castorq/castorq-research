@@ -87,7 +87,7 @@ def main():
                 "hist": historique(g)}
         for perimetre, g in classement[classement.zone == zone].groupby("perimetre"):
             z["classement"][perimetre] = {
-                sens: [{"poste": r.poste, "libelle": r.libelle_fr, "v": propre(r.variation_12m),
+                sens: [{"poste": r.poste, "libelle": r.libelle_fr, "libelle_en": r.libelle_en, "v": propre(r.variation_12m),
                         "e": propre(r.ecart_points), "poids": propre(r.poids_pour_mille),
                         "pays": int(r.pays_publiant)}
                        for _, r in h.sort_values("rang").iterrows()]

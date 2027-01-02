@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title data-en="Frontier · Mauritius: water, power and construction (V1) — CastorQ Research">Frontier · Maurice : eau, électricité et chantiers (V1) — CastorQ Research</title>
-<meta name="description" content="Frontier produit des mesures là où les registres manquent : réservoirs, coupures de courant, grands chantiers et exposition des zones hôtelières à Maurice. V1." data-en="Frontier builds measures where registers are missing: reservoirs, power cuts, large construction sites and hotel-area exposure in Mauritius. V1.">
-<link rel="stylesheet" href="../assets/castorq.css?v=d1455958">
-<link rel="stylesheet" href="../assets/frontier.css?v=ea6fe4be">
+<title data-en="Frontier · Mauritius: water, power and construction — CastorQ Research">Frontier · Maurice : eau, électricité et chantiers — CastorQ Research</title>
+<meta name="description" content="Frontier produit des mesures là où les registres manquent : réservoirs, coupures de courant, grands chantiers et exposition des zones hôtelières à Maurice." data-en="Frontier builds measures where registers are missing: reservoirs, power cuts, large construction sites and hotel-area exposure in Mauritius.">
+<link rel="stylesheet" href="../assets/castorq.css?v=5fed527a">
+<link rel="stylesheet" href="../assets/frontier.css?v=c1d5ca42">
 </head>
 <body class="frontier">
 <div class="page">
@@ -18,32 +18,32 @@
     <nav class="fil" aria-label="Fil d'Ariane" data-en-aria-label="Breadcrumb"><ol><li><a href="../" data-en="Home">Accueil</a></li><li aria-current="page">Frontier</li></ol></nav>
     <div class="marque" style="color:var(--frontier)" data-en="Frontier · Indian Ocean &amp; Africa">Frontier · Océan Indien et Afrique</div>
     <h1 data-en="Where registers are thin, we build the measure">Là où les registres manquent, on construit la mesure</h1>
-    <p class="sous-titre" data-en="Satellite images, public notices, official records and field observations, cross-checked month by month. First island covered: Mauritius. Each product is a V1: it states its sources, the date of its images and its known margin of error.">Images satellite, avis publics, chiffres officiels et observations de terrain, recoupés mois par mois. Première île couverte : Maurice. Chaque produit est une V1 : il indique ses sources, la date de ses images et sa marge d'erreur connue.</p>
-    <p class="meta"><span class="v1">V1</span><span id="maj" data-en="Loading data…">Chargement des données…</span></p>
+    <p class="sous-titre" data-en="Satellite images, public notices, official records and field observations, cross-checked month by month. First island covered: Mauritius. Each measure states its sources, the date of its images and its known margin of error.">Images satellite, avis publics, chiffres officiels et observations de terrain, recoupés mois par mois. Première île couverte : Maurice. Chaque mesure indique ses sources, la date de ses images et sa marge d'erreur connue.</p>
+    <p class="meta"><span id="maj" data-en="Loading data…">Chargement des données…</span></p>
   </header>
   <nav class="themes" aria-label="Produits Frontier" data-en-aria-label="Frontier products">
     <a href="" aria-current="page" data-en="Overview">Présentation</a>
-    <a href="eau/">Water Stress Index</a>
-    <a href="coupures/">Power Cut Tracker</a>
-    <a href="chantiers/">Build Tracker</a>
-    <a href="zones/">Area Exposure</a>
+    <a href="eau/"><span data-en="Water Stress Index">Indice de stress hydrique</span></a>
+    <a href="coupures/"><span data-en="Power Cut Tracker">Suivi des coupures de courant</span></a>
+    <a href="chantiers/"><span data-en="Build Tracker">Suivi des chantiers</span></a>
+    <a href="zones/"><span data-en="Area Exposure">Exposition des zones</span></a>
   </nav>
 
   <section id="produits">
     <h2 data-en="Four products, live">Quatre produits en ligne</h2>
     <div class="produits">
-      <a class="produit-carte" href="eau/" id="carte-eau"><div class="pc-visuel" id="visuel-eau"></div><div class="pc-corps"><span class="kick">Water Stress Index <span class="v1">V1</span></span><b class="pc-chiffre" id="chiffre-eau">–</b><span class="pc-legende" id="legende-eau"></span><p data-en="Four reservoirs and the national total, against their 2015–2025 range.">Quatre réservoirs et le total national, face à leur fourchette 2015-2025.</p><span class="ouvrir" data-en="Open">Ouvrir</span></div></a>
-      <a class="produit-carte" href="coupures/" id="carte-coupures"><div class="pc-visuel" id="visuel-coupures"></div><div class="pc-corps"><span class="kick">Power Cut Tracker <span class="v1">V1</span></span><b class="pc-chiffre" id="chiffre-coupures">–</b><span class="pc-legende" id="legende-coupures"></span><p data-en="Power cut notices by month, district and locality.">Avis de coupure par mois, district et localité.</p><span class="ouvrir" data-en="Open">Ouvrir</span></div></a>
-      <a class="produit-carte" href="chantiers/" id="carte-chantiers"><div class="pc-visuel" id="visuel-chantiers"></div><div class="pc-corps"><span class="kick">Build Tracker <span class="v1">V1</span></span><b class="pc-chiffre" id="chiffre-chantiers">–</b><span class="pc-legende" id="legende-chantiers"></span><p data-en="Six sites, announced dates against satellite images.">Six chantiers, dates annoncées face aux images satellite.</p><span class="ouvrir" data-en="Open">Ouvrir</span></div></a>
-      <a class="produit-carte" href="zones/" id="carte-zones"><div class="pc-visuel" id="visuel-zones"></div><div class="pc-corps"><span class="kick">Area Exposure <span class="v1">V1</span></span><b class="pc-chiffre" id="chiffre-zones">–</b><span class="pc-legende" id="legende-zones"></span><p data-en="Water, power cuts and hotel rooms for 33 areas.">Eau, coupures et chambres d'hôtel pour 33 zones.</p><span class="ouvrir" data-en="Open">Ouvrir</span></div></a>
+      <a class="produit-carte" href="eau/" id="carte-eau"><div class="pc-visuel" id="visuel-eau"></div><div class="pc-corps"><span class="kick"><span data-en="Water Stress Index">Indice de stress hydrique</span></span><b class="pc-chiffre" id="chiffre-eau">–</b><span class="pc-legende" id="legende-eau"></span><p data-en="Four reservoirs and the national total, against their 2015–2025 range.">Quatre réservoirs et le total national, face à leur fourchette 2015-2025.</p><span class="ouvrir" data-en="Open">Ouvrir</span></div></a>
+      <a class="produit-carte" href="coupures/" id="carte-coupures"><div class="pc-visuel" id="visuel-coupures"></div><div class="pc-corps"><span class="kick"><span data-en="Power Cut Tracker">Suivi des coupures de courant</span></span><b class="pc-chiffre" id="chiffre-coupures">–</b><span class="pc-legende" id="legende-coupures"></span><p data-en="Power cut notices by month, district and locality.">Avis de coupure par mois, district et localité.</p><span class="ouvrir" data-en="Open">Ouvrir</span></div></a>
+      <a class="produit-carte" href="chantiers/" id="carte-chantiers"><div class="pc-visuel" id="visuel-chantiers"></div><div class="pc-corps"><span class="kick"><span data-en="Build Tracker">Suivi des chantiers</span></span><b class="pc-chiffre" id="chiffre-chantiers">–</b><span class="pc-legende" id="legende-chantiers"></span><p data-en="Six sites, announced dates against satellite images.">Six chantiers, dates annoncées face aux images satellite.</p><span class="ouvrir" data-en="Open">Ouvrir</span></div></a>
+      <a class="produit-carte" href="zones/" id="carte-zones"><div class="pc-visuel" id="visuel-zones"></div><div class="pc-corps"><span class="kick"><span data-en="Area Exposure">Exposition des zones</span></span><b class="pc-chiffre" id="chiffre-zones">–</b><span class="pc-legende" id="legende-zones"></span><p data-en="Water, power cuts and hotel rooms for 33 areas.">Eau, coupures et chambres d'hôtel pour 33 zones.</p><span class="ouvrir" data-en="Open">Ouvrir</span></div></a>
     </div>
-    <div class="prevus"><span class="kick" data-en="Planned">Prévus</span><ul><li><b>Land Shift</b><span data-en="Farmland turned into roads, housing and solar farms">Terres agricoles converties en routes, logements et fermes solaires</span></li><li><b>Fleet Renewal Radar</b><span data-en="Buses, trucks and generators due for renewal">Bus, camions et groupes électrogènes à renouveler</span></li><li><b>Coastline Risk</b><span data-en="Beach change in front of hotels">Évolution des plages devant les hôtels</span></li><li><b>Island Pulse</b><span data-en="Ports, night lights, openings">Ports, lumières nocturnes, ouvertures</span></li></ul></div>
+    <div class="prevus"><span class="kick" data-en="Planned">Prévus</span><ul><li><b><span data-en="Land Shift">Mutation des terres</span></b><span data-en="Farmland turned into roads, housing and solar farms">Terres agricoles converties en routes, logements et fermes solaires</span></li><li><b><span data-en="Fleet Renewal Radar">Renouvellement des flottes</span></b><span data-en="Buses, trucks and generators due for renewal">Bus, camions et groupes électrogènes à renouveler</span></li><li><b><span data-en="Coastline Risk">Risque côtier</span></b><span data-en="Beach change in front of hotels">Évolution des plages devant les hôtels</span></li><li><b><span data-en="Island Pulse">Activité de l'île</span></b><span data-en="Ports, night lights, openings">Ports, lumières nocturnes, ouvertures</span></li></ul></div>
   </section>
 
   <section class="pourquoi" >
-    <div><div class="surtitre">01 · Need</div><h3 data-en="Where supply falls short">Là où l'approvisionnement manque</h3><p data-en="Water restrictions and power cuts, area by area, to see which sites need storage, batteries or backup.">Restrictions d'eau et coupures de courant, zone par zone, pour voir quels sites ont besoin de stockage, de batteries ou de secours.</p></div>
-    <div><div class="surtitre">02 · Value</div><h3 data-en="What the assets are worth">Ce que valent les actifs</h3><p data-en="Solar plants, serviced land, roads and dams seen from space, to date what exists and what is still announced.">Centrales solaires, terrains viabilisés, routes et barrages vus du ciel, pour dater ce qui existe et ce qui reste annoncé.</p></div>
-    <div><div class="surtitre">03 · Stress</div><h3 data-en="When a site deteriorates">Quand un site se dégrade</h3><p data-en="Reservoirs below their usual range, notices appearing after the cut has begun, works that stall between two images.">Réservoirs sous leur niveau habituel, avis publiés après le début de la coupure, travaux qui n'avancent plus entre deux images.</p></div>
+    <div><div class="surtitre" data-en="01 · Need">01 · Besoin</div><h3 data-en="Where supply falls short">Là où l'approvisionnement manque</h3><p data-en="Water restrictions and power cuts, area by area, to see which sites need storage, batteries or backup.">Restrictions d'eau et coupures de courant, zone par zone, pour voir quels sites ont besoin de stockage, de batteries ou de secours.</p></div>
+    <div><div class="surtitre" data-en="02 · Value">02 · Valeur</div><h3 data-en="What the assets are worth">Ce que valent les actifs</h3><p data-en="Solar plants, serviced land, roads and dams seen from space, to date what exists and what is still announced.">Centrales solaires, terrains viabilisés, routes et barrages vus du ciel, pour dater ce qui existe et ce qui reste annoncé.</p></div>
+    <div><div class="surtitre" data-en="03 · Stress">03 · Stress</div><h3 data-en="When a site deteriorates">Quand un site se dégrade</h3><p data-en="Reservoirs below their usual range, notices appearing after the cut has begun, works that stall between two images.">Réservoirs sous leur niveau habituel, avis publiés après le début de la coupure, travaux qui n'avancent plus entre deux images.</p></div>
   </section>
 
   <section id="carte-sites">
@@ -51,8 +51,8 @@
     <div class="situer">
       <svg class="ile" id="ile" role="img" aria-label="Carte de Maurice avec les dix sites" data-en-aria-label="Map of Mauritius with the ten sites"></svg>
       <div>
-        <p class="titre-liste"><a href="eau/">Water Stress Index</a> · <span data-en="reservoirs">réservoirs</span></p><ul class="liste-sites" id="l-res"></ul>
-        <p class="titre-liste"><a href="chantiers/">Build Tracker</a> · <span data-en="construction sites">chantiers</span></p><ul class="liste-sites" id="l-cha" style="margin-bottom:0"></ul>
+        <p class="titre-liste"><a href="eau/"><span data-en="Water Stress Index">Indice de stress hydrique</span></a> · <span data-en="reservoirs">réservoirs</span></p><ul class="liste-sites" id="l-res"></ul>
+        <p class="titre-liste"><a href="chantiers/"><span data-en="Build Tracker">Suivi des chantiers</span></a> · <span data-en="construction sites">chantiers</span></p><ul class="liste-sites" id="l-cha" style="margin-bottom:0"></ul>
       </div>
     </div>
   </section>
@@ -71,7 +71,7 @@
   <section id="geographie">
     <h2 data-en="Geography">Géographie</h2>
     <div class="geo">
-      <div class="on"><span class="tag" style="color:var(--frontier)" data-en="Live">En ligne</span><h3 data-en="Mauritius">Maurice</h3><p data-en="First island covered. Four products in V1.">Première île couverte. Quatre produits en V1.</p></div>
+      <div class="on"><span class="tag" style="color:var(--frontier)" data-en="Live">En ligne</span><h3 data-en="Mauritius">Maurice</h3><p data-en="First island covered, with four data products.">Première île couverte, avec quatre produits de données.</p></div>
       <div><span class="tag" style="color:var(--texte-2)" data-en="Candidate">Candidat</span><h3>La Réunion</h3><p data-en="French open data can be reused directly, close to the Mauritius method.">Les données ouvertes françaises se réutilisent directement, au plus près de la méthode mauricienne.</p></div>
       <div><span class="tag" style="color:var(--texte-2)" data-en="Candidate">Candidat</span><h3>Kenya</h3><p data-en="Online register of security interests in movable assets: a direct link to asset finance.">Registre en ligne des sûretés mobilières : un lien direct avec le financement d'actifs.</p></div>
     </div>
@@ -85,9 +85,9 @@
 <div class="bulle" id="bulle" role="tooltip"></div>
 <script src="../assets/langue.js?v=ee2d2d89"></script>
 <script src="../assets/dico_en.js?v=7a4e4872"></script>
-<script src="../assets/entete.js?v=50328a3a"></script>
+<script src="../assets/entete.js?v=4c6a3eb2"></script>
 <script src="../assets/commun.js?v=49739142"></script>
 <script src="../assets/composants.js?v=fe1c666d"></script>
-<script src="../assets/frontier.js?v=adf48a82"></script>
+<script src="../assets/frontier.js?v=dd10a97d"></script>
 </body>
 </html>

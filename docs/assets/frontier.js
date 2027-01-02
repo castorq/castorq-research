@@ -1,6 +1,6 @@
 "use strict";
 // ---------------------------------------------------------------------------
-// Page Frontier (Maurice, V1) : dessine la carte, les séries de l'eau, les zones,
+// Pages Frontier (Maurice) : dessine la carte, les séries de l'eau, les zones,
 // les coupures de courant et les chantiers à partir de ../donnees/frontier.json.
 // Textes en français par défaut, anglais par tr() ; dates et nombres suivent la langue.
 // Tout est enfermé dans une fonction pour ne pas gêner commun.js et composants.js.

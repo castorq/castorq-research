@@ -85,7 +85,7 @@
 .pc-visuel svg { width: 86%; height: 80%; transition: transform .3s; }
 .pc-corps { padding: 14px 16px 16px; display: flex; flex-direction: column; flex: 1; }
 .pc-corps .kick { font: 11px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--frontier); display: flex; align-items: center; gap: 8px; }
-.pc-corps .kick .v1 { margin: 0; font-size: 9px; padding: 1px 5px; }
+.etat-mesure { color: var(--texte-2); }
 .pc-chiffre { font: 600 34px/1.1 var(--cond); margin: 10px 0 2px; font-variant-numeric: tabular-nums; }
 .pc-legende { font-size: 13px; color: var(--texte-2); line-height: 1.4; }
 .pc-corps p { font-size: 14px; margin: 10px 0 12px; flex: 1; }

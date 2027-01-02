@@ -15,50 +15,57 @@ const CQ_ENTETE = (() => {
   // Langue : EN, tr() et changerLangue() viennent de langue.js (chargé avant ce script)
   const T = tr;
 
-  // Verticales ABF (lecture CastorQ des secteurs suivis, janvier 2027).
-  // Chaque verticale regroupe les secteurs emprunteurs dont l'état pèse sur ce type de garantie.
-  // Le taux affiché est celui des sociétés de ces secteurs (défaillances / sociétés sur 12 mois,
-  // publié seulement à partir de 20 défaillances) : ce n'est pas la performance d'un portefeuille ABF.
+  // Secteurs suivis (janvier 2027) : chacun regroupe les activités dont les actifs garantissent le même type
+  // de financement (lecture inspirée des métiers du financement adossé à des actifs, sans employer ce mot sur le site).
+  // Le taux affiché est celui des sociétés de ces activités (défaillances / sociétés sur 12 mois,
+  // publié seulement à partir de 20 défaillances) : ce n'est pas la performance d'un portefeuille de prêts.
   // composants : [secteur suivi, sous-secteurs retenus (null = tout le secteur)] ; sections : grands secteurs NAF 2025.
   const VERTICALES = [
-    { id: "equipement", fr: "Équipements et flottes", en: "Equipment & fleets", lien: "indice1/?secteur=location_materiel#secteurs",
+    { id: "equipement", fr: "Équipements et flottes", en: "Equipment & fleets", lien: "indice1/?groupe=equipement&perimetre=societes#secteurs",
       gar: ["Véhicules, engins, machines loués ou financés", "Vehicles, plant and machinery on lease or loan"],
       composants: [["location_materiel", ["voitures", "camions", "materiel_agricole", "engins_btp", "bureautique_informatique", "autres_equipements"]], ["biens_equipement", null]] },
-    { id: "aviation", fr: "Aviation et maritime", en: "Aviation & marine", lien: "indice1/?secteur=naval_aeronautique#secteurs",
+    { id: "aviation", fr: "Aviation et maritime", en: "Aviation & marine", lien: "indice1/?groupe=aviation&perimetre=societes#secteurs",
       gar: ["Avions, navires et leurs loueurs", "Aircraft, vessels and their lessors"],
       composants: [["naval_aeronautique", null], ["location_materiel", ["avions", "bateaux"]]] },
-    { id: "medias", fr: "Médias, PI et redevances", en: "Media, IP & royalties", lien: "indice1/?secteur=films_tv_musique#secteurs",
+    { id: "medias", fr: "Médias, PI et redevances", en: "Media, IP & royalties", lien: "indice1/?groupe=medias&perimetre=societes#secteurs",
       gar: ["Catalogues, droits audiovisuels, marques et licences", "Catalogues, media rights, trademarks and licences"],
       composants: [["films_tv_musique", null], ["edition", null], ["publicite_medias_en_ligne", null], ["location_materiel", ["licences_marques_pi"]]] },
-    { id: "numerique", fr: "Infrastructures numériques", en: "Digital infrastructure", lien: "indice1/?secteur=telecoms_informatique#secteurs",
+    { id: "numerique", fr: "Infrastructures numériques", en: "Digital infrastructure", lien: "indice1/?groupe=numerique&perimetre=societes#secteurs",
       gar: ["Réseaux télécoms et centres de données", "Telecom networks and data centres"],
       composants: [["telecoms_informatique", ["telecoms", "data_centers_hebergement"]]] },
-    { id: "energie", fr: "Énergie et infrastructures", en: "Energy & infrastructure", lien: "indice1/?secteur=energie_infrastructures#secteurs",
+    { id: "energie", fr: "Énergie et infrastructures", en: "Energy & infrastructure", lien: "indice1/?groupe=energie&perimetre=societes#secteurs",
       gar: ["Centrales, réseaux, ouvrages de génie civil", "Power plants, grids, civil works"],
       composants: [["energie_infrastructures", null]] },
-    { id: "fonds", fr: "Fonds de commerce et PME", en: "Goodwill & SME lending", lien: "actifs/fonds-de-commerce/",
+    { id: "fonds", fr: "Fonds de commerce et PME", en: "Goodwill & SMEs", lien: "indice1/?groupe=fonds&perimetre=societes#secteurs",
       gar: ["Fonds de commerce : restaurants, hôtels, boulangeries, salles de sport", "Goodwill: restaurants, hotels, bakeries, gyms"],
       composants: [["hebergement_restauration", null], ["boulangerie_patisserie", null], ["tourisme_loisirs", ["agences_voyage", "sport_fitness", "parcs_loisirs"]]] },
-    { id: "creances", fr: "Créances commerciales", en: "Trade receivables", lien: "indice1/#secteurs", grand: true,
+    { id: "creances", fr: "Créances commerciales", en: "Trade receivables", lien: "indice1/?groupe=creances&perimetre=societes#secteurs", grand: true,
       gar: ["Factures des entreprises de services, de transport et de l'intérim", "Invoices of business services, transport and staffing firms"],
       sections: ["N", "O", "H"] },
-    { id: "immobilier", fr: "Immobilier", en: "Real estate", lien: "indice1/#secteurs", grand: true,
+    { id: "immobilier", fr: "Immobilier", en: "Real estate", lien: "indice1/?groupe=immobilier&perimetre=societes#secteurs", grand: true,
       gar: ["Immeubles et sociétés qui les détiennent", "Buildings and the companies that own them"],
       sections: ["M"] },
-    { id: "conso", fr: "Crédit à la consommation", en: "Consumer credit", lien: null,
-      gar: ["Prêts aux ménages : hors du champ des registres d'entreprises", "Household loans: outside company registers"] },
   ];
   // Taux des sociétés commerciales sur 12 mois, par verticale : somme des défaillances / somme des sociétés
-  function tauxVerticales(d) {
-    const sec = d.secteurs, gs = Object.fromEntries(d.grands_secteurs.map(g => [g.code, g.societes]));
-    return VERTICALES.map(v => {
-      let lignes = [];
-      if (v.composants) for (const [s, sous] of v.composants)
-        lignes.push(...sec.filter(x => x.secteur === s && (sous ? sous.includes(x.sous_secteur) : x.sous_secteur === "total")).map(x => x.societes));
-      if (v.sections) lignes = v.sections.map(c => gs[c]).filter(Boolean);
-      const def = lignes.reduce((a, x) => a + (x ? x.defaillances_12m : 0), 0), nb = lignes.reduce((a, x) => a + (x ? x.entreprises : 0), 0);
-      return { ...v, nom: T(v.fr, v.en), taux: nb && def >= 20 ? 100 * def / nb : null, defaillances: def, societes: nb };
-    });
+  // Lignes de données d'un secteur suivi (composantes : secteurs suivis ou grands secteurs NAF)
+  function lignesVerticale(v, d) {
+    const sec = d.secteurs, gs = Object.fromEntries(d.grands_secteurs.map(g => [g.code, g]));
+    if (v.sections) return v.sections.map(c => gs[c]).filter(Boolean);
+    return (v.composants || []).flatMap(([s, sous]) => sec.filter(x => x.secteur === s && (sous ? sous.includes(x.sous_secteur) : x.sous_secteur === "total")));
+  }
+  // Agrégat d'un secteur suivi pour un périmètre : défaillances et entreprises additionnées ;
+  // taux publié seulement à partir de 20 défaillances ; emplois seulement si toutes les composantes en ont
+  function agreger(v, d, per = "societes") {
+    const L = lignesVerticale(v, d).map(x => x[per]).filter(Boolean);
+    const def = L.reduce((a, x) => a + x.defaillances_12m, 0), nb = L.reduce((a, x) => a + x.entreprises, 0);
+    const avecEmplois = L.length && L.every(x => x.emplois);
+    const emp = avecEmplois ? L.reduce((a, x) => a + x.emplois.emplois_12m, 0) : 0, sal = avecEmplois ? L.reduce((a, x) => a + x.emplois.salaries, 0) : 0;
+    return { taux_12m: nb && def >= 20 ? 100 * def / nb : null, defaillances_12m: def, entreprises: nb,
+      emplois: avecEmplois && sal && def >= 20 ? { taux_12m: 100 * emp / sal, emplois_12m: emp, salaries: sal } : null };
+  }
+  function tauxVerticales(d, per = "societes") {
+    return VERTICALES.map(v => { const a = agreger(v, d, per);
+      return { ...v, nom: T(v.fr, v.en), taux: a.taux_12m, defaillances: a.defaillances_12m, societes: a.entreprises, v: a }; });
   }
   const pct = x => x == null ? "" : pc(x);
 
@@ -69,43 +76,43 @@ const CQ_ENTETE = (() => {
 
   function menuEurope(verticales) {
     const monitors = [
-      entree("Credit Monitor", T("Défaillances, survie et suites, par secteur et territoire", "Defaults, survival and outcomes by sector and area"), "indice1/"),
-      entree("Collateral &amp; Recovery", T("Ce que valent les garanties après un défaut", "What collateral is worth after default"), "actifs/"),
-      entree("Financing Conditions", T("Activité, crédit et tensions, secteur par secteur", "Activity, credit and stress, sector by sector"), "marches/financement/"),
-      entree("Price Observatory", T("Prix détaillés à la consommation, 30 pays", "Detailed consumer prices, 30 countries"), "ipch/"),
+      entree(T("Observatoire des défaillances", "Credit Monitor"), T("Défaillances, survie et suites, par secteur et territoire", "Defaults, survival and outcomes by sector and area"), "indice1/"),
+      entree(T("Actifs et garanties", "Collateral &amp; Recovery"), T("Ce que valent les garanties après un défaut", "What collateral is worth after default"), "actifs/"),
+      entree(T("Conditions de financement", "Financing Conditions"), T("Activité, crédit et tensions, secteur par secteur", "Activity, credit and stress, sector by sector"), "marches/financement/"),
+      entree(T("Observatoire des prix", "Price Observatory"), T("Prix détaillés à la consommation, 30 pays", "Detailed consumer prices, 30 countries"), "ipch/"),
       entree(T("Marchés, tableau de bord", "Markets dashboard"), T("Défaillances, financement, prix, taux et crédit", "Defaults, financing, prices, rates and credit"), "marches/"),
-      entree("Tax Anticipation Signals", T("Holdings, transferts et immobilier haut de gamme", "Holdings, transfers and prime property"), null, etiquette(T("Avril 2027", "April 2027"), "var(--texte-2)")),
+      entree(T("Signaux d'anticipation fiscale", "Tax Anticipation Signals"), T("Holdings, transferts et immobilier haut de gamme", "Holdings, transfers and prime property"), null, etiquette(T("Avril 2027", "April 2027"), "var(--texte-2)")),
     ].join("");
     const verts = verticales.map(v => v.lien
       ? `<a class="vert" href="${lien(v.lien)}"><span>${v.nom}${v.grand ? ` <em>${T("grands secteurs", "broad sectors")}</em>` : ""}</span><span class="mono">${pct(v.taux)}</span><small>${T(...v.gar)}</small></a>`
-      : `<div class="vert bientot"><span>${v.nom}</span><span class="mono">${T("non mesuré", "not measured")}</span><small>${T(...v.gar)}</small></div>`).join("");
+      : "").join("");
     return `<div class="mega"><div class="mega-in" style="grid-template-columns:290px 1fr 230px">
       <div><p class="kick">${T("Parties", "Sections")}</p>${monitors}</div>
-      <div><p class="kick">${T("Verticales ABF · France · défaillances des sociétés sur 12 mois", "ABF verticals · France · company defaults over 12 months")}</p><div class="verts">${verts}</div></div>
+      <div><p class="kick">${T("Secteurs suivis · France · défaillances des sociétés sur 12 mois", "Tracked sectors · France · company defaults over 12 months")}</p><div class="verts">${verts}</div></div>
       <div><p class="kick">${T("Pays", "Countries")}</p>
         ${entree("France", T("Couverture complète · mensuel depuis 2015", "Full coverage · monthly since 2015"), "europe/?pays=FR", etiquette(T("En ligne", "Live"), "var(--accent)"))}
-        ${entree(T("Royaume-Uni", "United Kingdom"), T("Labo T2 2027, publication S2 2027 si le test est concluant", "Lab Q2 2027, publication H2 2027 if the test holds"), "europe/?pays=UK", etiquette(T("2027", "2027"), "var(--texte-2)"))}
+        ${entree(T("Royaume-Uni", "United Kingdom"), T("En test au T2 2027, publication prévue au S2 2027", "In testing in Q2 2027, publication planned for H2 2027"), "europe/?pays=UK", etiquette(T("2027", "2027"), "var(--texte-2)"))}
         ${entree(T("29 autres pays", "29 other countries"), T("Prix à la consommation seulement", "Consumer prices only"), "europe/")}
-        <p class="source">${T("Chaque verticale regroupe les secteurs emprunteurs dont l'état pèse sur ce type de garantie. Le taux est celui des sociétés de ces secteurs, pas la performance d'un portefeuille ABF.",
-          "Each vertical groups the borrower sectors whose health bears on that type of collateral. The rate is that of companies in those sectors, not the performance of an ABF portfolio.")}</p></div>
+        <p class="source">${T("Chaque secteur regroupe les activités dont les actifs garantissent le même type de financement. Taux des sociétés commerciales sur 12 mois.",
+          "Each sector groups the activities whose assets secure the same type of financing. 12-month rate for commercial companies.")}</p></div>
     </div></div>`;
   }
 
   // Produits Frontier : une page chacun (docs/frontier/<dossier>/)
   const PRODUITS_FRONTIER = [
-    { nom: "Water Stress Index", dossier: "eau", d: ["Réservoirs : niveau officiel, satellite, pluie, heures de distribution", "Reservoirs: official level, satellite, rainfall, supply hours"] },
-    { nom: "Power Cut Tracker", dossier: "coupures", d: ["Avis de coupure de courant, par localité et par mois", "Power cut notices, by locality and month"] },
-    { nom: "Build Tracker", dossier: "chantiers", d: ["Grands chantiers : date annoncée et avancement vu du ciel", "Large sites: announced date and progress seen from space"] },
-    { nom: "Area Exposure", dossier: "zones", d: ["Eau, coupures et chambres d'hôtel, zone par zone", "Water, power cuts and hotel rooms, area by area"] },
+    { nom: T("Indice de stress hydrique", "Water Stress Index"), dossier: "eau", d: ["Réservoirs : niveau officiel, satellite, pluie, heures de distribution", "Reservoirs: official level, satellite, rainfall, supply hours"] },
+    { nom: T("Suivi des coupures de courant", "Power Cut Tracker"), dossier: "coupures", d: ["Avis de coupure de courant, par localité et par mois", "Power cut notices, by locality and month"] },
+    { nom: T("Suivi des chantiers", "Build Tracker"), dossier: "chantiers", d: ["Grands chantiers : date annoncée et avancement vu du ciel", "Large sites: announced date and progress seen from space"] },
+    { nom: T("Exposition des zones", "Area Exposure"), dossier: "zones", d: ["Eau, coupures et chambres d'hôtel, zone par zone", "Water, power cuts and hotel rooms, area by area"] },
   ];
   function menuFrontier() {
-    const V1 = etiquette("V1", "var(--frontier)"), PLAN = etiquette(T("Prévu", "Planned"), "var(--texte-2)");
+    const PLAN = etiquette(T("Prévu", "Planned"), "var(--texte-2)");
     const produits = [
-      ...PRODUITS_FRONTIER.map(p => entree(p.nom, T(...p.d), `frontier/${p.dossier}/`, V1)),
-      entree("Land Shift", T("Terres agricoles converties en routes, logements, solaire", "Farmland turned into roads, housing, solar"), null, PLAN),
-      entree("Fleet Renewal Radar", T("Bus, camions et groupes électrogènes à renouveler", "Buses, trucks and generators due for renewal"), null, PLAN),
-      entree("Coastline Risk", T("Évolution des plages devant les hôtels", "Beach change in front of hotels"), null, PLAN),
-      entree("Island Pulse", T("Ports, lumières nocturnes, ouvertures", "Ports, night lights, openings"), null, PLAN),
+      ...PRODUITS_FRONTIER.map(p => entree(p.nom, T(...p.d), `frontier/${p.dossier}/`)),
+      entree(T("Mutation des terres", "Land Shift"), T("Terres agricoles converties en routes, logements, solaire", "Farmland turned into roads, housing, solar"), null, PLAN),
+      entree(T("Renouvellement des flottes", "Fleet Renewal Radar"), T("Bus, camions et groupes électrogènes à renouveler", "Buses, trucks and generators due for renewal"), null, PLAN),
+      entree(T("Risque côtier", "Coastline Risk"), T("Évolution des plages devant les hôtels", "Beach change in front of hotels"), null, PLAN),
+      entree(T("Activité de l'île", "Island Pulse"), T("Ports, lumières nocturnes, ouvertures", "Ports, night lights, openings"), null, PLAN),
     ].join("");
     return `<div class="mega"><div class="mega-in" style="grid-template-columns:1fr 240px 300px">
       <div><p class="kick">${T("Produits de données", "Data products")}</p><div style="display:grid;grid-template-columns:1fr 1fr;gap:0 26px">${produits}</div></div>
@@ -192,5 +199,5 @@ const CQ_ENTETE = (() => {
   bandePays();
 
   traduirePage();
-  return { VERTICALES, tauxVerticales, PRODUITS_FRONTIER };
+  return { VERTICALES, tauxVerticales, agreger, lignesVerticale, PRODUITS_FRONTIER };
 })();

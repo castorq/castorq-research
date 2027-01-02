@@ -1,6 +1,6 @@
 "use strict";
 // ---------------------------------------------------------------------------
-// Page Europe : carte des pays couverts, fiche du pays choisi, verticales ABF.
+// Page Europe : carte des pays couverts, fiche du pays choisi, secteurs suivis.
 // Fond de carte : assets/europe.json (Natural Earth 1:50 m, domaine public,
 // projection Lambert azimutale équivalente, préparé une fois pour toutes).
 // Chiffres lus dans les mêmes fichiers que les pages détaillées.
@@ -41,23 +41,23 @@ const moisIP = IP ? moisFr(IP.mois) : "";
 function parties(c) {
   const s = statut(c);
   if (s === "complet") return [
-    ["Credit Monitor", "../indice1/", tr(`${pc(fr.toutes.taux_12m)} des entreprises en défaillance sur 12 mois`, `${pc(fr.toutes.taux_12m)} of businesses failed over 12 months`), "on"],
-    ["Collateral & Recovery", "../actifs/", tr(`−${pc(decote, 0)} de décote, pour les ${pc(vendu, 1)} de fonds vendus en 24 mois`, `−${pc(decote, 0)} discount, on the ${pc(vendu, 1)} of goodwill sold within 24 months`), "on"],
-    ["Financing Conditions", "../marches/financement/", tension == null ? "" : tr(`${tension} secteurs sur ${TD.secteurs.length} en tension`, `${tension} of ${TD.secteurs.length} sectors under stress`), "on"],
-    ["Price Observatory", "../ipch/", inflation("FR") == null ? "" : tr(`Inflation : ${pc(inflation("FR"), 1)} sur un an (${moisIP})`, `Inflation: ${pc(inflation("FR"), 1)} over a year (${moisIP})`), "on"],
-    ["Tax Anticipation Signals", null, tr("Méthode figée avant le 5 avril 2027", "Method fixed before 5 April 2027"), "plan"],
+    [tr("Observatoire des défaillances", "Credit Monitor"), "../indice1/", tr(`${pc(fr.toutes.taux_12m)} des entreprises en défaillance sur 12 mois`, `${pc(fr.toutes.taux_12m)} of businesses failed over 12 months`), "on"],
+    [tr("Actifs et garanties", "Collateral & Recovery"), "../actifs/", tr(`−${pc(decote, 0)} de décote, pour les ${pc(vendu, 1)} de fonds vendus en 24 mois`, `−${pc(decote, 0)} discount, on the ${pc(vendu, 1)} of goodwill sold within 24 months`), "on"],
+    [tr("Conditions de financement", "Financing Conditions"), "../marches/financement/", tension == null ? "" : tr(`${tension} activités sur ${TD.secteurs.length} en tension`, `${tension} of ${TD.secteurs.length} activities under stress`), "on"],
+    [tr("Observatoire des prix", "Price Observatory"), "../ipch/", inflation("FR") == null ? "" : tr(`Inflation : ${pc(inflation("FR"), 1)} sur un an (${moisIP})`, `Inflation: ${pc(inflation("FR"), 1)} over a year (${moisIP})`), "on"],
+    [tr("Signaux d'anticipation fiscale", "Tax Anticipation Signals"), null, tr("Méthode figée avant le 5 avril 2027", "Method fixed before 5 April 2027"), "plan"],
   ];
   if (s === "prepa") return [
-    ["Credit Monitor", null, tr("Labo T2 2027, publication S2 2027 si le test est concluant", "Lab Q2 2027, publication H2 2027 if the test holds"), "plan"],
-    ["Collateral & Recovery", null, tr("Registre des sûretés de Companies House : labo T2 2027", "Companies House register of charges: lab Q2 2027"), "plan"],
-    ["Price Observatory", null, tr("Non suivi : le Royaume-Uni ne figure plus dans l'IPCH d'Eurostat", "Not tracked: the United Kingdom is no longer in Eurostat's HICP"), "off"],
+    [tr("Observatoire des défaillances", "Credit Monitor"), null, tr("En test au T2 2027, publication prévue au S2 2027", "In testing in Q2 2027, publication planned for H2 2027"), "plan"],
+    [tr("Actifs et garanties", "Collateral & Recovery"), null, tr("Registre des sûretés de Companies House : en test au T2 2027", "Companies House register of charges: in testing in Q2 2027"), "plan"],
+    [tr("Observatoire des prix", "Price Observatory"), null, tr("Non suivi : le Royaume-Uni ne figure plus dans l'IPCH d'Eurostat", "Not tracked: the United Kingdom is no longer in Eurostat's HICP"), "off"],
   ];
   if (s === "prix") {
     const h = hausse(c), v = inflation(c);
     return [
-      ["Price Observatory", `../ipch/?pays=${c}`, [v == null ? "" : tr(`Inflation : ${pc(v, 1)} sur un an (${moisIP})`, `Inflation: ${pc(v, 1)} over a year (${moisIP})`),
+      [tr("Observatoire des prix", "Price Observatory"), `../ipch/?pays=${c}`, [v == null ? "" : tr(`Inflation : ${pc(v, 1)} sur un an (${moisIP})`, `Inflation: ${pc(v, 1)} over a year (${moisIP})`),
         h ? tr(`plus forte hausse : ${h.libelle.toLowerCase()}, ${pc(h.v, 1)}`, `fastest rise: ${(h.libelle_en || h.libelle).toLowerCase()}, ${pc(h.v, 1)}`) : ""].filter(Boolean).join(" · "), "on"],
-      ["Credit Monitor", null, tr("Non couvert à ce stade", "Not covered yet"), "off"],
+      [tr("Observatoire des défaillances", "Credit Monitor"), null, tr("Non couvert à ce stade", "Not covered yet"), "off"],
     ];
   }
   return [];
@@ -126,8 +126,7 @@ function constellation(c) {
     a_.setAttribute("class", `noeud ${q[3]}`); a_.style.animationDelay = `${120 + i * 60}ms`;
     el("circle", { cx: x, cy: y, r: 5.5 }, a_);
     const droite = x >= cx, t = el("text", { x: x + (droite ? 10 : -10), y: y + 4, "text-anchor": droite ? "start" : "end" }, a_);
-    t.textContent = q[0] + (q[3] === "plan" ? " · 2027" : q[3] === "off" ? ` · ${tr("non couvert", "not covered")}` : "");
-    if (q[3] === "plan" && q[0] === "Tax Anticipation Signals") t.textContent = q[0] + tr(" · avril 2027", " · April 2027");
+    t.textContent = q[0] + (q[3] === "plan" ? (c === "FR" ? tr(" · avril 2027", " · April 2027") : " · 2027") : q[3] === "off" ? ` · ${tr("non couvert", "not covered")}` : "");
     // fond blanc sous le texte pour rester lisible au-dessus des frontières
     // fond blanc sous le texte ; si l'étiquette sort du cadre, elle passe de l'autre côté du point
     requestAnimationFrame(() => { try {
@@ -184,17 +183,17 @@ gPays.addEventListener("keydown", e => { const c = e.target.dataset && e.target.
 gPays.addEventListener("focusin", e => { const c = e.target.dataset && e.target.dataset.code; if (c) montrer(c, false); });
 montrer(choisi, true);
 
-// --- Verticales ABF ----------------------------------------------------------
+// --- Secteurs suivis ---------------------------------------------------------
 const V = CQ_ENTETE.tauxVerticales(I1), moy = fr.societes.taux_12m;
 const maxi = Math.max(...V.map(v => v.taux || 0));
 $("verticales-liste").innerHTML = V.map(v => {
   const barre = v.taux == null ? "" : `<span class="jauge"><i style="width:${(100 * v.taux / maxi).toFixed(1)}%"></i><b style="left:${(100 * moy / maxi).toFixed(1)}%" title="${tr("ensemble des sociétés", "all companies")}"></b></span>`;
   const corps = `<span class="v-nom">${v.nom}</span><span class="v-gar">${T_(v.gar)}</span>
     <span class="v-taux">${v.taux == null ? (v.lien ? "–" : tr("Non mesuré", "Not measured")) : pc(v.taux)}</span>${barre}
-    <span class="v-pied">${v.lien ? (v.grand ? tr("Lecture par grands secteurs · série dédiée à venir", "Broad-sector reading · dedicated series to come") : tr(`${ent(v.societes)} sociétés suivies`, `${ent(v.societes)} companies tracked`)) : tr("Hors du champ des registres d'entreprises", "Outside company registers")}</span>`;
+    <span class="v-pied">${v.grand ? tr(`Grands secteurs NAF · ${ent(v.societes)} sociétés`, `Broad NAF sectors · ${ent(v.societes)} companies`) : tr(`${ent(v.societes)} sociétés`, `${ent(v.societes)} companies`)}</span>`;
   return v.lien ? `<a class="vertic" href="../${v.lien}">${corps}</a>` : `<div class="vertic bientot">${corps}</div>`;
 }).join("");
 function T_(g) { return tr(g[0], g[1]); }
-$("vert-note").innerHTML = tr(`Sociétés commerciales, 12 mois à fin ${moisFr(I1.mois_definitif)}. Le trait vertical marque l'ensemble des sociétés (${pc(moy)}). Un taux n'est affiché qu'à partir de 20 défaillances. Composition de chaque verticale : <a href="../donnees-methode/#verticales">Données et méthode</a>.`,
-  `Commercial companies, 12 months to end ${moisFr(I1.mois_definitif)}. The vertical mark shows all companies (${pc(moy)}). A rate is shown only from 20 defaults. Composition of each vertical: <a href="../donnees-methode/#verticales">Data &amp; Methodology</a>.`);
+$("vert-note").innerHTML = tr(`Sociétés commerciales, 12 mois à fin ${moisFr(I1.mois_definitif)}. Le trait vertical marque l'ensemble des sociétés (${pc(moy)}). Un taux n'est affiché qu'à partir de 20 défaillances. Composition de chaque secteur : <a href="../donnees-methode/#secteurs-suivis">Données et méthode</a>.`,
+  `Commercial companies, 12 months to end ${moisFr(I1.mois_definitif)}. The vertical mark shows all companies (${pc(moy)}). A rate is shown only from 20 defaults. Composition of each sector: <a href="../donnees-methode/#secteurs-suivis">Data &amp; Methodology</a>.`);
 })();

@@ -69,6 +69,7 @@ VUES_PARTAGEES = [
     ("indice1/?departement=75&perimetre=societes#territoires", "document.querySelector('#fiche h3').textContent.includes('Paris') && document.querySelector('[data-perimetre=societes]').ariaPressed === 'true'"),
     ("indice1/?secteur=edition#secteurs", "document.getElementById('choix-secteur').value === 'edition' && document.getElementById('choix-age').value === 'edition'"),
     ("indice1/?departement=59&taille=21#procedures", "document.getElementById('filtre-departement').value === '59' && document.getElementById('filtre-taille').value === '21'"),
+    ("indice1/?groupe=equipement#secteurs", "[...document.querySelectorAll('#graph-secteurs text.lib')].some(t => t.textContent.startsWith('▾'))"),
     ("indice1/?secteur=inconnu&departement=zz", "document.getElementById('grand').textContent.includes('%')"),
     ("marches/financement/?secteur=edition&periode=60", "document.getElementById('tend-zoom').open && document.querySelector('.periodes [data-n=\"60\"]').ariaPressed === 'true'"),
     ("marches/credit/?secteur=edition", "document.getElementById('nom-secteur').textContent === 'Édition'"),

@@ -56,19 +56,23 @@
       (T.credit_dernier_mois ? tr(` · crédit bancaire : ${moisTexte(T.credit_dernier_mois)}`, ` · bank credit: ${moisTexte(T.credit_dernier_mois)}`) : tr(" · crédit bancaire non disponible", " · bank credit not available"));
     $("tend-legende").innerHTML = Object.keys(COULEURS).filter(e => e !== "expansion" || T.secteurs.some(s => s.dernier.etat === "expansion"))
       .map(e => pastille(e)).join(" ");
-    let h = tr(`<thead><tr><th>Secteur</th><th>État</th><th class="n">Chiffre<br>d'affaires</th><th class="n">Prix</th>
+    let h = tr(`<thead><tr><th>Activité</th><th>État</th><th class="n">Chiffre<br>d'affaires</th><th class="n">Prix</th>
       <th class="n">Activité<br>réelle</th><th class="n">Crédit<br>bancaire*</th><th class="n">Défaillances<br>12 mois</th><th class="n">Créations<br>12 mois</th><th class="n">Emplois /<br>nombre</th>
       <th class="masque-mobile">Historique<br><span class="aide-col">activité réelle, 2 ans</span></th></tr></thead><tbody>`,
-      `<thead><tr><th>Sector</th><th>State</th><th class="n">Turnover</th><th class="n">Prices</th>
+      `<thead><tr><th>Activity</th><th>State</th><th class="n">Turnover</th><th class="n">Prices</th>
       <th class="n">Real<br>activity</th><th class="n">Bank<br>credit*</th><th class="n">Defaults<br>12 months</th><th class="n">Creations<br>12 months</th><th class="n">Jobs /<br>number</th>
       <th class="masque-mobile">History<br><span class="aide-col">real activity, 2 years</span></th></tr></thead><tbody>`);
+    let groupePrec = null;
     T.secteurs.forEach((s, k) => { const d = s.dernier;
+      // intertitre : le secteur suivi auquel appartient l'activité (entete.js)
+      const g = typeof CQ_ENTETE !== "undefined" ? CQ_ENTETE.VERTICALES.find(v => v.composants && v.composants.some(c => c[0] === s.secteur)) : null;
+      if (g && g.id !== groupePrec) { groupePrec = g.id; h += `<tr class="intertitre"><th colspan="10">${tr(g.fr, g.en)}</th></tr>`; }
       h += `<tr class="ligne-tend" data-k="${k}" title="${tr("Agrandir", "Enlarge")}"><td>${nom(s)}${d.constats.length ? "<br>" + etiquettes(d.constats) : ""}</td><td>${pastille(d.etat)}</td>
         <td class="n">${pct(d.chiffre_affaires)}</td><td class="n">${pct(d.prix)}</td><td class="n"><b>${pct(d.activite_reelle)}</b></td>
         <td class="n">${pct(d.credit)}</td><td class="n">${pct(d.defaillances_var)}</td><td class="n">${pct(d.creations_var)}</td><td class="n">${d.concentration != null && d.concentration >= T.regles_constats.concentration ? "<b>" + conc(d.concentration) + "</b>" : conc(d.concentration)}</td>
         <td class="masque-mobile"><button type="button" class="voir-historique" aria-label="${tr("Voir l'historique : ", "View history: ")}${nom(s)}">${mini(s.hist.activite_reelle)}<span>${tr("Voir ›", "View ›")}</span></button></td></tr>`; });
     $("tend-table").innerHTML = h + "</tbody>";
-    $("tend-choix").innerHTML = `<option value="">${tr("Ouvrir l'historique d'un secteur", "Open a sector's history")}</option>` + T.secteurs.map(s => `<option value="${s.secteur}">${nom(s)}</option>`).join("");
+    $("tend-choix").innerHTML = `<option value="">${tr("Ouvrir l'historique d'une activité", "Open an activity's history")}</option>` + T.secteurs.map(s => `<option value="${s.secteur}">${nom(s)}</option>`).join("");
     $("tend-choix").addEventListener("change", e => { const s = T.secteurs.find(x => x.secteur === e.target.value); if (s) zoom(s); });
     $("tend-csv").addEventListener("click", () => CQ.exporterCsv({ titre: tr("Tendances sectorielles", "Sector trends"), mois: T.mois, source: tr("CastorQ, d'après Insee, Eurostat et Banque de France", "CastorQ, based on Insee, Eurostat and Banque de France"), lignes: T.secteurs,
       colonnes: [{ t: tr("Secteur", "Sector"), v: s => nom(s) }, { t: tr("État", "State"), v: s => lbl(T.etats[s.dernier.etat]) },
@@ -130,7 +134,7 @@
     if (T) return;
     fetch(DONNEES).then(r => r.json()).then(d => {
       T = d;
-      // Secteurs rangés par verticale ABF (entete.js), comme sur la page Credit Monitor
+      // Activités rangées par secteur suivi (entete.js), comme sur l'Observatoire des défaillances
       if (typeof CQ_ENTETE !== "undefined") {
         const rang = id => CQ_ENTETE.VERTICALES.findIndex(v => v.composants && v.composants.some(c => c[0] === id));
         T.secteurs = T.secteurs.map((s, i) => [s, i]).sort((x, y) => rang(x[0].secteur) - rang(y[0].secteur) || x[1] - y[1]).map(x => x[0]);

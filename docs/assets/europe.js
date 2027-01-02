@@ -106,7 +106,9 @@ el("circle", { cx: px, cy: py, r: 4.5, class: "noyau" }, gLiens);
 function constellation(c) {
   gConst.innerHTML = "";
   const P = PAYS[c]; if (!P || P.s === "hors") return;
-  const L = parties(c), [cx, cy] = c === "FR" ? [px, py] : P.centre;
+  // France : la partie à venir en bas de l'éventail (golfe de Gascogne), où son étiquette a la place de s'afficher
+  const L = c === "FR" ? [...parties(c).filter(q => q[3] === "plan"), ...parties(c).filter(q => q[3] !== "plan")] : parties(c);
+  const [cx, cy] = c === "FR" ? [px, py] : P.centre;
   // France : éventail vers l'Atlantique (ouest-sud-ouest)
   // ailleurs : au-dessus du pays (en dessous pour le Nord), pour ne pas retomber sur un voisin couvert
   // quelques pays du Sud et de l'Ouest : vers la mer la plus proche

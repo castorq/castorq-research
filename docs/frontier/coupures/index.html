@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-en="Frontier · Power Cut Tracker · Mauritius (V1) — CastorQ Research">Frontier · Power Cut Tracker · Maurice (V1) — CastorQ Research</title>
+<meta name="description" content="Les avis de coupure du Central Electricity Board, comptés par mois, par district et par localité, face à la fiabilité officielle du réseau." data-en="Central Electricity Board power cut notices, counted by month, district and locality, set against the grid's official reliability.">
+<link rel="stylesheet" href="../../assets/castorq.css?v=f442caf0">
+<link rel="stylesheet" href="../../assets/frontier.css?v=ea6fe4be">
+</head>
+<body class="frontier">
+<div class="page">
+  <div class="nav">
+    <a class="logo" href="../../">CastorQ Research</a>
+    <nav aria-label="Rubriques du site"><a href="../../">Accueil</a><a href="../../europe/">Europe</a><a href="../../frontier/">Frontier</a><a href="../../donnees-methode/">Données et méthode</a></nav>
+  </div>
+  <header>
+    <nav class="fil" aria-label="Fil d'Ariane" data-en-aria-label="Breadcrumb"><ol><li><a href="../../" data-en="Home">Accueil</a></li><li><a href="../">Frontier</a></li><li aria-current="page">Power Cut Tracker</li></ol></nav>
+    <div class="marque" style="color:var(--frontier)" data-en="Frontier · Mauritius · Power Cut Tracker">Frontier · Maurice · Power Cut Tracker</div>
+    <h1 data-en="Power cuts in Mauritius">Les coupures de courant à Maurice</h1>
+    <p class="sous-titre" data-en="Central Electricity Board power cut notices, counted by month, district and locality, set against the grid's official reliability.">Les avis de coupure du Central Electricity Board, comptés par mois, par district et par localité, face à la fiabilité officielle du réseau.</p>
+    <p class="meta"><span class="v1">V1</span><span class="v1" data-en="Not calibrated">Non calibré</span><span id="maj" data-en="Loading data…">Chargement des données…</span></p>
+  </header>
+  <nav class="themes" aria-label="Produits Frontier" data-en-aria-label="Frontier products">
+    <a href="../" data-en="Overview">Présentation</a>
+    <a href="../eau/">Water Stress Index</a>
+    <a href="../coupures/" aria-current="page">Power Cut Tracker</a>
+    <a href="../chantiers/">Build Tracker</a>
+    <a href="../zones/">Area Exposure</a>
+  </nav>
+
+  <section id="coupures" class="produit">
+<p class="chapeau" id="c-chapeau"></p>
+    <article class="res" style="border-top:0;padding-top:0"><h3 style="margin-bottom:10px" data-en="Notices per month">Avis par mois</h3><div class="gr" id="g-coupures"></div>
+    <div class="legende-mini cle"><span><b class="bd" style="background:var(--coupure)"></b><span data-en="Local notices">Avis locaux</span></span><span><b class="bd" style="background:#e3c9a4"></b><span data-en="Incomplete month: the list was not read every day">Mois incomplet : la liste n'a pas été lue tous les jours</span></span></div></article>
+    <article class="res"><h3 data-en="Announced, or already under way?">Annoncée, ou déjà en cours ?</h3><p><b id="c-apres"></b> <span data-en="of the notices for cuts starting between 10:00 and 22:00 appeared on the list after the cut had begun. Many are probably faults rather than planned works, although some planned cuts may simply be posted late. For a business, the difference matters: a planned cut can be prepared for, a fault cannot.">des avis pour des coupures commençant entre 10 h et 22 h sont apparus sur la liste après le début de la coupure. Beaucoup sont sans doute des pannes plutôt que des travaux programmés, même si certaines coupures programmées sont peut-être simplement publiées en retard. Pour une entreprise, la différence compte : une coupure programmée se prépare, une panne non.</span></p></article>
+    <article class="res"><h3><span data-en="By district,">Par district,</span> <span id="c-an"></span></h3><div id="c-dis"></div>
+    <p class="aide" style="margin-top:10px"><span data-en="Most listed localities on the main island:">Localités les plus citées sur l'île principale :</span> <span id="c-loc"></span>. <span data-en="A large town is listed more often because it has more streets.">Une grande ville est citée plus souvent parce qu'elle compte plus de rues.</span></p></article>
+    <article class="res"><h3 data-en="Official reliability, 2020 to 2024">Fiabilité officielle, 2020 à 2024</h3><p data-en="Average hours without power per customer and per year, <a href=&quot;https://ceb.mu/fact-sheets/kpi--reliability-of-supply&quot;>published by the Central Electricity Board</a>. All three regions were higher in 2024 than in 2020.">Nombre moyen d'heures sans courant par client et par an, <a href="https://ceb.mu/fact-sheets/kpi--reliability-of-supply">publié par le Central Electricity Board</a>. Les trois régions sont plus haut en 2024 qu'en 2020.</p><div class="defile"><table class="freq"><thead><tr><th data-en="Region">Région</th><th class="n">2020</th><th class="n">2021</th><th class="n">2022</th><th class="n">2023</th><th class="n">2024</th><th class="n" data-en="Cuts per customer, 2024">Coupures par client, 2024</th></tr></thead><tbody id="c-fiab"></tbody></table></div>
+      <p class="aide" style="margin-top:10px" data-en="These are averages: some streets are cut far more often. The figures for 2025 and 2026 had not been published on that page on 31 December 2026.">Ce sont des moyennes : certaines rues sont coupées bien plus souvent. Les chiffres 2025 et 2026 n'étaient pas publiés sur cette page au 31 décembre 2026.</p></article>
+    <article class="res"><h3 data-en="Pressure on the grid">Tension sur le réseau</h3><div class="defile"><table class="freq"><thead><tr><th>Date</th><th data-en="Event">Événement</th><th class="n" data-en="Demand">Demande</th><th class="n" data-en="Reserve">Réserve</th></tr></thead><tbody id="c-reseau"></tbody></table></div>
+      <p class="aide" style="margin-top:10px" data-en="Links lead to the press reports (in French) that give each figure.">Les liens mènent aux articles de presse qui donnent chaque chiffre.</p></article>
+    <div class="lecture"><h3 data-en="Business reading">Lecture économique</h3>
+      <p data-en="Hotels generally have their own generators or batteries, so their need is less about basic cover than about replacing diesel; small shops, cold rooms and lower-income homes are the most exposed. The financeable assets are batteries, solar with storage and generator replacement, since ordinary grid-connected panels stop working during a cut unless they have backup equipment. The credit risk differs by segment: hotels can pay but are already equipped, while the least protected can rarely pay, which points to public or development funding.">Les hôtels ont en général leurs propres groupes électrogènes ou batteries : leur besoin porte moins sur la couverture de base que sur le remplacement du diesel ; petits commerces, chambres froides et ménages modestes sont les plus exposés. Les actifs finançables sont les batteries, le solaire avec stockage et le remplacement des groupes, car des panneaux raccordés au réseau s'arrêtent pendant une coupure s'ils n'ont pas d'équipement de secours. Le risque de crédit diffère selon le segment : les hôtels peuvent payer mais sont déjà équipés, les moins protégés peuvent rarement payer, ce qui oriente vers des financements publics ou de développement.</p>
+      <small data-en="Hypothesis, partly based on field observation. Demand and willingness to pay have not been tested.">Hypothèse, en partie fondée sur des observations de terrain. La demande et la disposition à payer n'ont pas été testées.</small></div>
+  </section>
+
+  <section class="voir-aussi">
+    <h2 data-en="Read alongside">À lire avec</h2>
+    <div class="parties deux"><a class="partie" href="../zones/"><span class="kick">Area Exposure</span><p data-en="Water, power cuts and hotel rooms for 33 areas.">Eau, coupures et chambres d'hôtel pour 33 zones.</p><span class="ouvrir" data-en="Open">Ouvrir</span></a><a class="partie" href="../eau/"><span class="kick">Water Stress Index</span><p data-en="Four reservoirs and the national total, against their 2015–2025 range.">Quatre réservoirs et le total national, face à leur fourchette 2015-2025.</p><span class="ouvrir" data-en="Open">Ouvrir</span></a></div>
+    <p class="liens"><a href="../../donnees-methode/#frontier-coupures" data-en="Method, sources and limits of this product: Data &amp; Methodology">Méthode, sources et limites de ce produit : Données et méthode</a></p>
+  </section>
+
+  <footer>
+    <p><span data-en="CastorQ Research publishes measures for information and research purposes. This site is not investment advice, and no judgement is made on any company or authority.">CastorQ Research publie des mesures à des fins d'information et de recherche. Ce site ne constitue pas un conseil en investissement, et aucun jugement n'est porté sur une entreprise ou une autorité.</span> <span data-en="Code under MIT licence">Code sous licence MIT</span> · <a href="https://github.com/castorq/castorq-research" data-en="Source code">Code source</a></p>
+  </footer>
+</div>
+<div class="bulle" id="bulle" role="tooltip"></div>
+<script src="../../assets/langue.js?v=ee2d2d89"></script>
+<script src="../../assets/dico_en.js?v=7a4e4872"></script>
+<script src="../../assets/entete.js?v=6752df8a"></script>
+<script src="../../assets/commun.js?v=49739142"></script>
+<script src="../../assets/composants.js?v=fe1c666d"></script>
+<script src="../../assets/frontier.js?v=adf48a82"></script>
+</body>
+</html>

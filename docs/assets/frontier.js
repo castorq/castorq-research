@@ -7,8 +7,23 @@
 // ---------------------------------------------------------------------------
 (async () => {
 const $ = i => document.getElementById(i);
+// Adresses : le script est dans assets/, les pages dans frontier/ et frontier/<produit>/
+const ICI = document.currentScript.src;
+const FRONTIER = new URL("../frontier/", ICI).href, DONNEES = new URL("../donnees/frontier.json", ICI).href;
+const img = u => new URL(u, FRONTIER).href;             // images : chemins relatifs à frontier/
+// Anciennes adresses de la page unique (frontier/#eau…) : vers la page du produit
+const ANCIENNES = { eau: "eau/", courant: "coupures/", chantiers: "chantiers/", zones: "zones/", methode: "../donnees-methode/#frontier",
+  "mare-aux-vacoas": "eau/#mare-aux-vacoas", midlands: "eau/#midlands", bagatelle: "eau/#bagatelle", "la-ferme": "eau/#la-ferme",
+  "cote-dor": "chantiers/#cote-dor", "storsun-1-2": "chantiers/#storsun-1-2", "storsun-3": "chantiers/#storsun-3",
+  "petite-riviere": "chantiers/#petite-riviere", "flic-en-flac": "chantiers/#flic-en-flac", "riviere-des-anguilles": "chantiers/#riviere-des-anguilles" };
+const racineFrontier = new URL(FRONTIER).pathname;
+if ([racineFrontier, racineFrontier + "index.html"].includes(location.pathname) && ANCIENNES[location.hash.slice(1)]) {
+  const cible = new URL(ANCIENNES[location.hash.slice(1)], FRONTIER);
+  cible.search = location.search;                      // garde ?lang=en
+  location.replace(cible.href); return;
+}
 let D;
-try { D = await (await fetch("../donnees/frontier.json")).json(); }
+try { D = await (await fetch(DONNEES)).json(); }
 catch { $("maj").textContent = tr("Les données n'ont pas pu être chargées.", "The data could not be loaded."); return; }
 
 // --- Dates et nombres dans la langue de la page ---
@@ -30,7 +45,7 @@ $("maj").textContent = tr(`Mis à jour le ${jour(D.maj)}.`, `Updated ${jour(D.ma
 
 // --- Chapeaux calculés ---
 const tot = D.total.dernier;
-$("eau-chapeau").innerHTML = tr(
+if ($("eau-chapeau")) $("eau-chapeau").innerHTML = tr(
   `Le ${jour(tot[0])}, les sept principaux réservoirs étaient <a href="${tot[2]}">remplis à ${P(tot[1])}, contre 64,6 % un an plus tôt</a>. Depuis mai 2026, chaque mois, les réserves nationales sont sous le plus bas niveau enregistré pour ce mois entre 2015 et 2025.`,
   `On ${jour(tot[0])}, the seven main reservoirs were <a href="${tot[2]}">${P(tot[1])} full, against 64.6% a year earlier</a>. Every month since May 2026, national storage has been below the lowest level recorded for that month between 2015 and 2025.`);
 
@@ -115,18 +130,18 @@ addEventListener("scroll", taire, { passive: true });
 function suivre(g, fn) { let w0 = 0; new ResizeObserver(() => { const w = g.clientWidth; if (w && w != w0) { w0 = w; fn(w); } }).observe(g); }
 const SAT = "#0f62fe", OFF = "#b45309", COU = "#8a4b08";
 
-// --- Carte des sites ---
-(() => {
+// --- Carte des sites (présentation) : liens vers les pages produit ---
+if ($("ile")) (() => {
   const lo = 57.28, la = -19.96, k = 560, c = Math.cos(20.25 * Math.PI / 180), X = l => (l - lo) * k * c + 4, Y = l => (la - l) * k, W = X(57.82), Ht = Y(-20.54);
   const s = $("ile"), dec = { "bagatelle": -9, "cote-dor": 9 };
   s.setAttribute("viewBox", `0 0 ${W.toFixed(0)} ${Ht.toFixed(0)}`);
   let h = `<path d="M${D.ile.map(p => X(p[0]).toFixed(1) + "," + Y(p[1]).toFixed(1)).join("L")}Z"/>`;
-  D.reservoirs.forEach((r, i) => { const xx = X(r.lon) + (dec[r.id] || 0); h += `<a href="#${r.id}" aria-label="${r.nom}"><circle cx="${xx}" cy="${Y(r.lat)}" r="11" fill="${SAT}" stroke="#fff" stroke-width="2"/><text x="${xx}" y="${Y(r.lat) + 4}">${i + 1}</text></a>`; $("l-res").innerHTML += `<li><span class="num">${i + 1}</span><a href="#${r.id}">${r.nom}</a></li>`; });
-  SITES.forEach((r, i) => { const n = i + 5, xx = X(r.lon) + (dec[r.id] || 0); h += `<a href="#${r.id}" aria-label="${r.nom}"><rect x="${xx - 10}" y="${Y(r.lat) - 10}" width="20" height="20" fill="#161616" stroke="#fff" stroke-width="2"/><text x="${xx}" y="${Y(r.lat) + 4}">${n}</text></a>`; $("l-cha").innerHTML += `<li><span class="num c">${n}</span><a href="#${r.id}">${r.nom}</a></li>`; });
+  D.reservoirs.forEach((r, i) => { const xx = X(r.lon) + (dec[r.id] || 0); h += `<a href="eau/#${r.id}" aria-label="${r.nom}"><circle cx="${xx}" cy="${Y(r.lat)}" r="11" fill="${SAT}" stroke="#fff" stroke-width="2"/><text x="${xx}" y="${Y(r.lat) + 4}">${i + 1}</text></a>`; $("l-res").innerHTML += `<li><span class="num">${i + 1}</span><a href="eau/#${r.id}">${r.nom}</a></li>`; });
+  SITES.forEach((r, i) => { const n = i + 5, xx = X(r.lon) + (dec[r.id] || 0); h += `<a href="chantiers/#${r.id}" aria-label="${r.nom}"><rect x="${xx - 10}" y="${Y(r.lat) - 10}" width="20" height="20" fill="#161616" stroke="#fff" stroke-width="2"/><text x="${xx}" y="${Y(r.lat) + 4}">${n}</text></a>`; $("l-cha").innerHTML += `<li><span class="num c">${n}</span><a href="chantiers/#${r.id}">${r.nom}</a></li>`; });
   s.innerHTML = h;
 })();
 
-$("lac").innerHTML = D.lac.map(([d, u]) => `<figure><img src="${u}" alt="${tr("Mare aux Vacoas le", "Mare aux Vacoas on")} ${jour(d)}"><figcaption>${jour(d)} · ${d2(D.surf[d])} ${tr("km² d'eau", "km² of water")}</figcaption></figure>`).join("");
+if ($("lac")) $("lac").innerHTML = D.lac.map(([d, u]) => `<figure><img src="${img(u)}" alt="${tr("Mare aux Vacoas le", "Mare aux Vacoas on")} ${jour(d)}"><figcaption>${jour(d)} · ${d2(D.surf[d])} ${tr("km² d'eau", "km² of water")}</figcaption></figure>`).join("");
 
 // --- Courbes de remplissage ---
 const mil = m => T(m + "-15"), N0 = T("2023-01-01"), N1 = T("2027-01-05");
@@ -152,9 +167,9 @@ function niveau(g, r, nom) {
     sv.onpointerleave = () => { taire(); vi.setAttribute("visibility", "hidden"); };
   });
 }
-niveau($("g-total"), D.total, tr("Les sept réservoirs", "All seven reservoirs"));
+if ($("g-total")) niveau($("g-total"), D.total, tr("Les sept réservoirs", "All seven reservoirs"));
 
-D.reservoirs.forEach(r => {
+if ($("res")) D.reservoirs.forEach(r => {
   const o = r.dernier, q = r.bande[o[0].slice(5, 7) - 1], e = document.createElement("article"), ec = Math.round(o[1] - q[2]), fin = new Date(T(o[0]) + r.jours20 * 864e5), an = q[3] == 11 ? 2015 : 2020;
   e.className = "res"; e.id = r.id;
   const moisUsuel = EN ? MO[o[0].slice(5, 7) - 1] : `de ${MOL[o[0].slice(5, 7) - 1]}`;
@@ -173,7 +188,7 @@ D.reservoirs.forEach(r => {
 });
 
 // --- Pluie ---
-suivre($("g-pluie"), w => {
+if ($("g-pluie")) suivre($("g-pluie"), w => {
   const g = $("g-pluie"), G = 44, h = 140, mx = Math.max(...D.pluie.map(p => p[3])) * 1.02, y = v => 8 + h * (1 - Math.min(v, mx) / mx), pas = (w - G - 6) / 48; let s = "";
   [0, 100, 200].forEach(v => s += `<line x1="${G}" x2="${w - 6}" y1="${y(v)}" y2="${y(v)}" stroke="${v == 100 ? "#6f6f6f" : "#e0e0e0"}"/><text x="${G - 6}" y="${y(v) + 4}" text-anchor="end">${v}${PCT}</text>`);
   D.pluie.forEach(p => { const i = (p[0].slice(0, 4) - 2023) * 12 + +p[0].slice(5) - 1; s += `<rect x="${G + i * pas + 1}" width="${Math.max(2, pas - 2)}" y="${y(p[3])}" height="${y(0) - y(p[3])}" fill="${p[2] == "official" ? "#2f6bc4" : "#a8c6e5"}"/>`; });
@@ -185,7 +200,7 @@ suivre($("g-pluie"), w => {
 });
 
 // --- Zones ---
-(() => {
+if ($("z-m1")) (() => {
   const Q = D.zones, V = Q.zones, an = Q.an;
   const E = {
     A: [tr("Un jour sur deux, 3 h – 8 h", "Every other day, 03:00–08:00"), "#08306b"],
@@ -231,9 +246,8 @@ suivre($("g-pluie"), w => {
 })();
 
 // --- Coupures de courant ---
-(() => {
+if ($("c-chapeau")) (() => {
   const K = D.coupures, c = K.compar, a = +K.an;
-  $("z-pl").textContent = P(D.zones.places);
   $("c-chapeau").innerHTML = tr(
     `Le Central Electricity Board publie sur son site les coupures de courant par localité. <b>${f(K.n)}</b> avis locaux ont été relevés en ${a}, pour une durée typique de <b>${d1(K.mediane)}</b> heures. Sur les sept mois couverts en entier chaque année, les avis ont augmenté de <b>${Math.round(100 * (c[a] / c[a - 1] - 1))}${PCT}</b> entre ${a - 1} et ${a}.`,
     `The Central Electricity Board lists power cuts by locality on its website. <b>${f(K.n)}</b> local notices were recorded in ${a}, for a typical duration of <b>${d1(K.mediane)}</b> hours. Over the seven months fully covered in every year, notices rose <b>${Math.round(100 * (c[a] / c[a - 1] - 1))}%</b> from ${a - 1} to ${a}.`);
@@ -266,18 +280,40 @@ suivre($("g-pluie"), w => {
 })();
 
 // --- Chantiers ---
-$("b-tab").innerHTML = SITES.map(s => `<tr><td><a href="#${s.id}">${s.nom}</a></td><td>${s.an}</td><td>${s.vu}</td></tr>`).join("");
-SITES.forEach(s => {
+if ($("b-tab")) $("b-tab").innerHTML = SITES.map(s => `<tr><td><a href="#${s.id}">${s.nom}</a></td><td>${s.an}</td><td>${s.vu}</td></tr>`).join("");
+if ($("sites")) SITES.forEach(s => {
   const I = D.chantiers[s.id], e = document.createElement("article"); e.className = "site"; e.id = s.id;
-  e.innerHTML = `<h3>${s.nom}</h3><p class="annonce">${s.fiche}</p><div class="vue-site"><figure><img src="${I[0][1]}" loading="lazy" alt="${s.nom}, ${jour(I[0][0])}"><figcaption>${tr("Avant", "Before")}${EN ? ":" : " :"} ${jour(I[0][0])}</figcaption></figure><figure><img alt="" loading="lazy"><figcaption></figcaption></figure></div>
+  e.innerHTML = `<h3>${s.nom}</h3><p class="annonce">${s.fiche}</p><div class="vue-site"><figure><img src="${img(I[0][1])}" loading="lazy" alt="${s.nom}, ${jour(I[0][0])}"><figcaption>${tr("Avant", "Before")}${EN ? ":" : " :"} ${jour(I[0][0])}</figcaption></figure><figure><img alt="" loading="lazy"><figcaption></figcaption></figure></div>
   ${I.length > 2 ? `<div class="dates" role="group" aria-label="${tr("Choisir la seconde image", "Choose the second image")}">${I.slice(1).map(([d]) => `<button type="button" data-d="${d}">${jour(d)}</button>`).join("")}</div>` : ""}
   <ol class="jalons">${s.t.map(([d, k, x]) => `<li class="${k}"><time>${d}</time><span>${k == "s" ? "Satellite" : "Document"}</span><p>${EN ? x.replace(" ; ", "; ") : x}</p></li>`).join("")}</ol>
   <div class="niveaux"><div><h4>${tr("Déduit", "Deduced")}</h4><p>${s.d}</p></div><div><h4>${tr("Supposé", "Assumed")}</h4><p>${s.s}</p></div></div>`;
   const fg = e.querySelectorAll("figure")[1];
-  const mettre = d => { const i = I.find(x => x[0] == d); fg.firstChild.src = i[1]; fg.firstChild.alt = `${s.nom}, ${jour(d)}`; fg.lastChild.textContent = (d == I.at(-1)[0] ? tr("Dernière image claire : ", "Latest clear image: ") : "") + jour(d); e.querySelectorAll("button").forEach(bt => bt.setAttribute("aria-pressed", bt.dataset.d == d)); };
+  const mettre = d => { const i = I.find(x => x[0] == d); fg.firstChild.src = img(i[1]); fg.firstChild.alt = `${s.nom}, ${jour(d)}`; fg.lastChild.textContent = (d == I.at(-1)[0] ? tr("Dernière image claire : ", "Latest clear image: ") : "") + jour(d); e.querySelectorAll("button").forEach(bt => bt.setAttribute("aria-pressed", bt.dataset.d == d)); };
   e.querySelectorAll("button").forEach(bt => bt.onclick = () => mettre(bt.dataset.d));
   mettre(I.at(-1)[0]); $("sites").append(e);
 });
+
+// --- Présentation : une carte par produit, avec son chiffre du moment ---
+if ($("produits")) {
+  const tot = D.total.dernier, K = D.coupures, a = +K.an, hausse = Math.round(100 * (K.compar[a] / K.compar[a - 1] - 1));
+  $("chiffre-eau").textContent = P(tot[1]);
+  $("legende-eau").textContent = tr(`remplissage des sept réservoirs le ${jour(tot[0])}, contre 64,6 % un an plus tôt`, `fill level of the seven reservoirs on ${jour(tot[0])}, against 64.6% a year earlier`);
+  $("visuel-eau").innerHTML = `<img src="${img(D.lac.at(-1)[1])}" alt="${tr("Mare aux Vacoas le", "Mare aux Vacoas on")} ${jour(D.lac.at(-1)[0])}">`;
+  $("chiffre-coupures").textContent = f(K.n);
+  $("legende-coupures").textContent = tr(`avis de coupure de courant en ${a}, ${hausse > 0 ? "+" : ""}${hausse} % sur les mois comparables`, `power cut notices in ${a}, ${hausse > 0 ? "+" : ""}${hausse}% over comparable months`);
+  const mx = Math.max(...K.mois.map(m => m.n)), n = K.mois.length;
+  $("visuel-coupures").innerHTML = `<svg viewBox="0 0 ${n * 6} 100" preserveAspectRatio="none" aria-hidden="true">${K.mois.map((m, i) => `<rect x="${i * 6 + 1}" width="4" y="${100 - 92 * m.n / mx}" height="${92 * m.n / mx}" fill="${m.complet ? COU : "#e3c9a4"}"/>`).join("")}</svg>`;
+  const derniere = Object.values(D.chantiers).map(l => l.at(-1)[0]).sort().at(-1);
+  $("chiffre-chantiers").textContent = f(SITES.length);
+  $("legende-chantiers").textContent = tr(`chantiers suivis ; dernière image claire le ${jour(derniere)}`, `sites tracked; latest clear image ${jour(derniere)}`);
+  $("visuel-chantiers").innerHTML = `<img src="${img(D.chantiers["storsun-3"].at(-1)[1])}" alt="Stor'Sun 3, ${jour(D.chantiers["storsun-3"].at(-1)[0])}">`;
+  const Z = D.zones.zones, grandes = Z.filter(z => z.chambres >= 1000), top = grandes.reduce((x, y) => x.jours > y.jours ? x : y);
+  $("chiffre-zones").textContent = f(top.jours);
+  $("legende-zones").textContent = tr(`jours avec un avis de coupure en ${D.zones.an} à ${zone(top.z)}, la zone de plus de 1 000 chambres la plus citée`, `days with a power cut notice in ${D.zones.an} in ${top.z}, the most listed area with over 1,000 rooms`);
+  const lo = D.ile.map(p => p[0]), la = D.ile.map(p => p[1]), x0 = Math.min(...lo), y1 = Math.max(...la), k = 300 / (Math.max(...lo) - x0), hh = (y1 - Math.min(...la)) * k * 1.066;
+  const X = v => 10 + (v - x0) * k, Y = v => 10 + (y1 - v) * k * 1.066;
+  $("visuel-zones").innerHTML = `<svg viewBox="0 0 320 ${Math.round(hh + 20)}" aria-hidden="true"><path d="M${D.ile.map(p => X(p[0]).toFixed(1) + "," + Y(p[1]).toFixed(1)).join("L")}Z" fill="#e8ecf1"/>${Z.filter(z => z.jours).sort((x, y) => y.jours - x.jours).map(z => `<circle cx="${X(z.lon).toFixed(1)}" cy="${Y(z.lat).toFixed(1)}" r="${(Math.sqrt(z.jours) * 1.5).toFixed(1)}" fill="${COU}" fill-opacity=".75" stroke="#fff"/>`).join("")}</svg>`;
+}
 
 // Arrivée par un lien vers une section (#eau, #chantiers…) : y aller une fois la page dessinée
 if (location.hash) { const cible = document.querySelector(location.hash); if (cible) cible.scrollIntoView(); }

@@ -5,18 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title data-en="Data &amp; Methodology — CastorQ Research">Données et méthode — CastorQ Research</title>
 <meta name="description" content="Répertoire des sources de CastorQ Research : couverture, licence, fiabilité, limites et date de mise à jour. Contrôles, méthode et code source." data-en="CastorQ Research source register: coverage, licence, reliability, limits and update date. Controls, method and source code.">
-<link rel="stylesheet" href="../assets/castorq.css?v=2bbd8a21">
+<link rel="stylesheet" href="../assets/castorq.css?v=f442caf0">
 </head>
 <body>
 <div class="page">
   <div class="nav">
     <a class="logo" href="../">CastorQ Research</a>
-    <nav aria-label="Rubriques du site">
-      <a href="../">Accueil</a>
-      <a href="../actifs/">Actifs et garanties</a>
-      <a href="../marches/">Marchés</a>
-      <a href="../donnees-methode/" aria-current="page">Données et méthode</a>
-    </nav>
+    <nav aria-label="Rubriques du site"><a href="../">Accueil</a><a href="../europe/">Europe</a><a href="../frontier/">Frontier</a><a href="../donnees-methode/">Données et méthode</a></nav>
   </div>
   <header>
     <nav class="fil" aria-label="Fil d'Ariane" data-en-aria-label="Breadcrumb"><ol><li><a href="../" data-en="Home">Accueil</a></li><li aria-current="page" data-en="Data &amp; Methodology">Données et méthode</li></ol></nav>
@@ -80,13 +75,50 @@
     </div>
     <details class="bloc-controles"><summary id="resume-contexte" data-en="Controls">Contrôles</summary><ul class="controles" id="controles-contexte"></ul></details>
 
-    <h3 class="sous-section" id="frontier">Frontier : Maurice</h3>
-    <p class="chapeau"><a href="../frontier/">Frontier › Maurice</a></p>
+    <h3 class="sous-section" id="frontier" data-en="Frontier: Mauritius">Frontier : Maurice</h3>
+    <p class="chapeau"><a href="../frontier/" data-en="Frontier overview">Présentation de Frontier</a></p>
     <div class="definitions">
-      <div><h3>Sources</h3><p data-en="Copernicus Sentinel-1 (radar) and Sentinel-2 (optical) images, processed by CastorQ; official reservoir levels (Water Resources Commission, Statistics Mauritius); Central Electricity Board power cut notices; Meteorological Services rainfall; Tourism Authority list of licensed hotels; outline of the island: Natural Earth.">Images Copernicus Sentinel-1 (radar) et Sentinel-2 (optique), traitées par CastorQ ; niveaux officiels des réservoirs (Water Resources Commission, Statistics Mauritius) ; avis de coupure du Central Electricity Board ; pluie des Meteorological Services ; liste des hôtels agréés de la Tourism Authority ; contour de l'île : Natural Earth.</p></div>
       <div><h3 data-en="Status">Statut</h3><p data-en="V1, published directly. Each measure states the date of the images, its source and its known margin of error. Measures not yet checked against an official figure are marked “not calibrated”.">V1, publiée directement. Chaque mesure indique la date des images, sa source et sa marge d'erreur connue. Les mesures pas encore vérifiées contre un chiffre officiel portent la mention « non calibré ».</p></div>
-      <div><h3 data-en="What stays private">Ce qui reste privé</h3><p data-en="The detailed site-by-site database and the full history stay in a private repository. The page publishes results, maps and charts.">La base détaillée par site et l'historique complet restent dans un dépôt privé. La page publie les résultats, les cartes et les graphiques.</p></div>
+      <div><h3 data-en="What stays private">Ce qui reste privé</h3><p data-en="The detailed site-by-site database and the full history stay in a private repository. The pages publish results, maps and charts.">La base détaillée par site et l'historique complet restent dans un dépôt privé. Les pages publient les résultats, les cartes et les graphiques.</p></div>
+      <div><h3 data-en="Reuse rights">Droits de réutilisation</h3><p data-en="Copernicus images and OpenStreetMap positions allow commercial reuse with attribution. Several Mauritian official sources require permission for uses other than reproduction with the source: see the source register above.">Les images Copernicus et les positions OpenStreetMap permettent un usage commercial avec mention. Plusieurs sources officielles mauriciennes demandent un accord pour tout usage autre que la reproduction avec la source : voir le répertoire des sources plus haut.</p></div>
     </div>
+    <h4 class="sous-produit" id="frontier-eau"><a href="../frontier/eau/">Water Stress Index</a></h4>
+    <ul class="methode">
+      <li data-en="<b>One series, no gap.</b> Each month uses the official monthly average when it exists (to December 2025), then the average of the official bulletins found for that month. March 2026 is the only month without a bulletin giving these four reservoirs: its value comes from radar. Nothing is interpolated."><b>Une série, sans trou.</b> Chaque mois utilise la moyenne mensuelle officielle quand elle existe (jusqu'à décembre 2025), puis la moyenne des bulletins officiels trouvés pour ce mois. Mars 2026 est le seul mois sans bulletin donnant ces quatre réservoirs : sa valeur vient du radar. Rien n'est interpolé.</li>
+      <li data-en="<b>Radar.</b> Sentinel-1, 10 m, since May 2025. Calm water returns little signal, so its surface can be measured through clouds and at night. The surface is converted into a fill rate with a curve fitted on official levels."><b>Radar.</b> Sentinel-1, 10 m, depuis mai 2025. Une eau calme renvoie peu de signal : sa surface se mesure à travers les nuages et de nuit. La surface est convertie en taux de remplissage par une courbe ajustée sur les niveaux officiels.</li>
+      <li data-en="<b>Radar error.</b> Tested by hiding all data within 45 days of each pass. The typical gap is given for each reservoir. Because the curve is fitted on official levels, radar confirms their movement, not their absolute accuracy."><b>Erreur du radar.</b> Testée en masquant toutes les données à moins de 45 jours de chaque passage. L'écart type est donné pour chaque réservoir. Comme la courbe est ajustée sur les niveaux officiels, le radar confirme leur mouvement, pas leur exactitude absolue.</li>
+      <li data-en="<b>Pace.</b> The 20% date extends the change of the last weeks in a straight line. It is arithmetic, not a forecast: summer rain can reverse it quickly."><b>Rythme.</b> La date des 20 % prolonge en ligne droite l'évolution des dernières semaines. C'est de l'arithmétique, pas une prévision : les pluies d'été peuvent l'inverser vite.</li>
+      <li data-en="<b>Official levels.</b> Bulletins of the Water Resources Commission are read through the press. For 2020 and 2021, the published national total differs from the sum of the reservoirs by up to 7 points, so the range should be read with care."><b>Niveaux officiels.</b> Les bulletins de la Water Resources Commission sont lus dans la presse. Pour 2020 et 2021, le total national publié s'écarte de la somme des réservoirs de jusqu'à 7 points : la fourchette se lit avec prudence.</li>
+      <li data-en="<b>Rainfall.</b> Official values for the whole island. June 2026 was not found and is estimated from CHIRPS v3 satellite rainfall, scaled to official data (correlation 0.95 over 34 months)."><b>Pluie.</b> Valeurs officielles pour l'ensemble de l'île. Juin 2026 est introuvable et estimé à partir des pluies satellite CHIRPS v3, calées sur les données officielles (corrélation de 0,95 sur 34 mois).</li>
+      <li data-en="<b>Known limits.</b> Wind can roughen the water and disturb a radar pass. Sentinel-2 images are often blocked by clouds, which is why they no longer drive the water series."><b>Limites connues.</b> Le vent peut rider l'eau et perturber un passage radar. Les images Sentinel-2 sont souvent masquées par les nuages : c'est pourquoi elles ne pilotent plus la série de l'eau.</li>
+    </ul>
+    <h4 class="sous-produit" id="frontier-coupures"><a href="../frontier/coupures/">Power Cut Tracker</a></h4>
+    <ul class="methode">
+      <li data-en="<b>Power cuts.</b> One notice is one locality and one time slot, so a single fault can produce several notices. Not every cut is listed, and short faults at night are probably missed: on the night of 23 December 2026, the press reported cuts in several regions while the list shows very few. The list was not read for most of mid-April to mid-June 2025 and on several days of October and November 2026. Times are those announced, not actual restoration times."><b>Coupures.</b> Un avis correspond à une localité et un créneau : une seule panne peut produire plusieurs avis. Toutes les coupures ne sont pas listées, et les pannes courtes de nuit échappent sans doute au relevé : la nuit du 23 décembre 2026, la presse a signalé des coupures dans plusieurs régions alors que la liste en montre très peu. La liste n'a pas été lue la plupart du temps entre mi-avril et mi-juin 2025, ni plusieurs jours en octobre et novembre 2026. Les horaires sont ceux annoncés, pas ceux du rétablissement réel.</li>
+      <li data-en="<b>Comparing years.</b> The increase is calculated on January to March, July to September and December only. More notices can mean more cuts, or better reporting; the data cannot separate the two."><b>Comparer les années.</b> La hausse est calculée sur janvier à mars, juillet à septembre et décembre seulement. Plus d'avis peut signifier plus de coupures, ou une meilleure publication ; les données ne permettent pas de trancher.</li>
+      <li data-en="<b>District rates.</b> Population estimates for 2021, and 2025 for Rodrigues."><b>Taux par district.</b> Estimations de population 2021, et 2025 pour Rodrigues.</li>
+    </ul>
+    <h4 class="sous-produit" id="frontier-chantiers"><a href="../frontier/chantiers/">Build Tracker</a></h4>
+    <ul class="methode">
+      <li data-en="<b>Dating a site.</b> Milestones are read by eye on clear images. The change happened between the date shown and the previous clear image. Vegetation indices are not used to judge progress: harvests, and grass growing under solar panels, give false signals."><b>Dater un chantier.</b> Les jalons sont lus à l'œil sur les images claires. Le changement a eu lieu entre la date indiquée et l'image claire précédente. Les indices de végétation ne servent pas à juger l'avancement : les récoltes, et l'herbe qui pousse sous les panneaux, donnent de faux signaux.</li>
+      <li data-en="<b>Construction sites.</b> Areas are read on the image and rounded; expect an error of about 10%. No ground check has been made yet."><b>Chantiers.</b> Les surfaces sont lues sur l'image et arrondies : compter environ 10 % d'erreur. Aucun contrôle sur le terrain n'a encore été fait.</li>
+    </ul>
+    <h4 class="sous-produit" id="frontier-zones"><a href="../frontier/zones/">Area Exposure</a></h4>
+    <ul class="methode">
+      <li><span data-en="<b>Areas.</b> Each locality and hotel is assigned to one of 33 areas, by nearest centre or, for some names, by hand."><b>Zones.</b> Chaque localité et chaque hôtel est rattaché à l'une des 33 zones, au centre le plus proche ou, pour certains noms, à la main.</span> <span id="z-pl"></span> <span data-en="of the notices since 2023 could be placed. Boundaries are ours, not administrative.">des avis depuis 2023 ont pu être placés. Les limites sont les nôtres, pas des limites administratives.</span></li>
+      <li data-en="<b>Hotels.</b> The <a href=&quot;https://www.tourismauthority.mu/accomodation/&quot;>public list of the Tourism Authority</a>: 110 licensed hotels and 13,849 rooms, close to the 14,112 rooms in operation <a href=&quot;https://statsmauritius.govmu.org/Documents/Statistics/ESI/2026/EI1910/Tourism_Yr%2025_270226.pdf&quot;>counted by Statistics Mauritius</a> at the end of 2025. Guest houses and rentals are left out."><b>Hôtels.</b> La <a href="https://www.tourismauthority.mu/accomodation/">liste publique de la Tourism Authority</a> : 110 hôtels agréés et 13 849 chambres, proche des 14 112 chambres en activité <a href="https://statsmauritius.govmu.org/Documents/Statistics/ESI/2026/EI1910/Tourism_Yr%2025_270226.pdf">comptées par Statistics Mauritius</a> fin 2025. Chambres d'hôtes et locations sont exclues.</li>
+      <li data-en="<b>Water regime.</b> From notices of the Central Water Authority and press reports found on 31 December 2026, matched by region: north, east, south and Port Louis since 5 August 2026, Vacoas, Phoenix, Saint-Pierre and Curepipe since October 2026, and the rest of Plaines Wilhems and Moka since 17 June 2026. For Rivière Noire, the notices do not list every locality."><b>Régime de distribution.</b> D'après les avis de la Central Water Authority et des articles de presse relevés le 31 décembre 2026, rapprochés par région : nord, est, sud et Port-Louis depuis le 5 août 2026, Vacoas, Phoenix, Saint-Pierre et Curepipe depuis octobre 2026, le reste des Plaines Wilhems et Moka depuis le 17 juin 2026. Pour Rivière Noire, les avis ne citent pas toutes les localités.</li>
+      <li data-en="<b>Lasting ranking.</b> Average of 2023 to 2025 against 2026, on the seven months fully covered in every year. Part of the stability comes from town size."><b>Classement durable.</b> Moyenne 2023-2025 contre 2026, sur les sept mois couverts en entier chaque année. Une partie de la stabilité vient de la taille des villes.</li>
+    </ul>
+    <ul class="methode credits">
+      <li data-en="<b>Credits.</b> Contains modified Copernicus Sentinel data 2023–2026, accessed through Earth Search and Microsoft Planetary Computer. Official statistics: Water Resources Commission, Statistics Mauritius, Mauritius Meteorological Services. Rainfall estimates: CHIRPS v3, Climate Hazards Center, UC Santa Barbara. Press bulletins located with an <a href=&quot;https://github.com/MrSunshyne/mauritius-dataset-reservoirs&quot;>open index</a>. Power cut notices: Central Electricity Board, collected by an <a href=&quot;https://github.com/MrSunshyne/mauritius-dataset-electricity&quot;>open project</a> not affiliated with it. Locality positions: <a href=&quot;https://www.openstreetmap.org/copyright&quot;>© OpenStreetMap contributors</a>. Coastline: Natural Earth. Official figures belong to their producers; CastorQ publishes its own calculations from them."><b>Crédits.</b> Contains modified Copernicus Sentinel data 2023–2026, via Earth Search et Microsoft Planetary Computer. Statistiques officielles : Water Resources Commission, Statistics Mauritius, Mauritius Meteorological Services. Estimations de pluie : CHIRPS v3, Climate Hazards Center, UC Santa Barbara. Bulletins de presse repérés grâce à un <a href="https://github.com/MrSunshyne/mauritius-dataset-reservoirs">index ouvert</a>. Avis de coupure : Central Electricity Board, collectés par un <a href="https://github.com/MrSunshyne/mauritius-dataset-electricity">projet ouvert</a> qui ne lui est pas affilié. Positions des localités : <a href="https://www.openstreetmap.org/copyright">© contributeurs OpenStreetMap</a>. Contour de l'île : Natural Earth. Les chiffres officiels appartiennent à leurs producteurs ; CastorQ publie ses propres calculs à partir d'eux.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2 id="verticales" data-en="ABF verticals: composition">Verticales ABF : composition</h2>
+    <p class="chapeau" data-en="How the tracked sectors are grouped by type of collateral. A vertical's rate pools the defaults and companies of its components (commercial companies, 12 months), and is shown only from 20 defaults. It measures borrower stress in those sectors, not the performance of an ABF portfolio. Trade receivables and real estate rest on broad NAF sectors until dedicated series are built.">Comment les secteurs suivis sont regroupés par type de garantie. Le taux d'une verticale additionne les défaillances et les sociétés de ses composantes (sociétés commerciales, 12 mois) ; il n'est affiché qu'à partir de 20 défaillances. Il mesure le stress des emprunteurs de ces secteurs, pas la performance d'un portefeuille ABF. Créances commerciales et immobilier reposent sur des grands secteurs NAF, en attendant des séries dédiées.</p>
+    <div class="tableau-defile" style="max-height:none"><table id="table-verticales"><thead><tr><th data-en="Vertical">Verticale</th><th data-en="Collateral">Garantie</th><th data-en="Components">Composantes</th></tr></thead><tbody></tbody></table></div>
   </section>
 
   <section>
@@ -111,12 +143,25 @@
 <div class="bulle" id="bulle" role="tooltip"></div>
 <script src="../assets/langue.js?v=ee2d2d89"></script>
 <script src="../assets/dico_en.js?v=7a4e4872"></script>
-<script src="../assets/entete.js?v=af169a29"></script>
+<script src="../assets/entete.js?v=6752df8a"></script>
 <script src="../assets/commun.js?v=49739142"></script>
 <script src="../assets/composants.js?v=fe1c666d"></script>
 <script>
 "use strict";
 const lire = f => fetch("../donnees/" + f).then(r => r.json());
+// Verticales ABF : composition lue dans entete.js (une seule définition pour tout le site)
+lire("indice1.json").then(d => {
+  const nomSecteur = (s, sous) => { const x = d.secteurs.find(y => y.secteur === s && y.sous_secteur === (sous || "total")); return x ? lbl(x.nom).replace(/^(dont|of which) /, "") : s; };
+  const nomGrand = c => { const g = d.grands_secteurs.find(y => y.code === c); return g ? `${lbl(g.nom)} (${c})` : c; };
+  document.querySelector("#table-verticales tbody").innerHTML = CQ_ENTETE.VERTICALES.map(v => {
+    const comp = v.composants ? v.composants.map(([s, sous]) => sous ? `${nomSecteur(s)}${tr(" : ", ": ")}${sous.map(x => nomSecteur(s, x)).join(", ")}` : nomSecteur(s)).join(tr(" ; ", "; "))
+      : v.sections ? tr("Grands secteurs : ", "Broad sectors: ") + v.sections.map(nomGrand).join(", ") : tr("Non mesuré", "Not measured");
+    return `<tr><td><b>${tr(v.fr, v.en)}</b></td><td>${tr(...v.gar)}</td><td>${comp}</td></tr>`;
+  }).join("");
+}).catch(() => {});
+fetch("../donnees/frontier.json").then(r => r.json()).then(f => {
+  const e = document.getElementById("z-pl"); if (e) e.textContent = f.zones.places.toLocaleString(LOC, { maximumFractionDigits: 1 }) + PCT;
+}).catch(() => {});
 // Contrôles : même affichage pour toutes les séries. Codes Eurostat et décimales mis en clair.
 const enClair = x => EN
   ? lbl(x.replace("CP021", "alcoholic beverages").replace("EU27_2020", "European Union").replace(", FR)", ", France)")

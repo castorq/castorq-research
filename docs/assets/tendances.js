@@ -129,7 +129,13 @@
   window.chargerTendances = function () {
     if (T) return;
     fetch(DONNEES).then(r => r.json()).then(d => {
-      T = d; afficher();
+      T = d;
+      // Secteurs rangés par verticale ABF (entete.js), comme sur la page Credit Monitor
+      if (typeof CQ_ENTETE !== "undefined") {
+        const rang = id => CQ_ENTETE.VERTICALES.findIndex(v => v.composants && v.composants.some(c => c[0] === id));
+        T.secteurs = T.secteurs.map((s, i) => [s, i]).sort((x, y) => rang(x[0].secteur) - rang(y[0].secteur) || x[1] - y[1]).map(x => x[0]);
+      }
+      afficher();
       const demande = T.secteurs.find(s => s.secteur === CQ.adresse.lire("secteur")); if (demande) zoom(demande);
       $("tend-zoom").addEventListener("close", () => { CQ.adresse.ecrire({ secteur: null }); $("tend-choix").value = ""; });
       $("tend-zoom").addEventListener("click", e => { if (e.target === $("tend-zoom")) $("tend-zoom").close(); });

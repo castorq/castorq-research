@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-en="Frontier · Area Exposure · Mauritius (V1) — CastorQ Research">Frontier · Area Exposure · Maurice (V1) — CastorQ Research</title>
+<meta name="description" content="Où se trouvent les hôtels par rapport aux restrictions d'eau et aux coupures de courant : un premier tri des sites à interroger avant un prêt ou une location d'équipement." data-en="Where hotels sit relative to water restrictions and power cuts: a first screen of which sites to question before a loan or an equipment lease.">
+<link rel="stylesheet" href="../../assets/castorq.css?v=f442caf0">
+<link rel="stylesheet" href="../../assets/frontier.css?v=ea6fe4be">
+</head>
+<body class="frontier">
+<div class="page">
+  <div class="nav">
+    <a class="logo" href="../../">CastorQ Research</a>
+    <nav aria-label="Rubriques du site"><a href="../../">Accueil</a><a href="../../europe/">Europe</a><a href="../../frontier/">Frontier</a><a href="../../donnees-methode/">Données et méthode</a></nav>
+  </div>
+  <header>
+    <nav class="fil" aria-label="Fil d'Ariane" data-en-aria-label="Breadcrumb"><ol><li><a href="../../" data-en="Home">Accueil</a></li><li><a href="../">Frontier</a></li><li aria-current="page">Area Exposure</li></ol></nav>
+    <div class="marque" style="color:var(--frontier)" data-en="Frontier · Mauritius · Area Exposure">Frontier · Maurice · Area Exposure</div>
+    <h1 data-en="Water, power cuts and hotels, area by area">Eau, coupures et hôtels, zone par zone</h1>
+    <p class="sous-titre" data-en="Where hotels sit relative to water restrictions and power cuts: a first screen of which sites to question before a loan or an equipment lease.">Où se trouvent les hôtels par rapport aux restrictions d'eau et aux coupures de courant : un premier tri des sites à interroger avant un prêt ou une location d'équipement.</p>
+    <p class="meta"><span class="v1">V1</span><span class="v1" data-en="Not calibrated">Non calibré</span><span id="maj" data-en="Loading data…">Chargement des données…</span></p>
+  </header>
+  <nav class="themes" aria-label="Produits Frontier" data-en-aria-label="Frontier products">
+    <a href="../" data-en="Overview">Présentation</a>
+    <a href="../eau/">Water Stress Index</a>
+    <a href="../coupures/">Power Cut Tracker</a>
+    <a href="../chantiers/">Build Tracker</a>
+    <a href="../zones/" aria-current="page">Area Exposure</a>
+  </nav>
+
+  <section id="zones" class="produit">
+<p class="chapeau"><span data-en="Tap water, power cuts and hotel rooms, side by side for">Eau du robinet, coupures de courant et chambres d'hôtel, côte à côte pour</span> <span id="z-n"></span> <span data-en="areas. The three measures stay separate: there is no overall score.">zones. Les trois mesures restent séparées : il n'y a pas de note globale.</span></p>
+    <div class="trio">
+      <figure><figcaption><b data-en="Hotel rooms">Chambres d'hôtel</b><br><span data-en="Licensed hotels, circle size = rooms">Hôtels agréés, taille du cercle = chambres</span></figcaption><svg class="ile" id="z-m1" role="img" aria-label="Carte des chambres d'hôtel par zone" data-en-aria-label="Map of hotel rooms by area"></svg></figure>
+      <figure><figcaption><b><span data-en="Days with a power cut notice,">Jours avec un avis de coupure,</span> <span class="z-an"></span></b><br><span data-en="Circle size = number of days">Taille du cercle = nombre de jours</span></figcaption><svg class="ile" id="z-m2" role="img" aria-label="Carte des jours avec un avis de coupure par zone" data-en-aria-label="Map of days with a power cut notice by area"></svg></figure>
+      <figure><figcaption><b data-en="Tap water">Eau du robinet</b><br><span data-en="Supply regime from public notices">Régime de distribution d'après les avis publics</span></figcaption><svg class="ile" id="z-m3" role="img" aria-label="Carte du régime de distribution d'eau par zone" data-en-aria-label="Map of water supply regime by area"></svg><div class="legende-mini cle" id="z-cle"></div></figure>
+    </div>
+    <div class="constats" id="z-constats"></div>
+    <article class="res"><h3 data-en="Area by area">Zone par zone</h3>
+      <div class="dates" id="z-tri" style="margin-top:12px"></div>
+      <div id="z-bloc"></div>
+      <p class="aide" style="margin-top:10px" data-en="* 2023, 2024, 2025 and 2026, over the seven months fully covered in every year. Evening or night: cuts starting between 18:00 and 06:00. A notice names one locality and one time slot. It does not mean that every building in the area lost power, and towns with many streets collect more notices.">* 2023, 2024, 2025 et 2026, sur les sept mois couverts en entier chaque année. Soir ou nuit : coupures qui commencent entre 18 h et 6 h. Un avis désigne une localité et un créneau. Il ne signifie pas que tous les bâtiments de la zone ont été privés de courant, et les villes qui ont beaucoup de rues cumulent plus d'avis.</p></article>
+    <article class="res"><h3 data-en="Does the ranking last?">Le classement dure-t-il ?</h3><p><span data-en="Yes, so far. The areas most often listed between 2023 and 2025 were largely the same in 2026: the rank correlation is">Oui, jusqu'ici. Les zones les plus souvent citées de 2023 à 2025 sont en grande partie les mêmes en 2026 : la corrélation des rangs est de</span> <b id="z-rho"></b> <span data-en="across all areas, and">sur l'ensemble des zones, et de</span> <b id="z-rhoh"></b> <span data-en="across the">sur les</span> <span id="z-nh"></span> <span data-en="areas with at least 100 hotel rooms (1 would be an identical order). Past notices are therefore a reasonable first guide to where cuts will be listed next. They do not predict the date of a cut.">zones qui comptent au moins 100 chambres d'hôtel (1 correspondrait à un ordre identique). Les avis passés sont donc un premier repère raisonnable pour savoir où les prochaines coupures seront annoncées. Ils ne disent pas quand.</span></p></article>
+    <article class="res"><h3 data-en="Why hotels">Pourquoi les hôtels</h3><p data-en="Accommodation and food services owed banks and non-bank deposit takers MUR 39.2 billion in May 2026, of which 93.6% was hotel lending, <a href=&quot;https://www.careratingsafrica.com/uploads/global-reports/Hospitality_Sector.pdf&quot;>according to CARE Ratings Africa</a>. In a 2025 survey of 41 accommodation providers, <a href=&quot;https://documents1.worldbank.org/curated/en/099020926131038402/txt/P506721-3e68421f-5538-4119-b787-d2ed69c1afcf.txt&quot;>quoted by the World Bank</a>, 63% of hotel operators on the main island said that freshwater shortages significantly disrupted their operations.">L'hébergement et la restauration devaient 39,2 milliards de roupies aux banques et aux institutions de dépôt non bancaires en mai 2026, dont 93,6 % au titre de l'hôtellerie, <a href="https://www.careratingsafrica.com/uploads/global-reports/Hospitality_Sector.pdf">selon CARE Ratings Africa</a>. Dans une enquête de 2025 auprès de 41 hébergeurs, <a href="https://documents1.worldbank.org/curated/en/099020926131038402/txt/P506721-3e68421f-5538-4119-b787-d2ed69c1afcf.txt">citée par la Banque mondiale</a>, 63 % des hôteliers de l'île principale déclaraient que les pénuries d'eau douce perturbaient nettement leur activité.</p></article>
+    <div class="lecture"><h3 data-en="Business reading">Lecture économique</h3>
+      <p data-en="The need is to know which sites to question first, before a renewal, a loan or an equipment lease. The financeable assets are water storage, desalination, batteries and generator replacement, sized on the area's record and then on the site's own log. The credit risk sits with sites that have no reserve of their own, which this map cannot see: insurers, lenders and equipment lessors would pay for the combination of the two.">Le besoin : savoir quels sites interroger en premier, avant un renouvellement, un prêt ou une location d'équipement. Les actifs finançables : stockage d'eau, dessalement, batteries et remplacement des groupes électrogènes, dimensionnés sur l'historique de la zone puis sur le relevé du site lui-même. Le risque de crédit se trouve chez les sites sans réserve propre, que cette carte ne voit pas : assureurs, prêteurs et loueurs d'équipement paieraient pour la combinaison des deux.</p>
+      <small data-en="Hypothesis. Exposure is not loss: many hotels run their own generators or desalination plants.">Hypothèse. Exposition ne veut pas dire perte : beaucoup d'hôtels ont leurs propres groupes électrogènes ou unités de dessalement.</small></div>
+  </section>
+
+  <section class="voir-aussi">
+    <h2 data-en="Read alongside">À lire avec</h2>
+    <div class="parties deux"><a class="partie" href="../eau/"><span class="kick">Water Stress Index</span><p data-en="Four reservoirs and the national total, against their 2015–2025 range.">Quatre réservoirs et le total national, face à leur fourchette 2015-2025.</p><span class="ouvrir" data-en="Open">Ouvrir</span></a><a class="partie" href="../coupures/"><span class="kick">Power Cut Tracker</span><p data-en="Power cut notices by month, district and locality.">Avis de coupure par mois, district et localité.</p><span class="ouvrir" data-en="Open">Ouvrir</span></a></div>
+    <p class="liens"><a href="../../donnees-methode/#frontier-zones" data-en="Method, sources and limits of this product: Data &amp; Methodology">Méthode, sources et limites de ce produit : Données et méthode</a></p>
+  </section>
+
+  <footer>
+    <p><span data-en="CastorQ Research publishes measures for information and research purposes. This site is not investment advice, and no judgement is made on any company or authority.">CastorQ Research publie des mesures à des fins d'information et de recherche. Ce site ne constitue pas un conseil en investissement, et aucun jugement n'est porté sur une entreprise ou une autorité.</span> <span data-en="Code under MIT licence">Code sous licence MIT</span> · <a href="https://github.com/castorq/castorq-research" data-en="Source code">Code source</a></p>
+  </footer>
+</div>
+<div class="bulle" id="bulle" role="tooltip"></div>
+<script src="../../assets/langue.js?v=ee2d2d89"></script>
+<script src="../../assets/dico_en.js?v=7a4e4872"></script>
+<script src="../../assets/entete.js?v=6752df8a"></script>
+<script src="../../assets/commun.js?v=49739142"></script>
+<script src="../../assets/composants.js?v=fe1c666d"></script>
+<script src="../../assets/frontier.js?v=adf48a82"></script>
+</body>
+</html>

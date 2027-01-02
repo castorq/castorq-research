@@ -69,7 +69,6 @@ const CQ_ENTETE = (() => {
 
   function menuEurope(verticales) {
     const monitors = [
-      entree(T("Europe, vue d'ensemble", "Europe overview"), T("Carte des pays couverts et accès à chaque partie", "Map of countries covered and access to each part"), "europe/"),
       entree("Credit Monitor", T("Défaillances, survie et suites, par secteur et territoire", "Defaults, survival and outcomes by sector and area"), "indice1/"),
       entree("Collateral &amp; Recovery", T("Ce que valent les garanties après un défaut", "What collateral is worth after default"), "actifs/"),
       entree("Financing Conditions", T("Activité, crédit et tensions, secteur par secteur", "Activity, credit and stress, sector by sector"), "marches/financement/"),
@@ -116,8 +115,7 @@ const CQ_ENTETE = (() => {
         ${entree("Kenya", T("Candidat · registre des sûretés en ligne", "Candidate · online collateral registry"), null)}</div>
       <div class="encadre"><p class="kick">${T("Pourquoi Frontier", "Why Frontier")}</p>${T(
         "En Europe, les registres enregistrent déjà l'essentiel. Dans l'océan Indien et en Afrique, ces traces sont rares, et prêteurs comme investisseurs paient l'incertitude. Frontier construit les mesures manquantes à partir d'images satellite, de sources publiques et du terrain, et confronte chacune aux chiffres officiels.",
-        "Europe measures what its registers already record. Across the Indian Ocean and Africa, those records are thin, so lenders and investors price uncertainty. Frontier builds the missing measures from satellite, public and field data, and tests each one against official figures.")}
-        <p style="margin:12px 0 0"><a href="${lien("frontier/")}" style="color:var(--frontier);font-weight:500">${T("Présentation de Frontier", "Frontier overview")} →</a></p></div>
+        "Europe measures what its registers already record. Across the Indian Ocean and Africa, those records are thin, so lenders and investors price uncertainty. Frontier builds the missing measures from satellite, public and field data, and tests each one against official figures.")}</div>
     </div></div>`;
   }
 
@@ -128,6 +126,10 @@ const CQ_ENTETE = (() => {
 
   function construire(verticales) {
     const actuel = r => (rubrique === r ? " actuel" : "");
+    // Europe et Frontier : le nom mène à la page d'entrée de la rubrique ; le menu s'ouvre au survol,
+    // ou avec le petit bouton à côté (écran tactile, clavier)
+    const titre = (nom, dossier) => `<a class="titre" href="${lien(dossier)}"${chemin === dossier || chemin === dossier + "index.html" ? ' aria-current="page"' : ""}>${nom}</a>`
+      + `<button type="button" class="deplier" aria-expanded="false" aria-label="${T(`Ouvrir le menu ${nom}`, `Open the ${nom} menu`)}"></button>`;
     const h = document.createElement("header");
     h.className = "hdr";
     h.innerHTML = `<div class="hdr-in">
@@ -137,16 +139,16 @@ const CQ_ENTETE = (() => {
       <button class="burger" type="button" aria-expanded="false">${T("Menu", "Menu")}</button>
       <nav aria-label="${T("Rubriques du site", "Site sections")}">
         <div class="it${actuel("accueil")}"><a href="${lien("")}"${rubrique === "accueil" ? ' aria-current="page"' : ""}>${T("Accueil", "Overview")}</a></div>
-        <div class="it${actuel("europe")}"><button type="button" aria-expanded="false">Europe</button>${menuEurope(verticales)}</div>
-        <div class="it${actuel("frontier")}"><button type="button" aria-expanded="false">Frontier</button>${menuFrontier()}</div>
+        <div class="it${actuel("europe")}">${titre("Europe", "europe/")}${menuEurope(verticales)}</div>
+        <div class="it${actuel("frontier")}">${titre("Frontier", "frontier/")}${menuFrontier()}</div>
         <div class="it${actuel("donnees")}"><a href="${lien("donnees-methode/")}"${rubrique === "donnees" ? ' aria-current="page"' : ""}>${T("Données et méthode", "Data &amp; Methodology")}</a></div>
       </nav>
       <div class="outils"><button class="langue" type="button" title="${T("English version", "Version française")}" lang="${EN ? "fr" : "en"}">${EN ? "FR · <b>EN</b>" : "<b>FR</b> · EN"}</button></div>
     </div>`;
     // Menus : survol sur ordinateur, clic et clavier partout
-    h.querySelectorAll(".it > button").forEach(b => b.addEventListener("click", () => {
+    h.querySelectorAll(".it > .deplier").forEach(b => b.addEventListener("click", () => {
       const it = b.parentElement, ouvrir = !it.classList.contains("ouvert");
-      h.querySelectorAll(".it.ouvert").forEach(x => { x.classList.remove("ouvert"); x.firstElementChild.setAttribute("aria-expanded", "false"); });
+      h.querySelectorAll(".it.ouvert").forEach(x => { x.classList.remove("ouvert"); x.querySelector(".deplier").setAttribute("aria-expanded", "false"); });
       if (ouvrir) { it.classList.add("ouvert"); b.setAttribute("aria-expanded", "true"); }
     }));
     h.querySelector(".burger").addEventListener("click", e => {

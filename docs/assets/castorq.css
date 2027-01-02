@@ -425,7 +425,7 @@ h1, h2, h3 { letter-spacing: -.01em; }
 
 /* Accueil */
 .accueil .page { max-width: 1280px; }
-.une-v3 > *, .duo > *, .questions > *, .chiffres-v3 > *, .bande-frontier .dedans > * { min-width: 0; }
+.une-v3 > *, .duo > *, .questions > *, .chiffres-v3 > * { min-width: 0; }
 .une-v3 { display: grid; grid-template-columns: 3fr 2fr; gap: 48px; align-items: start; padding: 20px 0 36px; }
 .une-v3 h1 { font-size: clamp(32px, 4.2vw, 50px); line-height: 1.08; font-weight: 600; letter-spacing: -.02em; margin: 14px 0 18px; }
 .une-v3 .lead { font-size: 19px; line-height: 1.6; color: #343a42; margin: 0; max-width: 68ch; }
@@ -453,19 +453,10 @@ h1, h2, h3 { letter-spacing: -.01em; }
 .titre-bloc .mono { font-size: 12px; color: var(--accent); }
 .source { font-size: 12px; color: var(--texte-2); margin-top: 10px; }
 body.accueil { overflow-x: clip; }
-.bande-frontier { background: var(--nuit); color: #fff; margin: 52px calc(50% - 50vw) 0; }
-.bande-frontier .dedans { max-width: 1280px; margin: 0 auto; padding: 40px 20px 44px; display: grid; grid-template-columns: 2fr 3fr; gap: 40px; }
-.bande-frontier h2 { color: #fff; font-size: 28px; margin: 10px 0 12px; }
-.bande-frontier p { color: #d5dce4; font-size: 15px; }
-.bande-frontier .source { color: #aeb8c2; }
-.paire-img { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-.paire-img figure { margin: 0; position: relative; }
-.paire-img img { width: 100%; aspect-ratio: 524 / 466; object-fit: cover; display: block; }
-.paire-img figcaption { position: absolute; left: 10px; bottom: 10px; background: #fff; color: var(--texte); font: 12px var(--mono); padding: 4px 8px; }
 .calendrier div { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--trait); font-size: 14px; }
 .calendrier .mono { color: var(--texte-2); text-align: right; }
 @media (max-width: 860px) {
-  .une-v3, .duo, .bande-frontier .dedans { grid-template-columns: minmax(0, 1fr); }
+  .une-v3, .duo { grid-template-columns: minmax(0, 1fr); }
   .bouton { flex: 1 1 auto; text-align: center; }
   .questions { grid-template-columns: 1fr; }
   .questions > div + div { padding-left: 0; border-left: 0; border-top: 1px solid var(--trait); }
@@ -473,3 +464,102 @@ body.accueil { overflow-x: clip; }
   .chiffres-v3 .valeur { font-size: 40px; }
 }
 .chiffres-v3 .valeur, .note-une .valeur { white-space: nowrap; }
+
+/* ==========================================================================
+   V3 sur toutes les pages : mêmes titres, angles droits, étiquettes en Plex Mono
+   ========================================================================== */
+.page { max-width: 1200px; }
+a { color: var(--accent); }
+header { border-bottom: 1px solid var(--trait); padding-bottom: 24px; margin-bottom: 32px; }
+.marque { font-family: var(--mono); font-size: 12px; font-weight: 400; letter-spacing: .1em; color: var(--accent); }
+h1 { font-size: clamp(28px, 3.4vw, 40px); line-height: 1.12; font-weight: 600; letter-spacing: -.02em; margin: 10px 0 12px; }
+h2 { font-size: 22px; font-weight: 600; }
+h3 { font-weight: 600; }
+.sous-titre { font-size: 18px; line-height: 1.55; color: #343a42; max-width: 72ch; }
+.meta { font-size: 14px; }
+.chapeau { color: #343a42; }
+section { margin: 48px 0; }
+footer { margin-top: 56px; }
+
+/* Fil d'Ariane et onglets */
+.fil { font-family: var(--mono); font-size: 12px; letter-spacing: .04em; margin-bottom: 14px; }
+.fil a { text-decoration: none; }
+.fil a:hover { color: var(--accent); }
+.onglets { gap: 0 22px; border-bottom: 1px solid var(--trait); }
+.onglets a { border-radius: 0; padding: 10px 0; font-size: 15px; border-bottom: 2px solid transparent; }
+.onglets a:hover { background: none; }
+.onglets a[aria-current="page"] { background: none; box-shadow: none; font-weight: 600; border-bottom-color: var(--accent); }
+.themes a { font-size: 15px; }
+.barre { border-bottom: 1px solid var(--trait); }
+
+/* Angles droits partout */
+.bascule, .periodes, .bloc-actions button, .bouton-lien, .choix select, .fraicheur, .repere, .fait, .fiche, .explication,
+.definitions div, .carte-indice, .paire > div, .statut, .constat, dialog.zoom-tend, .info-mosaique, .info-graphe, .voir-historique,
+.bulle, .avertissement, .etiquette-contexte, .legende i, .mos-case, .pastille-etat::before { border-radius: 0; }
+.bascule { border-color: var(--texte); }
+.bascule button + button, .periodes button + button { border-left-color: var(--texte); }
+.periodes { border-color: var(--texte); }
+.bascule button[aria-pressed="true"], .periodes button[aria-pressed="true"] { background: var(--texte); }
+.bloc-actions button { font-family: var(--mono); font-size: 12px; border-color: var(--trait-2); color: var(--texte); }
+.bloc-actions button:hover { border-color: var(--texte); }
+.bouton-lien { border-color: var(--texte); color: var(--texte); font-weight: 500; }
+.bouton-lien:hover { background: var(--texte); color: #fff; }
+
+/* Étiquettes et statuts */
+.statut { font-family: var(--mono); font-size: 11px; font-weight: 400; letter-spacing: .04em; text-transform: uppercase; background: none;
+  border: 1px solid currentColor; padding: 1px 6px; color: var(--texte-2); }
+.statut.publie { background: none; color: var(--ok); }
+.statut.recherche { background: none; color: #8a5a00; }
+.constat { border-radius: 0; background: none; border: 1px solid #c97a1c; color: #8a4a00; font-size: 11px; }
+.origine { font-family: var(--mono); font-weight: 400; font-size: 11px; letter-spacing: .08em; }
+.carte-indice .etiquette { font-family: var(--mono); font-size: 11px; letter-spacing: .08em; }
+.fraicheur { background: none; border: 1px solid var(--trait); font-size: 12px; padding: 2px 10px; }
+.fraicheur b { font-weight: 500; }
+.fraicheur.retard { background: #fff4e5; border-color: #f1c21b; }
+
+/* Chiffres clés */
+.reperes { gap: 0; border-top: 1px solid var(--trait); border-bottom: 1px solid var(--trait); }
+.repere { background: none; padding: 20px 20px 22px 0; }
+.repere + .repere { padding-left: 20px; border-left: 1px solid var(--trait); }
+a.repere:hover { box-shadow: none; }
+a.repere:hover .valeur { color: var(--accent); }
+.repere .valeur, .carte-indice .chiffre, .fiche .valeur { font-family: var(--cond); font-weight: 600; }
+.repere .valeur { font-size: 40px; line-height: 1.05; }
+.grand { font-family: var(--cond); font-weight: 600; }
+.fait { background: none; border-top: 3px solid var(--accent); padding: 14px 0 0; }
+.fiche { background: var(--fond-2); }
+.explication { border-left: 3px solid var(--accent); background: var(--fond-2); }
+.definitions div { border: 0; border-top: 1px solid var(--texte); padding: 12px 0 0; }
+.carte-indice { border: 1px solid var(--trait); border-top: 3px solid var(--accent); }
+a.carte-indice:hover { border-color: var(--trait); border-top-color: var(--accent); background: var(--fond-2); }
+.carte-indice.a-venir { border-top-color: var(--trait-2); }
+
+/* Tableaux */
+th { font-family: var(--mono); font-size: 11px; font-weight: 400; letter-spacing: .05em; text-transform: uppercase; color: var(--texte-2); border-bottom: 1px solid var(--texte); }
+table.prix th { font-family: var(--mono); font-size: 11px; font-weight: 400; text-transform: uppercase; letter-spacing: .04em; border-bottom-color: var(--texte); }
+td { border-bottom-color: var(--trait); }
+.bloc-zone tr.actif td { background: #e5efff; }
+
+/* Blocs */
+.bloc-castorq { border: 1px solid var(--trait); border-top: 3px solid var(--accent); }
+.bloc-externe { border: 1px dashed var(--texte-3); }
+.avertissement { border-left-color: #f1c21b; background: #fffbea; }
+.bulle { background: var(--texte); font-size: 13px; }
+dialog.zoom-tend { box-shadow: 0 20px 60px rgba(18, 22, 25, .25); }
+#tend-legende::before { font-family: var(--mono); font-weight: 400; }
+#tend-legende::before { content: attr(data-titre); }
+html[lang="en"] #tend-legende::before { content: "Key"; }
+
+/* Accueil : deux branches */
+.branches { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.branche { display: block; text-decoration: none; color: var(--texte); border: 1px solid var(--trait); border-top: 3px solid var(--accent); padding: 22px 24px 24px; }
+.branche.frontier { border-top-color: var(--frontier); }
+.branche:hover { background: var(--fond-2); }
+.branche h3 { font-size: 21px; margin: 10px 0 8px; }
+.branche p { margin: 0 0 12px; color: #343a42; font-size: 15px; }
+.branche .mono { font-size: 12px; color: var(--texte-2); }
+@media (max-width: 760px) {
+  .branches { grid-template-columns: 1fr; }
+  .repere { padding: 16px 0; }
+  .repere + .repere { padding-left: 0; border-left: 0; border-top: 1px solid var(--trait); }
+}

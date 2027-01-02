@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Crédit et activité par secteur — CastorQ Research</title>
-<meta name="description" content="Activité réelle et crédit bancaire par secteur en France, à côté de la part des entreprises limitées par des contraintes financières.">
-<link rel="stylesheet" href="../../assets/castorq.css?v=c807e567">
+<title data-en="Credit and activity by sector — CastorQ Research">Crédit et activité par secteur — CastorQ Research</title>
+<meta name="description" content="Activité réelle et crédit bancaire par secteur en France, à côté de la part des entreprises limitées par des contraintes financières." data-en="Real activity and bank credit by sector in France, next to the share of businesses held back by financial constraints.">
+<link rel="stylesheet" href="../../assets/castorq.css?v=2bbd8a21">
 </head>
 <body>
 <div class="page">
@@ -19,79 +19,82 @@
     </nav>
   </div>
   <header>
-    <nav class="fil" aria-label="Fil d'Ariane"><ol><li><a href="../../">Accueil</a></li><li><a href="../">Marchés</a></li><li aria-current="page">Crédit</li></ol></nav>
-    <h1>Crédit et activité par secteur</h1>
-    <p class="sous-titre">L'activité et le crédit bancaire des secteurs suivis, à côté de la part des entreprises qui se déclarent limitées par leurs difficultés financières.</p>
+    <nav class="fil" aria-label="Fil d'Ariane" data-en-aria-label="Breadcrumb"><ol><li><a href="../../" data-en="Home">Accueil</a></li><li><a href="../" data-en="Markets">Marchés</a></li><li aria-current="page" data-en="Credit">Crédit</li></ol></nav>
+    <div class="marque" data-en="Europe · Markets · Context">Europe · Marchés · Contexte</div>
+    <h1 data-en="Credit and activity by sector">Crédit et activité par secteur</h1>
+    <p class="sous-titre" data-en="Activity and bank credit in the tracked sectors, next to the share of businesses reporting that financial difficulties hold them back.">L'activité et le crédit bancaire des secteurs suivis, à côté de la part des entreprises qui se déclarent limitées par leurs difficultés financières.</p>
   </header>
 
-  <nav class="themes" aria-label="Thèmes de la rubrique Marchés">
-    <a href="../../marches/">Vue d'ensemble</a>
-    <a href="../../indice1/">Défaillances</a>
-    <a href="../../marches/financement/">Financement</a>
-    <a href="../../ipch/">Prix</a>
-    <a href="../../marches/taux/">Taux <span class="etiquette-contexte">contexte</span></a>
-    <a href="../../marches/credit/" aria-current="page">Crédit <span class="etiquette-contexte">contexte</span></a>
+  <nav class="themes" aria-label="Thèmes de la rubrique Marchés" data-en-aria-label="Markets sections">
+    <a href="../../marches/" data-en="Overview">Vue d'ensemble</a>
+    <a href="../../indice1/" data-en="Defaults">Défaillances</a>
+    <a href="../../marches/financement/" data-en="Financing">Financement</a>
+    <a href="../../ipch/" data-en="Prices">Prix</a>
+    <a href="../../marches/taux/" data-en="Rates <span class=&quot;etiquette-contexte&quot;>context</span>">Taux <span class="etiquette-contexte">contexte</span></a>
+    <a href="../../marches/credit/" aria-current="page" data-en="Credit <span class=&quot;etiquette-contexte&quot;>context</span>">Crédit <span class="etiquette-contexte">contexte</span></a>
   </nav>
 
   <section>
     <div class="barre">
-      <label class="choix">Secteur <select id="choix-secteur"></select></label>
-      <button type="button" class="bouton-lien petit" data-copier-lien>Copier le lien de cette vue</button>
+      <label class="choix"><span data-en="Sector">Secteur</span> <select id="choix-secteur"></select></label>
+      <button type="button" class="bouton-lien petit" data-copier-lien data-en="Copy link to this view">Copier le lien de cette vue</button>
     </div>
     <div class="paire" style="margin-top:20px">
       <div class="bloc-castorq">
-        <div class="origine">Série CastorQ</div>
-        <h2>Activité réelle et crédit, <span id="nom-secteur"></span></h2>
+        <div class="origine" data-en="CastorQ series">Série CastorQ</div>
+        <h2><span data-en="Real activity and credit,">Activité réelle et crédit,</span> <span id="nom-secteur"></span></h2>
         <div id="graph-castorq"></div>
         <p class="aide" id="note-credit"></p>
         <p class="place-badge" id="badge-castorq"></p>
       </div>
       <div class="bloc-externe">
-        <div class="origine">Contexte · source externe</div>
-        <h2>Entreprises limitées par des contraintes financières</h2>
+        <div class="origine" data-en="Context · external source">Contexte · source externe</div>
+        <h2 data-en="Businesses held back by financial constraints">Entreprises limitées par des contraintes financières</h2>
         <div id="graph-contexte"></div>
-        <p class="aide">Part des entreprises françaises qui citent les contraintes financières parmi les facteurs limitant leur activité. Enquête trimestrielle, corrigée des variations saisonnières. Toute l'industrie et tous les services, et non le secteur choisi.</p>
+        <p class="aide" data-en="Share of French businesses citing financial constraints among the factors limiting their activity. Quarterly survey, seasonally adjusted. All of industry and all services, not the chosen sector.">Part des entreprises françaises qui citent les contraintes financières parmi les facteurs limitant leur activité. Enquête trimestrielle, corrigée des variations saisonnières. Toute l'industrie et tous les services, et non le secteur choisi.</p>
         <p class="place-badge"></p>
       </div>
     </div>
   </section>
 
   <section class="contexte">
-    <h2>Méthode et contrôles</h2>
+    <h2 data-en="Method and controls">Méthode et contrôles</h2>
     <ul>
-      <li><a href="../../donnees-methode/#contexte">Données et méthode › Séries de contexte</a> : sources, licences et contrôles.</li>
-      <li><a href="../../donnees-methode/#chronologie">Données et méthode › Chronologie des événements</a></li>
+      <li data-en="<a href=&quot;../../donnees-methode/#contexte&quot;>Data &amp; Methodology › Context series</a>: sources, licences and controls."><a href="../../donnees-methode/#contexte">Données et méthode › Séries de contexte</a> : sources, licences et contrôles.</li>
+      <li><a href="../../donnees-methode/#chronologie" data-en="Data &amp; Methodology › Timeline of events">Données et méthode › Chronologie des événements</a></li>
     </ul>
   </section>
 
   <footer>
-    <p>CastorQ Research publie des mesures à des fins d'information et de recherche. Ce site ne constitue pas un conseil en investissement. Code sous licence MIT · <a href="https://github.com/castorq/castorq-research">Code source</a></p>
+    <p><span data-en="CastorQ Research publishes measures for information and research purposes. This site is not investment advice.">CastorQ Research publie des mesures à des fins d'information et de recherche. Ce site ne constitue pas un conseil en investissement.</span> <span data-en="Code under MIT licence">Code sous licence MIT</span> · <a href="https://github.com/castorq/castorq-research" data-en="Source code">Code source</a></p>
   </footer>
 </div>
 <div class="bulle" id="bulle" role="tooltip"></div>
-<script src="../../assets/entete.js?v=8785952c"></script>
-<script src="../../assets/commun.js?v=c5ea1c20"></script>
-<script src="../../assets/composants.js?v=2945211c"></script>
+<script src="../../assets/langue.js?v=ee2d2d89"></script>
+<script src="../../assets/dico_en.js?v=7a4e4872"></script>
+<script src="../../assets/entete.js?v=af169a29"></script>
+<script src="../../assets/commun.js?v=49739142"></script>
+<script src="../../assets/composants.js?v=fe1c666d"></script>
 <script>
 "use strict";
 fetch("../../donnees/tendances.json").then(r => r.json()).then(d => CQ.chargerContexte().then(c => {
   const choix = document.getElementById("choix-secteur"), demande = CQ.adresse.lire("secteur");
-  choix.innerHTML = d.secteurs.map(s => `<option value="${s.secteur}">${s.libelle}</option>`).join("");
+  choix.innerHTML = d.secteurs.map(s => `<option value="${s.secteur}">${lbl(s.libelle)}</option>`).join("");
   if (d.secteurs.some(s => s.secteur === demande)) choix.value = demande;
   const fin = [d.mois, ...["contrainte_industrie_fr", "contrainte_services_fr"].filter(k => c.series[k]).map(k => c.series[k].mois.slice(-1)[0])].sort().pop();
   const dessiner = () => {
     const s = d.secteurs.find(x => x.secteur === choix.value);
-    document.getElementById("nom-secteur").textContent = s.libelle;
-    document.getElementById("note-credit").textContent = `Variations sur 12 mois, moyenne des 3 derniers mois. Le crédit est celui de toute la section « ${s.credit_libelle} » : la Banque de France ne publie pas plus fin.`;
-    CQ.blocCourbe(document.getElementById("graph-castorq"), { titre: `${s.libelle} : activité réelle et crédit bancaire, variation sur 12 mois`, source: "CastorQ, d'après Insee, Eurostat et Banque de France", mois: d.mois_liste, fin, periode: 60,
-      format: v => (v > 0 ? "+" : "") + nf(v, 1) + " %", axe: v => nf(v, 0) + " %",
-      series: [{ nom: "Activité réelle", couleur: "#0052CC", valeurs: s.hist.activite_reelle }, { nom: "Crédit bancaire", couleur: "#FF8B00", valeurs: s.hist.credit }] });
+    document.getElementById("nom-secteur").textContent = lbl(s.libelle);
+    document.getElementById("note-credit").textContent = tr(`Variations sur 12 mois, moyenne des 3 derniers mois. Le crédit est celui de toute la section « ${s.credit_libelle} » : la Banque de France ne publie pas plus fin.`, `12-month changes, averaged over the last 3 months. Credit covers the whole “${lbl(s.credit_libelle)}” section: the Banque de France publishes nothing finer.`);
+    CQ.blocCourbe(document.getElementById("graph-castorq"), { titre: tr(`${s.libelle} : activité réelle et crédit bancaire, variation sur 12 mois`, `${lbl(s.libelle)}: real activity and bank credit, 12-month change`), source: tr("CastorQ, d'après Insee, Eurostat et Banque de France", "CastorQ, based on Insee, Eurostat and Banque de France"), mois: d.mois_liste, fin, periode: 60,
+      format: v => pc(v, 1, true), axe: v => pc(v, 0),
+      series: [{ nom: tr("Activité réelle", "Real activity"), couleur: "#0F62FE", valeurs: s.hist.activite_reelle }, { nom: tr("Crédit bancaire", "Bank credit"), couleur: "#FF832B", valeurs: s.hist.credit }] });
   };
   choix.addEventListener("change", () => { CQ.adresse.ecrire({ secteur: choix.value }); dessiner(); });
   dessiner();
   document.getElementById("badge-castorq").innerHTML = CQ.badge("tendances", d.mois);
-  CQ.blocContexte(document.getElementById("graph-contexte"), ["contrainte_industrie_fr", "contrainte_services_fr"], { titre: "Entreprises limitées par des contraintes financières, France", fin, periode: 60 });
-})).catch(() => { document.getElementById("graph-castorq").textContent = "Les données n'ont pas pu être chargées."; });
+  CQ.blocContexte(document.getElementById("graph-contexte"), ["contrainte_industrie_fr", "contrainte_services_fr"], { titre: tr("Entreprises limitées par des contraintes financières, France", "Businesses held back by financial constraints, France"), fin, periode: 60 });
+})).catch(() => { document.getElementById("graph-castorq").textContent = tr("Les données n'ont pas pu être chargées.", "The data could not be loaded."); });
 </script>
 </body>
 </html>

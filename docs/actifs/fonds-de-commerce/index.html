@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Fonds de commerce : liquidité et décote en liquidation — CastorQ Research</title>
-<meta name="description" content="Part des fonds de commerce vendus après une liquidation judiciaire, prix retrouvé par rapport au prix d'achat et décote, par type de fonds : restaurant, boulangerie, hôtel, pharmacie… Données BODACC.">
-<link rel="stylesheet" href="../../assets/castorq.css?v=c807e567">
+<title data-en="Goodwill: liquidity and discount in liquidation — CastorQ Research">Fonds de commerce : liquidité et décote en liquidation — CastorQ Research</title>
+<meta name="description" content="Part des fonds de commerce vendus après une liquidation judiciaire, prix retrouvé par rapport au prix d'achat et décote, par type de fonds : restaurant, boulangerie, hôtel, pharmacie… Données BODACC." data-en="Share of goodwill sold after a judicial liquidation, price recovered against the purchase price and discount, by type of business: restaurant, bakery, hotel, pharmacy… BODACC data.">
+<link rel="stylesheet" href="../../assets/castorq.css?v=2bbd8a21">
 </head>
 <body>
 <div class="page">
@@ -19,116 +19,119 @@
     </nav>
   </div>
   <header>
-    <nav class="fil" aria-label="Fil d'Ariane"><ol><li><a href="../../">Accueil</a></li><li><a href="../">Actifs et garanties</a></li><li aria-current="page">Fonds de commerce</li></ol></nav>
-    <h1>Valeur d'un fonds de commerce en liquidation</h1>
-    <p class="sous-titre">Part des fonds vendus après une liquidation judiciaire, prix obtenu et décote. Mesures par type de fonds, à lire ensemble.</p>
-    <p class="meta" id="meta">Chargement des données…</p>
+    <nav class="fil" aria-label="Fil d'Ariane" data-en-aria-label="Breadcrumb"><ol><li><a href="../../" data-en="Home">Accueil</a></li><li><a href="../" data-en="Collateral &amp; Recovery">Actifs et garanties</a></li><li aria-current="page" data-en="Goodwill">Fonds de commerce</li></ol></nav>
+    <div class="marque">Europe · Collateral &amp; Recovery</div>
+    <h1 data-en="What goodwill is worth in liquidation">Valeur d'un fonds de commerce en liquidation</h1>
+    <p class="sous-titre" data-en="Share of goodwill sold after a judicial liquidation, price obtained and discount. Measures by type of business, to be read together. In France, goodwill (<i>fonds de commerce</i>) covers the customer base, the lease right, the name, the equipment and the stock.">Part des fonds vendus après une liquidation judiciaire, prix obtenu et décote. Mesures par type de fonds, à lire ensemble.</p>
+    <p class="meta" id="meta" data-en="Loading data…">Chargement des données…</p>
   </header>
 
   <div class="barre">
-    <label class="choix">Type de fonds <select id="choix-type"><option value="">Tous types de fonds</option></select></label>
-    <button type="button" class="bouton-lien petit" data-copier-lien>Copier le lien de cette vue</button>
+    <label class="choix"><span data-en="Type of business">Type de fonds</span> <select id="choix-type"><option value="" data-en="All types of business">Tous types de fonds</option></select></label>
+    <button type="button" class="bouton-lien petit" data-copier-lien data-en="Copy link to this view">Copier le lien de cette vue</button>
   </div>
 
   <section id="chiffres-cles">
-    <h2>Chiffres clés</h2>
+    <h2 data-en="Key figures">Chiffres clés</h2>
     <p class="chapeau" id="texte-type"></p>
     <div class="reperes" style="margin-top:16px">
-      <div class="repere"><div class="valeur chiffres" id="r-vendu">–</div><p>des sociétés liquidées qui avaient acheté un fonds l'ont vu vendu dans les 24 mois après l'ouverture de la liquidation.</p></div>
-      <div class="repere"><div class="valeur chiffres" id="r-achat">–</div><p>du prix d'achat retrouvé à la revente (médiane), pour les seuls fonds vendus.</p></div>
-      <div class="repere"><div class="valeur chiffres" id="r-decote">–</div><p>de décote médiane par rapport aux fonds vendus hors procédure.</p></div>
-      <div class="repere"><div class="valeur chiffres" id="r-delai">–</div><p>de délai médian entre l'ouverture de la liquidation et la vente.</p></div>
+      <div class="repere"><div class="valeur chiffres" id="r-vendu">–</div><p data-en="of liquidated companies that had bought goodwill saw it sold within 24 months of the liquidation opening.">des sociétés liquidées qui avaient acheté un fonds l'ont vu vendu dans les 24 mois après l'ouverture de la liquidation.</p></div>
+      <div class="repere"><div class="valeur chiffres" id="r-achat">–</div><p data-en="of the purchase price recovered on resale (median), for goodwill that sold.">du prix d'achat retrouvé à la revente (médiane), pour les seuls fonds vendus.</p></div>
+      <div class="repere"><div class="valeur chiffres" id="r-decote">–</div><p data-en="median discount against goodwill sold outside proceedings.">de décote médiane par rapport aux fonds vendus hors procédure.</p></div>
+      <div class="repere"><div class="valeur chiffres" id="r-delai">–</div><p data-en="median time between the liquidation opening and the sale.">de délai médian entre l'ouverture de la liquidation et la vente.</p></div>
     </div>
-    <div class="explication"><b>Lecture.</b> <span id="texte-lecture"></span></div>
+    <div class="explication"><b data-en="Reading.">Lecture.</b> <span id="texte-lecture"></span></div>
   </section>
 
   <section id="actif">
-    <h2>1. L'actif</h2>
-    <p class="chapeau">Un fonds de commerce réunit les éléments qui permettent d'exploiter une activité commerciale : la clientèle, le droit au bail, le nom, le matériel et les marchandises. Les murs, les créances et les dettes n'en font pas partie. Il appartient à l'entrepreneur ou à la société qui exploite le commerce, sauf en location-gérance.</p>
-    <h3 class="sous-section">Sociétés ayant acheté leur fonds de commerce</h3>
-    <p class="chapeau">Sirene recense les entreprises, pas les fonds qu'elles possèdent. La mesure retient donc celles dont le BODACC a publié l'achat d'un fonds dans les 7 ans avant leur liquidation, sans revente publiée entre-temps. <span id="texte-achat"></span></p>
+    <h2 data-en="1. The asset">1. L'actif</h2>
+    <p class="chapeau" data-en="Goodwill (<i>fonds de commerce</i>) brings together what is needed to run a commercial business: the customer base, the lease right, the name, the equipment and the stock. The premises, receivables and debts are not part of it. It belongs to the entrepreneur or company running the business, except under a management lease.">Un fonds de commerce réunit les éléments qui permettent d'exploiter une activité commerciale : la clientèle, le droit au bail, le nom, le matériel et les marchandises. Les murs, les créances et les dettes n'en font pas partie. Il appartient à l'entrepreneur ou à la société qui exploite le commerce, sauf en location-gérance.</p>
+    <h3 class="sous-section" data-en="Companies that bought their goodwill">Sociétés ayant acheté leur fonds de commerce</h3>
+    <p class="chapeau"><span data-en="Sirene lists businesses, not the goodwill they own. The measure therefore keeps those for which the BODACC published the purchase of goodwill within 7 years before their liquidation, with no resale published in between.">Sirene recense les entreprises, pas les fonds qu'elles possèdent. La mesure retient donc celles dont le BODACC a publié l'achat d'un fonds dans les 7 ans avant leur liquidation, sans revente publiée entre-temps.</span> <span id="texte-achat"></span></p>
     <div id="graph-achat"></div>
-    <p class="avertissement" style="margin-top:14px"><b>Deux exclusions.</b> Les fonds créés par l'entreprise elle-même, et ceux achetés plus de 7 ans avant la liquidation, ne sont pas repérés. La limite de 7 ans tient à la source : les annonces de vente en ligne commencent en 2008, et la même durée est appliquée à toutes les années. Ce groupe se rapproche du cas d'un prêteur qui a financé l'achat d'un fonds.</p>
-    <p class="non-mesure"><span class="statut">Non mesuré à ce jour</span> Nombre total d'entreprises qui détiennent un fonds.</p>
+    <p class="avertissement" style="margin-top:14px" data-en="<b>Two exclusions.</b> Goodwill created by the business itself, and goodwill bought more than 7 years before the liquidation, are not identified. The 7-year limit comes from the source: online sale notices begin in 2008, and the same period is applied to every year. This group is close to the case of a lender that financed the purchase of goodwill."><b>Deux exclusions.</b> Les fonds créés par l'entreprise elle-même, et ceux achetés plus de 7 ans avant la liquidation, ne sont pas repérés. La limite de 7 ans tient à la source : les annonces de vente en ligne commencent en 2008, et la même durée est appliquée à toutes les années. Ce groupe se rapproche du cas d'un prêteur qui a financé l'achat d'un fonds.</p>
+    <p class="non-mesure" data-en="<span class=&quot;statut&quot;>Not measured to date</span> Total number of businesses owning goodwill."><span class="statut">Non mesuré à ce jour</span> Nombre total d'entreprises qui détiennent un fonds.</p>
   </section>
 
   <section id="valeur">
-    <h2>2. Valeur hors difficulté</h2>
+    <h2 data-en="2. Value outside distress">2. Valeur hors difficulté</h2>
     <p class="chapeau" id="texte-valeur"></p>
     <div id="graph-valeur"></div>
     <p class="aide absence" data-pour="graph-valeur" hidden></p>
-    <p class="aide">Ce prix sert uniquement de référence pour mesurer la valeur récupérée (section 5). Apports, fusions et donations exclus.</p>
+    <p class="aide" data-en="This price serves only as a reference for measuring the value recovered (section 5). Contributions in kind, mergers and donations excluded.">Ce prix sert uniquement de référence pour mesurer la valeur récupérée (section 5). Apports, fusions et donations exclus.</p>
   </section>
 
   <section id="nantissement">
-    <h2>3. Nantissement</h2>
-    <p class="chapeau">Un fonds de commerce peut être donné en garantie à un prêteur sans que l'entreprise cesse de l'exploiter.</p>
-    <p class="non-mesure"><span class="statut">Non mesuré à ce jour</span> Part des fonds nantis, montant garanti et rang des créanciers.</p>
+    <h2 data-en="3. Pledge">3. Nantissement</h2>
+    <p class="chapeau" data-en="Goodwill can be pledged to a lender without the business ceasing to run it.">Un fonds de commerce peut être donné en garantie à un prêteur sans que l'entreprise cesse de l'exploiter.</p>
+    <p class="non-mesure" data-en="<span class=&quot;statut&quot;>Not measured to date</span> Share of goodwill pledged, amount secured and ranking of creditors."><span class="statut">Non mesuré à ce jour</span> Part des fonds nantis, montant garanti et rang des créanciers.</p>
   </section>
 
   <section id="liquidite">
-    <h2 id="titre-liquidite">4. Liquidité</h2>
-    <p class="chapeau">Part des entreprises liquidées dont le fonds est vendu dans les 24 mois qui suivent l'ouverture de la liquidation. Liquidations ouvertes de 2015 à 2023. Ventes publiées au BODACC, avec ou sans prix.</p>
+    <h2 id="titre-liquidite" data-en="4. Liquidity">4. Liquidité</h2>
+    <p class="chapeau" data-en="Share of liquidated businesses whose goodwill is sold within 24 months of the liquidation opening. Liquidations opened from 2015 to 2023. Sales published in the BODACC, with or without a price.">Part des entreprises liquidées dont le fonds est vendu dans les 24 mois qui suivent l'ouverture de la liquidation. Liquidations ouvertes de 2015 à 2023. Ventes publiées au BODACC, avec ou sans prix.</p>
     <div style="display:flex; flex-wrap:wrap; gap:10px; margin-bottom:12px">
-      <div class="bascule" id="bascule-population" role="group" aria-label="Entreprises retenues"><button type="button" data-population="fonds_achete" aria-pressed="true">Ayant acheté leur fonds de commerce</button><button type="button" data-population="toutes" aria-pressed="false">Toutes les liquidations</button></div>
-      <div class="bascule" id="bascule-perimetre" role="group" aria-label="Périmètre"><button type="button" data-perimetre="societes" aria-pressed="true">Sociétés commerciales</button><button type="button" data-perimetre="toutes" aria-pressed="false">Toutes entreprises</button></div>
+      <div class="bascule" id="bascule-population" role="group" aria-label="Entreprises retenues" data-en-aria-label="Businesses included"><button type="button" data-population="fonds_achete" aria-pressed="true" data-en="That bought their goodwill">Ayant acheté leur fonds de commerce</button><button type="button" data-population="toutes" aria-pressed="false" data-en="All liquidations">Toutes les liquidations</button></div>
+      <div class="bascule" id="bascule-perimetre" role="group" aria-label="Périmètre" data-en-aria-label="Scope"><button type="button" data-perimetre="societes" aria-pressed="true" data-en="Commercial companies">Sociétés commerciales</button><button type="button" data-perimetre="toutes" aria-pressed="false" data-en="All businesses">Toutes entreprises</button></div>
     </div>
     <p class="avertissement" id="note-population" hidden></p>
     <div id="graph-liquidite"></div>
     <p class="aide absence" data-pour="graph-liquidite" hidden></p>
-    <p class="avertissement" style="margin-top:14px"><b>Un plancher.</b> Une vente décidée dans un plan de cession est dispensée d'annonce de vente (article L. 642-5 du code de commerce) : <span id="texte-plan"></span> Le matériel vendu aux enchères, les stocks et les actifs vendus à l'unité n'apparaissent pas non plus.</p>
-    <h3 class="sous-section">Par année d'ouverture de la liquidation</h3>
+    <p class="avertissement" style="margin-top:14px"><span data-en="<b>A floor.</b> A sale decided under a sale plan is exempt from a sale notice (article L. 642-5 of the French commercial code):"><b>Un plancher.</b> Une vente décidée dans un plan de cession est dispensée d'annonce de vente (article L. 642-5 du code de commerce) :</span> <span id="texte-plan"></span> <span data-en="Equipment sold at auction, stock and assets sold individually do not appear either.">Le matériel vendu aux enchères, les stocks et les actifs vendus à l'unité n'apparaissent pas non plus.</span></p>
+    <h3 class="sous-section" data-en="By year of liquidation opening">Par année d'ouverture de la liquidation</h3>
     <div id="graph-annees"></div>
     <p class="aide" id="note-annees"></p>
   </section>
 
   <section id="valeur-recuperee">
-    <h2 id="titre-decote">5. Valeur récupérée</h2>
-    <p class="chapeau">Deux comparaisons, pour les seuls fonds qui ont trouvé un acheteur.</p>
-    <h3 class="sous-section" id="titre-achat-revente">Par rapport au prix d'achat du même fonds</h3>
+    <h2 id="titre-decote" data-en="5. Value recovered">5. Valeur récupérée</h2>
+    <p class="chapeau" data-en="Two comparisons, only for goodwill that found a buyer.">Deux comparaisons, pour les seuls fonds qui ont trouvé un acheteur.</p>
+    <h3 class="sous-section" id="titre-achat-revente" data-en="Against the purchase price of the same goodwill">Par rapport au prix d'achat du même fonds</h3>
     <p class="chapeau" id="texte-achat-revente"></p>
     <div id="graph-achat-revente"></div>
     <p class="aide absence" data-pour="graph-achat-revente" hidden></p>
-    <p class="aide">Le fonds est comparé à lui-même : l'écart ne vient pas de sa taille à l'achat. Il comprend la dégradation de l'activité avant la liquidation, et pas seulement l'effet de la vente forcée.</p>
-    <h3 class="sous-section">Par rapport aux fonds vendus hors procédure</h3>
+    <p class="aide" data-en="The goodwill is compared with itself: the gap does not come from its size at purchase. It includes the deterioration of the business before the liquidation, not just the effect of the forced sale.">Le fonds est comparé à lui-même : l'écart ne vient pas de sa taille à l'achat. Il comprend la dégradation de l'activité avant la liquidation, et pas seulement l'effet de la vente forcée.</p>
+    <h3 class="sous-section" data-en="Against goodwill sold outside proceedings">Par rapport aux fonds vendus hors procédure</h3>
     <p class="chapeau" id="texte-decote"></p>
     <div id="graph-decote"></div>
     <p class="aide absence" data-pour="graph-decote" hidden></p>
-    <p class="avertissement" style="margin-top:14px"><b>Un plafond.</b> Le BODACC donne le prix, mais ni le chiffre d'affaires ni la taille du fonds. Les fonds vendus en liquidation sont souvent plus petits ou moins rentables, et ne comprennent parfois que le bail ou le matériel : une partie de l'écart vient de là.</p>
-    <p class="non-mesure"><span class="statut">Non mesuré à ce jour</span> Montant effectivement versé aux créanciers, après les frais de la procédure.</p>
+    <p class="avertissement" style="margin-top:14px" data-en="<b>A ceiling.</b> The BODACC gives the price, but neither the turnover nor the size of the business. Goodwill sold in liquidation is often smaller or less profitable, and sometimes includes only the lease or the equipment: part of the gap comes from that."><b>Un plafond.</b> Le BODACC donne le prix, mais ni le chiffre d'affaires ni la taille du fonds. Les fonds vendus en liquidation sont souvent plus petits ou moins rentables, et ne comprennent parfois que le bail ou le matériel : une partie de l'écart vient de là.</p>
+    <p class="non-mesure" data-en="<span class=&quot;statut&quot;>Not measured to date</span> Amount actually paid to creditors, after the costs of the proceedings."><span class="statut">Non mesuré à ce jour</span> Montant effectivement versé aux créanciers, après les frais de la procédure.</p>
   </section>
 
   <section id="sources">
-    <h2>Sources, limites et fiabilité</h2>
+    <h2 data-en="Sources, limits and reliability">Sources, limites et fiabilité</h2>
     <div class="tableau-defile" style="max-height:none; margin-bottom:20px"><table class="couverture" id="table-sources"></table></div>
     <div class="definitions">
-      <div><h3>Part vendue : un plancher</h3><p>Seules les ventes publiées au BODACC sont comptées. Sur toutes les liquidations, le calcul inclut aussi des entreprises qui n'avaient pas de fonds à céder.</p></div>
-      <div><h3>Fonds achetés : une partie des détenteurs</h3><p>Un fonds acheté a déjà trouvé un acheteur une fois : il se revend sans doute mieux qu'un fonds créé. Ces chiffres ne s'étendent pas à tous les fonds.</p></div>
-      <div><h3>Même fonds : très probable</h3><p>Le BODACC ne numérote pas les fonds. Sont comparées les entreprises qui ont un seul achat et une seule vente, dans le même département. Prix non corrigés de l'inflation.</p></div>
-      <div><h3>Décote : un plafond</h3><p>Le BODACC ne donne ni la taille ni le chiffre d'affaires du fonds. Une partie de l'écart de prix vient de fonds plus petits ou moins rentables.</p></div>
-      <div><h3>Types de fonds</h3><p>D'après l'activité principale du vendeur dans Sirene. Un type n'est affiché qu'à partir de 100 cas (300 pour l'ensemble des liquidations).</p></div>
-      <div><h3>Correction du 22 décembre 2026</h3><p>Une partie des prix publiés depuis 2019 n'était pas lue, et les apports étaient comptés comme des ventes. La décote médiane 2015-2026 passe de 65 % à 68 %.</p></div>
+      <div><h3 data-en="Share sold: a floor">Part vendue : un plancher</h3><p data-en="Only sales published in the BODACC are counted. Across all liquidations, the calculation also includes businesses that had no goodwill to sell.">Seules les ventes publiées au BODACC sont comptées. Sur toutes les liquidations, le calcul inclut aussi des entreprises qui n'avaient pas de fonds à céder.</p></div>
+      <div><h3 data-en="Bought goodwill: some of the owners">Fonds achetés : une partie des détenteurs</h3><p data-en="Bought goodwill has already found a buyer once: it probably resells better than goodwill created from scratch. These figures do not extend to all goodwill.">Un fonds acheté a déjà trouvé un acheteur une fois : il se revend sans doute mieux qu'un fonds créé. Ces chiffres ne s'étendent pas à tous les fonds.</p></div>
+      <div><h3 data-en="Same goodwill: very likely">Même fonds : très probable</h3><p data-en="The BODACC does not number goodwill. Businesses with a single purchase and a single sale, in the same department, are compared. Prices not adjusted for inflation.">Le BODACC ne numérote pas les fonds. Sont comparées les entreprises qui ont un seul achat et une seule vente, dans le même département. Prix non corrigés de l'inflation.</p></div>
+      <div><h3 data-en="Discount: a ceiling">Décote : un plafond</h3><p data-en="The BODACC gives neither the size nor the turnover of the business. Part of the price gap comes from smaller or less profitable businesses.">Le BODACC ne donne ni la taille ni le chiffre d'affaires du fonds. Une partie de l'écart de prix vient de fonds plus petits ou moins rentables.</p></div>
+      <div><h3 data-en="Types of business">Types de fonds</h3><p data-en="Based on the seller's main activity in Sirene. A type is shown only from 100 cases (300 for all liquidations).">D'après l'activité principale du vendeur dans Sirene. Un type n'est affiché qu'à partir de 100 cas (300 pour l'ensemble des liquidations).</p></div>
+      <div><h3 data-en="Correction of 22 December 2026">Correction du 22 décembre 2026</h3><p data-en="Some prices published since 2019 were not being read, and contributions in kind were counted as sales. The 2015-2026 median discount moves from 65% to 68%.">Une partie des prix publiés depuis 2019 n'était pas lue, et les apports étaient comptés comme des ventes. La décote médiane 2015-2026 passe de 65 % à 68 %.</p></div>
     </div>
-    <p class="liens" style="margin-top:16px"><a href="https://github.com/castorq/castorq-research/tree/main/data/indice1">Données (CSV)</a> <a href="../../donnees-methode/#defaillances">Données et méthode › Méthode et contrôles du mois</a></p>
+    <p class="liens" style="margin-top:16px"><a href="https://github.com/castorq/castorq-research/tree/main/data/indice1" data-en="Data (CSV)">Données (CSV)</a> <a href="../../donnees-methode/#defaillances" data-en="Data &amp; Methodology › This month's method and controls">Données et méthode › Méthode et contrôles du mois</a></p>
   </section>
 
   <section class="contexte">
-    <h2>Contexte de marché</h2>
-    <p class="chapeau">Ces pages décrivent des populations d'entreprises, et non des actifs.</p>
+    <h2 data-en="Market context">Contexte de marché</h2>
+    <p class="chapeau" data-en="These pages describe populations of businesses, not assets.">Ces pages décrivent des populations d'entreprises, et non des actifs.</p>
     <ul>
-      <li><a href="../../indice1/#secteurs">Marchés › Défaillances par secteur</a></li>
-      <li><a href="../../indice1/#apres">Marchés › Suites des procédures</a> : issue des redressements, durée des liquidations, répartition aux créanciers.</li>
+      <li><a href="../../indice1/#secteurs" data-en="Markets › Defaults by sector">Marchés › Défaillances par secteur</a></li>
+      <li data-en="<a href=&quot;../../indice1/#apres&quot;>Markets › After proceedings</a>: outcome of reorganisations, length of liquidations, distribution to creditors."><a href="../../indice1/#apres">Marchés › Suites des procédures</a> : issue des redressements, durée des liquidations, répartition aux créanciers.</li>
     </ul>
   </section>
 
   <footer>
-    <p>CastorQ Research publie des mesures à des fins d'information et de recherche. Ce site ne constitue pas un conseil en investissement. Code sous licence MIT · <a href="https://github.com/castorq/castorq-research">Code source</a></p>
+    <p><span data-en="CastorQ Research publishes measures for information and research purposes. This site is not investment advice.">CastorQ Research publie des mesures à des fins d'information et de recherche. Ce site ne constitue pas un conseil en investissement.</span> <span data-en="Code under MIT licence">Code sous licence MIT</span> · <a href="https://github.com/castorq/castorq-research" data-en="Source code">Code source</a></p>
   </footer>
 </div>
 <div class="bulle" id="bulle" role="tooltip"></div>
-<script src="../../assets/entete.js?v=8785952c"></script>
-<script src="../../assets/commun.js?v=c5ea1c20"></script>
-<script src="../../assets/composants.js?v=2945211c"></script>
+<script src="../../assets/langue.js?v=ee2d2d89"></script>
+<script src="../../assets/dico_en.js?v=7a4e4872"></script>
+<script src="../../assets/entete.js?v=af169a29"></script>
+<script src="../../assets/commun.js?v=49739142"></script>
+<script src="../../assets/composants.js?v=fe1c666d"></script>
 <script>
 "use strict";
 // Page « Fonds de commerce » : affiche donnees/indice1.json, sans aucun calcul.
@@ -140,92 +143,108 @@ let population = CQ.adresse.lire("population") === "toutes" ? "toutes" : "fonds_
 const trouver = (l, nom = type) => l.find(x => x.nom === nom);
 const ensemble = l => trouver(l, TOUS);
 const sans = l => l.filter(x => x.nom !== TOUS);
-const euros = v => ent(Math.round(v / 500) * 500) + " €";
-const pct = (v, d) => nf(v, d) + " %";
-const jours = d => d == null ? "—" : `${ent(d)} jours`;
+const euros = v => EN ? "€" + ent(Math.round(v / 500) * 500) : ent(Math.round(v / 500) * 500) + " €";
+const pct = (v, d) => pc(v, d);
+const jours = d => d == null ? "—" : tr(`${ent(d)} jours`, `${ent(d)} days`);
 const ecrire = (id, t) => { document.getElementById(id).textContent = t; };
-const cetype = () => type === TOUS ? "tous types de fonds" : type;
+const NP = tr("n.p.", "n.p.");                       // non publié / not published
+const nomType = n => n === TOUS ? tr("Tous types", "All types") : lbl(n);
+const cetype = () => type === TOUS ? tr("tous types de fonds", "all types of business") : lbl(type);
+const TousTypes = () => tr("Tous types de fonds", "All types of business");
+const LIQ = tr("liquidations", "liquidations"), SOURCE = tr("DILA (BODACC), Insee (Sirene)", "DILA (BODACC), Insee (Sirene)");
 
 // Barres par type : le type choisi reste en couleur, les autres s'effacent
 function parType(id, liste, seuil, { titre, valeur, colonnes, ...options }) {
   const lignes = sans(liste).sort((a, b) => valeur(b) - valeur(a)), present = type !== TOUS && trouver(lignes);
-  CQ.bloc(document.getElementById(id), { titre, colonnes: [{ t: "Type de fonds", v: l => l.nom === TOUS ? "Tous types" : l.nom }, ...colonnes],
-    source: "DILA (BODACC), Insee (Sirene)", mois: donnees.mois_definitif, lignes: [ensemble(liste), ...lignes].map(l => ({ ...l, actif: l.nom === type && type !== TOUS })),
-    graphique: z => barres(z, lignes, { valeur, ...options, actif: present ? l => l.nom === type : null }) });
+  CQ.bloc(document.getElementById(id), { titre, colonnes: [{ t: tr("Type de fonds", "Type of business"), v: l => nomType(l.nom) }, ...colonnes],
+    source: SOURCE, mois: donnees.mois_definitif, lignes: [ensemble(liste), ...lignes].map(l => ({ ...l, actif: l.nom === type && type !== TOUS })),
+    graphique: z => barres(z, lignes.map(l => ({ ...l, nomFr: l.nom, nom: lbl(l.nom) })), { valeur, ...options, actif: present ? l => l.nomFr === type : null }) });
   const absence = document.querySelector(`[data-pour="${id}"]`);
   absence.hidden = type === TOUS || !!present;
-  absence.textContent = `${type} : non publié dans cette mesure (moins de ${seuil} cas).`;
+  absence.textContent = tr(`${type} : non publié dans cette mesure (moins de ${seuil} cas).`, `${lbl(type)}: not published for this measure (fewer than ${seuil} cases).`);
 }
 
 function dessinerLiquidite() {
   const l = donnees.apres.liquidite[perimetre][population], ens = ensemble(l.types), choisi = trouver(l.types);
-  const nomPop = (population === "fonds_achete" ? "fonds achetés, " : "toutes les liquidations, ") + (perimetre === "societes" ? "sociétés commerciales" : "toutes entreprises");
-  parType("graph-liquidite", l.types, population === "toutes" ? 300 : 100, { titre: `Part des fonds de commerce vendus dans les 24 mois après une liquidation, ${nomPop}`,
-    colonnes: [{ t: "Liquidations", v: x => x.nb, d: 0 }, { t: "Vendu en 1 an", v: x => x.vendu_12m, d: 1, u: " %" }, { t: "Vendu en 2 ans", v: x => x.vendu_24m, d: 1, u: " %" }, { t: "Plans de cession compris", v: x => x.vendu_ou_plan, d: 1, u: " %" }, { t: "Délai médian", v: x => x.delai, d: 0, u: " jours" }],
+  const nomPop = EN ? (population === "fonds_achete" ? "bought goodwill, " : "all liquidations, ") + (perimetre === "societes" ? "commercial companies" : "all businesses")
+    : (population === "fonds_achete" ? "fonds achetés, " : "toutes les liquidations, ") + (perimetre === "societes" ? "sociétés commerciales" : "toutes entreprises");
+  parType("graph-liquidite", l.types, population === "toutes" ? 300 : 100, { titre: tr(`Part des fonds de commerce vendus dans les 24 mois après une liquidation, ${nomPop}`, `Share of goodwill sold within 24 months after a liquidation, ${nomPop}`),
+    colonnes: [{ t: "Liquidations", v: x => x.nb, d: 0 }, { t: tr("Vendu en 1 an", "Sold within 1 year"), v: x => x.vendu_12m, d: 1, u: " %" }, { t: tr("Vendu en 2 ans", "Sold within 2 years"), v: x => x.vendu_24m, d: 1, u: " %" }, { t: tr("Plans de cession compris", "Including sale plans"), v: x => x.vendu_ou_plan, d: 1, u: " %" }, { t: tr("Délai médian", "Median time"), v: x => x.delai, d: 0, u: " jours" }],
     valeur: x => x.vendu_24m, etiquette: (v, d) => pct(v, d === undefined ? 1 : d),
-    bulleHtml: x => `<b>${x.nom}</b> (${ent(x.nb)} liquidations)<br>Fonds vendu dans les 2 ans après l'ouverture : ${pct(x.vendu_24m, 1)}<br>Plans de cession compris : ${pct(x.vendu_ou_plan, 1)}<br>Délai médian : ${jours(x.delai)}`,
-    reference: { valeur: ens.vendu_24m, texte: `Tous types ${pct(ens.vendu_24m, 1)}` } });
+    bulleHtml: x => tr(`<b>${x.nom}</b> (${ent(x.nb)} liquidations)<br>Fonds vendu dans les 2 ans après l'ouverture : ${pct(x.vendu_24m, 1)}<br>Plans de cession compris : ${pct(x.vendu_ou_plan, 1)}<br>Délai médian : ${jours(x.delai)}`,
+      `<b>${x.nom}</b> (${ent(x.nb)} liquidations)<br>Goodwill sold within 2 years of opening: ${pct(x.vendu_24m, 1)}<br>Including sale plans: ${pct(x.vendu_ou_plan, 1)}<br>Median time: ${jours(x.delai)}`),
+    reference: { valeur: ens.vendu_24m, texte: `${tr("Tous types", "All types")} ${pct(ens.vendu_24m, 1)}` } });
   const annees = type === TOUS ? l.generations : l.generations_types[type] || [], zone = document.getElementById("graph-annees");
   zone.hidden = !annees.length;
-  if (annees.length) CQ.bloc(zone, { titre: `Fonds vendus selon l'année d'ouverture de la liquidation, ${cetype()}, ${nomPop}`, vue: "tableau", lignes: annees, source: "DILA (BODACC), Insee (Sirene)", mois: donnees.mois_definitif,
-    colonnes: [{ t: "Liquidations ouvertes en", v: g => String(g.generation) }, { t: "Liquidations", v: g => g.nb, d: 0 }, { t: "Vendu en 1 an", v: g => g.vendu_12m, d: 1, u: " %" }, { t: "Vendu en 2 ans", v: g => g.vendu_24m, d: 1, u: " %" }, { t: "Plans de cession compris", v: g => g.vendu_ou_plan, d: 1, u: " %" }, { t: "Délai médian", v: g => g.delai, d: 0, u: " jours" }],
-    graphique: z => barres(z, annees.map(g => ({ ...g, nom: `Ouvertes en ${g.generation}` })), { valeur: g => g.vendu_24m, etiquette: (v, d) => pct(v, d === undefined ? 1 : d),
-      bulleHtml: g => `<b>${g.nom}</b> (${ent(g.nb)} liquidations)<br>Vendu dans les 2 ans : ${pct(g.vendu_24m, 1)}` }) });
-  ecrire("note-annees", type === TOUS ? "" : annees.length === l.generations.length ? type + "." : annees.length ? `${type}. Seules les années d'au moins 100 liquidations sont affichées.` : `${type} : aucune année n'atteint 100 liquidations, seul le total de la période est publié.`);
+  if (annees.length) CQ.bloc(zone, { titre: tr(`Fonds vendus selon l'année d'ouverture de la liquidation, ${cetype()}, ${nomPop}`, `Goodwill sold by year of liquidation opening, ${cetype()}, ${nomPop}`), vue: "tableau", lignes: annees, source: SOURCE, mois: donnees.mois_definitif,
+    colonnes: [{ t: tr("Liquidations ouvertes en", "Liquidations opened in"), v: g => String(g.generation) }, { t: "Liquidations", v: g => g.nb, d: 0 }, { t: tr("Vendu en 1 an", "Sold within 1 year"), v: g => g.vendu_12m, d: 1, u: " %" }, { t: tr("Vendu en 2 ans", "Sold within 2 years"), v: g => g.vendu_24m, d: 1, u: " %" }, { t: tr("Plans de cession compris", "Including sale plans"), v: g => g.vendu_ou_plan, d: 1, u: " %" }, { t: tr("Délai médian", "Median time"), v: g => g.delai, d: 0, u: " jours" }],
+    graphique: z => barres(z, annees.map(g => ({ ...g, nom: tr(`Ouvertes en ${g.generation}`, `Opened in ${g.generation}`) })), { valeur: g => g.vendu_24m, etiquette: (v, d) => pct(v, d === undefined ? 1 : d),
+      bulleHtml: g => tr(`<b>${g.nom}</b> (${ent(g.nb)} liquidations)<br>Vendu dans les 2 ans : ${pct(g.vendu_24m, 1)}`, `<b>${g.nom}</b> (${ent(g.nb)} liquidations)<br>Sold within 2 years: ${pct(g.vendu_24m, 1)}`) }) });
+  ecrire("note-annees", type === TOUS ? "" : annees.length === l.generations.length ? lbl(type) + "." : annees.length ? tr(`${type}. Seules les années d'au moins 100 liquidations sont affichées.`, `${lbl(type)}. Only years with at least 100 liquidations are shown.`) : tr(`${type} : aucune année n'atteint 100 liquidations, seul le total de la période est publié.`, `${lbl(type)}: no year reaches 100 liquidations, only the total for the period is published.`));
   const note = document.getElementById("note-population");
   note.hidden = population !== "toutes";
-  note.innerHTML = `<b>Un total qui englobe des ${perimetre === "societes" ? "sociétés" : "entreprises"} sans fonds de commerce.</b> Les ${pct(ens.vendu_24m, 1)} portent sur toutes les liquidations, y compris celles d'entreprises qui n'avaient aucun fonds à vendre. Ce chiffre ne mesure donc pas la probabilité de vendre un fonds.`;
+  note.innerHTML = tr(`<b>Un total qui englobe des ${perimetre === "societes" ? "sociétés" : "entreprises"} sans fonds de commerce.</b> Les ${pct(ens.vendu_24m, 1)} portent sur toutes les liquidations, y compris celles d'entreprises qui n'avaient aucun fonds à vendre. Ce chiffre ne mesure donc pas la probabilité de vendre un fonds.`,
+    `<b>A total that includes ${perimetre === "societes" ? "companies" : "businesses"} without goodwill.</b> The ${pct(ens.vendu_24m, 1)} covers all liquidations, including those of businesses that had no goodwill to sell. This figure therefore does not measure the probability of selling goodwill.`);
   const x = choisi || ens;
-  ecrire("texte-plan", `en les ajoutant, la part passe de ${pct(x.vendu_24m, 1)} à ${pct(x.vendu_ou_plan, 1)} (${choisi ? cetype() : "tous types de fonds"}).`);
+  ecrire("texte-plan", tr(`en les ajoutant, la part passe de ${pct(x.vendu_24m, 1)} à ${pct(x.vendu_ou_plan, 1)} (${choisi ? cetype() : "tous types de fonds"}).`, `adding them raises the share from ${pct(x.vendu_24m, 1)} to ${pct(x.vendu_ou_plan, 1)} (${choisi ? cetype() : "all types of business"}).`));
 }
 
 function dessinerActif() {
   const l = donnees.apres.liquidite.societes, tous = l.toutes.types, achete = l.fonds_achete.types;
   const a = ensemble(achete), t = ensemble(tous);
-  ecrire("texte-achat", `De 2015 à 2023, c'est le cas de ${ent(a.nb)} sociétés commerciales liquidées sur ${ent(t.nb)}, soit ${pct(100 * a.nb / t.nb, 1)}.`);
+  ecrire("texte-achat", tr(`De 2015 à 2023, c'est le cas de ${ent(a.nb)} sociétés commerciales liquidées sur ${ent(t.nb)}, soit ${pct(100 * a.nb / t.nb, 1)}.`, `From 2015 to 2023, this applies to ${ent(a.nb)} liquidated commercial companies out of ${ent(t.nb)}, or ${pct(100 * a.nb / t.nb, 1)}.`));
   const lignes = sans(achete).map(x => ({ ...x, base: trouver(tous, x.nom) })).filter(x => x.base)
-    .map(x => ({ ...x, part: 100 * x.nb / x.base.nb, actif: x.nom === type })).sort((x, y) => y.part - x.part);
-  CQ.bloc(document.getElementById("graph-achat"), { titre: "Sociétés liquidées ayant acheté leur fonds de commerce, par type de fonds", vue: "tableau", lignes, source: "DILA (BODACC), Insee (Sirene)", mois: donnees.mois_definitif,
-    colonnes: [{ t: "Type de fonds", v: x => x.nom }, { t: "Sociétés liquidées", v: x => x.base.nb, d: 0 }, { t: "Ayant acheté leur fonds", v: x => x.nb, d: 0 }, { t: "Part", v: x => x.part, d: 0, u: " %" }],
-    graphique: z => barres(z, lignes, { valeur: x => x.part, etiquette: v => pct(v, 0), actif: lignes.some(x => x.actif) ? x => x.actif : null, bulleHtml: x => `<b>${x.nom}</b><br>${ent(x.nb)} sociétés sur ${ent(x.base.nb)}` }) });
+    .map(x => ({ ...x, nom: lbl(x.nom), part: 100 * x.nb / x.base.nb, actif: x.nom === type })).sort((x, y) => y.part - x.part);
+  CQ.bloc(document.getElementById("graph-achat"), { titre: tr("Sociétés liquidées ayant acheté leur fonds de commerce, par type de fonds", "Liquidated companies that bought their goodwill, by type of business"), vue: "tableau", lignes, source: SOURCE, mois: donnees.mois_definitif,
+    colonnes: [{ t: tr("Type de fonds", "Type of business"), v: x => x.nom }, { t: tr("Sociétés liquidées", "Liquidated companies"), v: x => x.base.nb, d: 0 }, { t: tr("Ayant acheté leur fonds", "That bought their goodwill"), v: x => x.nb, d: 0 }, { t: tr("Part", "Share"), v: x => x.part, d: 0, u: " %" }],
+    graphique: z => barres(z, lignes, { valeur: x => x.part, etiquette: v => pct(v, 0), actif: lignes.some(x => x.actif) ? x => x.actif : null, bulleHtml: x => tr(`<b>${x.nom}</b><br>${ent(x.nb)} sociétés sur ${ent(x.base.nb)}`, `<b>${x.nom}</b><br>${ent(x.nb)} companies out of ${ent(x.base.nb)}`) }) });
 }
 
 function dessinerPrix() {
   const v = donnees.apres.valeur_fonds, ev = ensemble(v.types), tv = trouver(v.types);
-  ecrire("texte-valeur", `Prix médian des fonds vendus hors procédure collective, de ${v.periode.replace("-", " à ")} : ${euros(ev.prix)} tous types confondus` + (type !== TOUS && tv ? `, ${euros(tv.prix)} pour le type ${type}` : "") + ". Ventes publiées au BODACC avec leur prix.");
-  parType("graph-valeur", v.types, 100, { titre: "Prix médian des fonds de commerce vendus hors procédure collective",
-    colonnes: [{ t: "Prix médian", v: x => x.prix, d: 0, u: " €" }, { t: "Ventes", v: x => x.nb, d: 0 }], valeur: x => x.prix, etiquette: x => euros(x),
-    bulleHtml: x => `<b>${x.nom}</b><br>Prix médian : ${euros(x.prix)}<br>${ent(x.nb)} ventes hors procédure`,
-    reference: { valeur: ev.prix, texte: `Tous types ${euros(ev.prix)}` } });
+  ecrire("texte-valeur", tr(`Prix médian des fonds vendus hors procédure collective, de ${v.periode.replace("-", " à ")} : ${euros(ev.prix)} tous types confondus` + (type !== TOUS && tv ? `, ${euros(tv.prix)} pour le type ${type}` : "") + ". Ventes publiées au BODACC avec leur prix.",
+    `Median price of goodwill sold outside insolvency proceedings, ${v.periode.replace("-", " to ")}: ${euros(ev.prix)} across all types` + (type !== TOUS && tv ? `, ${euros(tv.prix)} for ${lbl(type).toLowerCase()}` : "") + ". Sales published in the BODACC with their price."));
+  parType("graph-valeur", v.types, 100, { titre: tr("Prix médian des fonds de commerce vendus hors procédure collective", "Median price of goodwill sold outside insolvency proceedings"),
+    colonnes: [{ t: tr("Prix médian", "Median price"), v: x => x.prix, d: 0, u: " €" }, { t: tr("Ventes", "Sales"), v: x => x.nb, d: 0 }], valeur: x => x.prix, etiquette: x => euros(x),
+    bulleHtml: x => tr(`<b>${x.nom}</b><br>Prix médian : ${euros(x.prix)}<br>${ent(x.nb)} ventes hors procédure`, `<b>${x.nom}</b><br>Median price: ${euros(x.prix)}<br>${ent(x.nb)} sales outside proceedings`),
+    reference: { valeur: ev.prix, texte: `${tr("Tous types", "All types")} ${euros(ev.prix)}` } });
 
   const r = donnees.apres.achat_revente, er = ensemble(r.liquidation), x = trouver(r.liquidation) || er, h = trouver(r.hors_procedure, x.nom);
-  ecrire("texte-achat-revente", `${x === er ? "Tous types de fonds" : type}. Quand une entreprise achète un fonds puis est liquidée, le fonds vendu dans les 24 mois retrouve ${pct(x.mediane, 0)} de son prix d'achat (médiane de ${ent(x.nb)} fonds ; la moitié se situe entre ${pct(x.q1, 0)} et ${pct(x.q3, 0)}).` + (h ? ` Hors procédure, la revente se fait à ${pct(h.mediane, 0)} du prix d'achat.` : ""));
-  parType("graph-achat-revente", r.liquidation, 100, { titre: "Part du prix d'achat retrouvée à la revente du fonds en liquidation",
-    colonnes: [{ t: "Part du prix d'achat retrouvée", v: y => y.mediane, d: 0, u: " %" }, { t: "1er quartile", v: y => y.q1, d: 0, u: " %" }, { t: "3e quartile", v: y => y.q3, d: 0, u: " %" }, { t: "Fonds", v: y => y.nb, d: 0 }, { t: "Hors procédure", v: y => (trouver(r.hors_procedure, y.nom) || {}).mediane, d: 0, u: " %" }],
+  ecrire("texte-achat-revente", tr(`${x === er ? "Tous types de fonds" : type}. Quand une entreprise achète un fonds puis est liquidée, le fonds vendu dans les 24 mois retrouve ${pct(x.mediane, 0)} de son prix d'achat (médiane de ${ent(x.nb)} fonds ; la moitié se situe entre ${pct(x.q1, 0)} et ${pct(x.q3, 0)}).` + (h ? ` Hors procédure, la revente se fait à ${pct(h.mediane, 0)} du prix d'achat.` : ""),
+    `${x === er ? "All types of business" : lbl(type)}. When a business buys goodwill and is then liquidated, goodwill sold within 24 months recovers ${pct(x.mediane, 0)} of its purchase price (median of ${ent(x.nb)} cases; half fall between ${pct(x.q1, 0)} and ${pct(x.q3, 0)}).` + (h ? ` Outside proceedings, resale takes place at ${pct(h.mediane, 0)} of the purchase price.` : "")));
+  parType("graph-achat-revente", r.liquidation, 100, { titre: tr("Part du prix d'achat retrouvée à la revente du fonds en liquidation", "Share of the purchase price recovered on resale of goodwill in liquidation"),
+    colonnes: [{ t: tr("Part du prix d'achat retrouvée", "Share of purchase price recovered"), v: y => y.mediane, d: 0, u: " %" }, { t: tr("1er quartile", "1st quartile"), v: y => y.q1, d: 0, u: " %" }, { t: tr("3e quartile", "3rd quartile"), v: y => y.q3, d: 0, u: " %" }, { t: tr("Fonds", "Cases"), v: y => y.nb, d: 0 }, { t: tr("Hors procédure", "Outside proceedings"), v: y => (trouver(r.hors_procedure, y.nom) || {}).mediane, d: 0, u: " %" }],
     valeur: y => y.mediane, etiquette: y => pct(y, 0),
-    bulleHtml: y => { const hp = trouver(r.hors_procedure, y.nom);
-      return `<b>${y.nom}</b> (${ent(y.nb)} fonds)<br>Part du prix d'achat retrouvée : ${pct(y.mediane, 0)}<br>La moitié des cas : de ${pct(y.q1, 0)} à ${pct(y.q3, 0)}<br>Durée médiane de détention : ${nf(y.annees, 1)} ans` + (hp ? `<br>Hors procédure : ${pct(hp.mediane, 0)}` : ""); },
-    reference: { valeur: er.mediane, texte: `Tous types ${pct(er.mediane, 0)}` } });
+    bulleHtml: y => { const hp = trouver(r.hors_procedure, y.nomFr || y.nom);
+      return tr(`<b>${y.nom}</b> (${ent(y.nb)} fonds)<br>Part du prix d'achat retrouvée : ${pct(y.mediane, 0)}<br>La moitié des cas : de ${pct(y.q1, 0)} à ${pct(y.q3, 0)}<br>Durée médiane de détention : ${nf(y.annees, 1)} ans` + (hp ? `<br>Hors procédure : ${pct(hp.mediane, 0)}` : ""),
+        `<b>${y.nom}</b> (${ent(y.nb)} cases)<br>Share of purchase price recovered: ${pct(y.mediane, 0)}<br>Half of cases: from ${pct(y.q1, 0)} to ${pct(y.q3, 0)}<br>Median holding period: ${nf(y.annees, 1)} years` + (hp ? `<br>Outside proceedings: ${pct(hp.mediane, 0)}` : "")); },
+    reference: { valeur: er.mediane, texte: `${tr("Tous types", "All types")} ${pct(er.mediane, 0)}` } });
 
   const d = donnees.apres.decote, ens = ensemble(d.types), dt = trouver(d.types) || ens;
-  ecrire("texte-decote", `${dt === ens ? "Tous types de fonds" : type}. Écart entre le prix médian des fonds vendus en liquidation (${euros(dt.prix_procedure)}, ${ent(dt.nb)} ventes) et celui des fonds vendus hors procédure (${euros(dt.prix_hors_procedure)}), de 2015 à 2026.` +
-    (dt === ens ? " Par période : " + d.periodes.filter(y => y.periode !== "2015-2026").map(y => `−${pct(y.decote, 0)} en ${y.periode}`).join(", ") + "." : ` Décote : −${pct(dt.decote, 0)}.`));
-  parType("graph-decote", d.types, 100, { titre: "Décote des fonds de commerce vendus en liquidation, pour les seuls fonds vendus",
-    colonnes: [{ t: "Décote", v: y => y.decote, d: 0, u: " %" }, { t: "À département égal", v: y => y.decote_meme_departement, d: 0, u: " %" }, { t: "Prix en liquidation", v: y => y.prix_procedure, d: 0, u: " €" }, { t: "Prix hors procédure", v: y => y.prix_hors_procedure, d: 0, u: " €" }, { t: "Ventes en liquidation", v: y => y.nb, d: 0 },
-      { t: "Part des fonds achetés vendus en 2 ans", v: y => (trouver(donnees.apres.liquidite.societes.fonds_achete.types, y.nom) || {}).vendu_24m, d: 1, u: " %" }],
+  ecrire("texte-decote", tr(`${dt === ens ? "Tous types de fonds" : type}. Écart entre le prix médian des fonds vendus en liquidation (${euros(dt.prix_procedure)}, ${ent(dt.nb)} ventes) et celui des fonds vendus hors procédure (${euros(dt.prix_hors_procedure)}), de 2015 à 2026.` +
+    (dt === ens ? " Par période : " + d.periodes.filter(y => y.periode !== "2015-2026").map(y => `−${pct(y.decote, 0)} en ${y.periode}`).join(", ") + "." : ` Décote : −${pct(dt.decote, 0)}.`),
+    `${dt === ens ? "All types of business" : lbl(type)}. Gap between the median price of goodwill sold in liquidation (${euros(dt.prix_procedure)}, ${ent(dt.nb)} sales) and that of goodwill sold outside proceedings (${euros(dt.prix_hors_procedure)}), 2015 to 2026.` +
+    (dt === ens ? " By period: " + d.periodes.filter(y => y.periode !== "2015-2026").map(y => `−${pct(y.decote, 0)} in ${y.periode}`).join(", ") + "." : ` Discount: −${pct(dt.decote, 0)}.`)));
+  parType("graph-decote", d.types, 100, { titre: tr("Décote des fonds de commerce vendus en liquidation, pour les seuls fonds vendus", "Discount on goodwill sold in liquidation, for goodwill that sold"),
+    colonnes: [{ t: tr("Décote", "Discount"), v: y => y.decote, d: 0, u: " %" }, { t: tr("À département égal", "Same department"), v: y => y.decote_meme_departement, d: 0, u: " %" }, { t: tr("Prix en liquidation", "Price in liquidation"), v: y => y.prix_procedure, d: 0, u: " €" }, { t: tr("Prix hors procédure", "Price outside proceedings"), v: y => y.prix_hors_procedure, d: 0, u: " €" }, { t: tr("Ventes en liquidation", "Sales in liquidation"), v: y => y.nb, d: 0 },
+      { t: tr("Part des fonds achetés vendus en 2 ans", "Share of bought goodwill sold within 2 years"), v: y => (trouver(donnees.apres.liquidite.societes.fonds_achete.types, y.nom) || {}).vendu_24m, d: 1, u: " %" }],
     valeur: y => y.decote, etiquette: (y, dd) => "−" + pct(y, dd === undefined ? 0 : dd),
-    bulleHtml: y => `<b>${y.nom}</b> (${ent(y.nb)} ventes en liquidation)<br>Prix médian en liquidation : ${euros(y.prix_procedure)}<br>Prix médian hors procédure : ${euros(y.prix_hors_procedure)}` + (y.decote_meme_departement == null ? "" : `<br>À département égal : −${pct(y.decote_meme_departement, 0)}`),
-    reference: { valeur: ens.decote, texte: `Tous types −${pct(ens.decote, 0)}` } });
+    bulleHtml: y => tr(`<b>${y.nom}</b> (${ent(y.nb)} ventes en liquidation)<br>Prix médian en liquidation : ${euros(y.prix_procedure)}<br>Prix médian hors procédure : ${euros(y.prix_hors_procedure)}` + (y.decote_meme_departement == null ? "" : `<br>À département égal : −${pct(y.decote_meme_departement, 0)}`),
+      `<b>${y.nom}</b> (${ent(y.nb)} sales in liquidation)<br>Median price in liquidation: ${euros(y.prix_procedure)}<br>Median price outside proceedings: ${euros(y.prix_hors_procedure)}` + (y.decote_meme_departement == null ? "" : `<br>Same département: −${pct(y.decote_meme_departement, 0)}`)),
+    reference: { valeur: ens.decote, texte: `${tr("Tous types", "All types")} −${pct(ens.decote, 0)}` } });
 }
 
 function dessinerReperes() {
   const l = donnees.apres.liquidite.societes, a = trouver(l.fonds_achete.types), t = trouver(l.toutes.types);
   const r = trouver(donnees.apres.achat_revente.liquidation), d = trouver(donnees.apres.decote.types);
-  ecrire("texte-type", `${type === TOUS ? "Tous types de fonds" : type}. Sociétés commerciales.` + (a && r && d ? "" : " « n.p. » : non publié, moins de 100 cas."));
+  ecrire("texte-type", tr(`${type === TOUS ? "Tous types de fonds" : type}. Sociétés commerciales.` + (a && r && d ? "" : " « n.p. » : non publié, moins de 100 cas."), `${type === TOUS ? "All types of business" : lbl(type)}. Commercial companies.` + (a && r && d ? "" : " “n.p.”: not published, fewer than 100 cases.")));
   ecrire("r-vendu", a ? pct(a.vendu_24m, 1) : "n.p."); ecrire("r-delai", a ? jours(a.delai) : "n.p.");
   ecrire("r-achat", r ? pct(r.mediane, 0) : "n.p."); ecrire("r-decote", d ? "−" + pct(d.decote, 0) : "n.p.");
-  ecrire("texte-lecture", (a ? `Parmi les sociétés liquidées qui avaient acheté leur fonds de commerce, ${pct(100 - a.vendu_24m, 0)} n'ont aucune vente publiée dans les 24 mois. ` : "") + "Les prix ne portent que sur les fonds vendus : lus seuls, ils donnent une image trop favorable de la garantie." +
-    (t ? ` Sur l'ensemble des sociétés liquidées${type === TOUS ? "" : " de ce type"}, y compris celles qui n'ont pas de fonds de commerce à vendre, la part vendue est de ${pct(t.vendu_24m, 1)}.` : ""));
+  ecrire("texte-lecture", EN
+    ? (a ? `Among liquidated companies that had bought their goodwill, ${pct(100 - a.vendu_24m, 0)} have no sale published within 24 months. ` : "") + "Prices cover only goodwill that sold: read alone, they give too favourable a picture of the collateral." +
+      (t ? ` Across all liquidated companies${type === TOUS ? "" : " of this type"}, including those with no goodwill to sell, the share sold is ${pct(t.vendu_24m, 1)}.` : "")
+    : (a ? `Parmi les sociétés liquidées qui avaient acheté leur fonds de commerce, ${pct(100 - a.vendu_24m, 0)} n'ont aucune vente publiée dans les 24 mois. ` : "") + "Les prix ne portent que sur les fonds vendus : lus seuls, ils donnent une image trop favorable de la garantie." +
+      (t ? ` Sur l'ensemble des sociétés liquidées${type === TOUS ? "" : " de ce type"}, y compris celles qui n'ont pas de fonds de commerce à vendre, la part vendue est de ${pct(t.vendu_24m, 1)}.` : ""));
 }
 function toutDessiner() { dessinerReperes(); dessinerActif(); dessinerLiquidite(); dessinerPrix(); }
 
@@ -239,23 +258,23 @@ function activer(id, attribut, action) {
 
 fetch("../../donnees/sources.json").then(r => r.json()).then(d => {
   const utiles = d.sources.filter(x => x.source.startsWith("BODACC") || x.source.startsWith("Base Sirene"));
-  document.getElementById("table-sources").innerHTML = "<thead><tr><th>Source</th><th>Fiabilité</th><th>Limite principale</th><th>Licence</th></tr></thead><tbody>" +
-    utiles.map(x => `<tr><td><b>${x.source}</b><br><span class="aide">${x.producteur}</span></td><td><span class="statut ${x.fiabilite === "Élevée" ? "publie" : "recherche"}">${x.fiabilite}</span></td><td>${x.limite}</td><td><a href="${x.lien_licence}">${x.etiquette}</a></td></tr>`).join("") + "</tbody>";
+  document.getElementById("table-sources").innerHTML = tr("<thead><tr><th>Source</th><th>Fiabilité</th><th>Limite principale</th><th>Licence</th></tr></thead><tbody>", "<thead><tr><th>Source</th><th>Reliability</th><th>Main limitation</th><th>Licence</th></tr></thead><tbody>") +
+    utiles.map(x => `<tr><td><b>${lbl(x.source)}</b><br><span class="aide">${lbl(x.producteur)}</span></td><td><span class="statut ${x.fiabilite === "Élevée" ? "publie" : "recherche"}">${lbl(x.fiabilite)}</span></td><td>${lbl(x.limite)}</td><td><a href="${x.lien_licence}">${lbl(x.etiquette)}</a></td></tr>`).join("") + "</tbody>";
 }).catch(() => {});
 
 fetch("../../donnees/indice1.json").then(r => r.json()).then(d => {
   donnees = d;
-  const maj = new Date(d.mise_a_jour).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" });
-  document.getElementById("meta").innerHTML = CQ.badge("indice1", d.mois_definitif) + ` France · mis à jour le ${maj} · sources : DILA (BODACC), Insee (Sirene)`;
+  const maj = new Date(d.mise_a_jour).toLocaleDateString(LOC, { day: "numeric", month: "long", year: "numeric" });
+  document.getElementById("meta").innerHTML = CQ.badge("indice1", d.mois_definitif) + tr(` France · mis à jour le ${maj} · sources : DILA (BODACC), Insee (Sirene)`, ` France · updated on ${maj} · sources: DILA (BODACC), Insee (Sirene)`);
   const types = sans(d.apres.liquidite.societes.toutes.types).map(x => x.nom), choix = document.getElementById("choix-type");
-  choix.innerHTML += types.map(n => `<option value="${CQ.cleDe(n)}">${n}</option>`).join("");
+  choix.innerHTML += types.map(n => `<option value="${CQ.cleDe(n)}">${lbl(n)}</option>`).join("");
   const choisir = cle => { type = types.find(n => CQ.cleDe(n) === cle) || TOUS; choix.value = type === TOUS ? "" : cle; };
   choisir(CQ.adresse.lire("secteur"));
   choix.addEventListener("change", () => { choisir(choix.value); CQ.adresse.ecrire({ secteur: choix.value }); toutDessiner(); });
   toutDessiner();
   activer("bascule-perimetre", "perimetre", v => { perimetre = v; CQ.adresse.ecrire({ perimetre: v === "societes" ? null : v }); dessinerLiquidite(); });
   activer("bascule-population", "population", v => { population = v; CQ.adresse.ecrire({ population: v === "fonds_achete" ? null : v }); dessinerLiquidite(); });
-}).catch(() => { document.getElementById("meta").textContent = "Les données n'ont pas pu être chargées."; });
+}).catch(() => { document.getElementById("meta").textContent = tr("Les données n'ont pas pu être chargées.", "The data could not be loaded."); });
 </script>
 </body>
 </html>

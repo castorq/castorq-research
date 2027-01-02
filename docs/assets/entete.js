@@ -12,10 +12,8 @@ const CQ_ENTETE = (() => {
   const lien = chemin => new URL(chemin, RACINE).href;
   const chemin = location.pathname.replace(new URL(RACINE).pathname, "");
 
-  // Langue : français par défaut, choix gardé dans le navigateur s'il le permet
-  let langue = "fr";
-  try { langue = localStorage.getItem("cq-langue") === "en" ? "en" : "fr"; } catch { /* stockage indisponible */ }
-  const T = (fr, en) => (langue === "en" ? en : fr);
+  // Langue : EN, tr() et changerLangue() viennent de langue.js (chargé avant ce script)
+  const T = tr;
 
   // Dix familles de secteurs (taxonomie CastorQ, table de passage provisoire au niveau des sections NAF)
   const FAMILLES = [
@@ -39,7 +37,7 @@ const CQ_ENTETE = (() => {
       return { ...f, taux: nb ? 100 * def / nb : null, defaillances: def };
     });
   }
-  const pct = x => x == null ? "" : x.toLocaleString(T("fr-FR", "en-GB"), { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " %".replace(" ", T(" ", ""));
+  const pct = x => x == null ? "" : pc(x);
 
   const entree = (titre, detail, href, etat) => href
     ? `<a class="ml" href="${lien(href)}"><b>${titre}${etat || ""}</b><span>${detail}</span></a>`
@@ -50,7 +48,8 @@ const CQ_ENTETE = (() => {
     const monitors = [
       entree("Credit Monitor", T("Défaillances, survie et suites, par secteur et territoire", "Defaults, survival and outcomes by sector and area"), "indice1/"),
       entree("Collateral &amp; Recovery", T("Fonds de commerce, PI et équipements après défaut", "Goodwill, IP and equipment after default"), "actifs/"),
-      entree("Financing Conditions", T("Crédit, taux et tensions sectorielles", "Credit, rates and sector stress"), "marches/"),
+      entree(T("Marchés, vue d'ensemble", "Markets overview"), T("Défaillances, financement, prix, taux et crédit en un coup d'œil", "Defaults, financing, prices, rates and credit at a glance"), "marches/"),
+      entree("Financing Conditions", T("Crédit, taux et tensions sectorielles", "Credit, rates and sector stress"), "marches/financement/"),
       entree("Price Observatory", T("Prix détaillés à la consommation en Europe", "Detailed consumer prices across Europe"), "ipch/"),
       entree("Tax Anticipation Signals", T("Holdings, transferts et immobilier haut de gamme", "Holdings, transfers and prime property"), null, etiquette(T("Avril 2027", "April 2027"), "var(--texte-2)")),
     ].join("");
@@ -69,31 +68,35 @@ const CQ_ENTETE = (() => {
   }
 
   function menuFrontier() {
-    const V1 = etiquette("V1", "var(--frontier)"), PROTO = etiquette(T("Prototype", "Prototype"), "#8a5a00"), PLAN = etiquette(T("Prévu", "Planned"), "var(--texte-2)");
+    const V1 = etiquette("V1", "var(--frontier)"), PLAN = etiquette(T("Prévu", "Planned"), "var(--texte-2)");
     const produits = [
-      entree("Water Stress Index", T("Surface des réservoirs, coupures, autonomie des sites", "Reservoir surface, cuts, site autonomy"), "#frontier", V1),
-      entree("Build Tracker", T("Grands chantiers : début, avancement, date annoncée", "Large sites: start, progress, announced date"), null, PROTO),
+      entree("Water Stress Index", T("Réservoirs : niveau officiel, satellite, pluie, heures de distribution", "Reservoirs: official level, satellite, rainfall, supply hours"), "frontier/#eau", V1),
+      entree("Power Cut Tracker", T("Avis de coupure de courant, par localité et par mois", "Power cut notices, by locality and month"), "frontier/#courant", V1),
+      entree("Build Tracker", T("Grands chantiers : date annoncée et avancement vu du ciel", "Large sites: announced date and progress seen from space"), "frontier/#chantiers", V1),
+      entree("Area Exposure", T("Eau, coupures et chambres d'hôtel, zone par zone", "Water, power cuts and hotel rooms, area by area"), "frontier/#zones", V1),
       entree("Land Shift", T("Terres agricoles converties en routes, logements, solaire", "Farmland turned into roads, housing, solar"), null, PLAN),
       entree("Fleet Renewal Radar", T("Bus, camions et groupes électrogènes à renouveler", "Buses, trucks and generators due for renewal"), null, PLAN),
       entree("Coastline Risk", T("Évolution des plages devant les hôtels", "Beach change in front of hotels"), null, PLAN),
       entree("Island Pulse", T("Ports, lumières nocturnes, ouvertures", "Ports, night lights, openings"), null, PLAN),
-    ].map(x => x.replace('href="' + lien("#frontier") + '"', `href="${lien("")}#frontier"`)).join("");
+    ].join("");
     return `<div class="mega"><div class="mega-in" style="grid-template-columns:1fr 240px 300px">
       <div><p class="kick">${T("Produits de données", "Data products")}</p><div style="display:grid;grid-template-columns:1fr 1fr;gap:0 26px">${produits}</div></div>
       <div><p class="kick">${T("Géographie", "Geography")}</p>
-        ${entree(T("Maurice", "Mauritius"), T("En ligne · première île couverte", "Live · first island covered"), null)}
+        ${entree(T("Maurice", "Mauritius"), T("En ligne · première île couverte", "Live · first island covered"), "frontier/")}
         ${entree("La Réunion", T("Candidat · données françaises", "Candidate · French open data"), null)}
         ${entree("Kenya", T("Candidat · registre des sûretés en ligne", "Candidate · online collateral registry"), null)}
         <p class="kick" style="margin-top:18px">${T("Carte des besoins", "Market needs map")}</p>
-        ${entree(T("Eau · Électricité · Mobilité", "Water · Power · Mobility"), T("Besoins relevés sur le terrain", "Needs logged from the field"), null)}</div>
+        ${entree(T("Eau · Électricité · Mobilité", "Water · Power · Mobility"), T("Besoins relevés sur le terrain, en préparation", "Needs logged from the field, in preparation"), null)}</div>
       <div class="encadre"><p class="kick">${T("Pourquoi Frontier", "Why Frontier")}</p>${T(
         "En Europe, les registres enregistrent déjà l'essentiel. Dans l'océan Indien et en Afrique, ces traces sont rares, et prêteurs comme investisseurs paient l'incertitude. Frontier construit les mesures manquantes à partir d'images satellite, de sources publiques et du terrain, et confronte chacune aux chiffres officiels.",
-        "Europe measures what its registers already record. Across the Indian Ocean and Africa, those records are thin, so lenders and investors price uncertainty. Frontier builds the missing measures from satellite, public and field data, and tests each one against official figures.")}</div>
+        "Europe measures what its registers already record. Across the Indian Ocean and Africa, those records are thin, so lenders and investors price uncertainty. Frontier builds the missing measures from satellite, public and field data, and tests each one against official figures.")}
+        <p style="margin:12px 0 0"><a href="${lien("frontier/")}" style="color:var(--frontier);font-weight:500">${T("Voir Frontier", "Go to Frontier")} →</a></p></div>
     </div></div>`;
   }
 
   const rubrique = chemin === "" || chemin === "index.html" ? "accueil"
     : /^(indice1|marches|ipch|actifs)\//.test(chemin) ? "europe"
+    : chemin.startsWith("frontier/") ? "frontier"
     : chemin.startsWith("donnees-methode/") ? "donnees" : "";
 
   function construire(familles) {
@@ -108,10 +111,10 @@ const CQ_ENTETE = (() => {
       <nav aria-label="${T("Rubriques du site", "Site sections")}">
         <div class="it${actuel("accueil")}"><a href="${lien("")}"${rubrique === "accueil" ? ' aria-current="page"' : ""}>${T("Accueil", "Overview")}</a></div>
         <div class="it${actuel("europe")}"><button type="button" aria-expanded="false">Europe</button>${menuEurope(familles)}</div>
-        <div class="it"><button type="button" aria-expanded="false">Frontier</button>${menuFrontier()}</div>
+        <div class="it${actuel("frontier")}"><button type="button" aria-expanded="false">Frontier</button>${menuFrontier()}</div>
         <div class="it${actuel("donnees")}"><a href="${lien("donnees-methode/")}"${rubrique === "donnees" ? ' aria-current="page"' : ""}>${T("Données et méthode", "Data &amp; Methodology")}</a></div>
       </nav>
-      <div class="outils"><button class="langue" type="button" title="${T("Passer en anglais", "Switch to French")}">${langue === "fr" ? "<b>FR</b> · EN" : "FR · <b>EN</b>"}</button></div>
+      <div class="outils"><button class="langue" type="button" title="${T("English version", "Version française")}" lang="${EN ? "fr" : "en"}">${EN ? "FR · <b>EN</b>" : "<b>FR</b> · EN"}</button></div>
     </div>`;
     // Menus : survol sur ordinateur, clic et clavier partout
     h.querySelectorAll(".it > button").forEach(b => b.addEventListener("click", () => {
@@ -122,12 +125,7 @@ const CQ_ENTETE = (() => {
     h.querySelector(".burger").addEventListener("click", e => {
       const ouvert = h.classList.toggle("menu-ouvert"); e.currentTarget.setAttribute("aria-expanded", String(ouvert));
     });
-    h.querySelector(".langue").addEventListener("click", () => {
-      langue = langue === "fr" ? "en" : "fr";
-      try { localStorage.setItem("cq-langue", langue); } catch { /* stockage indisponible */ }
-      document.dispatchEvent(new CustomEvent("cq-langue", { detail: langue }));
-      remplacer(familles);
-    });
+    h.querySelector(".langue").addEventListener("click", () => changerLangue(EN ? "fr" : "en"));
     return h;
   }
 
@@ -150,5 +148,6 @@ const CQ_ENTETE = (() => {
   remplacer(FAMILLES.map(f => ({ ...f, taux: null })));
   fetch(lien("donnees/indice1.json")).then(r => r.json()).then(d => remplacer(tauxFamilles(d))).catch(() => {});
 
-  return { langue: () => langue, T: (fr, en) => (langue === "en" ? en : fr), FAMILLES, tauxFamilles };
+  traduirePage();
+  return { FAMILLES, tauxFamilles };
 })();

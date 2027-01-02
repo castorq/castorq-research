@@ -3,12 +3,15 @@
 // Fonctions communes aux pages du site : dates, nombres, infobulle, barres.
 // La page doit contenir <div class="bulle" id="bulle"> avant ce script.
 // ---------------------------------------------------------------------------
-const MOIS = ["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"];
+// Noms de mois et format des nombres selon la langue (EN et LOC viennent de langue.js)
+const MOIS = EN ? ["January","February","March","April","May","June","July","August","September","October","November","December"]
+  : ["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"];
 const moisFr = m => { const [a, n] = m.split("-"); return `${MOIS[+n - 1]} ${a}`; };
-const ABR = ["janv.","févr.","mars","avr.","mai","juin","juil.","août","sept.","oct.","nov.","déc."];
+const ABR = EN ? ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"]
+  : ["janv.","févr.","mars","avr.","mai","juin","juil.","août","sept.","oct.","nov.","déc."];
 const moisCourt = m => { const [a, n] = m.split("-"); return `${ABR[+n - 1]} ${a.slice(2)}`; };
-const nf = (x, d = 2) => x == null ? "–" : x.toLocaleString("fr-FR", { minimumFractionDigits: d, maximumFractionDigits: d });
-const ent = x => x == null ? "–" : x.toLocaleString("fr-FR");
+const nf = (x, d = 2) => x == null ? "–" : x.toLocaleString(LOC, { minimumFractionDigits: d, maximumFractionDigits: d });
+const ent = x => x == null ? "–" : x.toLocaleString(LOC);
 const SVG = "http://www.w3.org/2000/svg";
 function el(nom, attrs = {}, parent) {
   const e = document.createElementNS(SVG, nom);

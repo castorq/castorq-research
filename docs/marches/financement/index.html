@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Financement : tendances sectorielles — CastorQ Research</title>
 <meta name="description" content="Chaque mois, pour les secteurs suivis en France : activité réelle, crédit bancaire, défaillances et créations de sociétés.">
-<link rel="stylesheet" href="../../assets/castorq.css?v=c807e567">
+<link rel="stylesheet" href="../../assets/castorq.css?v=2bbd8a21">
 </head>
 <body>
 <div class="page">
@@ -19,66 +19,69 @@
     </nav>
   </div>
   <header>
-    <nav class="fil" aria-label="Fil d'Ariane"><ol><li><a href="../../">Accueil</a></li><li><a href="../">Marchés</a></li><li aria-current="page">Financement</li></ol></nav>
-    <h1>Conditions de financement par secteur</h1>
-    <p class="sous-titre">L'activité réelle des secteurs suivis, comparée au crédit bancaire, aux défaillances et aux créations de sociétés en France.</p>
+    <nav class="fil" aria-label="Fil d'Ariane" data-en-aria-label="Breadcrumb"><ol><li><a href="../../" data-en="Home">Accueil</a></li><li><a href="../" data-en="Markets">Marchés</a></li><li aria-current="page" data-en="Financing">Financement</li></ol></nav>
+    <div class="marque">Europe · Financing Conditions</div>
+    <h1 data-en="Financing conditions by sector">Conditions de financement par secteur</h1>
+    <p class="sous-titre" data-en="Real activity in the tracked sectors, compared with bank credit, defaults and company creations in France.">L'activité réelle des secteurs suivis, comparée au crédit bancaire, aux défaillances et aux créations de sociétés en France.</p>
   </header>
 
-  <nav class="themes" aria-label="Thèmes de la rubrique Marchés">
-    <a href="../../marches/">Vue d'ensemble</a>
-    <a href="../../indice1/">Défaillances</a>
-    <a href="../../marches/financement/" aria-current="page">Financement</a>
-    <a href="../../ipch/">Prix</a>
-    <a href="../../marches/taux/">Taux <span class="etiquette-contexte">contexte</span></a>
-    <a href="../../marches/credit/">Crédit <span class="etiquette-contexte">contexte</span></a>
+  <nav class="themes" aria-label="Thèmes de la rubrique Marchés" data-en-aria-label="Markets sections">
+    <a href="../../marches/" data-en="Overview">Vue d'ensemble</a>
+    <a href="../../indice1/" data-en="Defaults">Défaillances</a>
+    <a href="../../marches/financement/" aria-current="page" data-en="Financing">Financement</a>
+    <a href="../../ipch/" data-en="Prices">Prix</a>
+    <a href="../../marches/taux/" data-en="Rates <span class=&quot;etiquette-contexte&quot;>context</span>">Taux <span class="etiquette-contexte">contexte</span></a>
+    <a href="../../marches/credit/" data-en="Credit <span class=&quot;etiquette-contexte&quot;>context</span>">Crédit <span class="etiquette-contexte">contexte</span></a>
   </nav>
 
   <section id="tendances">
-    <h2>Tendances sectorielles</h2>
-    <p class="chapeau">Chaque mois, pour les secteurs suivis : l'activité réelle (chiffre d'affaires corrigé de la hausse des prix du secteur), le crédit bancaire, les défaillances et les créations de sociétés. <b>Cliquez sur un secteur</b> (ou sur « Voir ») pour ouvrir son historique.</p>
-    <p class="avertissement"><b>Un constat, pas une prévision.</b> L'état décrit les derniers mois connus. Nos tests sur 2016-2026 montrent qu'une activité en baisse n'annonce pas, à elle seule, une hausse des défaillances dans les mois suivants : « tension » ne veut pas dire « défaillances à venir ».</p>
-    <p class="meta" id="tend-meta">Chargement…</p>
-    <label class="choix">Secteur <select id="tend-choix"></select></label>
-    <h3 class="sous-titre-bloc">Constats du mois</h3>
+    <h2 data-en="Sector trends">Tendances sectorielles</h2>
+    <p class="chapeau" data-en="Each month, for the tracked sectors: real activity (turnover adjusted for the sector's own price rise), bank credit, defaults and company creations. <b>Click a sector</b> (or “View”) to open its history.">Chaque mois, pour les secteurs suivis : l'activité réelle (chiffre d'affaires corrigé de la hausse des prix du secteur), le crédit bancaire, les défaillances et les créations de sociétés. <b>Cliquez sur un secteur</b> (ou sur « Voir ») pour ouvrir son historique.</p>
+    <p class="avertissement" data-en="<b>An observation, not a forecast.</b> The state describes the latest known months. Our tests over 2016-2026 show that falling activity does not, on its own, signal a rise in defaults in the following months: “stress” does not mean “defaults ahead”."><b>Un constat, pas une prévision.</b> L'état décrit les derniers mois connus. Nos tests sur 2016-2026 montrent qu'une activité en baisse n'annonce pas, à elle seule, une hausse des défaillances dans les mois suivants : « tension » ne veut pas dire « défaillances à venir ».</p>
+    <p class="meta" id="tend-meta" data-en="Loading…">Chargement…</p>
+    <label class="choix"><span data-en="Sector">Secteur</span> <select id="tend-choix"></select></label>
+    <h3 class="sous-titre-bloc" data-en="This month's observations">Constats du mois</h3>
     <div class="cartes" id="tend-constats"></div>
-    <p class="legende-etats" id="tend-legende"></p>
+    <p class="legende-etats" id="tend-legende" data-titre="Légende"></p>
     <div class="tableau-defile" style="max-height:none"><table class="prix" id="tend-table"></table></div>
-    <p><button type="button" class="bouton-lien petit" id="tend-csv">Télécharger le tableau (CSV)</button></p>
-    <p class="aide">* Crédit : encours des crédits mobilisés et mobilisables de la Banque de France pour la section NAF du secteur (la Banque de France ne publie pas plus fin). Toutes les variations sont sur 12 mois, en moyenne des 3 derniers mois.</p>
-    <h3 class="sous-titre-bloc" style="margin-top:28px">L'état de chaque secteur, mois par mois</h3>
+    <p><button type="button" class="bouton-lien petit" id="tend-csv" data-en="Download the table (CSV)">Télécharger le tableau (CSV)</button></p>
+    <p class="aide" data-en="* Credit: outstanding drawn and undrawn loans from the Banque de France for the sector's NAF section (the Banque de France publishes nothing finer). All changes are over 12 months, averaged over the last 3 months.">* Crédit : encours des crédits mobilisés et mobilisables de la Banque de France pour la section NAF du secteur (la Banque de France ne publie pas plus fin). Toutes les variations sont sur 12 mois, en moyenne des 3 derniers mois.</p>
+    <h3 class="sous-titre-bloc" style="margin-top:28px" data-en="Each sector's state, month by month">L'état de chaque secteur, mois par mois</h3>
     <div id="tend-mosaique"></div>
     <div class="definitions" style="margin-top:24px">
-      <div><h3>Activité réelle</h3><p>Variation sur 12 mois du chiffre d'affaires du secteur (Insee, indice de la division qui pèse le plus dans les défaillances du secteur), corrigée de la hausse des prix propre au secteur : indice de production de l'Insee pour les services, prix ou coûts de production pour l'industrie et le génie civil, prix du pain pour la boulangerie. La colonne « Prix » donne cette hausse.</p></div>
-      <div><h3>Les états</h3><p><b>Expansion</b> : activité réelle d'au moins +2 % sur 12 mois. Elle est <b>financée</b> si le crédit bancaire de la section progresse au moins aussi vite que le chiffre d'affaires moins 3 points, <b>peu financée</b> sinon. <b>Tension</b> : activité réelle de −2 % ou moins. <b>Stable</b> entre les deux. Seuils fixés avant tout calcul.</p></div>
-      <div><h3>Les constats</h3><p>Trois règles fixées avant tout calcul, sur les sociétés commerciales. <b>Défaillances concentrées sur les grandes entreprises</b> : le taux de défaillance en emplois atteint au moins 1,5 fois le taux en nombre, avec au moins 20 défaillances sur 12 mois (les pertes viennent de quelques dossiers lourds en emplois : risque de concentration). <b>Contraction du tissu d'entreprises</b> : défaillances en hausse d'au moins 10 % sur un an et créations en baisse (moins de repreneurs potentiels pour les actifs). <b>Afflux de nouveaux entrants</b> : créations en hausse d'au moins 10 % et d'au moins 15 points de plus que l'activité réelle (une concurrence qui s'intensifie plus vite que la demande). Des constats, pas des prévisions.</p></div>
-      <div><h3>À lire avec prudence</h3><p>Le crédit est mesuré par grand secteur, pas pour le secteur lui-même. Une expansion peu financée par les banques peut être financée autrement (fonds propres, crédit-bail, dette non bancaire). En 2021, les fortes hausses viennent surtout de la comparaison avec 2020 (Covid) : c'est un rebond mécanique.</p></div>
-      <div><h3>Correction du 22 décembre 2026</h3><p>L'activité réelle était auparavant calculée avec des prix à la consommation, mal adaptés à plusieurs secteurs. Pour « Télécoms et informatique », elle était de ce fait nettement surestimée début 2025 et sous-estimée à l'automne 2026. Tout l'historique a été recalculé ; les seuils n'ont pas changé.</p></div>
+      <div><h3 data-en="Real activity">Activité réelle</h3><p data-en="12-month change in the sector's turnover (Insee, index of the division that weighs most in the sector's defaults), adjusted for the sector's own price rise: Insee services output index, producer prices or production costs for manufacturing and civil engineering, bread prices for bakeries. The “Prices” column shows that rise.">Variation sur 12 mois du chiffre d'affaires du secteur (Insee, indice de la division qui pèse le plus dans les défaillances du secteur), corrigée de la hausse des prix propre au secteur : indice de production de l'Insee pour les services, prix ou coûts de production pour l'industrie et le génie civil, prix du pain pour la boulangerie. La colonne « Prix » donne cette hausse.</p></div>
+      <div><h3 data-en="The states">Les états</h3><p data-en="<b>Expansion</b>: real activity of at least +2% over 12 months. It is <b>financed</b> if the section's bank credit grows at least as fast as turnover minus 3 points, <b>under-financed</b> otherwise. <b>Stress</b>: real activity of −2% or less. <b>Stable</b> in between. Thresholds set before any calculation."><b>Expansion</b> : activité réelle d'au moins +2 % sur 12 mois. Elle est <b>financée</b> si le crédit bancaire de la section progresse au moins aussi vite que le chiffre d'affaires moins 3 points, <b>peu financée</b> sinon. <b>Tension</b> : activité réelle de −2 % ou moins. <b>Stable</b> entre les deux. Seuils fixés avant tout calcul.</p></div>
+      <div><h3 data-en="The observations">Les constats</h3><p data-en="Three rules set before any calculation, on commercial companies. <b>Defaults concentrated in large companies</b>: the default rate by jobs reaches at least 1.5 times the rate by number, with at least 20 defaults over 12 months (losses come from a few cases that are heavy in jobs: concentration risk). <b>Shrinking business population</b>: defaults up at least 10% over a year and creations down (fewer potential buyers for the assets). <b>Influx of new entrants</b>: creations up at least 10% and at least 15 points more than real activity (competition intensifying faster than demand). Observations, not forecasts.">Trois règles fixées avant tout calcul, sur les sociétés commerciales. <b>Défaillances concentrées sur les grandes entreprises</b> : le taux de défaillance en emplois atteint au moins 1,5 fois le taux en nombre, avec au moins 20 défaillances sur 12 mois (les pertes viennent de quelques dossiers lourds en emplois : risque de concentration). <b>Contraction du tissu d'entreprises</b> : défaillances en hausse d'au moins 10 % sur un an et créations en baisse (moins de repreneurs potentiels pour les actifs). <b>Afflux de nouveaux entrants</b> : créations en hausse d'au moins 10 % et d'au moins 15 points de plus que l'activité réelle (une concurrence qui s'intensifie plus vite que la demande). Des constats, pas des prévisions.</p></div>
+      <div><h3 data-en="Read with caution">À lire avec prudence</h3><p data-en="Credit is measured by broad sector, not for the sector itself. An expansion little financed by banks may be financed otherwise (equity, leasing, non-bank debt). In 2021, the sharp rises mostly reflect the comparison with 2020 (Covid): a mechanical rebound.">Le crédit est mesuré par grand secteur, pas pour le secteur lui-même. Une expansion peu financée par les banques peut être financée autrement (fonds propres, crédit-bail, dette non bancaire). En 2021, les fortes hausses viennent surtout de la comparaison avec 2020 (Covid) : c'est un rebond mécanique.</p></div>
+      <div><h3 data-en="Correction of 22 December 2026">Correction du 22 décembre 2026</h3><p data-en="Real activity was previously calculated with consumer prices, poorly suited to several sectors. For “Telecoms and IT”, it was therefore clearly overstated in early 2025 and understated in autumn 2026. The whole history has been recalculated; the thresholds have not changed.">L'activité réelle était auparavant calculée avec des prix à la consommation, mal adaptés à plusieurs secteurs. Pour « Télécoms et informatique », elle était de ce fait nettement surestimée début 2025 et sous-estimée à l'automne 2026. Tout l'historique a été recalculé ; les seuils n'ont pas changé.</p></div>
     </div>
   </section>
 
   <section class="contexte">
-    <h2>Méthode et contrôles</h2>
+    <h2 data-en="Method and controls">Méthode et contrôles</h2>
     <ul>
-      <li><a href="../../donnees-methode/#financement">Données et méthode › Financement</a> : sources, méthode, limites et contrôles du mois.</li>
+      <li data-en="<a href=&quot;../../donnees-methode/#financement&quot;>Data &amp; Methodology › Financing</a>: sources, method, limits and this month's controls."><a href="../../donnees-methode/#financement">Données et méthode › Financement</a> : sources, méthode, limites et contrôles du mois.</li>
     </ul>
   </section>
 
   <footer>
-    <p>CastorQ Research publie des mesures à des fins d'information et de recherche. Ce site ne constitue pas un conseil en investissement. Code sous licence MIT · <a href="https://github.com/castorq/castorq-research">Code source</a></p>
+    <p><span data-en="CastorQ Research publishes measures for information and research purposes. This site is not investment advice.">CastorQ Research publie des mesures à des fins d'information et de recherche. Ce site ne constitue pas un conseil en investissement.</span> <span data-en="Code under MIT licence">Code sous licence MIT</span> · <a href="https://github.com/castorq/castorq-research" data-en="Source code">Code source</a></p>
   </footer>
 </div>
   <dialog id="tend-zoom" class="zoom-tend">
-    <button class="fermer" type="button" aria-label="Fermer" onclick="this.closest('dialog').close()">×</button>
+    <button class="fermer" type="button" aria-label="Fermer" data-en-aria-label="Close" onclick="this.closest('dialog').close()">×</button>
     <h3 id="tend-zoom-titre"></h3>
     <p class="quoi" id="tend-zoom-quoi"></p>
     <div id="tend-zoom-graphe"></div>
-    <p><button type="button" class="bouton-lien petit" data-copier-lien>Copier le lien de cette vue</button></p>
+    <p><button type="button" class="bouton-lien petit" data-copier-lien data-en="Copy link to this view">Copier le lien de cette vue</button></p>
   </dialog>
 <div class="bulle" id="bulle" role="tooltip"></div>
-<script src="../../assets/entete.js?v=8785952c"></script>
-<script src="../../assets/commun.js?v=c5ea1c20"></script>
-<script src="../../assets/composants.js?v=2945211c"></script>
-<script src="../../assets/tendances.js?v=89e2296c"></script>
+<script src="../../assets/langue.js?v=ee2d2d89"></script>
+<script src="../../assets/dico_en.js?v=7a4e4872"></script>
+<script src="../../assets/entete.js?v=af169a29"></script>
+<script src="../../assets/commun.js?v=49739142"></script>
+<script src="../../assets/composants.js?v=fe1c666d"></script>
+<script src="../../assets/tendances.js?v=e37b2c24"></script>
 <script>chargerTendances();</script>
 </body>
 </html>

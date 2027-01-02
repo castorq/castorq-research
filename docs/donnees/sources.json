@@ -114,11 +114,11 @@
    ]
   },
   {
-   "source": "Copernicus Sentinel-2 (images L2A)",
+   "source": "Copernicus Sentinel-1 et Sentinel-2 (radar et images L2A)",
    "producteur": "Commission européenne / ESA",
    "couverture": "Maurice (Frontier)",
    "fiabilite": "Moyenne",
-   "limite": "10 m par pixel ; nuages ; la surface d'eau n'est pas un volume, calage sur les taux officiels à venir",
+   "limite": "10 m par pixel ; nuages pour l'optique ; le vent perturbe le radar ; la surface d'eau n'est pas un volume",
    "etiquette": "Copernicus",
    "lien_licence": "https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice",
    "utilisee_par": [
@@ -133,6 +133,90 @@
    "limite": "Contour simplifié, sans valeur de mesure",
    "etiquette": "Domaine public",
    "lien_licence": "https://www.naturalearthdata.com/about/terms-of-use/",
+   "utilisee_par": [
+    "frontier"
+   ]
+  },
+  {
+   "source": "Water Resources Commission (taux de remplissage des réservoirs)",
+   "producteur": "Gouvernement de Maurice",
+   "couverture": "Maurice, quatre réservoirs et total national",
+   "fiabilite": "Élevée",
+   "limite": "Bulletins irréguliers ; écart jusqu'à 7 points entre total publié et somme des réservoirs en 2020-2021",
+   "etiquette": "Conditions d'utilisation",
+   "lien_licence": "https://govmu.org",
+   "utilisee_par": [
+    "frontier"
+   ]
+  },
+  {
+   "source": "Statistics Mauritius (moyennes mensuelles des réservoirs, hôtels, population)",
+   "producteur": "Statistics Mauritius",
+   "couverture": "Maurice, annuel",
+   "fiabilite": "Élevée",
+   "limite": "Publication annuelle, avec plusieurs mois de retard",
+   "etiquette": "Conditions d'utilisation",
+   "lien_licence": "https://statsmauritius.govmu.org",
+   "utilisee_par": [
+    "frontier"
+   ]
+  },
+  {
+   "source": "Mauritius Meteorological Services (pluie mensuelle)",
+   "producteur": "Mauritius Meteorological Services",
+   "couverture": "Maurice, île entière, mensuel",
+   "fiabilite": "Élevée",
+   "limite": "Juin 2026 introuvable, estimé par CHIRPS",
+   "etiquette": "Conditions d'utilisation",
+   "lien_licence": "http://metservice.intnet.mu",
+   "utilisee_par": [
+    "frontier"
+   ]
+  },
+  {
+   "source": "CHIRPS v3 (pluie estimée par satellite)",
+   "producteur": "Climate Hazards Center, UC Santa Barbara",
+   "couverture": "Monde, mensuel",
+   "fiabilite": "Indicative",
+   "limite": "Estimation calée sur les données officielles (corrélation 0,95 sur 34 mois)",
+   "etiquette": "À vérifier",
+   "lien_licence": "https://www.chc.ucsb.edu/data",
+   "utilisee_par": [
+    "frontier"
+   ]
+  },
+  {
+   "source": "Central Electricity Board (avis de coupure et fiabilité du réseau)",
+   "producteur": "Central Electricity Board",
+   "couverture": "Maurice et Rodrigues, par localité, depuis 2023",
+   "fiabilite": "Moyenne",
+   "limite": "Toutes les coupures ne sont pas listées ; relevé interrompu mi-avril à mi-juin 2025",
+   "etiquette": "Conditions d'utilisation",
+   "lien_licence": "https://ceb.mu",
+   "utilisee_par": [
+    "frontier"
+   ]
+  },
+  {
+   "source": "Tourism Authority (hôtels agréés et chambres)",
+   "producteur": "Tourism Authority, Maurice",
+   "couverture": "Maurice, 110 hôtels",
+   "fiabilite": "Élevée",
+   "limite": "Liste mise à jour irrégulièrement",
+   "etiquette": "Conditions d'utilisation",
+   "lien_licence": "https://www.tourismauthority.mu/accomodation/",
+   "utilisee_par": [
+    "frontier"
+   ]
+  },
+  {
+   "source": "OpenStreetMap (position des localités)",
+   "producteur": "Contributeurs OpenStreetMap",
+   "couverture": "Maurice",
+   "fiabilite": "Moyenne",
+   "limite": "Quelques noms rattachés à la main",
+   "etiquette": "ODbL",
+   "lien_licence": "https://www.openstreetmap.org/copyright",
    "utilisee_par": [
     "frontier"
    ]

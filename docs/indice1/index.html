@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Défaillances et survie des entreprises en France — CastorQ Research</title>
-<meta name="description" content="Indice mensuel des défaillances d'entreprises par secteur et par département, et survie des entreprises par génération. Données ouvertes BODACC et Sirene.">
-<link rel="stylesheet" href="../assets/castorq.css?v=c807e567">
+<title data-en="Business failures and survival in France — CastorQ Research">Défaillances et survie des entreprises en France — CastorQ Research</title>
+<meta name="description" content="Indice mensuel des défaillances d'entreprises par secteur et par département, et survie des entreprises par génération. Données ouvertes BODACC et Sirene." data-en="Monthly index of business failures by sector and department, and business survival by cohort. BODACC and Sirene open data.">
+<link rel="stylesheet" href="../assets/castorq.css?v=2bbd8a21">
 <script>
 // Anciennes adresses : ces deux onglets ont changé de page le 22 décembre 2026
 const DEPLACEES = { "#tendances": "../marches/financement/", "#methode": "../donnees-methode/#defaillances" };
@@ -27,44 +27,45 @@ suivreAncienneAdresse();
     </nav>
   </div>
   <header>
-    <nav class="fil" aria-label="Fil d'Ariane"><ol><li><a href="../">Accueil</a></li><li><a href="../marches/">Marchés</a></li><li aria-current="page">Défaillances</li></ol></nav>
-    <h1>Défaillances et survie des entreprises en France</h1>
-    <p class="sous-titre">Chaque mois, la part des entreprises placées en procédure collective, par secteur et par département, et la survie des entreprises par année de création.</p>
-    <p class="meta" id="meta">Chargement des données…</p>
+    <nav class="fil" aria-label="Fil d'Ariane" data-en-aria-label="Breadcrumb"><ol><li><a href="../" data-en="Home">Accueil</a></li><li><a href="../marches/" data-en="Markets">Marchés</a></li><li aria-current="page" data-en="Defaults">Défaillances</li></ol></nav>
+    <div class="marque">Europe · Credit Monitor</div>
+    <h1 data-en="Business failures and survival in France">Défaillances et survie des entreprises en France</h1>
+    <p class="sous-titre" data-en="Each month, the share of businesses entering insolvency proceedings, by sector and department, and business survival by year of creation.">Chaque mois, la part des entreprises placées en procédure collective, par secteur et par département, et la survie des entreprises par année de création.</p>
+    <p class="meta" id="meta" data-en="Loading data…">Chargement des données…</p>
   </header>
 
-  <nav class="themes" aria-label="Thèmes de la rubrique Marchés">
-    <a href="../marches/">Vue d'ensemble</a>
-    <a href="../indice1/" aria-current="page">Défaillances</a>
-    <a href="../marches/financement/">Financement</a>
-    <a href="../ipch/">Prix</a>
-    <a href="../marches/taux/">Taux <span class="etiquette-contexte">contexte</span></a>
-    <a href="../marches/credit/">Crédit <span class="etiquette-contexte">contexte</span></a>
+  <nav class="themes" aria-label="Thèmes de la rubrique Marchés" data-en-aria-label="Markets sections">
+    <a href="../marches/" data-en="Overview">Vue d'ensemble</a>
+    <a href="../indice1/" aria-current="page" data-en="Defaults">Défaillances</a>
+    <a href="../marches/financement/" data-en="Financing">Financement</a>
+    <a href="../ipch/" data-en="Prices">Prix</a>
+    <a href="../marches/taux/" data-en="Rates <span class=&quot;etiquette-contexte&quot;>context</span>">Taux <span class="etiquette-contexte">contexte</span></a>
+    <a href="../marches/credit/" data-en="Credit <span class=&quot;etiquette-contexte&quot;>context</span>">Crédit <span class="etiquette-contexte">contexte</span></a>
   </nav>
 
   <div class="barre">
-    <nav class="onglets" aria-label="Rubriques de l'indice">
-      <a href="#ensemble" data-vue="ensemble">Vue d'ensemble</a>
-      <a href="#secteurs" data-vue="secteurs">Secteurs</a>
-      <a href="#territoires" data-vue="territoires">Territoires</a>
-      <a href="#survie" data-vue="survie">Survie</a>
-      <a href="#apres" data-vue="apres">Suites des procédures</a>
-      <a href="#procedures" data-vue="procedures">Procédures à suivre</a>
+    <nav class="onglets" aria-label="Rubriques de l'indice" data-en-aria-label="Index sections">
+      <a href="#ensemble" data-vue="ensemble" data-en="Overview">Vue d'ensemble</a>
+      <a href="#secteurs" data-vue="secteurs" data-en="Sectors">Secteurs</a>
+      <a href="#territoires" data-vue="territoires" data-en="Areas">Territoires</a>
+      <a href="#survie" data-vue="survie" data-en="Survival">Survie</a>
+      <a href="#apres" data-vue="apres" data-en="After proceedings">Suites des procédures</a>
+      <a href="#procedures" data-vue="procedures" data-en="Proceedings to watch">Procédures à suivre</a>
     </nav>
-    <div class="perimetre" role="group" aria-label="Périmètre">
+    <div class="perimetre" role="group" aria-label="Périmètre" data-en-aria-label="Scope">
       <div class="bascule" id="bascule-perimetre">
-        <button type="button" data-perimetre="toutes" aria-pressed="true">Toutes entreprises</button>
-        <button type="button" data-perimetre="societes" aria-pressed="false">Sociétés commerciales</button>
+        <button type="button" data-perimetre="toutes" aria-pressed="true" data-en="All businesses">Toutes entreprises</button>
+        <button type="button" data-perimetre="societes" aria-pressed="false" data-en="Commercial companies">Sociétés commerciales</button>
       </div>
       <span class="aide" id="aide-perimetre"></span>
     </div>
-    <button type="button" class="bouton-lien petit" data-copier-lien>Copier le lien de cette vue</button>
+    <button type="button" class="bouton-lien petit" data-copier-lien data-en="Copy link to this view">Copier le lien de cette vue</button>
   </div>
 
   <div class="vue" data-vue="ensemble">
   <section id="une">
-    <h2>Le chiffre du mois</h2>
-    <p class="chapeau">Sur 100 entreprises actives en France, combien ont été placées en sauvegarde, en redressement ou en liquidation judiciaire au cours des 12 derniers mois.</p>
+    <h2 data-en="Figure of the month">Le chiffre du mois</h2>
+    <p class="chapeau" data-en="Out of 100 active businesses in France, how many entered safeguard, judicial reorganisation or judicial liquidation over the last 12 months.">Sur 100 entreprises actives en France, combien ont été placées en sauvegarde, en redressement ou en liquidation judiciaire au cours des 12 derniers mois.</p>
     <div class="une">
       <div>
         <div class="grand chiffres" id="grand"></div>
@@ -77,88 +78,88 @@ suivreAncienneAdresse();
   </section>
 
   <section id="faits">
-    <h2>Ce qu'il faut retenir</h2>
+    <h2 data-en="Key points">Ce qu'il faut retenir</h2>
     <div class="faits" id="faits-marquants"></div>
-    <p class="aller">Aller plus loin : <a href="#secteurs">par secteur</a> · <a href="#territoires">par département</a> · <a href="#apres">ce que deviennent les entreprises défaillantes</a></p>
+    <p class="aller" data-en="Go further: <a href=&quot;#secteurs&quot;>by sector</a> · <a href=&quot;#territoires&quot;>by department</a> · <a href=&quot;#apres&quot;>what happens to failed businesses</a>">Aller plus loin : <a href="#secteurs">par secteur</a> · <a href="#territoires">par département</a> · <a href="#apres">ce que deviennent les entreprises défaillantes</a></p>
   </section>
 
   <section id="historique">
-    <h2>Historique et comparaison européenne</h2>
+    <h2 data-en="History and European comparison">Historique et comparaison européenne</h2>
     <div class="paire">
       <div class="bloc-castorq">
-        <div class="origine">Série CastorQ</div>
-        <h3>Ouvertures de procédures sur 12 mois, France</h3>
+        <div class="origine" data-en="CastorQ series">Série CastorQ</div>
+        <h3 data-en="Proceedings opened over 12 months, France">Ouvertures de procédures sur 12 mois, France</h3>
         <div id="graph-historique"></div>
-        <p class="aide">Toutes entreprises. Jugements publiés au BODACC, y compris ceux parus sans numéro SIREN : total supérieur de 0,3 % environ à celui utilisé pour le taux.</p>
+        <p class="aide" data-en="All businesses. Judgments published in the BODACC, including those without a SIREN number: a total about 0.3% higher than the one used for the rate.">Toutes entreprises. Jugements publiés au BODACC, y compris ceux parus sans numéro SIREN : total supérieur de 0,3 % environ à celui utilisé pour le taux.</p>
       </div>
       <div class="bloc-externe">
         <div class="origine">Contexte · source externe</div>
-        <h3>Indice des faillites, 2021 = 100</h3>
+        <h3 data-en="Bankruptcy index, 2021 = 100">Indice des faillites, 2021 = 100</h3>
         <div id="graph-faillites"></div>
-        <p class="aide">Données trimestrielles corrigées des variations saisonnières. 2021 est une année exceptionnellement basse. Les définitions nationales diffèrent : comparer les évolutions, pas les niveaux.</p>
+        <p class="aide" data-en="Quarterly, seasonally adjusted data. 2021 was an exceptionally low year. National definitions differ: compare trends, not levels.">Données trimestrielles corrigées des variations saisonnières. 2021 est une année exceptionnellement basse. Les définitions nationales diffèrent : comparer les évolutions, pas les niveaux.</p>
         <p class="place-badge"></p>
       </div>
     </div>
   </section>
 
   <section id="reperes">
-    <h2>Repères officiels</h2>
-    <p class="chapeau">Trois sources publiques placées à côté des séries CastorQ qu'elles éclairent. Leurs chiffres sont repris sans modification ; leur champ n'est pas celui de CastorQ, ce sont des points de comparaison, pas des validations.</p>
+    <h2 data-en="Official benchmarks">Repères officiels</h2>
+    <p class="chapeau" data-en="Three public sources placed next to the CastorQ series they shed light on. Their figures are reproduced without modification; their scope differs from CastorQ's, so they are points of comparison, not validations.">Trois sources publiques placées à côté des séries CastorQ qu'elles éclairent. Leurs chiffres sont repris sans modification ; leur champ n'est pas celui de CastorQ, ce sont des points de comparaison, pas des validations.</p>
     <div class="paire">
       <div class="bloc-castorq">
         <div class="origine">Série CastorQ</div>
-        <h3>Ouvertures de procédures par trimestre, France</h3>
+        <h3 data-en="Proceedings opened per quarter, France">Ouvertures de procédures par trimestre, France</h3>
         <div id="graph-trim-castorq"></div>
-        <p class="aide">Toutes entreprises, une ouverture par entreprise et par épisode.</p>
+        <p class="aide" data-en="All businesses, one opening per business and per episode.">Toutes entreprises, une ouverture par entreprise et par épisode.</p>
       </div>
       <div class="bloc-externe">
         <div class="origine">Contexte · source externe</div>
-        <h3>Procédures collectives des entreprises employeuses (Urssaf)</h3>
+        <h3 data-en="Insolvency proceedings of employer businesses (Urssaf)">Procédures collectives des entreprises employeuses (Urssaf)</h3>
         <div id="graph-urssaf"></div>
-        <p class="aide" id="aide-urssaf">Entreprises employeuses du régime général, données brutes.</p>
+        <p class="aide" id="aide-urssaf" data-en="Employer businesses in the general scheme, raw data.">Entreprises employeuses du régime général, données brutes.</p>
         <p class="place-badge"></p>
       </div>
     </div>
     <div class="paire">
       <div class="bloc-castorq">
         <div class="origine">Série CastorQ</div>
-        <h3>Redressements et liquidations ouverts par trimestre</h3>
+        <h3 data-en="Reorganisations and liquidations opened per quarter">Redressements et liquidations ouverts par trimestre</h3>
         <div id="graph-rjlj-castorq"></div>
       </div>
       <div class="bloc-externe">
         <div class="origine">Contexte · source externe</div>
-        <h3>Critères d'octroi de crédit aux entreprises, France (BCE)</h3>
+        <h3 data-en="Credit standards for companies, France (ECB)">Critères d'octroi de crédit aux entreprises, France (BCE)</h3>
         <div id="graph-bls"></div>
-        <p class="aide">Solde net des banques interrogées : part de celles qui durcissent leurs critères moins part de celles qui les assouplissent ; positif = crédit plus difficile à obtenir. La BCE date chaque enquête du trimestre où elle est publiée ; les réponses portent sur les trois mois précédents.</p>
+        <p class="aide" data-en="Net balance of surveyed banks: share tightening their standards minus share easing them; positive = credit harder to obtain. The ECB dates each survey by the quarter in which it is published; answers cover the previous three months.">Solde net des banques interrogées : part de celles qui durcissent leurs critères moins part de celles qui les assouplissent ; positif = crédit plus difficile à obtenir. La BCE date chaque enquête du trimestre où elle est publiée ; les réponses portent sur les trois mois précédents.</p>
         <p class="place-badge"></p>
       </div>
     </div>
     <div class="paire">
       <div class="bloc-castorq">
         <div class="origine">Série CastorQ</div>
-        <h3>Défaillances et emplois touchés sur 12 mois</h3>
+        <h3 data-en="Defaults and jobs affected over 12 months">Défaillances et emplois touchés sur 12 mois</h3>
         <div id="table-bdf-castorq"></div>
       </div>
       <div class="bloc-externe">
         <div class="origine">Contexte · source externe</div>
-        <h3>Chiffres de la Banque de France, cités</h3>
+        <h3 data-en="Banque de France figures, quoted">Chiffres de la Banque de France, cités</h3>
         <div id="table-bdf"></div>
-        <p class="aide">Dernière valeur publiée, jamais recalculée. Le poids en crédits et la part des emplois ne se comparent pas terme à terme : l'un compte des encours, l'autre des salariés.</p>
+        <p class="aide" data-en="Latest published value, never recalculated. The weight in loans and the share of jobs are not directly comparable: one counts outstanding loans, the other employees.">Dernière valeur publiée, jamais recalculée. Le poids en crédits et la part des emplois ne se comparent pas terme à terme : l'un compte des encours, l'autre des salariés.</p>
         <p class="place-badge"></p>
       </div>
     </div>
   </section>
 
   <section id="definitions">
-    <h2>Définitions</h2>
-    <p class="chapeau">Une défaillance est l'ouverture, par un tribunal, de l'une des trois procédures collectives ci-dessous.</p>
+    <h2 data-en="Definitions">Définitions</h2>
+    <p class="chapeau" data-en="A default is the opening, by a court, of one of the three insolvency proceedings below.">Une défaillance est l'ouverture, par un tribunal, de l'une des trois procédures collectives ci-dessous.</p>
     <div class="definitions">
-      <div><h3>Procédure de sauvegarde</h3><p>L'entreprise a des difficultés mais peut encore payer ses dettes. Elle demande la protection du tribunal pour se réorganiser : ses dettes sont gelées pendant qu'elle prépare un plan.</p></div>
-      <div><h3>Redressement judiciaire</h3><p>L'entreprise ne peut plus payer ses dettes exigibles (cessation des paiements), mais un redressement paraît possible. Une période d'observation débouche sur un plan de redressement ou sur une liquidation.</p></div>
-      <div><h3>Liquidation judiciaire</h3><p>L'entreprise est en cessation des paiements et son redressement est manifestement impossible. L'activité s'arrête et ses biens sont vendus pour payer les créanciers.</p></div>
-      <div><h3>Taux de défaillance</h3><p>Sur 100 entreprises actives, combien ont été placées en procédure collective au cours des 12 derniers mois. Une entreprise ne compte qu'une fois : un redressement suivi d'une liquidation reste une défaillance.</p></div>
-      <div><h3>Toutes entreprises ou sociétés commerciales</h3><p>« Toutes entreprises » inclut les entrepreneurs individuels et micro-entrepreneurs. « Sociétés commerciales » se limite aux SARL, SAS, SA… : c'est là que se trouvent l'essentiel des fonds de commerce et des crédits.</p></div>
-      <div><h3>Entreprise</h3><p>Une unité légale, identifiée par son numéro SIREN. Une chaîne de 40 boulangeries détenue par une seule société compte pour une entreprise. Département = celui du siège.</p></div>
+      <div><h3 data-en="Safeguard">Procédure de sauvegarde</h3><p data-en="The business is in difficulty but can still pay its debts. It asks the court for protection to reorganise: its debts are frozen while it prepares a plan.">L'entreprise a des difficultés mais peut encore payer ses dettes. Elle demande la protection du tribunal pour se réorganiser : ses dettes sont gelées pendant qu'elle prépare un plan.</p></div>
+      <div><h3 data-en="Judicial reorganisation">Redressement judiciaire</h3><p data-en="The business can no longer pay its debts as they fall due (cessation of payments), but recovery seems possible. An observation period leads to a reorganisation plan or to liquidation.">L'entreprise ne peut plus payer ses dettes exigibles (cessation des paiements), mais un redressement paraît possible. Une période d'observation débouche sur un plan de redressement ou sur une liquidation.</p></div>
+      <div><h3 data-en="Judicial liquidation">Liquidation judiciaire</h3><p data-en="The business has ceased payments and recovery is clearly impossible. Trading stops and its assets are sold to pay creditors.">L'entreprise est en cessation des paiements et son redressement est manifestement impossible. L'activité s'arrête et ses biens sont vendus pour payer les créanciers.</p></div>
+      <div><h3 data-en="Default rate">Taux de défaillance</h3><p data-en="Out of 100 active businesses, how many entered insolvency proceedings over the last 12 months. A business counts only once: a reorganisation followed by a liquidation remains one default.">Sur 100 entreprises actives, combien ont été placées en procédure collective au cours des 12 derniers mois. Une entreprise ne compte qu'une fois : un redressement suivi d'une liquidation reste une défaillance.</p></div>
+      <div><h3 data-en="All businesses or commercial companies">Toutes entreprises ou sociétés commerciales</h3><p data-en="“All businesses” includes sole traders and micro-entrepreneurs. “Commercial companies” covers limited companies only (SARL, SAS, SA…): they hold most of the goodwill and most of the loans.">« Toutes entreprises » inclut les entrepreneurs individuels et micro-entrepreneurs. « Sociétés commerciales » se limite aux SARL, SAS, SA… : c'est là que se trouvent l'essentiel des fonds de commerce et des crédits.</p></div>
+      <div><h3 data-en="Business">Entreprise</h3><p data-en="A legal unit, identified by its SIREN number. A chain of 40 bakeries owned by a single company counts as one business. Department = that of the head office.">Une unité légale, identifiée par son numéro SIREN. Une chaîne de 40 boulangeries détenue par une seule société compte pour une entreprise. Département = celui du siège.</p></div>
     </div>
   </section>
   </div>
@@ -167,133 +168,134 @@ suivreAncienneAdresse();
 
   <div class="vue" data-vue="secteurs">
   <section id="secteurs">
-    <h2>Par secteur</h2>
-    <h3 class="sous-titre-bloc">Tous les secteurs de l'économie</h3>
-    <p class="chapeau">Les grands secteurs de la nomenclature NAF 2025, sur 12 mois. Classez-les par taux (le risque), par nombre de défaillances (le volume) ou par emplois touchés (la part des salariés du secteur dans une entreprise défaillante, qui donne leur poids aux grandes entreprises).</p>
-    <div class="barre-locale bascule" id="bascule-critere" role="group" aria-label="Classement">
-      <button type="button" data-critere="taux" aria-pressed="true">Par taux</button>
-      <button type="button" data-critere="nombre" aria-pressed="false">Par nombre de défaillances</button>
-      <button type="button" data-critere="emplois" aria-pressed="false">Par emplois touchés</button>
+    <h2 data-en="By sector">Par secteur</h2>
+    <h3 class="sous-titre-bloc" data-en="All sectors of the economy">Tous les secteurs de l'économie</h3>
+    <p class="chapeau" data-en="The broad sectors of the NAF 2025 classification, over 12 months. Rank them by rate (the risk), by number of defaults (the volume) or by jobs affected (the share of the sector's employees working for a failed business, which gives large companies their weight).">Les grands secteurs de la nomenclature NAF 2025, sur 12 mois. Classez-les par taux (le risque), par nombre de défaillances (le volume) ou par emplois touchés (la part des salariés du secteur dans une entreprise défaillante, qui donne leur poids aux grandes entreprises).</p>
+    <div class="barre-locale bascule" id="bascule-critere" role="group" aria-label="Classement" data-en-aria-label="Ranking">
+      <button type="button" data-critere="taux" aria-pressed="true" data-en="By rate">Par taux</button>
+      <button type="button" data-critere="nombre" aria-pressed="false" data-en="By number of defaults">Par nombre de défaillances</button>
+      <button type="button" data-critere="emplois" aria-pressed="false" data-en="By jobs affected">Par emplois touchés</button>
     </div>
     <div id="graph-grands" style="margin-top:12px"></div>
 
-    <h3 class="sous-titre-bloc">Zoom : les secteurs suivis</h3>
-    <p class="chapeau">Les secteurs suivis par CastorQ : ceux où le fonds de commerce sert de garantie (restauration, boulangerie), ceux dont la valeur tient à des droits ou des revenus récurrents (médias, édition, télécoms, logiciels) et ceux qui reposent sur des actifs physiques (matériel loué, énergie, infrastructures, navires, avions). Cliquez sur un secteur marqué ▸ pour voir son détail. Un taux n'est affiché qu'à partir de 20 défaillances sur 12 mois. Le trait gris indique l'ensemble de l'économie.</p>
-    <label class="choix">Secteur <select id="choix-secteur"></select></label><br>
-    <div class="barre-locale bascule" id="bascule-mesure" role="group" aria-label="Mesure">
-      <button type="button" data-mesure="nombre" aria-pressed="true">En nombre d'entreprises</button>
-      <button type="button" data-mesure="emplois" aria-pressed="false">En emplois</button>
+    <h3 class="sous-titre-bloc" data-en="Focus: tracked sectors">Zoom : les secteurs suivis</h3>
+    <p class="chapeau" data-en="The sectors tracked by CastorQ: those where goodwill serves as collateral (restaurants, bakeries), those whose value rests on rights or recurring revenue (media, publishing, telecoms, software) and those built on physical assets (rented equipment, energy, infrastructure, ships, aircraft). Click a sector marked ▸ to see its detail. A rate is shown only from 20 defaults over 12 months. The grey line marks the whole economy.">Les secteurs suivis par CastorQ : ceux où le fonds de commerce sert de garantie (restauration, boulangerie), ceux dont la valeur tient à des droits ou des revenus récurrents (médias, édition, télécoms, logiciels) et ceux qui reposent sur des actifs physiques (matériel loué, énergie, infrastructures, navires, avions). Cliquez sur un secteur marqué ▸ pour voir son détail. Un taux n'est affiché qu'à partir de 20 défaillances sur 12 mois. Le trait gris indique l'ensemble de l'économie.</p>
+    <label class="choix"><span data-en="Sector">Secteur</span> <select id="choix-secteur"></select></label><br>
+    <div class="barre-locale bascule" id="bascule-mesure" role="group" aria-label="Mesure" data-en-aria-label="Measure">
+      <button type="button" data-mesure="nombre" aria-pressed="true" data-en="By number of businesses">En nombre d'entreprises</button>
+      <button type="button" data-mesure="emplois" aria-pressed="false" data-en="By jobs">En emplois</button>
     </div>
     <p class="note" id="note-emplois"></p>
     <div id="graph-secteurs"></div>
   </section>
 
   <section id="anciennete">
-    <h2>Selon l'âge de l'entreprise</h2>
-    <p class="chapeau">Taux de défaillance sur 12 mois selon l'ancienneté de l'entreprise au moment du jugement. Le risque est faible la première année, culmine entre 2 et 5 ans, puis redescend.</p>
-    <label class="aide" for="choix-age">Secteur : </label>
-    <select id="choix-age" style="font:inherit;font-size:14px;padding:5px 8px;border:1px solid var(--trait-2);border-radius:6px"></select>
+    <h2 data-en="By age of business">Selon l'âge de l'entreprise</h2>
+    <p class="chapeau" data-en="12-month default rate by the age of the business at the time of the judgment. Risk is low in the first year, peaks between 2 and 5 years, then falls again.">Taux de défaillance sur 12 mois selon l'ancienneté de l'entreprise au moment du jugement. Le risque est faible la première année, culmine entre 2 et 5 ans, puis redescend.</p>
+    <label class="choix"><span data-en="Sector">Secteur</span> <select id="choix-age"></select></label>
     <div id="graph-age" style="margin-top:12px"></div>
   </section>
   </div>
 
   <div class="vue" data-vue="territoires">
   <section id="carte">
-    <h2>Par département</h2>
-    <p class="chapeau">Taux de défaillance sur 12 mois, tous secteurs. Choisissez un département dans la liste ou sur la carte. Département du siège de l'entreprise.</p>
-    <label class="choix">Département <select id="choix-departement"></select></label>
+    <h2 data-en="By department">Par département</h2>
+    <p class="chapeau" data-en="12-month default rate, all sectors. Choose a department from the list or on the map. Department of the business's head office.">Taux de défaillance sur 12 mois, tous secteurs. Choisissez un département dans la liste ou sur la carte. Département du siège de l'entreprise.</p>
+    <label class="choix"><span data-en="Department">Département</span> <select id="choix-departement"></select></label>
     <div class="carte-bloc">
       <div id="graph-departements"></div>
       <div class="fiche" id="fiche"></div>
     </div>
   </section>
   <section id="secteur-departements">
-    <h2>Un secteur, par département</h2>
-    <p class="chapeau">Choisissez un secteur suivi : taux de défaillance sur 12 mois dans chaque département. Un département n'apparaît que s'il compte au moins 1&nbsp;000 entreprises du secteur ; en sociétés commerciales, beaucoup de secteurs n'en ont que dans quelques départements.</p>
-    <label class="choix">Secteur <select id="choix-secteur-dep"></select></label>
+    <h2 data-en="One sector, by department">Un secteur, par département</h2>
+    <p class="chapeau" data-en="Choose a tracked sector: 12-month default rate in each department. A department appears only if it has at least 1,000 businesses in the sector; among commercial companies, many sectors reach that level in only a few departments.">Choisissez un secteur suivi : taux de défaillance sur 12 mois dans chaque département. Un département n'apparaît que s'il compte au moins 1&nbsp;000 entreprises du secteur ; en sociétés commerciales, beaucoup de secteurs n'en ont que dans quelques départements.</p>
+    <label class="choix"><span data-en="Sector">Secteur</span> <select id="choix-secteur-dep"></select></label>
     <div id="graph-secteur-dep"></div>
     <p class="note" id="note-secteur-dep"></p>
   </section>
   </div>
   <div class="vue" data-vue="survie">
   <section id="survie">
-    <h2>Survie par année de création</h2>
-    <p class="chapeau">Part des <b>sociétés commerciales</b> encore en vie 1, 2, 3 et 5 ans après leur création. En gris, les générations 2016 à 2021 ; en pointillé, la moyenne d'avant 2020 (2016-2019). Ce graphique ne suit pas le sélecteur : pour l'ensemble des entreprises, la survie est faussée par les radiations massives de micro-entrepreneurs chaque fin d'année.</p>
-    <p class="avertissement"><b>Survie administrative.</b> Une entreprise qui a cessé son activité mais n'a jamais été radiée est comptée vivante : ces taux sont un plafond. Décès = radiation dans Sirene ou jugement de liquidation au BODACC, au premier des deux.</p>
+    <h2 data-en="Survival by year of creation">Survie par année de création</h2>
+    <p class="chapeau" data-en="Share of <b>commercial companies</b> still alive 1, 2, 3 and 5 years after creation. In grey, the 2016 to 2021 cohorts; dotted, the pre-2020 average (2016-2019). This chart does not follow the selector: for all businesses, survival is distorted by the mass removal of micro-entrepreneurs from the register at the end of each year.">Part des <b>sociétés commerciales</b> encore en vie 1, 2, 3 et 5 ans après leur création. En gris, les générations 2016 à 2021 ; en pointillé, la moyenne d'avant 2020 (2016-2019). Ce graphique ne suit pas le sélecteur : pour l'ensemble des entreprises, la survie est faussée par les radiations massives de micro-entrepreneurs chaque fin d'année.</p>
+    <p class="avertissement" data-en="<b>Administrative survival.</b> A business that has stopped trading but was never struck off is counted as alive: these rates are a ceiling. Death = removal from Sirene or a liquidation judgment in the BODACC, whichever comes first."><b>Survie administrative.</b> Une entreprise qui a cessé son activité mais n'a jamais été radiée est comptée vivante : ces taux sont un plafond. Décès = radiation dans Sirene ou jugement de liquidation au BODACC, au premier des deux.</p>
     <div id="graph-survie"></div>
   </section>
   </div>
 
   <div class="vue" data-vue="apres">
   <section id="apres">
-    <h2>Suites des procédures</h2>
-    <p class="chapeau">Ce que deviennent les entreprises une fois le jugement prononcé : combien se redressent, combien de temps dure une liquidation, s'il reste de l'argent pour les créanciers, et à quel prix se vendent les fonds de commerce.</p>
-    <p class="aller" id="sommaire-apres">Aller à : <button type="button" data-cible="titre-redressements">Redressements</button> · <button type="button" data-cible="titre-liquidations">Durée des liquidations</button> · <button type="button" data-cible="titre-repartition">Répartition aux créanciers</button> · <button type="button" data-cible="titre-liquidite">Vente des fonds de commerce</button> · <button type="button" data-cible="titre-decote">Décote des fonds de commerce</button></p>
+    <h2 data-en="After proceedings">Suites des procédures</h2>
+    <p class="chapeau" data-en="What happens to businesses once the judgment is given: how many recover, how long a liquidation lasts, whether money is left for creditors, and at what price goodwill sells.">Ce que deviennent les entreprises une fois le jugement prononcé : combien se redressent, combien de temps dure une liquidation, s'il reste de l'argent pour les créanciers, et à quel prix se vendent les fonds de commerce.</p>
+    <p class="aller" id="sommaire-apres"><span data-en="Go to:">Aller à :</span> <button type="button" data-cible="titre-redressements" data-en="Reorganisations">Redressements</button> · <button type="button" data-cible="titre-liquidations" data-en="Length of liquidations">Durée des liquidations</button> · <button type="button" data-cible="titre-repartition" data-en="Distribution to creditors">Répartition aux créanciers</button> · <button type="button" data-cible="titre-liquidite" data-en="Sale of goodwill">Vente des fonds de commerce</button> · <button type="button" data-cible="titre-decote" data-en="Goodwill discount">Décote des fonds de commerce</button></p>
 
-    <h3 class="sous-section" id="titre-redressements">Issue des redressements judiciaires</h3>
-    <p class="chapeau">Situation 18 mois après l'ouverture d'un redressement judiciaire, par année d'ouverture. <b>Plan</b> : le tribunal a adopté un plan de redressement, l'entreprise continue. <b>Cession</b> : l'entreprise a été vendue à un repreneur. <b>Liquidation</b> : le redressement a échoué.</p>
+    <h3 class="sous-section" id="titre-redressements" data-en="Outcome of judicial reorganisations">Issue des redressements judiciaires</h3>
+    <p class="chapeau" data-en="Position 18 months after a judicial reorganisation opened, by year of opening. <b>Plan</b>: the court adopted a reorganisation plan and the business carries on. <b>Sale</b>: the business was sold to a buyer. <b>Liquidation</b>: the reorganisation failed.">Situation 18 mois après l'ouverture d'un redressement judiciaire, par année d'ouverture. <b>Plan</b> : le tribunal a adopté un plan de redressement, l'entreprise continue. <b>Cession</b> : l'entreprise a été vendue à un repreneur. <b>Liquidation</b> : le redressement a échoué.</p>
     <div id="graph-redressements"></div>
     <div class="legende" id="legende-redressements"></div>
-    <p class="chapeau" style="margin-top:22px">Par secteur (redressements ouverts de 2019 à 2022), part terminée par un plan, 18 mois après l'ouverture :</p>
-    <div class="bascule" id="bascule-redr" role="group" aria-label="Niveau de secteur"><button data-niveau="grand_secteur" aria-pressed="true">Grands secteurs</button><button data-niveau="secteur" aria-pressed="false">Secteurs suivis</button></div>
+    <p class="chapeau" style="margin-top:22px" data-en="By sector (reorganisations opened from 2019 to 2022), share ending with a plan, 18 months after opening:">Par secteur (redressements ouverts de 2019 à 2022), part terminée par un plan, 18 mois après l'ouverture :</p>
+    <div class="bascule" id="bascule-redr" role="group" aria-label="Niveau de secteur" data-en-aria-label="Sector level"><button data-niveau="grand_secteur" aria-pressed="true" data-en="Broad sectors">Grands secteurs</button><button data-niveau="secteur" aria-pressed="false" data-en="Tracked sectors">Secteurs suivis</button></div>
     <div id="graph-redr-secteurs" style="margin-top:10px"></div>
     <p class="chapeau" style="margin-top:22px" id="texte-rechute"></p>
     <div id="graph-rechute"></div>
 
-    <h3 class="sous-section" id="titre-liquidations">Durée des liquidations</h3>
-    <p class="chapeau">Part des liquidations judiciaires clôturées 1, 2 et 3 ans après leur ouverture, par année d'ouverture. Une liquidation ouverte doit attendre que le liquidateur ait vendu les biens, vérifié les créances et payé ce qui pouvait l'être.</p>
+    <h3 class="sous-section" id="titre-liquidations" data-en="Length of liquidations">Durée des liquidations</h3>
+    <p class="chapeau" data-en="Share of judicial liquidations closed 1, 2 and 3 years after opening, by year of opening. An open liquidation must wait until the liquidator has sold the assets, checked the claims and paid what could be paid.">Part des liquidations judiciaires clôturées 1, 2 et 3 ans après leur ouverture, par année d'ouverture. Une liquidation ouverte doit attendre que le liquidateur ait vendu les biens, vérifié les créances et payé ce qui pouvait l'être.</p>
     <div id="graph-liquidations"></div>
 
-    <h3 class="sous-section" id="titre-repartition">Répartition aux créanciers</h3>
-    <p class="chapeau">Part des liquidations pour lesquelles un <b>projet de répartition</b> a été déposé dans les 3 ans (liquidations ouvertes de 2016 à 2019). Le projet de répartition est le document du liquidateur qui indique combien chaque créancier va toucher, une fois les biens vendus et les frais payés. Son dépôt prouve qu'il restait de l'argent à distribuer ; il ne dit pas combien.</p>
-    <div class="bascule" id="bascule-liq" role="group" aria-label="Niveau de secteur"><button data-niveau="grand_secteur" aria-pressed="true">Grands secteurs</button><button data-niveau="secteur" aria-pressed="false">Secteurs suivis</button></div>
+    <h3 class="sous-section" id="titre-repartition" data-en="Distribution to creditors">Répartition aux créanciers</h3>
+    <p class="chapeau" data-en="Share of liquidations for which a <b>distribution plan</b> was filed within 3 years (liquidations opened from 2016 to 2019). The distribution plan is the liquidator's document stating how much each creditor will receive once the assets are sold and costs paid. Filing it proves that money was left to distribute; it does not say how much.">Part des liquidations pour lesquelles un <b>projet de répartition</b> a été déposé dans les 3 ans (liquidations ouvertes de 2016 à 2019). Le projet de répartition est le document du liquidateur qui indique combien chaque créancier va toucher, une fois les biens vendus et les frais payés. Son dépôt prouve qu'il restait de l'argent à distribuer ; il ne dit pas combien.</p>
+    <div class="bascule" id="bascule-liq" role="group" aria-label="Niveau de secteur" data-en-aria-label="Sector level"><button data-niveau="grand_secteur" aria-pressed="true" data-en="Broad sectors">Grands secteurs</button><button data-niveau="secteur" aria-pressed="false" data-en="Tracked sectors">Secteurs suivis</button></div>
     <div id="graph-liq-secteurs" style="margin-top:10px"></div>
 
-    <h3 class="sous-section" id="titre-liquidite">Vente des fonds de commerce</h3>
-    <p class="chapeau" id="titre-decote">La part des fonds vendus après une liquidation, le délai de vente et la décote sont présentés dans la rubrique Actifs et garanties : <a href="../actifs/fonds-de-commerce/">Fonds de commerce</a>.</p>
+    <h3 class="sous-section" id="titre-liquidite" data-en="Sale of goodwill">Vente des fonds de commerce</h3>
+    <p class="chapeau" id="titre-decote" data-en="The share of goodwill sold after a liquidation, the time to sale and the discount are presented under Collateral &amp; Recovery: <a href=&quot;../actifs/fonds-de-commerce/&quot;>Goodwill</a>.">La part des fonds vendus après une liquidation, le délai de vente et la décote sont présentés dans la rubrique Actifs et garanties : <a href="../actifs/fonds-de-commerce/">Fonds de commerce</a>.</p>
   </section>
   </div>
 
   <div class="vue" data-vue="procedures">
   <section id="procedures-section">
-    <h2>Procédures à suivre</h2>
+    <h2 data-en="Proceedings to watch">Procédures à suivre</h2>
     <p class="chapeau" id="proc-chapeau">Les sociétés d'au moins 20 salariés placées en sauvegarde, en redressement ou en liquidation judiciaire au cours des 12 derniers mois, classées par taille. Uniquement des faits publiés au BODACC et dans Sirene ; le dernier événement est celui publié au BODACC depuis l'ouverture.</p>
-    <p class="avertissement"><b>À lire avant d'utiliser cette liste.</b> L'effectif est la tranche déclarée dans Sirene, souvent ancienne de un à deux ans (année indiquée). Le département est celui du siège, pas forcément celui des sites touchés. Une procédure n'est pas un jugement sur la gestion de l'entreprise, ni une issue écrite d'avance : environ un redressement sur cinq débouche sur un plan ou une cession (voir « Suites des procédures »).</p>
+    <p class="avertissement" data-en="<b>Read before using this list.</b> Headcount is the band declared in Sirene, often one to two years old (year shown). The department is that of the head office, not necessarily that of the sites affected. A proceeding is neither a judgment on how the business was run nor a foregone outcome: about one reorganisation in five ends in a plan or a sale (see “After proceedings”)."><b>À lire avant d'utiliser cette liste.</b> L'effectif est la tranche déclarée dans Sirene, souvent ancienne de un à deux ans (année indiquée). Le département est celui du siège, pas forcément celui des sites touchés. Une procédure n'est pas un jugement sur la gestion de l'entreprise, ni une issue écrite d'avance : environ un redressement sur cinq débouche sur un plan ou une cession (voir « Suites des procédures »).</p>
     <div class="filtres">
-      <label class="choix">Secteur <select id="filtre-secteur"></select></label>
-      <label class="choix">Département <select id="filtre-departement"></select></label>
-      <label class="choix">Taille <select id="filtre-taille">
-        <option value="12">20 salariés et plus</option>
-        <option value="21">50 salariés et plus</option>
-        <option value="22">100 salariés et plus</option>
-        <option value="32" selected>250 salariés et plus</option>
-        <option value="41">500 salariés et plus</option>
-        <option value="42">1 000 salariés et plus</option>
+      <label class="choix"><span data-en="Sector">Secteur</span> <select id="filtre-secteur"></select></label>
+      <label class="choix"><span data-en="Department">Département</span> <select id="filtre-departement"></select></label>
+      <label class="choix"><span data-en="Size">Taille</span> <select id="filtre-taille">
+        <option value="12" data-en="20 employees or more">20 salariés et plus</option>
+        <option value="21" data-en="50 employees or more">50 salariés et plus</option>
+        <option value="22" data-en="100 employees or more">100 salariés et plus</option>
+        <option value="32" selected data-en="250 employees or more">250 salariés et plus</option>
+        <option value="41" data-en="500 employees or more">500 salariés et plus</option>
+        <option value="42" data-en="1,000 employees or more">1 000 salariés et plus</option>
       </select></label>
     </div>
     <p class="aide" id="resultat-filtres"></p>
     <div class="tableau-defile" style="max-height:none"><table id="table-procedures"></table></div>
     <p><button type="button" class="bouton-lien" id="voir-tout"></button></p>
-    <p class="liens" style="margin-top:16px"><a href="https://github.com/castorq/castorq-research/blob/main/data/indice1/procedures_a_suivre.csv">Liste complète (CSV)</a></p>
+    <p class="liens" style="margin-top:16px"><a href="https://github.com/castorq/castorq-research/blob/main/data/indice1/procedures_a_suivre.csv" data-en="Full list (CSV, in French)">Liste complète (CSV)</a></p>
   </section>
   </div>
 
   <section class="contexte">
-    <h2>Méthode et contrôles</h2>
+    <h2 data-en="Method and controls">Méthode et contrôles</h2>
     <ul>
-      <li><a href="../donnees-methode/#defaillances">Données et méthode › Défaillances et survie</a> : sources, méthode, limites et contrôles du mois.</li>
+      <li data-en="<a href=&quot;../donnees-methode/#defaillances&quot;>Data &amp; Methodology › Defaults and survival</a>: sources, method, limits and this month's controls."><a href="../donnees-methode/#defaillances">Données et méthode › Défaillances et survie</a> : sources, méthode, limites et contrôles du mois.</li>
     </ul>
   </section>
 
   <footer>
-    <p>CastorQ Research publie des taux, jamais d'interprétation sur un secteur ou un territoire au-delà de ce que disent les chiffres. Fond de carte : IGN Admin Express (Licence Ouverte). Code sous licence MIT.</p>
+    <p data-en="CastorQ Research publishes rates, never an interpretation of a sector or an area beyond what the figures say. Base map: IGN Admin Express (Licence Ouverte). Code under MIT licence. Not investment advice.">CastorQ Research publie des taux, jamais d'interprétation sur un secteur ou un territoire au-delà de ce que disent les chiffres. Fond de carte : IGN Admin Express (Licence Ouverte). Code sous licence MIT. Ce site ne constitue pas un conseil en investissement.</p>
   </footer>
 </div>
 <div class="bulle" id="bulle" role="tooltip"></div>
 
-<script src="../assets/entete.js?v=8785952c"></script>
-<script src="../assets/commun.js?v=c5ea1c20"></script>
-<script src="../assets/composants.js?v=2945211c"></script>
+<script src="../assets/langue.js?v=ee2d2d89"></script>
+<script src="../assets/dico_en.js?v=7a4e4872"></script>
+<script src="../assets/entete.js?v=af169a29"></script>
+<script src="../assets/commun.js?v=49739142"></script>
+<script src="../assets/composants.js?v=fe1c666d"></script>
 <script>
 "use strict";
 // ---------------------------------------------------------------------------
@@ -301,41 +303,50 @@ suivreAncienneAdresse();
 // qu'afficher le fichier donnees/indice1.json.
 // ---------------------------------------------------------------------------
 const etat = { perimetre: CQ.adresse.lire("perimetre") === "societes" ? "societes" : "toutes", secteur: null, critere: "taux", mesure: "nombre", ouverts: new Set(), donnees: null, carte: null, depActif: null };
-const NOMS_PERIMETRE = { toutes: "toutes entreprises", societes: "sociétés commerciales" };
-const AIDE = {
+const NOMS_PERIMETRE = EN ? { toutes: "all businesses", societes: "commercial companies" } : { toutes: "toutes entreprises", societes: "sociétés commerciales" };
+const AIDE = EN ? {
+  toutes: "Includes sole traders and micro-entrepreneurs.",
+  societes: "Limited companies (SARL, SAS, SA…), without sole traders."
+} : {
   toutes: "Inclut les entrepreneurs individuels et micro-entrepreneurs.",
   societes: "SARL, SAS, SA… : sans les entrepreneurs individuels."
 };
+const SUR12 = tr("sur 12 mois", "over 12 months"), DEF = tr("défaillances", "defaults"), ENT = tr("entreprises", "businesses");
 // ---------------------------------------------------------------------------
 // Chiffre du mois et tendance
 // ---------------------------------------------------------------------------
 function dessinerUne() {
   const d = etat.donnees, f = d.france[etat.perimetre];
-  document.getElementById("grand").innerHTML = `${nf(f.taux_12m)}<small>&nbsp;%</small>`;
+  document.getElementById("grand").innerHTML = `${nf(f.taux_12m)}<small>${EN ? "%" : "&nbsp;%"}</small>`;
   const ecart = f.taux_12m_an_passe == null ? null : f.taux_12m - f.taux_12m_an_passe;
   const an = String(+d.mois_definitif.slice(0, 4) - 1) + d.mois_definitif.slice(4);
   document.getElementById("evolution").textContent = ecart == null ? "" :
-    `${ecart >= 0 ? "+" : "−"}${nf(Math.abs(ecart))} point par rapport à ${moisFr(an)} (${nf(f.taux_12m_an_passe)}\u00a0%)`;
+    tr(`${ecart >= 0 ? "+" : "−"}${nf(Math.abs(ecart))} point par rapport à ${moisFr(an)} (${nf(f.taux_12m_an_passe)}\u00a0%)`,
+       `${ecart >= 0 ? "+" : "−"}${nf(Math.abs(ecart))} point compared with ${moisFr(an)} (${pc(f.taux_12m_an_passe)})`);
   document.getElementById("detail-une").textContent =
-    `${ent(f.defaillances_12m)} défaillances sur 12 mois à fin ${moisFr(d.mois_definitif)}, pour ${ent(f.entreprises)} entreprises actives en moyenne (${NOMS_PERIMETRE[etat.perimetre]}).`
-    + (f.provisoire ? ` Premier chiffre pour ${moisFr(f.provisoire.mois)}, estimation corrigée : ${nf(f.provisoire.taux_12m)} %.` : "");
+    tr(`${ent(f.defaillances_12m)} défaillances sur 12 mois à fin ${moisFr(d.mois_definitif)}, pour ${ent(f.entreprises)} entreprises actives en moyenne (${NOMS_PERIMETRE[etat.perimetre]}).`,
+       `${ent(f.defaillances_12m)} defaults over the 12 months to end ${moisFr(d.mois_definitif)}, out of ${ent(f.entreprises)} active businesses on average (${NOMS_PERIMETRE[etat.perimetre]}).`)
+    + (f.provisoire ? tr(` Premier chiffre pour ${moisFr(f.provisoire.mois)}, estimation corrigée : ${nf(f.provisoire.taux_12m)} %.`, ` First figure for ${moisFr(f.provisoire.mois)}, corrected estimate: ${pc(f.provisoire.taux_12m)}.`) : "");
   const autre = d.france[etat.perimetre === "toutes" ? "societes" : "toutes"];
   const defs = f.serie.filter(p => !p.provisoire), debut = defs[0], fin = defs[defs.length - 1];
-  const variation = `Sur deux ans, le taux est passé de ${nf(debut.taux_12m)} % (${moisFr(debut.mois)}) à ${nf(fin.taux_12m)} % (${moisFr(fin.mois)}), soit ${fin.taux_12m >= debut.taux_12m ? "+" : "−"}${nf(Math.abs(fin.taux_12m - debut.taux_12m))} point.`;
+  const variation = tr(`Sur deux ans, le taux est passé de ${nf(debut.taux_12m)} % (${moisFr(debut.mois)}) à ${nf(fin.taux_12m)} % (${moisFr(fin.mois)}), soit ${fin.taux_12m >= debut.taux_12m ? "+" : "−"}${nf(Math.abs(fin.taux_12m - debut.taux_12m))} point.`,
+    `Over two years, the rate moved from ${pc(debut.taux_12m)} (${moisFr(debut.mois)}) to ${pc(fin.taux_12m)} (${moisFr(fin.mois)}), a change of ${fin.taux_12m >= debut.taux_12m ? "+" : "−"}${nf(Math.abs(fin.taux_12m - debut.taux_12m))} point.`);
   document.getElementById("explication").innerHTML = etat.perimetre === "toutes"
-    ? `<b>Comment lire ce chiffre.</b> ${variation} Le taux « toutes entreprises » est bas et bouge peu, car son dénominateur compte des millions d'entrepreneurs individuels et de micro-entrepreneurs, dont beaucoup n'ont plus d'activité : ils s'arrêtent sans passer par le tribunal. Pour mesurer le risque d'un prêteur, regardez plutôt le taux des <b>sociétés commerciales</b> : ${nf(autre.taux_12m)} %, soit près de ${Math.round(autre.taux_12m / f.taux_12m)} fois plus.`
-    : `<b>Comment lire ce chiffre.</b> ${variation} Les sociétés commerciales (SARL, SAS, SA…) portent l'essentiel des fonds de commerce et des crédits aux entreprises. Leur taux est plus élevé que celui de l'ensemble des entreprises (${nf(autre.taux_12m)} %), qui est tiré vers le bas par les entrepreneurs individuels et micro-entrepreneurs : la plupart cessent leur activité par une simple radiation, sans passer par le tribunal.`;
+    ? tr(`<b>Comment lire ce chiffre.</b> ${variation} Le taux « toutes entreprises » est bas et bouge peu, car son dénominateur compte des millions d'entrepreneurs individuels et de micro-entrepreneurs, dont beaucoup n'ont plus d'activité : ils s'arrêtent sans passer par le tribunal. Pour mesurer le risque d'un prêteur, regardez plutôt le taux des <b>sociétés commerciales</b> : ${nf(autre.taux_12m)} %, soit près de ${Math.round(autre.taux_12m / f.taux_12m)} fois plus.`,
+         `<b>How to read this figure.</b> ${variation} The “all businesses” rate is low and moves little, because its denominator counts millions of sole traders and micro-entrepreneurs, many of whom no longer trade: they stop without going to court. To measure a lender's risk, look instead at the rate for <b>commercial companies</b>: ${pc(autre.taux_12m)}, almost ${Math.round(autre.taux_12m / f.taux_12m)} times higher.`)
+    : tr(`<b>Comment lire ce chiffre.</b> ${variation} Les sociétés commerciales (SARL, SAS, SA…) portent l'essentiel des fonds de commerce et des crédits aux entreprises. Leur taux est plus élevé que celui de l'ensemble des entreprises (${nf(autre.taux_12m)} %), qui est tiré vers le bas par les entrepreneurs individuels et micro-entrepreneurs : la plupart cessent leur activité par une simple radiation, sans passer par le tribunal.`,
+         `<b>How to read this figure.</b> ${variation} Commercial companies (SARL, SAS, SA…) hold most of the goodwill and most business loans. Their rate is higher than that of all businesses (${pc(autre.taux_12m)}), which is pulled down by sole traders and micro-entrepreneurs: most of them stop trading by simply being struck off, without going to court.`);
   const deps = d.departements, per = etat.perimetre;
   bloc1("tendance", {
-    titre: `Taux de défaillance sur 12 mois, ${NOMS_PERIMETRE[per]}, France`, lignes: [...f.serie].reverse(),
-    colonnes: [{ t: "Mois", v: p => p.mois }, { t: "Taux", v: p => p.taux_12m, d: 2, u: " %" }, { t: "Statut", v: p => p.provisoire ? "estimation" : "définitif" }],
+    titre: tr(`Taux de défaillance sur 12 mois, ${NOMS_PERIMETRE[per]}, France`, `12-month default rate, ${NOMS_PERIMETRE[per]}, France`), lignes: [...f.serie].reverse(),
+    colonnes: [{ t: tr("Mois", "Month"), v: p => p.mois }, { t: tr("Taux", "Rate"), v: p => p.taux_12m, d: 2, u: " %" }, { t: tr("Statut", "Status"), v: p => p.provisoire ? tr("estimation", "estimate") : tr("définitif", "final") }],
     graphique: z => dessinerTendance(z, f.serie), carte: carteDeps() });
 }
 
 const SOURCE = "DILA (BODACC), Insee (Sirene)";
 // Bloc commun de cette page : même source, même date
 function bloc1(id, o) { CQ.bloc(document.getElementById(id), { source: SOURCE, mois: etat.donnees.mois_definitif, ...o }); }
-const COLONNES_TAUX = premiere => [premiere, { t: "Taux sur 12 mois", v: l => l.v.taux_12m, d: 2, u: " %" }, { t: "Défaillances", v: l => l.v.defaillances_12m, d: 0 }, { t: "Entreprises", v: l => l.v.entreprises, d: 0 }];
+const COLONNES_TAUX = premiere => [premiere, { t: tr("Taux sur 12 mois", "12-month rate"), v: l => l.v.taux_12m, d: 2, u: " %" }, { t: tr("Défaillances", "Defaults"), v: l => l.v.defaillances_12m, d: 0 }, { t: tr("Entreprises", "Businesses"), v: l => l.v.entreprises, d: 0 }];
 
 // Repères officiels : chaque série externe à côté de la série CastorQ qu'elle éclaire
 function dessinerReperes() {
@@ -344,14 +355,14 @@ function dessinerReperes() {
     const derniers = ["urssaf_liquidations", "criteres_credit_fr"].map(c => d.series[c]).filter(Boolean).map(x => x.mois[x.mois.length - 1]);
     const fin = [t.mois[t.mois.length - 1], ...derniers].sort().pop();
     const opt = { mois: t.mois, fin, periode: 120, unite: "", decimales: 0, trimestriel: true, format: v => ent(Math.round(v)) };
-    CQ.blocCourbe(document.getElementById("graph-trim-castorq"), { ...opt, titre: "Ouvertures par trimestre et par procédure, France", source: "CastorQ, d'après DILA (BODACC)",
-      series: [{ nom: "Liquidations judiciaires", couleur: "#0052CC", valeurs: t.liquidation }, { nom: "Redressements judiciaires", couleur: "#4C9AFF", valeurs: t.redressement, tirets: true },
-               { nom: "Sauvegardes", couleur: "#9DB8E6", valeurs: t.sauvegarde }] });
+    CQ.blocCourbe(document.getElementById("graph-trim-castorq"), { ...opt, titre: tr("Ouvertures par trimestre et par procédure, France", "Openings per quarter and per proceeding, France"), source: tr("CastorQ, d'après DILA (BODACC)", "CastorQ, based on DILA (BODACC)"),
+      series: [{ nom: tr("Liquidations judiciaires", "Judicial liquidations"), couleur: "#0F62FE", valeurs: t.liquidation }, { nom: tr("Redressements judiciaires", "Judicial reorganisations"), couleur: "#78A9FF", valeurs: t.redressement, tirets: true },
+               { nom: tr("Sauvegardes", "Safeguards"), couleur: "#A6C8FF", valeurs: t.sauvegarde }] });
     CQ.blocContexte(document.getElementById("graph-urssaf"), ["urssaf_liquidations", "urssaf_redressements", "urssaf_sauvegardes"],
-      { titre: "Procédures collectives des entreprises employeuses, par trimestre (Urssaf)", fin, periode: 120, unite: "", decimales: 0, format: v => ent(Math.round(v)) });
-    CQ.blocCourbe(document.getElementById("graph-rjlj-castorq"), { ...opt, titre: "Redressements et liquidations ouverts par trimestre, France", source: "CastorQ, d'après DILA (BODACC)",
-      series: [{ nom: "Redressements et liquidations", couleur: "#0052CC", valeurs: rjlj }] });
-    CQ.blocContexte(document.getElementById("graph-bls"), ["criteres_credit_fr"], { titre: "Critères d'octroi de crédit aux entreprises, France, solde net (BCE)", fin, periode: 120 });
+      { titre: tr("Procédures collectives des entreprises employeuses, par trimestre (Urssaf)", "Insolvency proceedings of employer businesses, per quarter (Urssaf)"), fin, periode: 120, unite: "", decimales: 0, format: v => ent(Math.round(v)) });
+    CQ.blocCourbe(document.getElementById("graph-rjlj-castorq"), { ...opt, titre: tr("Redressements et liquidations ouverts par trimestre, France", "Reorganisations and liquidations opened per quarter, France"), source: tr("CastorQ, d'après DILA (BODACC)", "CastorQ, based on DILA (BODACC)"),
+      series: [{ nom: tr("Redressements et liquidations", "Reorganisations and liquidations"), couleur: "#0F62FE", valeurs: rjlj }] });
+    CQ.blocContexte(document.getElementById("graph-bls"), ["criteres_credit_fr"], { titre: tr("Critères d'octroi de crédit aux entreprises, France, solde net (BCE)", "Credit standards for companies, France, net balance (ECB)"), fin, periode: 120 });
     // Rapport des niveaux Urssaf / CastorQ (lecture seulement, rien n'est publié comme série)
     const L = d.series.urssaf_liquidations, R = d.series.urssaf_redressements, S = d.series.urssaf_sauvegardes;
     if (L && R && S) {
@@ -359,26 +370,28 @@ function dessinerReperes() {
       const parts = t.mois.map((m, i) => { const u = [L, R, S].map(x => val(x, m)); return u.includes(null) ? null : [m, 100 * (u[0] + u[1] + u[2]) / (t.liquidation[i] + t.redressement[i] + t.sauvegarde[i])]; }).filter(Boolean);
       if (parts.length) {
         const v = parts.map(x => x[1]), der = parts[parts.length - 1];
-        document.getElementById("aide-urssaf").textContent = `Entreprises employeuses du régime général, données brutes. Rapport Urssaf / CastorQ, toutes procédures : ${nf(der[1], 0)} % au T${+der[0].slice(5) / 3} ${der[0].slice(0, 4)}, entre ${nf(Math.min(...v), 0)} % et ${nf(Math.max(...v), 0)} % depuis ${parts[0][0].slice(0, 4)}. Les deux séries évoluent ensemble ; les écarts de niveau ne sont pas expliqués à ce jour.`;
+        document.getElementById("aide-urssaf").textContent = tr(`Entreprises employeuses du régime général, données brutes. Rapport Urssaf / CastorQ, toutes procédures : ${nf(der[1], 0)} % au T${+der[0].slice(5) / 3} ${der[0].slice(0, 4)}, entre ${nf(Math.min(...v), 0)} % et ${nf(Math.max(...v), 0)} % depuis ${parts[0][0].slice(0, 4)}. Les deux séries évoluent ensemble ; les écarts de niveau ne sont pas expliqués à ce jour.`,
+          `Employer businesses in the general scheme, raw data. Urssaf / CastorQ ratio, all proceedings: ${pc(der[1], 0)} in Q${+der[0].slice(5) / 3} ${der[0].slice(0, 4)}, between ${pc(Math.min(...v), 0)} and ${pc(Math.max(...v), 0)} since ${parts[0][0].slice(0, 4)}. The two series move together; the level gaps are not explained to date.`);
       }
     }
   });
   // Banque de France : chiffres cités (dernière valeur), à côté des chiffres CastorQ
   const b = etat.donnees.banque_de_france_encours, f = etat.donnees.france.toutes, md = etat.donnees.mois_definitif;
-  const col = [{ t: "Mesure", v: l => l.m }, { t: "Valeur", v: l => l.v }, { t: "À fin de", v: l => l.d }];
+  const col = [{ t: tr("Mesure", "Measure"), v: l => l.m }, { t: tr("Valeur", "Value"), v: l => l.v }, { t: tr("À fin de", "At end of"), v: l => l.d }];
   const lc = [], lb = [];
   if (b && b.defaillances_12m && b.castorq_rj_lj_12m) {
-    lc.push({ m: "Redressements et liquidations sur 12 mois", v: ent(b.castorq_rj_lj_12m), d: moisFr(b.mois_defaillances) });
-    lb.push({ m: "Défaillances sur 12 mois", v: ent(b.defaillances_12m), d: moisFr(b.mois_defaillances) });
+    lc.push({ m: tr("Redressements et liquidations sur 12 mois", "Reorganisations and liquidations over 12 months"), v: ent(b.castorq_rj_lj_12m), d: moisFr(b.mois_defaillances) });
+    lb.push({ m: tr("Défaillances sur 12 mois", "Defaults over 12 months"), v: ent(b.defaillances_12m), d: moisFr(b.mois_defaillances) });
   }
-  if (f.emplois) lc.push({ m: "Part des salariés employés par une entreprise défaillante (12 mois)", v: nf(f.emplois.taux_12m) + " %", d: moisFr(md) });
-  if (b && b.valeur_pct != null) lb.push({ m: "Poids des défaillances en crédits mobilisés (12 mois)", v: nf(b.valeur_pct) + " %", d: moisFr(b.mois) });
-  CQ.bloc(document.getElementById("table-bdf-castorq"), { titre: "Défaillances et emplois touchés sur 12 mois (CastorQ)", source: "CastorQ, d'après DILA (BODACC) et Insee (Sirene)", mois: md, colonnes: col, lignes: lc });
+  if (f.emplois) lc.push({ m: tr("Part des salariés employés par une entreprise défaillante (12 mois)", "Share of employees working for a failed business (12 months)"), v: pc(f.emplois.taux_12m), d: moisFr(md) });
+  if (b && b.valeur_pct != null) lb.push({ m: tr("Poids des défaillances en crédits mobilisés (12 mois)", "Weight of defaults in drawn loans (12 months)"), v: pc(b.valeur_pct), d: moisFr(b.mois) });
+  CQ.bloc(document.getElementById("table-bdf-castorq"), { titre: tr("Défaillances et emplois touchés sur 12 mois (CastorQ)", "Defaults and jobs affected over 12 months (CastorQ)"), source: tr("CastorQ, d'après DILA (BODACC) et Insee (Sirene)", "CastorQ, based on DILA (BODACC) and Insee (Sirene)"), mois: md, colonnes: col, lignes: lc });
   const externe = document.getElementById("table-bdf").closest(".bloc-externe");
   if (!lb.length) { externe.hidden = true; return; }
   const mb = (b.mois_defaillances || b.mois);
-  CQ.bloc(document.getElementById("table-bdf"), { titre: "Chiffres de la Banque de France, cités", source: "Banque de France, Webstat", mois: mb, colonnes: col, lignes: lb,
-    liens: `<a href="${b.lien}">Banque de France, Webstat (série DIREN)</a> · Licence : conditions d'utilisation de Webstat (licence du jeu non indiquée) · chiffres cités sans modification` });
+  CQ.bloc(document.getElementById("table-bdf"), { titre: tr("Chiffres de la Banque de France, cités", "Banque de France figures, quoted"), source: "Banque de France, Webstat", mois: mb, colonnes: col, lignes: lb,
+    liens: tr(`<a href="${b.lien}">Banque de France, Webstat (série DIREN)</a> · Licence : conditions d'utilisation de Webstat (licence du jeu non indiquée) · chiffres cités sans modification`,
+              `<a href="${b.lien}">Banque de France, Webstat (DIREN series)</a> · Licence: Webstat terms of use (dataset licence not stated) · figures quoted without modification`) });
   externe.querySelector(".place-badge").innerHTML = CQ.badge("indice1", mb);
 }
 
@@ -386,16 +399,16 @@ function dessinerHistorique() {
   const h = etat.donnees.historique_long, zone = document.getElementById("graph-historique");
   CQ.chargerContexte().then(d => d.series.faillites_fr).catch(() => null).then(x => {
     const fin = [h.mois[h.mois.length - 1], x ? x.mois[x.mois.length - 1] : ""].sort().pop();
-    CQ.blocCourbe(zone, { titre: "Ouvertures de procédures collectives sur 12 mois, France", source: "CastorQ, d'après DILA (BODACC)", mois: h.mois, fin, periode: 120, unite: "", decimales: 0,
-      format: v => ent(Math.round(v)), series: [{ nom: "Ouvertures sur 12 mois", couleur: "#0052CC", valeurs: h.cumul_12m }] });
-    CQ.blocContexte(document.getElementById("graph-faillites"), ["faillites_fr", "faillites_ue"], { titre: "Indice des faillites d'entreprises, 2021 = 100", fin, periode: 120, unite: "", format: v => nf(v, 0) });
+    CQ.blocCourbe(zone, { titre: tr("Ouvertures de procédures collectives sur 12 mois, France", "Insolvency proceedings opened over 12 months, France"), source: tr("CastorQ, d'après DILA (BODACC)", "CastorQ, based on DILA (BODACC)"), mois: h.mois, fin, periode: 120, unite: "", decimales: 0,
+      format: v => ent(Math.round(v)), series: [{ nom: tr("Ouvertures sur 12 mois", "Openings over 12 months"), couleur: "#0F62FE", valeurs: h.cumul_12m }] });
+    CQ.blocContexte(document.getElementById("graph-faillites"), ["faillites_fr", "faillites_ue"], { titre: tr("Indice des faillites d'entreprises, 2021 = 100", "Business bankruptcy index, 2021 = 100"), fin, periode: 120, unite: "", format: v => nf(v, 0) });
   });
 }
 
 function dessinerTendance(zone, serie) {
   const L = 620, H = 230, g = 48, d = 16, h = 14, b = 34;
   const svg = el("svg", { viewBox: `0 0 ${L} ${H}`, role: "img",
-    "aria-label": "Évolution du taux de défaillance sur 12 mois" }, zone);
+    "aria-label": tr("Évolution du taux de défaillance sur 12 mois", "Trend in the 12-month default rate") }, zone);
   // Axe resserré autour des données (une courbe n'a pas besoin de partir de zéro) ;
   // le texte « Comment lire ce chiffre » donne l'ampleur réelle de la variation.
   const vals = serie.map(p => p.taux_12m);
@@ -409,7 +422,7 @@ function dessinerTendance(zone, serie) {
   const Y = v => h + (H - h - b) * (1 - (v - min) / (max - min));
   for (let v = min; v <= max + 1e-9; v += pasAxe) {
     el("line", { x1: g, x2: L - d, y1: Y(v), y2: Y(v), stroke: "#e4e8ee" }, svg);
-    el("text", { x: g - 6, y: Y(v) + 4, "text-anchor": "end" }, svg).textContent = nf(v, dec) + " %";
+    el("text", { x: g - 6, y: Y(v) + 4, "text-anchor": "end" }, svg).textContent = pc(v, dec);
   }
   // Un repère par trimestre (janvier, avril, juillet, octobre)
   serie.forEach((p, i) => {
@@ -429,7 +442,7 @@ function dessinerTendance(zone, serie) {
       stroke: "var(--accent)", "stroke-width": 2, "stroke-dasharray": "4 3" }, svg);
     el("circle", { cx: X(iP), cy: Y(prov.taux_12m), r: 4.5, fill: "#fff", stroke: "var(--accent)", "stroke-width": 2 }, svg);
     el("text", { x: X(iP) + 2, y: Y(prov.taux_12m) + 24, "text-anchor": "end", class: "val" }, svg)
-      .textContent = `${moisCourt(prov.mois)} (estimation) : ${nf(prov.taux_12m)} %`;
+      .textContent = tr(`${moisCourt(prov.mois)} (estimation) : ${nf(prov.taux_12m)} %`, `${moisCourt(prov.mois)} (estimate): ${pc(prov.taux_12m)}`);
   }
   // Survol : ligne verticale + valeur
   const repere = el("line", { y1: h, y2: H - b, stroke: "#8a94a3", "stroke-dasharray": "3 3", opacity: 0 }, svg);
@@ -441,10 +454,10 @@ function dessinerTendance(zone, serie) {
     const i = Math.max(0, Math.min(serie.length - 1, Math.round((xs - g) / (L - g - d) * (serie.length - 1))));
     repere.setAttribute("x1", X(i)); repere.setAttribute("x2", X(i)); repere.setAttribute("opacity", 1);
     point.setAttribute("cx", X(i)); point.setAttribute("cy", Y(serie[i].taux_12m)); point.setAttribute("opacity", 1);
-    montrer(`<b>${moisFr(serie[i].mois)}${serie[i].provisoire ? " (estimation corrigée)" : ""}</b><br>${nf(serie[i].taux_12m)} % sur 12 mois`, ev);
+    montrer(`<b>${moisFr(serie[i].mois)}${serie[i].provisoire ? tr(" (estimation corrigée)", " (corrected estimate)") : ""}</b><br>${pc(serie[i].taux_12m)} ${SUR12}`, ev);
   });
   cible.addEventListener("mouseleave", () => { repere.setAttribute("opacity", 0); point.setAttribute("opacity", 0); cacher(); });
-  zone.insertAdjacentHTML("beforeend", `<p class="aide" style="margin:4px 0 0">Axe vertical resserré (il ne part pas de zéro) pour rendre visibles les variations. Pointillé : dernier mois, estimé (corrigé des jugements pas encore parus).</p>`);
+  zone.insertAdjacentHTML("beforeend", `<p class="aide" style="margin:4px 0 0">${tr("Axe vertical resserré (il ne part pas de zéro) pour rendre visibles les variations. Pointillé : dernier mois, estimé (corrigé des jugements pas encore parus).", "Narrowed vertical axis (it does not start at zero) to make changes visible. Dotted: latest month, estimated (corrected for judgments not yet published).")}</p>`);
 }
 
 // ---------------------------------------------------------------------------
@@ -454,8 +467,8 @@ const nomDep = code => { const d = etat.carte.departements.find(x => x.code === 
 function carteDeps() {
   const per = etat.perimetre, valeurs = {};
   for (const [code, d] of Object.entries(etat.donnees.departements)) if (d[per])
-    valeurs[code] = { v: d[per].taux_12m, note: d.note, html: `${nf(d[per].taux_12m)} % sur 12 mois${d.note ? "<br>" + d.note : ""}` };
-  return { titre: "Carte des taux de défaillance par département", valeurs, etiquette: v => nf(v) + " %", actif: etat.depActif,
+    valeurs[code] = { v: d[per].taux_12m, note: d.note, html: `${pc(d[per].taux_12m)} ${SUR12}${d.note ? "<br>" + lbl(d.note) : ""}` };
+  return { titre: tr("Carte des taux de défaillance par département", "Map of default rates by department"), valeurs, etiquette: v => pc(v), actif: etat.depActif,
     survoler: code => fiche(code || etat.depActif), choisir: choisirDepartement };
 }
 // Le département choisi se retrouve sur la carte, dans les listes et dans l'adresse
@@ -474,45 +487,45 @@ function extremes(lignes) {
 function blocDeps(id, titre, lignes, reference, carte) {
   const g = extremes(lignes);
   bloc1(id, { titre, vue: "carte", carte, lignes: lignes.map(l => ({ ...l, actif: l.code === etat.depActif })).sort((a, b) => b.v.taux_12m - a.v.taux_12m),
-    colonnes: [{ t: "Code", v: l => l.code }, ...COLONNES_TAUX({ t: "Département", v: l => l.nom })],
+    colonnes: [{ t: "Code", v: l => l.code }, ...COLONNES_TAUX({ t: tr("Département", "Department"), v: l => l.nom })],
     graphique: z => { const zone = document.createElement("div");
-      if (g.length < lignes.length) z.insertAdjacentHTML("beforeend", `<p class="aide">Les 10 taux les plus élevés et les 10 plus bas. Tous les départements sont dans le tableau.</p>`);
+      if (g.length < lignes.length) z.insertAdjacentHTML("beforeend", `<p class="aide">${tr("Les 10 taux les plus élevés et les 10 plus bas. Tous les départements sont dans le tableau.", "The 10 highest and 10 lowest rates. Every department is in the table.")}</p>`);
       z.appendChild(zone);
       barres(zone, g.map(l => ({ ...l, nom: `${l.nom} (${l.code})`, niveau: "secteur" })), { valeur: l => l.v.taux_12m, etiquette: pct, reference,
         actif: etat.depActif && g.some(l => l.code === etat.depActif) ? l => l.code === etat.depActif : null,
-        bulleHtml: l => `<b>${l.nom}</b><br>${nf(l.v.taux_12m)} % sur 12 mois<br>${ent(l.v.defaillances_12m)} défaillances · ${ent(l.v.entreprises)} entreprises` }); } });
+        bulleHtml: l => `<b>${l.nom}</b><br>${pc(l.v.taux_12m)} ${SUR12}<br>${ent(l.v.defaillances_12m)} ${DEF} · ${ent(l.v.entreprises)} ${ENT}` }); } });
 }
 function dessinerDepartements() {
   const per = etat.perimetre, sel = document.getElementById("choix-departement"), fr = etat.donnees.france[per];
   if (!sel.options.length) {
-    sel.innerHTML = `<option value="">Toute la France</option>` + etat.carte.departements.map(d => `<option value="${d.code}">${d.code} — ${d.nom}</option>`).join("");
+    sel.innerHTML = `<option value="">${tr("Toute la France", "All of France")}</option>` + etat.carte.departements.map(d => `<option value="${d.code}">${d.code} — ${d.nom}</option>`).join("");
     sel.value = etat.depActif || ""; sel.addEventListener("change", () => choisirDepartement(sel.value));
   }
   const lignes = Object.entries(etat.donnees.departements).filter(([, d]) => d[per]).map(([code, d]) => ({ code, nom: nomDep(code) + (d.note ? " *" : ""), v: d[per] }));
-  blocDeps("graph-departements", `Taux de défaillance par département, ${NOMS_PERIMETRE[per]}`, lignes, { valeur: fr.taux_12m, texte: `France ${nf(fr.taux_12m)} %` }, carteDeps());
+  blocDeps("graph-departements", tr(`Taux de défaillance par département, ${NOMS_PERIMETRE[per]}`, `Default rate by department, ${NOMS_PERIMETRE[per]}`), lignes, { valeur: fr.taux_12m, texte: `France ${pc(fr.taux_12m)}` }, carteDeps());
   fiche(etat.depActif);
 }
 
 function fiche(code) {
   const fr = etat.donnees.france[etat.perimetre];
-  if (!code) { document.getElementById("fiche").innerHTML = `<h3>France</h3><div class="valeur chiffres">${nf(fr.taux_12m)} %</div><p class="chiffres">${ent(fr.defaillances_12m)} défaillances sur 12 mois, pour ${ent(fr.entreprises)} entreprises actives en moyenne.</p><p>Choisissez un département pour afficher son détail.</p>`; return; }
+  if (!code) { document.getElementById("fiche").innerHTML = `<h3>France</h3><div class="valeur chiffres">${pc(fr.taux_12m)}</div><p class="chiffres">${tr(`${ent(fr.defaillances_12m)} défaillances sur 12 mois, pour ${ent(fr.entreprises)} entreprises actives en moyenne.`, `${ent(fr.defaillances_12m)} defaults over 12 months, out of ${ent(fr.entreprises)} active businesses on average.`)}</p><p>${tr("Choisissez un département pour afficher son détail.", "Choose a department to see its detail.")}</p>`; return; }
   const dep = { code, nom: nomDep(code) }, d = etat.donnees.departements[code], v = d && d[etat.perimetre];
-  document.getElementById("fiche").innerHTML = !v ? `<h3>${dep.nom}</h3><p>Pas de données.</p>` : `
+  document.getElementById("fiche").innerHTML = !v ? `<h3>${dep.nom}</h3><p>${tr("Pas de données.", "No data.")}</p>` : `
     <h3>${dep.nom} (${dep.code})</h3>
-    <div class="valeur chiffres">${nf(v.taux_12m)} %</div>
-    <p class="chiffres">${ent(v.defaillances_12m)} défaillances sur 12 mois, pour ${ent(v.entreprises)} entreprises actives en moyenne.</p>
-    <p class="chiffres">France : ${nf(fr.taux_12m)} %.</p>
-    ${d.note ? `<p class="note">${d.note}</p>` : ""}
-    ${(d.top3 && d.top3[etat.perimetre] || []).length ? `<p style="margin-top:14px"><b style="color:var(--texte)">Secteurs les plus touchés</b> (nombre de défaillances sur 12 mois)</p>
-    <ul class="top3 chiffres">${d.top3[etat.perimetre].map(t => `<li><span>${t.nom}</span><span class="n">${ent(t.defaillances_12m)}${t.taux_12m != null ? ` · ${nf(t.taux_12m)} %` : ""}</span></li>`).join("")}</ul>
-    <p style="font-size:12px">Le taux n'est indiqué que si le secteur compte au moins 1 000 entreprises dans le département.</p>` : ""}`;
+    <div class="valeur chiffres">${pc(v.taux_12m)}</div>
+    <p class="chiffres">${tr(`${ent(v.defaillances_12m)} défaillances sur 12 mois, pour ${ent(v.entreprises)} entreprises actives en moyenne.`, `${ent(v.defaillances_12m)} defaults over 12 months, out of ${ent(v.entreprises)} active businesses on average.`)}</p>
+    <p class="chiffres">France${tr(" : ", ": ")}${pc(fr.taux_12m)}.</p>
+    ${d.note ? `<p class="note">${lbl(d.note)}</p>` : ""}
+    ${(d.top3 && d.top3[etat.perimetre] || []).length ? `<p style="margin-top:14px">${tr('<b style="color:var(--texte)">Secteurs les plus touchés</b> (nombre de défaillances sur 12 mois)', '<b style="color:var(--texte)">Most affected sectors</b> (number of defaults over 12 months)')}</p>
+    <ul class="top3 chiffres">${d.top3[etat.perimetre].map(t => `<li><span>${lbl(t.nom)}</span><span class="n">${ent(t.defaillances_12m)}${t.taux_12m != null ? ` · ${pc(t.taux_12m)}` : ""}</span></li>`).join("")}</ul>
+    <p style="font-size:12px">${tr("Le taux n'est indiqué que si le secteur compte au moins 1 000 entreprises dans le département.", "The rate is shown only if the sector has at least 1,000 businesses in the department.")}</p>` : ""}`;
 }
 
 // Un secteur suivi, par département : non publié sous 1 000 entreprises
 function secteurDeps() {
   const sd = etat.donnees.secteurs_departements || {}, sel = document.getElementById("choix-secteur-dep"), per = etat.perimetre;
   if (!sel.options.length) {
-    sel.innerHTML = Object.entries(sd).map(([c, v]) => `<option value="${c}">${v.nom}</option>`).join("");
+    sel.innerHTML = Object.entries(sd).map(([c, v]) => `<option value="${c}">${lbl(v.nom)}</option>`).join("");
     if (etat.secteur) sel.value = etat.secteur;
     sel.addEventListener("change", () => choisirSecteur(sel.value));
   }
@@ -520,13 +533,13 @@ function secteurDeps() {
   const lignes = Object.entries(choix.departements).filter(([, v]) => v[per] && v[per].taux_12m != null).map(([code, v]) => ({ code, nom: nomDep(code), v: v[per] }));
   const fr = (etat.donnees.secteurs.find(s => s.secteur === sel.value && s.niveau === "secteur") || {})[per];
   const zone = document.getElementById("graph-secteur-dep"); zone.hidden = !lignes.length;
-  if (lignes.length) blocDeps("graph-secteur-dep", `${choix.nom} : taux de défaillance par département, ${NOMS_PERIMETRE[per]}`, lignes,
-    fr && fr.taux_12m != null ? { valeur: fr.taux_12m, texte: `France ${nf(fr.taux_12m)} %` } : null,
-    { titre: `${choix.nom} : carte des taux de défaillance`, etiquette: v => nf(v) + " %", actif: etat.depActif, choisir: choisirDepartement, absent: "non publié (moins de 1 000 entreprises)",
-      valeurs: Object.fromEntries(lignes.map(l => [l.code, { v: l.v.taux_12m, html: `${nf(l.v.taux_12m)} % sur 12 mois<br>${ent(l.v.defaillances_12m)} défaillances · ${ent(l.v.entreprises)} entreprises` }])) });
+  if (lignes.length) blocDeps("graph-secteur-dep", tr(`${choix.nom} : taux de défaillance par département, ${NOMS_PERIMETRE[per]}`, `${lbl(choix.nom)}: default rate by department, ${NOMS_PERIMETRE[per]}`), lignes,
+    fr && fr.taux_12m != null ? { valeur: fr.taux_12m, texte: `France ${pc(fr.taux_12m)}` } : null,
+    { titre: tr(`${choix.nom} : carte des taux de défaillance`, `${lbl(choix.nom)}: map of default rates`), etiquette: v => pc(v), actif: etat.depActif, choisir: choisirDepartement, absent: tr("non publié (moins de 1 000 entreprises)", "not published (fewer than 1,000 businesses)"),
+      valeurs: Object.fromEntries(lignes.map(l => [l.code, { v: l.v.taux_12m, html: `${pc(l.v.taux_12m)} ${SUR12}<br>${ent(l.v.defaillances_12m)} ${DEF} · ${ent(l.v.entreprises)} ${ENT}` }])) });
   document.getElementById("note-secteur-dep").textContent = lignes.length
-    ? `${lignes.length} département${lignes.length > 1 ? "s" : ""} publié${lignes.length > 1 ? "s" : ""} (${NOMS_PERIMETRE[per]}).` + (fr && fr.taux_12m != null ? ` France entière : ${nf(fr.taux_12m)} %, ${ent(fr.defaillances_12m)} défaillances.` : "")
-    : `Aucun département ne compte 1 000 ${NOMS_PERIMETRE[per]} de ce secteur : seul le chiffre national est publié.`;
+    ? tr(`${lignes.length} département${lignes.length > 1 ? "s" : ""} publié${lignes.length > 1 ? "s" : ""} (${NOMS_PERIMETRE[per]}).`, `${lignes.length} department${lignes.length > 1 ? "s" : ""} published (${NOMS_PERIMETRE[per]}).`) + (fr && fr.taux_12m != null ? tr(` France entière : ${nf(fr.taux_12m)} %, ${ent(fr.defaillances_12m)} défaillances.`, ` All of France: ${pc(fr.taux_12m)}, ${ent(fr.defaillances_12m)} defaults.`) : "")
+    : tr(`Aucun département ne compte 1 000 ${NOMS_PERIMETRE[per]} de ce secteur : seul le chiffre national est publié.`, `No department has 1,000 ${NOMS_PERIMETRE[per]} in this sector: only the national figure is published.`);
 }
 
 // Le secteur choisi pilote les trois blocs de la page et l'adresse
@@ -539,31 +552,31 @@ function choisirSecteur(code) {
   dessinerSecteurs(); dessinerAnciennete(); secteurDeps();
 }
 
-const pct = (v, decimalesAxe) => nf(v, decimalesAxe === undefined ? 2 : decimalesAxe) + " %";
-const bulleSecteur = (s, per) => `<b>${s.nom.replace(/^dont /, "")}</b><br>${nf(s[per].taux_12m)} % sur 12 mois<br>${ent(s[per].defaillances_12m)} défaillances · ${ent(s[per].entreprises)} entreprises`
-  + (s[per].emplois ? `<br>En emplois : ${nf(s[per].emplois.taux_12m)} % (${ent(s[per].emplois.emplois_12m)} salariés sur ${ent(s[per].emplois.salaries)})` : "");
+const pct = (v, decimalesAxe) => pc(v, decimalesAxe === undefined ? 2 : decimalesAxe);
+const bulleSecteur = (s, per) => `<b>${lbl(s.nom.replace(/^dont /, ""))}</b><br>${pc(s[per].taux_12m)} ${SUR12}<br>${ent(s[per].defaillances_12m)} ${DEF} · ${ent(s[per].entreprises)} ${ENT}`
+  + (s[per].emplois ? tr(`<br>En emplois : ${nf(s[per].emplois.taux_12m)} % (${ent(s[per].emplois.emplois_12m)} salariés sur ${ent(s[per].emplois.salaries)})`, `<br>By jobs: ${pc(s[per].emplois.taux_12m)} (${ent(s[per].emplois.emplois_12m)} employees out of ${ent(s[per].emplois.salaries)})`) : "");
 
 function dessinerGrandsSecteurs() {
   const per = etat.perimetre, parNombre = etat.critere === "nombre", parEmplois = etat.critere === "emplois";
   const lignes = etat.donnees.grands_secteurs.filter(s => s[per] && s[per].taux_12m != null && (!parEmplois || s[per].emplois))
-    .map(s => ({ ...s, niveau: "secteur" }));
+    .map(s => ({ ...s, nom: lbl(s.nom), niveau: "secteur" }));
   const valeur = s => parNombre ? s[per].defaillances_12m : parEmplois ? s[per].emplois.taux_12m : s[per].taux_12m;
   lignes.sort((a, b) => valeur(b) - valeur(a));
   const fr = etat.donnees.france[per], ens = parEmplois && fr.emplois ? fr.emplois.taux_12m : fr.taux_12m;
-  const COL = [...COLONNES_TAUX({ t: "Secteur", v: l => l.nom.replace(/^dont /, "") }), { t: "Taux en emplois", v: l => l.v.emplois ? l.v.emplois.taux_12m : null, d: 2, u: " %" }];
-  bloc1("graph-grands", { titre: `Défaillances par grand secteur, ${NOMS_PERIMETRE[per]}, ${parNombre ? "nombre sur 12 mois" : parEmplois ? "part des emplois touchés" : "taux sur 12 mois"}`,
+  const COL = [...COLONNES_TAUX({ t: tr("Secteur", "Sector"), v: l => l.nom.replace(/^dont /, "") }), { t: tr("Taux en emplois", "Rate by jobs"), v: l => l.v.emplois ? l.v.emplois.taux_12m : null, d: 2, u: " %" }];
+  bloc1("graph-grands", { titre: tr(`Défaillances par grand secteur, ${NOMS_PERIMETRE[per]}, ${parNombre ? "nombre sur 12 mois" : parEmplois ? "part des emplois touchés" : "taux sur 12 mois"}`, `Defaults by broad sector, ${NOMS_PERIMETRE[per]}, ${parNombre ? "number over 12 months" : parEmplois ? "share of jobs affected" : "12-month rate"}`),
     colonnes: COL, lignes: lignes.map(s => ({ nom: s.nom, v: s[per] })), graphique: z => barres(z, lignes, {
     valeur,
     etiquette: (v, decimalesAxe) => parNombre ? ent(Math.round(v)) : pct(v, decimalesAxe),
     bulleHtml: s => bulleSecteur(s, per),
-    reference: parNombre ? null : { valeur: ens, texte: `Ensemble ${nf(ens)} %` },
+    reference: parNombre ? null : { valeur: ens, texte: `${tr("Ensemble", "All")} ${pc(ens)}` },
   }) });
 }
 
 function dessinerSecteurs() {
   const choix = document.getElementById("choix-secteur");
   if (!choix.options.length) {
-    choix.innerHTML = `<option value="">Tous les secteurs suivis</option>` + etat.donnees.secteurs.filter(s => s.niveau === "secteur").map(s => `<option value="${s.secteur}">${s.nom}</option>`).join("");
+    choix.innerHTML = `<option value="">${tr("Tous les secteurs suivis", "All tracked sectors")}</option>` + etat.donnees.secteurs.filter(s => s.niveau === "secteur").map(s => `<option value="${s.secteur}">${lbl(s.nom)}</option>`).join("");
     choix.value = etat.secteur || ""; choix.addEventListener("change", () => choisirSecteur(choix.value));
   }
   const per = etat.perimetre, enEmplois = etat.mesure === "emplois";
@@ -573,22 +586,23 @@ function dessinerSecteurs() {
     if (s.niveau !== "secteur") continue;
     const details = tous.filter(x => x.secteur === s.secteur && x.niveau === "detail");
     const ouvert = etat.ouverts.has(s.secteur);
-    lignes.push({ ...s, ouvrable: details.length > 0, ouvert });
-    if (ouvert) details.forEach(x => lignes.push(x));
+    lignes.push({ ...s, nom: lbl(s.nom), ouvrable: details.length > 0, ouvert });
+    if (ouvert) details.forEach(x => lignes.push({ ...x, nom: lbl(x.nom) }));
   }
   const fr = etat.donnees.france[per], ens = enEmplois && fr.emplois ? fr.emplois.taux_12m : fr.taux_12m;
   const b = etat.donnees.banque_de_france_encours;
   document.getElementById("note-emplois").innerHTML = enEmplois && fr.emplois
-    ? `En emplois : part des salariés du secteur employés par une entreprise entrée en procédure sur 12 mois (effectif Sirene, en général de l'année N-2 : les emplois exposés avant les difficultés ; milieu de tranche : ${ent(fr.emplois.emplois_12m)} emplois pour l'ensemble, ${ent(fr.emplois.emplois_bas_12m)} au plancher). Pour le poids des défaillances dans le crédit bancaire, voir la série de la Banque de France${b && b.valeur_pct != null ? ` (${nf(b.valeur_pct)} % des encours à fin ${moisFr(b.mois)})` : ""} : <a href="${b ? b.lien : "https://www.banque-france.fr/fr/statistiques/entreprises/defaillances-dentreprises"}">Stat Info « Les défaillances d'entreprises »</a>.`
+    ? tr(`En emplois : part des salariés du secteur employés par une entreprise entrée en procédure sur 12 mois (effectif Sirene, en général de l'année N-2 : les emplois exposés avant les difficultés ; milieu de tranche : ${ent(fr.emplois.emplois_12m)} emplois pour l'ensemble, ${ent(fr.emplois.emplois_bas_12m)} au plancher). Pour le poids des défaillances dans le crédit bancaire, voir la série de la Banque de France${b && b.valeur_pct != null ? ` (${nf(b.valeur_pct)} % des encours à fin ${moisFr(b.mois)})` : ""} : <a href="${b ? b.lien : "https://www.banque-france.fr/fr/statistiques/entreprises/defaillances-dentreprises"}">Stat Info « Les défaillances d'entreprises »</a>.`,
+         `By jobs: share of the sector's employees working for a business that entered proceedings over 12 months (Sirene headcount, usually from year N-2: the jobs exposed before the difficulties; band midpoint: ${ent(fr.emplois.emplois_12m)} jobs in total, ${ent(fr.emplois.emplois_bas_12m)} at the floor). For the weight of defaults in bank lending, see the Banque de France series${b && b.valeur_pct != null ? ` (${pc(b.valeur_pct)} of outstanding loans at end ${moisFr(b.mois)})` : ""}: <a href="${b ? b.lien : "https://www.banque-france.fr/fr/statistiques/entreprises/defaillances-dentreprises"}">Stat Info “Business failures” (in French)</a>.`)
     : "";
-  bloc1("graph-secteurs", { titre: `Défaillances des secteurs suivis, ${NOMS_PERIMETRE[per]}, ${enEmplois ? "part des emplois touchés" : "taux sur 12 mois"}`,
-    colonnes: [...COLONNES_TAUX({ t: "Secteur", v: l => l.nom }), { t: "Taux en emplois", v: l => l.v.emplois ? l.v.emplois.taux_12m : null, d: 2, u: " %" }],
-    lignes: tous.filter(s => s.niveau === "secteur" || etat.ouverts.has(s.secteur)).map(s => ({ nom: s.nom, v: s[per], actif: s.secteur === etat.secteur })), graphique: z => barres(z, lignes, {
+  bloc1("graph-secteurs", { titre: tr(`Défaillances des secteurs suivis, ${NOMS_PERIMETRE[per]}, ${enEmplois ? "part des emplois touchés" : "taux sur 12 mois"}`, `Defaults in tracked sectors, ${NOMS_PERIMETRE[per]}, ${enEmplois ? "share of jobs affected" : "12-month rate"}`),
+    colonnes: [...COLONNES_TAUX({ t: tr("Secteur", "Sector"), v: l => l.nom }), { t: tr("Taux en emplois", "Rate by jobs"), v: l => l.v.emplois ? l.v.emplois.taux_12m : null, d: 2, u: " %" }],
+    lignes: tous.filter(s => s.niveau === "secteur" || etat.ouverts.has(s.secteur)).map(s => ({ nom: lbl(s.nom), v: s[per], actif: s.secteur === etat.secteur })), graphique: z => barres(z, lignes, {
     actif: etat.secteur ? s => s.secteur === etat.secteur : null,
     valeur: s => enEmplois ? s[per].emplois.taux_12m : s[per].taux_12m,
     etiquette: pct,
-    bulleHtml: s => bulleSecteur(s, per) + (s.ouvrable ? `<br><i>Cliquez pour ${s.ouvert ? "masquer" : "voir"} le détail</i>` : ""),
-    reference: { valeur: ens, texte: `Ensemble ${nf(ens)} %` },
+    bulleHtml: s => bulleSecteur(s, per) + (s.ouvrable ? `<br><i>${tr(`Cliquez pour ${s.ouvert ? "masquer" : "voir"} le détail`, `Click to ${s.ouvert ? "hide" : "show"} the detail`)}</i>` : ""),
+    reference: { valeur: ens, texte: `${tr("Ensemble", "All")} ${pc(ens)}` },
     clic: s => { etat.ouverts.has(s.secteur) ? etat.ouverts.delete(s.secteur) : etat.ouverts.add(s.secteur); dessinerSecteurs(); },
   }) });
 }
@@ -599,31 +613,31 @@ function dessinerSecteurs() {
 function dessinerAnciennete() {
   const choix = document.getElementById("choix-age");
   if (!choix.options.length) {
-    etat.donnees.anciennete.forEach(a => choix.add(new Option(a.nom, a.secteur)));
+    etat.donnees.anciennete.forEach(a => choix.add(new Option(lbl(a.nom), a.secteur)));
     if (etat.secteur) choix.value = etat.secteur;
     choix.addEventListener("change", () => choisirSecteur(choix.value));
   }
   const serie = etat.donnees.anciennete.find(a => a.secteur === choix.value)[etat.perimetre];
-  bloc1("graph-age", { titre: `Taux de défaillance selon l'âge de l'entreprise, ${choix.selectedOptions[0].text.toLowerCase()}, ${NOMS_PERIMETRE[etat.perimetre]}`,
-    colonnes: COLONNES_TAUX({ t: "Âge", v: l => l.v.classe }), lignes: serie.map(v => ({ v })), graphique: z => barresAge(z, serie) });
+  bloc1("graph-age", { titre: tr(`Taux de défaillance selon l'âge de l'entreprise, ${choix.selectedOptions[0].text.toLowerCase()}, ${NOMS_PERIMETRE[etat.perimetre]}`, `Default rate by age of business, ${choix.selectedOptions[0].text.toLowerCase()}, ${NOMS_PERIMETRE[etat.perimetre]}`),
+    colonnes: COLONNES_TAUX({ t: tr("Âge", "Age"), v: l => lbl(l.v.classe) }), lignes: serie.map(v => ({ v })), graphique: z => barresAge(z, serie) });
 }
 function barresAge(zone, serie) {
   const L = 900, H = 300, g = 50, d = 10, h = 24, b = 34;
-  const svg = el("svg", { viewBox: `0 0 ${L} ${H}`, role: "img", "aria-label": "Taux de défaillance par ancienneté" }, zone);
+  const svg = el("svg", { viewBox: `0 0 ${L} ${H}`, role: "img", "aria-label": tr("Taux de défaillance par ancienneté", "Default rate by age") }, zone);
   const axe = graduations(Math.max(...serie.map(c => c.taux_12m)) * 1.08);
   const Y = v => h + (H - h - b) * (1 - v / axe.max), larg = (L - g - d) / serie.length;
   for (const v of axe.liste) {
     el("line", { x1: g, x2: L - d, y1: Y(v), y2: Y(v), stroke: "#eef1f5" }, svg);
-    el("text", { x: g - 6, y: Y(v) + 4, "text-anchor": "end" }, svg).textContent = nf(v, axe.decimales) + " %";
+    el("text", { x: g - 6, y: Y(v) + 4, "text-anchor": "end" }, svg).textContent = pc(v, axe.decimales);
   }
   const pic = Math.max(...serie.map(c => c.taux_12m));
   serie.forEach((c, i) => {
     const x = g + i * larg + larg * 0.2, w = larg * 0.6;
     const rect = el("rect", { x, y: Y(c.taux_12m), width: w, height: Y(0) - Y(c.taux_12m), rx: 3,
       fill: c.taux_12m === pic ? "var(--accent)" : "var(--accent-clair)" }, svg);
-    el("text", { x: x + w / 2, y: Y(c.taux_12m) - 6, "text-anchor": "middle", class: "val" }, svg).textContent = nf(c.taux_12m) + " %";
-    el("text", { x: x + w / 2, y: H - 12, "text-anchor": "middle", class: "lib" }, svg).textContent = c.classe;
-    rect.addEventListener("mousemove", ev => montrer(`<b>${c.classe}</b><br>${nf(c.taux_12m)} % sur 12 mois<br>${ent(c.defaillances_12m)} défaillances · ${ent(c.entreprises)} entreprises`, ev));
+    el("text", { x: x + w / 2, y: Y(c.taux_12m) - 6, "text-anchor": "middle", class: "val" }, svg).textContent = pc(c.taux_12m);
+    el("text", { x: x + w / 2, y: H - 12, "text-anchor": "middle", class: "lib" }, svg).textContent = lbl(c.classe);
+    rect.addEventListener("mousemove", ev => montrer(`<b>${lbl(c.classe)}</b><br>${pc(c.taux_12m)} ${SUR12}<br>${ent(c.defaillances_12m)} ${DEF} · ${ent(c.entreprises)} ${ENT}`, ev));
     rect.addEventListener("mouseleave", cacher);
   });
 }
@@ -632,10 +646,10 @@ function barresAge(zone, serie) {
 // Survie par génération
 // ---------------------------------------------------------------------------
 function dessinerSurvie() {
-  const h = [["12m", "1 an"], ["24m", "2 ans"], ["36m", "3 ans"], ["60m", "5 ans"]];
-  bloc1("graph-survie", { titre: "Survie des sociétés commerciales par année de création", graphique: courbesSurvie,
+  const h = EN ? [["12m", "1 year"], ["24m", "2 years"], ["36m", "3 years"], ["60m", "5 years"]] : [["12m", "1 an"], ["24m", "2 ans"], ["36m", "3 ans"], ["60m", "5 ans"]];
+  bloc1("graph-survie", { titre: tr("Survie des sociétés commerciales par année de création", "Survival of commercial companies by year of creation"), graphique: courbesSurvie,
     lignes: Object.entries(etat.donnees.survie).filter(([, g]) => g.societes && g.societes["12m"] != null).map(([an, g]) => ({ an, g: g.societes })),
-    colonnes: [{ t: "Année de création", v: l => l.an }, { t: "Créations", v: l => l.g.creations, d: 0 }, ...h.map(([c, t]) => ({ t: `En vie à ${t}`, v: l => l.g[c], d: 1, u: " %" }))] });
+    colonnes: [{ t: tr("Année de création", "Year of creation"), v: l => l.an }, { t: tr("Créations", "Creations"), v: l => l.g.creations, d: 0 }, ...h.map(([c, t]) => ({ t: tr(`En vie à ${t}`, `Alive at ${t}`), v: l => l.g[c], d: 1, u: " %" }))] });
 }
 function courbesSurvie(zone) {
   // Toujours les sociétés commerciales : en « toutes entreprises », la survie est faussée
@@ -654,32 +668,32 @@ function courbesSurvie(zone) {
   const toutes = [...fond, ...recentes.map(r => r[0])].flatMap(g => courbe(g).map(p => p[1]));
   const L = 900, H = 380, g = 44, d = 170, h = 10, b = 30;
   const min = Math.floor(Math.min(...toutes) / 5) * 5 - 2;
-  const svg = el("svg", { viewBox: `0 0 ${L} ${H}`, role: "img", "aria-label": "Courbes de survie par génération" }, zone);
+  const svg = el("svg", { viewBox: `0 0 ${L} ${H}`, role: "img", "aria-label": tr("Courbes de survie par génération", "Survival curves by cohort") }, zone);
   const X = m => g + (L - g - d) * m / 60, Y = v => h + (H - h - b) * (100 - v) / (100 - min);
   for (let v = Math.ceil(min / 5) * 5; v <= 100; v += 5) {
     el("line", { x1: g, x2: L - d, y1: Y(v), y2: Y(v), stroke: "#eef1f5" }, svg);
     el("text", { x: g - 6, y: Y(v) + 4, "text-anchor": "end" }, svg).textContent = v;
   }
-  ["Création", "1 an", "2 ans", "3 ans", "5 ans"].forEach((t, i) =>
+  (EN ? ["Creation", "1 year", "2 years", "3 years", "5 years"] : ["Création", "1 an", "2 ans", "3 ans", "5 ans"]).forEach((t, i) =>
     el("text", { x: X(horizons[i]), y: H - 8, "text-anchor": "middle" }, svg).textContent = t);
   const trace = (pts, attrs) => el("path", { d: pts.map((p, i) => `${i ? "L" : "M"}${X(p[0])},${Y(p[1])}`).join(""), fill: "none", ...attrs }, svg);
   fond.forEach(gen => trace(courbe(gen), { stroke: "#d5dbe3", "stroke-width": 1.5 }));
   trace(ref, { stroke: "var(--reference)", "stroke-width": 2, "stroke-dasharray": "6 4" });
   const fin = ref[ref.length - 1];
-  el("text", { x: X(fin[0]) + 8, y: Y(fin[1]) + 4, class: "val" }, svg).textContent = `Moyenne 2016-2019 : ${nf(fin[1], 1)} %`;
+  el("text", { x: X(fin[0]) + 8, y: Y(fin[1]) + 4, class: "val" }, svg).textContent = tr(`Moyenne 2016-2019 : ${nf(fin[1], 1)} %`, `2016-2019 average: ${pc(fin[1], 1)}`);
   recentes.forEach(([gen, couleur], k) => {
     const pts = courbe(gen);
     trace(pts, { stroke: couleur, "stroke-width": 2.5 });
     pts.slice(1).forEach(p => {
       const c = el("circle", { cx: X(p[0]), cy: Y(p[1]), r: 5, fill: couleur, stroke: "#fff", "stroke-width": 2 }, svg);
       const r = ref.find(q => q[0] === p[0]);
-      c.addEventListener("mousemove", ev => montrer(`<b>Génération ${gen}</b><br>${nf(p[1], 1)} % en vie à ${p[0] / 12} an${p[0] > 12 ? "s" : ""}<br>Moyenne 2016-2019 : ${nf(r[1], 1)} %`, ev));
+      c.addEventListener("mousemove", ev => montrer(tr(`<b>Génération ${gen}</b><br>${nf(p[1], 1)} % en vie à ${p[0] / 12} an${p[0] > 12 ? "s" : ""}<br>Moyenne 2016-2019 : ${nf(r[1], 1)} %`, `<b>${gen} cohort</b><br>${pc(p[1], 1)} alive at ${p[0] / 12} year${p[0] > 12 ? "s" : ""}<br>2016-2019 average: ${pc(r[1], 1)}`), ev));
       c.addEventListener("mouseleave", cacher);
     });
     const der = pts[pts.length - 1], r = ref.find(q => q[0] === der[0]);
     el("text", k === 1 ? { x: X(der[0]) - 10, y: Y(der[1]) + 20, "text-anchor": "end", class: "val" }
                        : { x: X(der[0]) + 10, y: Y(der[1]) + 4, class: "val" }, svg)
-      .textContent = `Génération ${gen} : ${nf(der[1], 1)} % (${der[1] - r[1] >= 0 ? "+" : "−"}${nf(Math.abs(der[1] - r[1]), 1)} pt)`;
+      .textContent = tr(`Génération ${gen} : ${nf(der[1], 1)} % (${der[1] - r[1] >= 0 ? "+" : "−"}${nf(Math.abs(der[1] - r[1]), 1)} pt)`, `${gen} cohort: ${pc(der[1], 1)} (${der[1] - r[1] >= 0 ? "+" : "−"}${nf(Math.abs(der[1] - r[1]), 1)} pt)`);
   });
 }
 
@@ -688,10 +702,10 @@ function courbesSurvie(zone) {
 // ---------------------------------------------------------------------------
 const niveaux = { redr: "grand_secteur", liq: "grand_secteur" };
 const ISSUES = [
-  { cle: "plan", nom: "Plan de redressement", couleur: "var(--accent)" },
-  { cle: "cession", nom: "Cession à un repreneur", couleur: "var(--accent-clair)" },
-  { cle: "en_cours", nom: "Encore en cours", couleur: "#dfe4ea" },
-  { cle: "liquidation", nom: "Liquidation", couleur: "#5f6b7a" },
+  { cle: "plan", nom: tr("Plan de redressement", "Reorganisation plan"), couleur: "var(--accent)" },
+  { cle: "cession", nom: tr("Cession à un repreneur", "Sale to a buyer"), couleur: "var(--accent-clair)" },
+  { cle: "en_cours", nom: tr("Encore en cours", "Still ongoing"), couleur: "#dde1e6" },
+  { cle: "liquidation", nom: "Liquidation", couleur: "#525b66" },
 ];
 
 function empile(zone, lignes, parts) {
@@ -699,7 +713,7 @@ function empile(zone, lignes, parts) {
   const L = 900, pas = 34, haut = 30, g = 70, d = 20, H = haut + lignes.length * pas + 6;
   const svg = el("svg", { viewBox: `0 0 ${L} ${H}`, role: "img" }, zone);
   const X = v => g + (L - g - d) * v / 100;
-  [0, 25, 50, 75, 100].forEach(v => el("text", { x: X(v), y: haut - 10, "text-anchor": "middle" }, svg).textContent = v + " %");
+  [0, 25, 50, 75, 100].forEach(v => el("text", { x: X(v), y: haut - 10, "text-anchor": "middle" }, svg).textContent = v + PCT);
   lignes.forEach((l, i) => {
     const y = haut + i * pas; let cumul = 0;
     el("text", { x: g - 10, y: y + pas / 2 + 4, "text-anchor": "end", class: "lib" }, svg).textContent = l.generation;
@@ -707,9 +721,9 @@ function empile(zone, lignes, parts) {
       const v = l[p.cle] || 0;
       const r = el("rect", { x: X(cumul) + 1, y: y + 5, width: Math.max(0, X(cumul + v) - X(cumul) - 2), height: pas - 10, rx: 3, fill: p.couleur }, svg);
       if (v >= 7) el("text", { x: X(cumul + v / 2), y: y + pas / 2 + 4, "text-anchor": "middle", class: "val",
-        style: `fill:${p.cle === "plan" || p.cle === "liquidation" ? "#fff" : "var(--texte)"}` }, svg).textContent = nf(v, 0) + " %";
-      r.addEventListener("mousemove", ev => montrer(`<b>Ouverts en ${l.generation}</b> (${ent(l.nb)} redressements)<br>` +
-        parts.map(q => `${q.nom} : ${nf(l[q.cle], 1)} %`).join("<br>"), ev));
+        style: `fill:${p.cle === "plan" || p.cle === "liquidation" ? "#fff" : "var(--texte)"}` }, svg).textContent = pc(v, 0);
+      r.addEventListener("mousemove", ev => montrer(tr(`<b>Ouverts en ${l.generation}</b> (${ent(l.nb)} redressements)<br>`, `<b>Opened in ${l.generation}</b> (${ent(l.nb)} reorganisations)<br>`) +
+        parts.map(q => `${q.nom}${tr(" : ", ": ")}${pc(l[q.cle], 1)}`).join("<br>"), ev));
       r.addEventListener("mouseleave", cacher);
       cumul += v;
     });
@@ -728,50 +742,50 @@ function bascules() {
 
 function dessinerRedressements() {
   const a = etat.donnees.apres.redressements[etat.perimetre];
-  bloc1("graph-redressements", { titre: `Issue des redressements judiciaires après 18 mois, ${NOMS_PERIMETRE[etat.perimetre]}`, lignes: a.generations, graphique: z => empile(z, a.generations, ISSUES),
-    colonnes: [{ t: "Ouverts en", v: l => String(l.generation) }, { t: "Redressements", v: l => l.nb, d: 0 }, ...ISSUES.map(p => ({ t: p.nom, v: l => l[p.cle], d: 1, u: " %" }))] });
+  bloc1("graph-redressements", { titre: tr(`Issue des redressements judiciaires après 18 mois, ${NOMS_PERIMETRE[etat.perimetre]}`, `Outcome of judicial reorganisations after 18 months, ${NOMS_PERIMETRE[etat.perimetre]}`), lignes: a.generations, graphique: z => empile(z, a.generations, ISSUES),
+    colonnes: [{ t: tr("Ouverts en", "Opened in"), v: l => String(l.generation) }, { t: tr("Redressements", "Reorganisations"), v: l => l.nb, d: 0 }, ...ISSUES.map(p => ({ t: p.nom, v: l => l[p.cle], d: 1, u: " %" }))] });
   document.getElementById("legende-redressements").innerHTML =
     ISSUES.map(p => `<span><i style="background:${p.couleur}"></i>${p.nom}</span>`).join("");
   const rc = etat.donnees.apres.rechute[etat.perimetre];
-  document.getElementById("texte-rechute").innerHTML = "<b>Liquidation après un plan.</b> Part des entreprises placées en liquidation dans les 3 ans qui suivent l'adoption de leur plan de redressement ou de sauvegarde, par année d'adoption :";
-  bloc1("graph-rechute", { titre: `Liquidation dans les 3 ans qui suivent un plan, ${NOMS_PERIMETRE[etat.perimetre]}`, lignes: rc,
-    colonnes: [{ t: "Plans adoptés en", v: l => String(l.generation) }, { t: "Plans suivis", v: l => l.nb, d: 0 }, { t: "En liquidation dans les 3 ans", v: l => l.part, d: 1, u: " %" }], graphique: z => barres(z, rc.map(r => ({ ...r, nom: `Plans adoptés en ${r.generation}`, niveau: "secteur" })), {
-    valeur: r => r.part, etiquette: (v, d) => nf(v, d === undefined ? 1 : d) + " %",
-    bulleHtml: r => `<b>Plans adoptés en ${r.generation}</b><br>${nf(r.part, 1)} % en liquidation dans les 3 ans<br>${ent(r.nb)} plans suivis`,
+  document.getElementById("texte-rechute").innerHTML = tr("<b>Liquidation après un plan.</b> Part des entreprises placées en liquidation dans les 3 ans qui suivent l'adoption de leur plan de redressement ou de sauvegarde, par année d'adoption :", "<b>Liquidation after a plan.</b> Share of businesses placed in liquidation within 3 years of the adoption of their reorganisation or safeguard plan, by year of adoption:");
+  bloc1("graph-rechute", { titre: tr(`Liquidation dans les 3 ans qui suivent un plan, ${NOMS_PERIMETRE[etat.perimetre]}`, `Liquidation within 3 years of a plan, ${NOMS_PERIMETRE[etat.perimetre]}`), lignes: rc,
+    colonnes: [{ t: tr("Plans adoptés en", "Plans adopted in"), v: l => String(l.generation) }, { t: tr("Plans suivis", "Plans followed"), v: l => l.nb, d: 0 }, { t: tr("En liquidation dans les 3 ans", "In liquidation within 3 years"), v: l => l.part, d: 1, u: " %" }], graphique: z => barres(z, rc.map(r => ({ ...r, nom: tr(`Plans adoptés en ${r.generation}`, `Plans adopted in ${r.generation}`), niveau: "secteur" })), {
+    valeur: r => r.part, etiquette: (v, d) => pc(v, d === undefined ? 1 : d),
+    bulleHtml: r => tr(`<b>Plans adoptés en ${r.generation}</b><br>${nf(r.part, 1)} % en liquidation dans les 3 ans<br>${ent(r.nb)} plans suivis`, `<b>Plans adopted in ${r.generation}</b><br>${pc(r.part, 1)} in liquidation within 3 years<br>${ent(r.nb)} plans followed`),
   }) });
 }
 
 function dessinerRedrSecteurs() {
   const a = etat.donnees.apres.redressements[etat.perimetre];
-  const lignes = a.secteurs.filter(s => s.niveau === niveaux.redr).map(s => ({ ...s, niveau: "secteur" })).sort((x, y) => y.plan - x.plan);
+  const lignes = a.secteurs.filter(s => s.niveau === niveaux.redr).map(s => ({ ...s, nom: lbl(s.nom), niveau: "secteur" })).sort((x, y) => y.plan - x.plan);
   const ens = a.generations.filter(g => g.generation >= 2019 && g.generation <= 2022);
   const moy = ens.reduce((t, g) => t + g.plan * g.nb, 0) / ens.reduce((t, g) => t + g.nb, 0);
-  bloc1("graph-redr-secteurs", { titre: `Redressements terminés par un plan, par secteur, ${NOMS_PERIMETRE[etat.perimetre]}`, lignes,
-    colonnes: [{ t: "Secteur", v: l => l.nom }, { t: "Redressements", v: l => l.nb, d: 0 }, { t: "Plan", v: l => l.plan, d: 1, u: " %" }, { t: "Cession", v: l => l.cession, d: 1, u: " %" }, { t: "Liquidation", v: l => l.liquidation, d: 1, u: " %" }], graphique: z => barres(z, lignes, {
-    valeur: s => s.plan, etiquette: (v, d) => nf(v, d === undefined ? 1 : d) + " %",
-    bulleHtml: s => `<b>${s.nom}</b> (${ent(s.nb)} redressements)<br>Plan : ${nf(s.plan, 1)} %<br>Cession : ${nf(s.cession, 1)} %<br>Liquidation : ${nf(s.liquidation, 1)} %`,
-    reference: { valeur: moy, texte: `Ensemble ${nf(moy, 1)} %` },
+  bloc1("graph-redr-secteurs", { titre: tr(`Redressements terminés par un plan, par secteur, ${NOMS_PERIMETRE[etat.perimetre]}`, `Reorganisations ending with a plan, by sector, ${NOMS_PERIMETRE[etat.perimetre]}`), lignes,
+    colonnes: [{ t: tr("Secteur", "Sector"), v: l => l.nom }, { t: tr("Redressements", "Reorganisations"), v: l => l.nb, d: 0 }, { t: "Plan", v: l => l.plan, d: 1, u: " %" }, { t: tr("Cession", "Sale"), v: l => l.cession, d: 1, u: " %" }, { t: "Liquidation", v: l => l.liquidation, d: 1, u: " %" }], graphique: z => barres(z, lignes, {
+    valeur: s => s.plan, etiquette: (v, d) => pc(v, d === undefined ? 1 : d),
+    bulleHtml: s => tr(`<b>${s.nom}</b> (${ent(s.nb)} redressements)<br>Plan : ${nf(s.plan, 1)} %<br>Cession : ${nf(s.cession, 1)} %<br>Liquidation : ${nf(s.liquidation, 1)} %`, `<b>${s.nom}</b> (${ent(s.nb)} reorganisations)<br>Plan: ${pc(s.plan, 1)}<br>Sale: ${pc(s.cession, 1)}<br>Liquidation: ${pc(s.liquidation, 1)}`),
+    reference: { valeur: moy, texte: `${tr("Ensemble", "All")} ${pc(moy, 1)}` },
   }) });
 }
 
 function dessinerLiquidations() {
   const gens = etat.donnees.apres.liquidations[etat.perimetre].generations;
-  const gr = gens.filter(g => g.clot_24m != null).map(g => ({ ...g, nom: `Ouvertes en ${g.generation}`, niveau: "secteur" }));
-  bloc1("graph-liquidations", { titre: `Liquidations clôturées selon leur année d'ouverture, ${NOMS_PERIMETRE[etat.perimetre]}`, vue: "tableau", lignes: gens,
-    colonnes: [{ t: "Ouvertes en", v: l => String(l.generation) }, { t: "Liquidations", v: l => l.nb, d: 0 }, { t: "Clôturées en 1 an", v: l => l.clot_12m, d: 0, u: " %" }, { t: "en 2 ans", v: l => l.clot_24m, d: 0, u: " %" }, { t: "en 3 ans", v: l => l.clot_36m, d: 0, u: " %" }, { t: "Avec répartition (3 ans)", v: l => l.repartition_36m, d: 0, u: " %" }],
-    graphique: z => { z.insertAdjacentHTML("beforeend", '<p class="aide">Part des liquidations clôturées 2 ans après leur ouverture.</p>'); const g = z.appendChild(document.createElement("div"));
-      barres(g, gr, { valeur: x => x.clot_24m, etiquette: v => nf(v, 0) + " %", bulleHtml: x => `<b>${x.nom}</b> (${ent(x.nb)})<br>En 1 an : ${nf(x.clot_12m, 0)} %<br>En 2 ans : ${nf(x.clot_24m, 0)} %${x.clot_36m == null ? "" : `<br>En 3 ans : ${nf(x.clot_36m, 0)} %`}` }); } });
+  const gr = gens.filter(g => g.clot_24m != null).map(g => ({ ...g, nom: tr(`Ouvertes en ${g.generation}`, `Opened in ${g.generation}`), niveau: "secteur" }));
+  bloc1("graph-liquidations", { titre: tr(`Liquidations clôturées selon leur année d'ouverture, ${NOMS_PERIMETRE[etat.perimetre]}`, `Liquidations closed by year of opening, ${NOMS_PERIMETRE[etat.perimetre]}`), vue: "tableau", lignes: gens,
+    colonnes: [{ t: tr("Ouvertes en", "Opened in"), v: l => String(l.generation) }, { t: "Liquidations", v: l => l.nb, d: 0 }, { t: tr("Clôturées en 1 an", "Closed within 1 year"), v: l => l.clot_12m, d: 0, u: " %" }, { t: tr("en 2 ans", "within 2 years"), v: l => l.clot_24m, d: 0, u: " %" }, { t: tr("en 3 ans", "within 3 years"), v: l => l.clot_36m, d: 0, u: " %" }, { t: tr("Avec répartition (3 ans)", "With distribution (3 years)"), v: l => l.repartition_36m, d: 0, u: " %" }],
+    graphique: z => { z.insertAdjacentHTML("beforeend", `<p class="aide">${tr("Part des liquidations clôturées 2 ans après leur ouverture.", "Share of liquidations closed 2 years after opening.")}</p>`); const g = z.appendChild(document.createElement("div"));
+      barres(g, gr, { valeur: x => x.clot_24m, etiquette: v => pc(v, 0), bulleHtml: x => tr(`<b>${x.nom}</b> (${ent(x.nb)})<br>En 1 an : ${nf(x.clot_12m, 0)} %<br>En 2 ans : ${nf(x.clot_24m, 0)} %${x.clot_36m == null ? "" : `<br>En 3 ans : ${nf(x.clot_36m, 0)} %`}`, `<b>${x.nom}</b> (${ent(x.nb)})<br>Within 1 year: ${pc(x.clot_12m, 0)}<br>Within 2 years: ${pc(x.clot_24m, 0)}${x.clot_36m == null ? "" : `<br>Within 3 years: ${pc(x.clot_36m, 0)}`}`) }); } });
 }
 
 function dessinerLiqSecteurs() {
   const s = etat.donnees.apres.liquidations[etat.perimetre].secteurs;
   const ens = s.find(x => x.niveau === "ensemble");
-  const lignes = s.filter(x => x.niveau === niveaux.liq).map(x => ({ ...x, niveau: "secteur" })).sort((a, b) => b.repartition_36m - a.repartition_36m);
-  bloc1("graph-liq-secteurs", { titre: `Liquidations avec répartition aux créanciers dans les 3 ans, par secteur, ${NOMS_PERIMETRE[etat.perimetre]}`, lignes,
-    colonnes: [{ t: "Secteur", v: l => l.nom }, { t: "Liquidations", v: l => l.nb, d: 0 }, { t: "Avec répartition", v: l => l.repartition_36m, d: 1, u: " %" }, { t: "Clôturées en 3 ans", v: l => l.clot_36m, d: 1, u: " %" }], graphique: z => barres(z, lignes, {
-    valeur: x => x.repartition_36m, etiquette: (v, d) => nf(v, d === undefined ? 1 : d) + " %",
-    bulleHtml: x => `<b>${x.nom}</b> (${ent(x.nb)} liquidations)<br>Avec répartition : ${nf(x.repartition_36m, 1)} %<br>Clôturées en 3 ans : ${nf(x.clot_36m, 1)} %`,
-    reference: ens ? { valeur: ens.repartition_36m, texte: `Ensemble ${nf(ens.repartition_36m, 1)} %` } : null,
+  const lignes = s.filter(x => x.niveau === niveaux.liq).map(x => ({ ...x, nom: lbl(x.nom), niveau: "secteur" })).sort((a, b) => b.repartition_36m - a.repartition_36m);
+  bloc1("graph-liq-secteurs", { titre: tr(`Liquidations avec répartition aux créanciers dans les 3 ans, par secteur, ${NOMS_PERIMETRE[etat.perimetre]}`, `Liquidations with a distribution to creditors within 3 years, by sector, ${NOMS_PERIMETRE[etat.perimetre]}`), lignes,
+    colonnes: [{ t: tr("Secteur", "Sector"), v: l => l.nom }, { t: "Liquidations", v: l => l.nb, d: 0 }, { t: tr("Avec répartition", "With distribution"), v: l => l.repartition_36m, d: 1, u: " %" }, { t: tr("Clôturées en 3 ans", "Closed within 3 years"), v: l => l.clot_36m, d: 1, u: " %" }], graphique: z => barres(z, lignes, {
+    valeur: x => x.repartition_36m, etiquette: (v, d) => pc(v, d === undefined ? 1 : d),
+    bulleHtml: x => tr(`<b>${x.nom}</b> (${ent(x.nb)} liquidations)<br>Avec répartition : ${nf(x.repartition_36m, 1)} %<br>Clôturées en 3 ans : ${nf(x.clot_36m, 1)} %`, `<b>${x.nom}</b> (${ent(x.nb)} liquidations)<br>With distribution: ${pc(x.repartition_36m, 1)}<br>Closed within 3 years: ${pc(x.clot_36m, 1)}`),
+    reference: ens ? { valeur: ens.repartition_36m, texte: `${tr("Ensemble", "All")} ${pc(ens.repartition_36m, 1)}` } : null,
   }) });
 }
 
@@ -806,27 +820,29 @@ document.querySelectorAll("[data-cible]").forEach(b => b.addEventListener("click
 // Filtres : secteur, département, taille ; 10 premières entreprises, ou toutes.
 const filtreProc = { tout: false };
 function tableProcedures(liste) {
-  if (!liste.length) return "<tbody><tr><td>Aucune entreprise ne correspond à ces filtres sur la période.</td></tr></tbody>";
-  const date = x => x ? new Date(x).toLocaleDateString("fr-FR", { day: "numeric", month: "short", year: "numeric" }) : "";
-  return `<thead><tr><th>#</th><th>Entreprise</th><th>Secteur</th><th>Dép.</th><th>Salariés</th><th>Procédure</th><th>Ouverture</th><th>Dernier événement</th></tr></thead><tbody>` +
+  if (!liste.length) return `<tbody><tr><td>${tr("Aucune entreprise ne correspond à ces filtres sur la période.", "No business matches these filters over the period.")}</td></tr></tbody>`;
+  const date = x => x ? new Date(x).toLocaleDateString(LOC, { day: "numeric", month: "short", year: "numeric" }) : "";
+  return tr(`<thead><tr><th>#</th><th>Entreprise</th><th>Secteur</th><th>Dép.</th><th>Salariés</th><th>Procédure</th><th>Ouverture</th><th>Dernier événement</th></tr></thead><tbody>`,
+            `<thead><tr><th>#</th><th>Business</th><th>Sector</th><th>Dép.</th><th>Employees</th><th>Proceeding</th><th>Opened</th><th>Latest event</th></tr></thead><tbody>`) +
     liste.map((p, i) => `<tr><td class="chiffres">${i + 1}</td>
       <td><a href="https://annuaire-entreprises.data.gouv.fr/entreprise/${p.s}" rel="noopener">${p.n}</a></td>
-      <td>${p.sec}</td><td>${p.dep}</td>
-      <td class="chiffres">${p.eff} <span class="aide">(${p.an || "?"})</span></td>
-      <td>${p.p}</td><td class="chiffres">${date(p.o)}</td>
-      <td>${p.ev ? `${p.ev} <span class="aide">(${date(p.dev)})</span>` : "—"}</td></tr>`).join("") + "</tbody>";
+      <td>${lbl(p.sec)}</td><td>${p.dep}</td>
+      <td class="chiffres">${lbl(p.eff)} <span class="aide">(${p.an || "?"})</span></td>
+      <td>${lbl(p.p)}</td><td class="chiffres">${date(p.o)}</td>
+      <td>${p.ev ? `${lbl(p.ev)} <span class="aide">(${date(p.dev)})</span>` : "—"}</td></tr>`).join("") + "</tbody>";
 }
 function dessinerProcedures(pr) {
-  const fmt = x => new Date(x).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" });
+  const fmt = x => new Date(x).toLocaleDateString(LOC, { day: "numeric", month: "long", year: "numeric" });
   document.getElementById("proc-chapeau").textContent =
-    `Les ${ent(pr.nb_entreprises)} entreprises (sociétés et associations) d'au moins 20 salariés, dont ${ent(pr.nb_50_et_plus)} d'au moins 50, placées en sauvegarde, en redressement ou en liquidation judiciaire entre le ${fmt(pr.periode.debut)} et le ${fmt(pr.periode.fin)}. Classées par taille, puis de la plus récente à la plus ancienne. Uniquement des faits publiés au BODACC et dans Sirene.`;
+    tr(`Les ${ent(pr.nb_entreprises)} entreprises (sociétés et associations) d'au moins 20 salariés, dont ${ent(pr.nb_50_et_plus)} d'au moins 50, placées en sauvegarde, en redressement ou en liquidation judiciaire entre le ${fmt(pr.periode.debut)} et le ${fmt(pr.periode.fin)}. Classées par taille, puis de la plus récente à la plus ancienne. Uniquement des faits publiés au BODACC et dans Sirene.`,
+       `The ${ent(pr.nb_entreprises)} businesses (companies and associations) with at least 20 employees, ${ent(pr.nb_50_et_plus)} of them with at least 50, that entered safeguard, judicial reorganisation or judicial liquidation between ${fmt(pr.periode.debut)} and ${fmt(pr.periode.fin)}. Ranked by size, then from most recent to oldest. Only facts published in the BODACC and in Sirene.`);
   const selS = document.getElementById("filtre-secteur"), selD = document.getElementById("filtre-departement"),
         selT = document.getElementById("filtre-taille"), bouton = document.getElementById("voir-tout");
-  const secteurs = [...new Set(pr.liste.map(p => p.sec))].sort((a, b) => a.localeCompare(b, "fr"));
-  selS.innerHTML = `<option value="">Tous les secteurs</option>` + secteurs.map(s => `<option>${s}</option>`).join("");
+  const secteurs = [...new Set(pr.liste.map(p => p.sec))].sort((a, b) => lbl(a).localeCompare(lbl(b), LOC));
+  selS.innerHTML = `<option value="">${tr("Tous les secteurs", "All sectors")}</option>` + secteurs.map(s => `<option value="${s.replace(/"/g, "&quot;")}">${lbl(s)}</option>`).join("");
   const lu = CQ.adresse.lire;
   const deps = [...new Set(pr.liste.map(p => p.dep).filter(Boolean))].sort();
-  selD.innerHTML = `<option value="">Toute la France</option>` + deps.map(d => `<option value="${d}">${d} — ${nomDep(d)}</option>`).join("");
+  selD.innerHTML = `<option value="">${tr("Toute la France", "All of France")}</option>` + deps.map(d => `<option value="${d}">${d} — ${nomDep(d)}</option>`).join("");
   // Filtres repris de l'adresse, puis réécrits à chaque choix
   if (secteurs.includes(lu("activite"))) selS.value = lu("activite");
   if (etat.depActif && deps.includes(etat.depActif)) selD.value = etat.depActif;
@@ -836,10 +852,10 @@ function dessinerProcedures(pr) {
     const montres = filtreProc.tout ? choisis : choisis.slice(0, 10);
     document.getElementById("table-procedures").innerHTML = tableProcedures(montres);
     document.getElementById("resultat-filtres").textContent =
-      `${ent(choisis.length)} entreprise${choisis.length > 1 ? "s" : ""} correspond${choisis.length > 1 ? "ent" : ""} à ces filtres` +
-      (choisis.length > 10 && !filtreProc.tout ? " : voici les 10 plus grandes." : ".");
+      tr(`${ent(choisis.length)} entreprise${choisis.length > 1 ? "s" : ""} correspond${choisis.length > 1 ? "ent" : ""} à ces filtres`, `${ent(choisis.length)} business${choisis.length > 1 ? "es" : ""} match${choisis.length > 1 ? "" : "es"} these filters`) +
+      (choisis.length > 10 && !filtreProc.tout ? tr(" : voici les 10 plus grandes.", ": here are the 10 largest.") : ".");
     bouton.hidden = choisis.length <= 10;
-    bouton.textContent = filtreProc.tout ? "Afficher seulement les 10 premières" : `Afficher les ${ent(choisis.length)}`;
+    bouton.textContent = filtreProc.tout ? tr("Afficher seulement les 10 premières", "Show only the first 10") : tr(`Afficher les ${ent(choisis.length)}`, `Show all ${ent(choisis.length)}`);
   };
   [selS, selD, selT].forEach(x => x.addEventListener("change", () => {
     filtreProc.tout = false; maj();
@@ -855,23 +871,26 @@ function dessinerFaits() {
   const d = etat.donnees, p = etat.perimetre, f = d.france[p];
   const ecart = f.taux_12m - f.taux_12m_an_passe;
   const sens = Math.abs(ecart) < 0.005 ? "stable" : (ecart > 0 ? "en hausse" : "en baisse");
+  const sensEn = { "stable": "stable", "en hausse": "up", "en baisse": "down" }[sens];
   const grands = d.grands_secteurs.filter(g => g[p] && g[p].entreprises >= 10000).sort((a, b) => b[p].taux_12m - a[p].taux_12m);
   const deps = Object.entries(d.departements).filter(([, v]) => v[p] && v[p].entreprises >= 10000)
     .sort((a, b) => b[1][p].taux_12m - a[1][p].taux_12m);
   const depEtCode = code => `${nomDep(code)} (${code})`;
   const ecartPts = nf(Math.abs(ecart), 2);
   const faits = [
-    { titre: `${nf(f.taux_12m)} % des ${NOMS_PERIMETRE[p]} en défaillance sur 12 mois`,
-      texte: `Taux ${sens} sur un an (${nf(f.taux_12m_an_passe)} % un an plus tôt${sens === "stable" ? "" : `, soit ${ecart > 0 ? "+" : "−"}${ecartPts} point`}). ${ent(f.defaillances_12m)} défaillances.` },
-    grands.length ? { titre: `Secteur le plus touché : ${grands[0].nom.toLowerCase()}`,
-      texte: `${nf(grands[0][p].taux_12m)} % sur 12 mois, devant ${grands[1].nom.toLowerCase()} à ${nf(grands[1][p].taux_12m)} % et ${grands[2].nom.toLowerCase()} à ${nf(grands[2][p].taux_12m)} %.`, lien: "#secteurs" } : null,
-    deps.length ? { titre: `Département le plus touché : ${depEtCode(deps[0][0])}`,
-      texte: `${nf(deps[0][1][p].taux_12m)} % sur 12 mois, contre ${nf(f.taux_12m)} % en France. Départements d'au moins 10 000 entreprises.`, lien: "#territoires" } : null,
-    f.concentration ? { titre: `${nf(f.concentration.part_emplois, 0)} % des emplois touchés dans ${nf(f.concentration.part_nombre, 1)} % des défaillances`,
-      texte: `${ent(f.concentration.grandes_12m)} défaillances d'entreprises de 50 salariés et plus sur 12 mois. En emplois, le taux est de ${nf(f.emplois.taux_12m)} % des salariés (${ent(f.emplois.emplois_12m)} emplois).`, lien: "#secteurs" } : null,
+    { titre: tr(`${nf(f.taux_12m)} % des ${NOMS_PERIMETRE[p]} en défaillance sur 12 mois`, `${pc(f.taux_12m)} of ${NOMS_PERIMETRE[p]} defaulted over 12 months`),
+      texte: tr(`Taux ${sens} sur un an (${nf(f.taux_12m_an_passe)} % un an plus tôt${sens === "stable" ? "" : `, soit ${ecart > 0 ? "+" : "−"}${ecartPts} point`}). ${ent(f.defaillances_12m)} défaillances.`,
+                `Rate ${sensEn} over one year (${pc(f.taux_12m_an_passe)} a year earlier${sens === "stable" ? "" : `, a change of ${ecart > 0 ? "+" : "−"}${ecartPts} point`}). ${ent(f.defaillances_12m)} defaults.`) },
+    grands.length ? { titre: tr(`Secteur le plus touché : ${grands[0].nom.toLowerCase()}`, `Most affected sector: ${lbl(grands[0].nom).toLowerCase()}`),
+      texte: tr(`${nf(grands[0][p].taux_12m)} % sur 12 mois, devant ${grands[1].nom.toLowerCase()} à ${nf(grands[1][p].taux_12m)} % et ${grands[2].nom.toLowerCase()} à ${nf(grands[2][p].taux_12m)} %.`,
+                `${pc(grands[0][p].taux_12m)} over 12 months, ahead of ${lbl(grands[1].nom).toLowerCase()} at ${pc(grands[1][p].taux_12m)} and ${lbl(grands[2].nom).toLowerCase()} at ${pc(grands[2][p].taux_12m)}.`), lien: "#secteurs" } : null,
+    deps.length ? { titre: tr(`Département le plus touché : ${depEtCode(deps[0][0])}`, `Most affected department: ${depEtCode(deps[0][0])}`),
+      texte: tr(`${nf(deps[0][1][p].taux_12m)} % sur 12 mois, contre ${nf(f.taux_12m)} % en France. Départements d'au moins 10 000 entreprises.`, `${pc(deps[0][1][p].taux_12m)} over 12 months, against ${pc(f.taux_12m)} for France. Departments with at least 10,000 businesses.`), lien: "#territoires" } : null,
+    f.concentration ? { titre: tr(`${nf(f.concentration.part_emplois, 0)} % des emplois touchés dans ${nf(f.concentration.part_nombre, 1)} % des défaillances`, `${pc(f.concentration.part_emplois, 0)} of jobs affected in ${pc(f.concentration.part_nombre, 1)} of defaults`),
+      texte: tr(`${ent(f.concentration.grandes_12m)} défaillances d'entreprises de 50 salariés et plus sur 12 mois. En emplois, le taux est de ${nf(f.emplois.taux_12m)} % des salariés (${ent(f.emplois.emplois_12m)} emplois).`, `${ent(f.concentration.grandes_12m)} defaults of businesses with 50 or more employees over 12 months. By jobs, the rate is ${pc(f.emplois.taux_12m)} of employees (${ent(f.emplois.emplois_12m)} jobs).`), lien: "#secteurs" } : null,
   ].filter(Boolean);
   document.getElementById("faits-marquants").innerHTML = faits.map(x =>
-    `<div class="fait"><h3>${x.titre}</h3><p>${x.texte}</p>${x.lien ? `<a href="${x.lien}">Voir le détail</a>` : ""}</div>`).join("");
+    `<div class="fait"><h3>${x.titre}</h3><p>${x.texte}</p>${x.lien ? `<a href="${x.lien}">${tr("Voir le détail", "See the detail")}</a>` : ""}</div>`).join("");
 }
 
 // ---------------------------------------------------------------------------
@@ -902,8 +921,8 @@ document.querySelectorAll(".barre .bascule button").forEach(b => b.addEventListe
 Promise.all([fetch("../donnees/indice1.json").then(r => r.json()), fetch("../assets/departements.json").then(r => r.json())])
   .then(([donnees, carte]) => {
     etat.donnees = donnees; etat.carte = carte;
-    const maj = new Date(donnees.mise_a_jour).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" });
-    document.getElementById("meta").innerHTML = CQ.badge("indice1", donnees.mois_definitif) + ` ${moisFr(donnees.mois_provisoire)} : estimation. Mis à jour le ${maj}.`;
+    const maj = new Date(donnees.mise_a_jour).toLocaleDateString(LOC, { day: "numeric", month: "long", year: "numeric" });
+    document.getElementById("meta").innerHTML = CQ.badge("indice1", donnees.mois_definitif) + tr(` ${moisFr(donnees.mois_provisoire)} : estimation. Mis à jour le ${maj}.`, ` ${moisFr(donnees.mois_provisoire)}: estimate. Updated on ${maj}.`);
     // Vue demandée par l'adresse ; une valeur inconnue est ignorée
     const s = CQ.adresse.lire("secteur"), dep = CQ.adresse.lire("departement");
     if (donnees.secteurs.some(x => x.secteur === s)) { etat.secteur = s; etat.ouverts.add(s); }
@@ -911,9 +930,9 @@ Promise.all([fetch("../donnees/indice1.json").then(r => r.json()), fetch("../ass
     document.querySelectorAll("#bascule-perimetre button").forEach(b => b.setAttribute("aria-pressed", b.dataset.perimetre === etat.perimetre));
     afficherVue(); bascules(); toutDessiner(); dessinerHistorique(); dessinerReperes();
     fetch("../donnees/procedures.json").then(r => r.json()).then(dessinerProcedures)
-      .catch(() => { document.getElementById("proc-chapeau").textContent = "La liste n'a pas pu être chargée."; });
+      .catch(() => { document.getElementById("proc-chapeau").textContent = tr("La liste n'a pas pu être chargée.", "The list could not be loaded."); });
   })
-  .catch(() => { document.getElementById("meta").textContent = "Les données n'ont pas pu être chargées."; });
+  .catch(() => { document.getElementById("meta").textContent = tr("Les données n'ont pas pu être chargées.", "The data could not be loaded."); });
 </script>
 </body>
 </html>

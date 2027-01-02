@@ -237,7 +237,7 @@ def main():
                     ancres.setdefault(adresse, set()).update(
                         page.evaluate("[...document.querySelectorAll('[id], [data-vue]')].flatMap(e => [e.id, e.dataset.vue]).filter(Boolean)"))
                     liens += [(vue, h) for h in page.evaluate("[...document.querySelectorAll('a[href]')].map(a => new URL(a.getAttribute('href'), location.href).href)")]
-                    if [t.strip() for t in page.locator(".hdr nav .it > :is(a, button)").all_inner_texts()] != MENU:
+                    if [t.strip() for t in page.locator(".hdr nav .it > a").all_inner_texts()] != MENU:
                         problemes.append(f"{vue or 'accueil'} : menu différent")
                     if adresse and page.locator("nav.fil li").count() < 2:
                         problemes.append(f"{vue} : fil d'Ariane absent")

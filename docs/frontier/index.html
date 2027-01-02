@@ -4,210 +4,61 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title data-en="Frontier · Mauritius: water, power and construction (V1) — CastorQ Research">Frontier · Maurice : eau, électricité et chantiers (V1) — CastorQ Research</title>
-<meta name="description" content="Maurice mesurée par satellite, radar, avis publics et chiffres officiels : réservoirs, coupures de courant, grands chantiers et exposition des zones hôtelières. V1." data-en="Mauritius measured by satellite, radar, public notices and official figures: reservoirs, power cuts, large construction sites and hotel-area exposure. V1.">
-<link rel="stylesheet" href="../assets/castorq.css?v=2bbd8a21">
-<style>
-  /* Frontier : règles propres à la page (le reste vient de castorq.css) */
-  :root { --sat: #0f62fe; --off: #b45309; --coupure: #8a4b08; }
-  .v1 { display: inline-block; font: 11px var(--mono); letter-spacing: .06em; text-transform: uppercase; padding: 2px 7px; border: 1px solid #c97a1c; color: #8a4a00; margin-right: 6px; }
-  .pourquoi { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--trait); border-bottom: 1px solid var(--trait); margin: 0 0 40px; }
-  .pourquoi > div { padding: 20px 20px 22px 0; }
-  .pourquoi > div + div { padding-left: 20px; border-left: 1px solid var(--trait); }
-  .pourquoi h3 { font-size: 17px; margin: 6px 0; }
-  .pourquoi p { margin: 0; font-size: 14px; color: #343a42; }
-  .situer { display: grid; grid-template-columns: minmax(0, 420px) 1fr; gap: 32px; align-items: center; }
-  .ile { width: 100%; height: auto; display: block; }
-  .ile path { fill: var(--fond-2); stroke: var(--trait-2); stroke-width: 1.2; }
-  .ile a { cursor: pointer; } .ile text { font: 600 12px var(--sans); fill: #fff; text-anchor: middle; }
-  .liste-sites { list-style: none; margin: 0 0 18px; padding: 0; font-size: 15px; }
-  .liste-sites li { display: flex; gap: 10px; align-items: baseline; padding: 6px 0; border-bottom: 1px solid var(--trait); }
-  .liste-sites a { color: var(--texte); }
-  .num { flex: none; width: 22px; height: 22px; line-height: 22px; text-align: center; font: 600 12px var(--sans); color: #fff; background: var(--sat); border-radius: 50%; }
-  .num.c { background: var(--texte); border-radius: 0; }
-  .titre-liste { font: 11px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--texte-2); margin: 0 0 4px; }
-  .duo-img { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 0; }
-  .duo-img figure, .vue-site figure { margin: 0; }
-  .duo-img img, .vue-site img { width: 100%; height: auto; display: block; background: var(--fond-2); }
-  figcaption { font-size: 13px; color: var(--texte-2); margin-top: 6px; }
-  .res { border-top: 1px solid var(--trait); padding: 26px 0 10px; }
-  .res-tete { display: flex; justify-content: space-between; gap: 4px 24px; flex-wrap: wrap; align-items: baseline; }
-  .res h3, .site h3 { font-size: 19px; margin: 0; }
-  .mesures { display: flex; flex-wrap: wrap; gap: 6px 34px; margin: 10px 0 4px; }
-  .mesures div { font-size: 13px; color: var(--texte-2); }
-  .mesures b { display: block; font: 600 26px/1.2 var(--cond); color: var(--texte); font-variant-numeric: tabular-nums; }
-  .res p { font-size: 14px; color: #343a42; max-width: 78ch; margin: 6px 0; }
-  .gr { position: relative; } .gr svg { width: 100%; display: block; overflow: visible; touch-action: pan-y; }
-  .gr text { font-size: 12px; fill: var(--texte-2); }
-  .site { border-top: 1px solid var(--trait); padding: 28px 0; }
-  .vue-site { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 14px 0 6px; }
-  .dates { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 14px; }
-  .dates button { font: inherit; font-size: 13px; padding: 6px 11px; min-height: 34px; border: 1px solid var(--trait-2); background: var(--fond); color: var(--texte); cursor: pointer; }
-  .dates button[aria-pressed=true] { background: var(--texte); color: #fff; border-color: var(--texte); }
-  .niveaux { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; margin: 16px 0 0; }
-  .niveaux h4 { margin: 0 0 4px; font: 11px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--texte-2); }
-  .niveaux p { margin: 0; font-size: 14px; }
-  .trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin: 18px 0 6px; }
-  .trio figure { margin: 0; } .trio figcaption { margin: 0 0 8px; min-height: 38px; } .trio figcaption b { color: var(--texte); font-size: 14px; }
-  .trio .ile { overflow: visible; } .trio circle { stroke: #fff; stroke-width: 1.5; cursor: pointer; } .trio .cle { flex-direction: column; gap: 3px; margin-top: 8px; }
-  .constats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin: 22px 0 8px; }
-  .constats div { border-top: 2px solid var(--texte); padding-top: 10px; font-size: 14px; color: #343a42; }
-  .constats b { display: block; color: var(--texte); font-size: 16px; margin-bottom: 3px; }
-  .defile { overflow-x: auto; } .zt { min-width: 760px; } .zt td, .zt th { padding-left: 6px; padding-right: 6px; } .zt td { white-space: nowrap; } .zt th { vertical-align: bottom; }
-  .mb { display: inline-flex; align-items: flex-end; gap: 3px; height: 26px; vertical-align: middle; } .mb i { width: 11px; background: var(--coupure); min-height: 1px; }
-  .mbt { font-size: 13px; color: var(--texte-2); margin-left: 9px; font-variant-numeric: tabular-nums; }
-  .jalons { list-style: none; margin: 18px 0 0; padding: 0; border-top: 1px solid var(--trait); }
-  .jalons li { display: grid; grid-template-columns: 110px 92px 1fr; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--trait); font-size: 14px; align-items: baseline; }
-  .jalons time { font-variant-numeric: tabular-nums; color: var(--texte-2); } .jalons p { margin: 0; }
-  .jalons span { font: 11px var(--mono); letter-spacing: .04em; text-transform: uppercase; padding: 1px 6px; justify-self: start; border: 1px solid var(--texte-3); color: var(--texte-2); }
-  .jalons .s span { border-color: var(--sat); color: var(--sat); }
-  .sig td { vertical-align: top; }
-  .annonce { font-size: 14px; margin: 6px 0 0; max-width: 80ch; color: #343a42; }
-  .lecture { background: var(--fond-2); border-left: 3px solid var(--frontier); padding: 18px 20px; margin-top: 26px; max-width: 86ch; }
-  .lecture h3 { margin: 0 0 6px; font: 11px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--frontier); }
-  .lecture p { margin: 0; font-size: 15px; } .lecture small { display: block; margin-top: 8px; color: var(--texte-2); font-size: 13px; }
-  .methode li { margin: 6px 0; max-width: 86ch; font-size: 14px; }
-  .cle { display: flex; flex-wrap: wrap; gap: 4px 20px; font-size: 13px; } .cle span { display: inline-flex; align-items: center; } .cle i { margin: 0 6px 0 0 !important; }
-  .pt { width: 9px; height: 9px; border-radius: 50%; background: var(--sat); margin-right: 6px; display: inline-block; }
-  .bd { width: 16px; height: 10px; background: #d3dae3; margin-right: 6px; display: inline-block; }
-  table.freq { min-width: 520px; }
-  .barre .onglets a { font-size: 14px; }
-  @media (max-width: 760px) {
-    .situer, .niveaux, .trio, .constats, .pourquoi { grid-template-columns: 1fr; }
-    .pourquoi > div + div { padding-left: 0; border-left: 0; border-top: 1px solid var(--trait); }
-    .situer { gap: 18px; } .ile { max-width: 330px; margin: auto; } .trio figcaption { min-height: 0; }
-  }
-  @media (max-width: 520px) {
-    .vue-site, .duo-img { grid-template-columns: 1fr; } .mesures b { font-size: 22px; }
-    .mesures { display: grid !important; grid-template-columns: 1fr 1fr; gap: 12px 16px !important; }
-    .jalons li { grid-template-columns: auto 1fr; gap: 4px 10px; } .jalons p { grid-column: 1 / -1; }
-  }
-</style>
+<meta name="description" content="Frontier produit des mesures là où les registres manquent : réservoirs, coupures de courant, grands chantiers et exposition des zones hôtelières à Maurice. V1." data-en="Frontier builds measures where registers are missing: reservoirs, power cuts, large construction sites and hotel-area exposure in Mauritius. V1.">
+<link rel="stylesheet" href="../assets/castorq.css?v=f442caf0">
+<link rel="stylesheet" href="../assets/frontier.css?v=ea6fe4be">
 </head>
-<body>
+<body class="frontier">
 <div class="page">
   <div class="nav">
     <a class="logo" href="../">CastorQ Research</a>
-    <nav aria-label="Rubriques du site">
-      <a href="../">Accueil</a>
-      <a href="../actifs/">Actifs et garanties</a>
-      <a href="../marches/">Marchés</a>
-      <a href="../donnees-methode/">Données et méthode</a>
-    </nav>
+    <nav aria-label="Rubriques du site"><a href="../">Accueil</a><a href="../europe/">Europe</a><a href="../frontier/">Frontier</a><a href="../donnees-methode/">Données et méthode</a></nav>
   </div>
   <header>
     <nav class="fil" aria-label="Fil d'Ariane" data-en-aria-label="Breadcrumb"><ol><li><a href="../" data-en="Home">Accueil</a></li><li aria-current="page">Frontier</li></ol></nav>
-    <div class="marque" style="color:var(--frontier)" data-en="Frontier · Indian Ocean &amp; Africa · Mauritius">Frontier · Océan Indien et Afrique · Maurice</div>
-    <h1 data-en="Water, power cuts and construction sites, month by month">Eau, coupures de courant et chantiers, mois par mois</h1>
-    <p class="sous-titre" data-en="Four reservoirs, 33 areas and six construction sites, followed with official records, satellite images, rainfall and power cut notices.">Quatre réservoirs, 33 zones et six chantiers, suivis à partir des chiffres officiels, d'images satellite, de la pluie et des avis de coupure de courant.</p>
-    <p class="meta"><span class="v1">V1</span><span id="maj" data-en="Loading data…">Chargement des données…</span> Contains modified Copernicus Sentinel data 2023–2026.</p>
+    <div class="marque" style="color:var(--frontier)" data-en="Frontier · Indian Ocean &amp; Africa">Frontier · Océan Indien et Afrique</div>
+    <h1 data-en="Where registers are thin, we build the measure">Là où les registres manquent, on construit la mesure</h1>
+    <p class="sous-titre" data-en="Satellite images, public notices, official records and field observations, cross-checked month by month. First island covered: Mauritius. Each product is a V1: it states its sources, the date of its images and its known margin of error.">Images satellite, avis publics, chiffres officiels et observations de terrain, recoupés mois par mois. Première île couverte : Maurice. Chaque produit est une V1 : il indique ses sources, la date de ses images et sa marge d'erreur connue.</p>
+    <p class="meta"><span class="v1">V1</span><span id="maj" data-en="Loading data…">Chargement des données…</span></p>
   </header>
+  <nav class="themes" aria-label="Produits Frontier" data-en-aria-label="Frontier products">
+    <a href="" aria-current="page" data-en="Overview">Présentation</a>
+    <a href="eau/">Water Stress Index</a>
+    <a href="coupures/">Power Cut Tracker</a>
+    <a href="chantiers/">Build Tracker</a>
+    <a href="zones/">Area Exposure</a>
+  </nav>
 
-  <div class="barre">
-    <nav class="onglets" aria-label="Sections de la page" data-en-aria-label="Page sections">
-      <a href="#zones">Area Exposure</a>
-      <a href="#eau">Water Stress Index</a>
-      <a href="#courant">Power Cut Tracker</a>
-      <a href="#chantiers">Build Tracker</a>
-      <a href="#signaux" data-en="Reading the signals">Lire les signaux</a>
-      <a href="#methode" data-en="Method and sources">Méthode et sources</a>
-    </nav>
-  </div>
+  <section id="produits">
+    <h2 data-en="Four products, live">Quatre produits en ligne</h2>
+    <div class="produits">
+      <a class="produit-carte" href="eau/" id="carte-eau"><div class="pc-visuel" id="visuel-eau"></div><div class="pc-corps"><span class="kick">Water Stress Index <span class="v1">V1</span></span><b class="pc-chiffre" id="chiffre-eau">–</b><span class="pc-legende" id="legende-eau"></span><p data-en="Four reservoirs and the national total, against their 2015–2025 range.">Quatre réservoirs et le total national, face à leur fourchette 2015-2025.</p><span class="ouvrir" data-en="Open">Ouvrir</span></div></a>
+      <a class="produit-carte" href="coupures/" id="carte-coupures"><div class="pc-visuel" id="visuel-coupures"></div><div class="pc-corps"><span class="kick">Power Cut Tracker <span class="v1">V1</span></span><b class="pc-chiffre" id="chiffre-coupures">–</b><span class="pc-legende" id="legende-coupures"></span><p data-en="Power cut notices by month, district and locality.">Avis de coupure par mois, district et localité.</p><span class="ouvrir" data-en="Open">Ouvrir</span></div></a>
+      <a class="produit-carte" href="chantiers/" id="carte-chantiers"><div class="pc-visuel" id="visuel-chantiers"></div><div class="pc-corps"><span class="kick">Build Tracker <span class="v1">V1</span></span><b class="pc-chiffre" id="chiffre-chantiers">–</b><span class="pc-legende" id="legende-chantiers"></span><p data-en="Six sites, announced dates against satellite images.">Six chantiers, dates annoncées face aux images satellite.</p><span class="ouvrir" data-en="Open">Ouvrir</span></div></a>
+      <a class="produit-carte" href="zones/" id="carte-zones"><div class="pc-visuel" id="visuel-zones"></div><div class="pc-corps"><span class="kick">Area Exposure <span class="v1">V1</span></span><b class="pc-chiffre" id="chiffre-zones">–</b><span class="pc-legende" id="legende-zones"></span><p data-en="Water, power cuts and hotel rooms for 33 areas.">Eau, coupures et chambres d'hôtel pour 33 zones.</p><span class="ouvrir" data-en="Open">Ouvrir</span></div></a>
+    </div>
+    <div class="prevus"><span class="kick" data-en="Planned">Prévus</span><ul><li><b>Land Shift</b><span data-en="Farmland turned into roads, housing and solar farms">Terres agricoles converties en routes, logements et fermes solaires</span></li><li><b>Fleet Renewal Radar</b><span data-en="Buses, trucks and generators due for renewal">Bus, camions et groupes électrogènes à renouveler</span></li><li><b>Coastline Risk</b><span data-en="Beach change in front of hotels">Évolution des plages devant les hôtels</span></li><li><b>Island Pulse</b><span data-en="Ports, night lights, openings">Ports, lumières nocturnes, ouvertures</span></li></ul></div>
+  </section>
 
-  <section class="pourquoi" style="margin-top:28px">
+  <section class="pourquoi" >
     <div><div class="surtitre">01 · Need</div><h3 data-en="Where supply falls short">Là où l'approvisionnement manque</h3><p data-en="Water restrictions and power cuts, area by area, to see which sites need storage, batteries or backup.">Restrictions d'eau et coupures de courant, zone par zone, pour voir quels sites ont besoin de stockage, de batteries ou de secours.</p></div>
     <div><div class="surtitre">02 · Value</div><h3 data-en="What the assets are worth">Ce que valent les actifs</h3><p data-en="Solar plants, serviced land, roads and dams seen from space, to date what exists and what is still announced.">Centrales solaires, terrains viabilisés, routes et barrages vus du ciel, pour dater ce qui existe et ce qui reste annoncé.</p></div>
     <div><div class="surtitre">03 · Stress</div><h3 data-en="When a site deteriorates">Quand un site se dégrade</h3><p data-en="Reservoirs below their usual range, notices appearing after the cut has begun, works that stall between two images.">Réservoirs sous leur niveau habituel, avis publiés après le début de la coupure, travaux qui n'avancent plus entre deux images.</p></div>
   </section>
 
-  <section class="situer">
-    <svg class="ile" id="ile" role="img" aria-label="Carte de Maurice avec les dix sites" data-en-aria-label="Map of Mauritius with the ten sites"></svg>
-    <div>
-      <p class="titre-liste" data-en="Reservoirs">Réservoirs</p><ul class="liste-sites" id="l-res"></ul>
-      <p class="titre-liste" data-en="Construction sites">Chantiers</p><ul class="liste-sites" id="l-cha" style="margin-bottom:0"></ul>
+  <section id="carte-sites">
+    <h2 data-en="Ten sites on the island">Dix sites sur l'île</h2>
+    <div class="situer">
+      <svg class="ile" id="ile" role="img" aria-label="Carte de Maurice avec les dix sites" data-en-aria-label="Map of Mauritius with the ten sites"></svg>
+      <div>
+        <p class="titre-liste"><a href="eau/">Water Stress Index</a> · <span data-en="reservoirs">réservoirs</span></p><ul class="liste-sites" id="l-res"></ul>
+        <p class="titre-liste"><a href="chantiers/">Build Tracker</a> · <span data-en="construction sites">chantiers</span></p><ul class="liste-sites" id="l-cha" style="margin-bottom:0"></ul>
+      </div>
     </div>
-  </section>
-
-  <section id="zones">
-    <h2>Area Exposure</h2>
-    <p style="margin:6px 0 8px"><span class="v1">V1</span><span class="v1" data-en="Not calibrated">Non calibré</span></p>
-    <p class="chapeau"><span data-en="Tap water, power cuts and hotel rooms, side by side for">Eau du robinet, coupures de courant et chambres d'hôtel, côte à côte pour</span> <span id="z-n"></span> <span data-en="areas. The three measures stay separate: there is no overall score.">zones. Les trois mesures restent séparées : il n'y a pas de note globale.</span></p>
-    <div class="trio">
-      <figure><figcaption><b data-en="Hotel rooms">Chambres d'hôtel</b><br><span data-en="Licensed hotels, circle size = rooms">Hôtels agréés, taille du cercle = chambres</span></figcaption><svg class="ile" id="z-m1" role="img" aria-label="Carte des chambres d'hôtel par zone" data-en-aria-label="Map of hotel rooms by area"></svg></figure>
-      <figure><figcaption><b><span data-en="Days with a power cut notice,">Jours avec un avis de coupure,</span> <span class="z-an"></span></b><br><span data-en="Circle size = number of days">Taille du cercle = nombre de jours</span></figcaption><svg class="ile" id="z-m2" role="img" aria-label="Carte des jours avec un avis de coupure par zone" data-en-aria-label="Map of days with a power cut notice by area"></svg></figure>
-      <figure><figcaption><b data-en="Tap water">Eau du robinet</b><br><span data-en="Supply regime from public notices">Régime de distribution d'après les avis publics</span></figcaption><svg class="ile" id="z-m3" role="img" aria-label="Carte du régime de distribution d'eau par zone" data-en-aria-label="Map of water supply regime by area"></svg><div class="legende-mini cle" id="z-cle"></div></figure>
-    </div>
-    <div class="constats" id="z-constats"></div>
-    <article class="res"><h3 data-en="Area by area">Zone par zone</h3>
-      <div class="dates" id="z-tri" style="margin-top:12px"></div>
-      <div id="z-bloc"></div>
-      <p class="aide" style="margin-top:10px" data-en="* 2023, 2024, 2025 and 2026, over the seven months fully covered in every year. Evening or night: cuts starting between 18:00 and 06:00. A notice names one locality and one time slot. It does not mean that every building in the area lost power, and towns with many streets collect more notices.">* 2023, 2024, 2025 et 2026, sur les sept mois couverts en entier chaque année. Soir ou nuit : coupures qui commencent entre 18 h et 6 h. Un avis désigne une localité et un créneau. Il ne signifie pas que tous les bâtiments de la zone ont été privés de courant, et les villes qui ont beaucoup de rues cumulent plus d'avis.</p></article>
-    <article class="res"><h3 data-en="Does the ranking last?">Le classement dure-t-il ?</h3><p><span data-en="Yes, so far. The areas most often listed between 2023 and 2025 were largely the same in 2026: the rank correlation is">Oui, jusqu'ici. Les zones les plus souvent citées de 2023 à 2025 sont en grande partie les mêmes en 2026 : la corrélation des rangs est de</span> <b id="z-rho"></b> <span data-en="across all areas, and">sur l'ensemble des zones, et de</span> <b id="z-rhoh"></b> <span data-en="across the">sur les</span> <span id="z-nh"></span> <span data-en="areas with at least 100 hotel rooms (1 would be an identical order). Past notices are therefore a reasonable first guide to where cuts will be listed next. They do not predict the date of a cut.">zones qui comptent au moins 100 chambres d'hôtel (1 correspondrait à un ordre identique). Les avis passés sont donc un premier repère raisonnable pour savoir où les prochaines coupures seront annoncées. Ils ne disent pas quand.</span></p></article>
-    <article class="res"><h3 data-en="Why hotels">Pourquoi les hôtels</h3><p data-en="Accommodation and food services owed banks and non-bank deposit takers MUR 39.2 billion in May 2026, of which 93.6% was hotel lending, <a href=&quot;https://www.careratingsafrica.com/uploads/global-reports/Hospitality_Sector.pdf&quot;>according to CARE Ratings Africa</a>. In a 2025 survey of 41 accommodation providers, <a href=&quot;https://documents1.worldbank.org/curated/en/099020926131038402/txt/P506721-3e68421f-5538-4119-b787-d2ed69c1afcf.txt&quot;>quoted by the World Bank</a>, 63% of hotel operators on the main island said that freshwater shortages significantly disrupted their operations.">L'hébergement et la restauration devaient 39,2 milliards de roupies aux banques et aux institutions de dépôt non bancaires en mai 2026, dont 93,6 % au titre de l'hôtellerie, <a href="https://www.careratingsafrica.com/uploads/global-reports/Hospitality_Sector.pdf">selon CARE Ratings Africa</a>. Dans une enquête de 2025 auprès de 41 hébergeurs, <a href="https://documents1.worldbank.org/curated/en/099020926131038402/txt/P506721-3e68421f-5538-4119-b787-d2ed69c1afcf.txt">citée par la Banque mondiale</a>, 63 % des hôteliers de l'île principale déclaraient que les pénuries d'eau douce perturbaient nettement leur activité.</p></article>
-    <div class="lecture"><h3 data-en="Business reading">Lecture économique</h3>
-      <p data-en="The need is to know which sites to question first, before a renewal, a loan or an equipment lease. The financeable assets are water storage, desalination, batteries and generator replacement, sized on the area's record and then on the site's own log. The credit risk sits with sites that have no reserve of their own, which this map cannot see: insurers, lenders and equipment lessors would pay for the combination of the two.">Le besoin : savoir quels sites interroger en premier, avant un renouvellement, un prêt ou une location d'équipement. Les actifs finançables : stockage d'eau, dessalement, batteries et remplacement des groupes électrogènes, dimensionnés sur l'historique de la zone puis sur le relevé du site lui-même. Le risque de crédit se trouve chez les sites sans réserve propre, que cette carte ne voit pas : assureurs, prêteurs et loueurs d'équipement paieraient pour la combinaison des deux.</p>
-      <small data-en="Hypothesis. Exposure is not loss: many hotels run their own generators or desalination plants.">Hypothèse. Exposition ne veut pas dire perte : beaucoup d'hôtels ont leurs propres groupes électrogènes ou unités de dessalement.</small></div>
-  </section>
-
-  <section id="eau">
-    <h2>Water Stress Index</h2>
-    <p class="chapeau" id="eau-chapeau"></p>
-    <article class="res" style="border-top:0;padding-top:0"><h3 style="margin-bottom:10px" data-en="All seven reservoirs">Les sept réservoirs</h3><div class="gr" id="g-total"></div></article>
-    <div class="legende-mini cle"><span><i style="border-color:var(--off)"></i><span data-en="Official level, monthly">Niveau officiel, mensuel</span></span><span><b class="pt"></b><span data-en="Radar estimate, about every 12 days">Estimation radar, environ tous les 12 jours</span></span><span><b class="pt" style="background:none;border:2px solid var(--sat);width:13px;height:13px"></b><span data-en="Month filled by radar">Mois complété par le radar</span></span><span><b class="bd"></b><span data-en="Range of the same month, 2015 to 2025">Fourchette du même mois, 2015 à 2025</span></span></div>
-    <div class="duo-img" id="lac" style="margin-top:34px"></div>
-    <p class="aller" style="margin-bottom:30px" data-en="Mare aux Vacoas, the largest reservoir. The yellow line marks the largest extent observed since 2023.">Mare aux Vacoas, le plus grand réservoir. La ligne jaune marque la plus grande étendue observée depuis 2023.</p>
-    <div id="res"></div>
-    <article class="res" id="pluie"><h3 data-en="Rainfall">Pluie</h3><p data-en="Rain over the whole island, as a share of the 1991 to 2020 average. In 2026, nine of the ten months with an official figure were below average. August was the exception, at 127%: national storage held steady that month, then fell again from October.">Pluie sur l'ensemble de l'île, en part de la moyenne 1991-2020. En 2026, neuf des dix mois pour lesquels un chiffre officiel existe sont sous la moyenne. Août fait exception, à 127 % : les réserves nationales se sont maintenues ce mois-là, puis ont de nouveau baissé à partir d'octobre.</p><div class="gr" id="g-pluie"></div>
-    <div class="legende-mini cle"><span><b class="bd" style="background:#2f6bc4"></b><span data-en="Official">Officiel</span></span><span><b class="bd" style="background:#a8c6e5"></b><span data-en="Satellite estimate, official figure not found (June 2026)">Estimation satellite, chiffre officiel introuvable (juin 2026)</span></span></div></article>
-    <article class="res"><h3 data-en="Hours of supply">Heures de distribution</h3><p data-en="What restrictions mean at the tap, according to the notices of the Central Water Authority found on 31 December 2026.">Ce que les restrictions signifient au robinet, d'après les avis de la Central Water Authority relevés le 31 décembre 2026.</p><div class="defile"><table class="freq"><thead><tr><th data-en="Region">Région</th><th data-en="Supply hours">Heures de distribution</th><th data-en="Since">Depuis</th></tr></thead><tbody>
-      <tr><td>Vacoas, Phoenix, Saint-Pierre, Curepipe, Forest-Side, Floréal</td><td data-en="Every other day, 03:00–08:00">Un jour sur deux, 3 h – 8 h</td><td><a href="https://cwa.govmu.org/cwa/" data-en="October 2026">Octobre 2026</a></td></tr>
-      <tr><td data-en="North, East">Nord, Est</td><td data-en="04:00–07:00 and 16:00–19:00">4 h – 7 h et 16 h – 19 h</td><td><a href="https://cwa.govmu.org/cwa/wp-content/uploads/2026/08/HORAIRES-5-1.pdf" data-en="5 August 2026">5 août 2026</a></td></tr>
-      <tr><td data-en="South">Sud</td><td data-en="05:00–08:00 and 17:00–19:00">5 h – 8 h et 17 h – 19 h</td><td data-en="5 August 2026">5 août 2026</td></tr>
-      <tr><td>Port-Louis</td><td data-en="04:00–08:00 and 16:00–20:00">4 h – 8 h et 16 h – 20 h</td><td data-en="5 August 2026">5 août 2026</td></tr></tbody></table></div>
-      <p class="aide" style="margin-top:10px" data-en="Actual hours vary by locality: the August notice gives 6 to 20 hours a day outside Port Louis. Check the latest notice before relying on these times.">Les heures réelles varient selon la localité : l'avis d'août donne de 6 à 20 heures par jour hors Port-Louis. Vérifier le dernier avis avant de s'appuyer sur ces horaires.</p></article>
-    <article class="res"><h3 data-en="Data refresh">Fraîcheur des données</h3><div class="defile"><table class="freq"><thead><tr><th>Source</th><th data-en="Published">Publication</th><th data-en="Role here">Rôle ici</th></tr></thead><tbody>
-      <tr><td>Water Resources Commission</td><td data-en="Several times a week, relayed by the press">Plusieurs fois par semaine, relayée par la presse</td><td data-en="Current level">Niveau actuel</td></tr>
-      <tr><td>Statistics Mauritius</td><td data-en="Once a year, monthly averages">Une fois par an, moyennes mensuelles</td><td data-en="History since 2015">Historique depuis 2015</td></tr>
-      <tr><td data-en="Sentinel-1 radar">Radar Sentinel-1</td><td data-en="About every 12 days, through clouds">Environ tous les 12 jours, à travers les nuages</td><td data-en="Cross-check, fills missing months">Contrôle croisé, complète les mois manquants</td></tr>
-      <tr><td data-en="Sentinel-2 optical">Optique Sentinel-2</td><td data-en="Every few days, clear skies only">Tous les quelques jours, par ciel dégagé seulement</td><td data-en="Shoreline images">Images des rives</td></tr>
-      <tr><td>Meteorological Services</td><td data-en="Twice a month">Deux fois par mois</td><td data-en="Rainfall">Pluie</td></tr>
-      <tr><td>Tourism Authority</td><td data-en="List updated irregularly">Liste mise à jour irrégulièrement</td><td data-en="Licensed hotels and rooms">Hôtels agréés et chambres</td></tr>
-      <tr><td>Central Electricity Board</td><td data-en="Continuously; list read hourly from 10:00 to 22:00">En continu ; liste lue toutes les heures de 10 h à 22 h</td><td data-en="Power cut notices">Avis de coupure</td></tr></tbody></table></div></article>
-    <div class="lecture"><h3 data-en="Business reading">Lecture économique</h3>
-      <p data-en="Hotels, factories and farms need days of autonomy when supply is cut, and the financeable assets are storage tanks, boreholes, treatment units and small desalination plants. The credit risk sits on both sides: a borrower without storage loses revenue in a dry season, and equipment bought in a crisis may stand idle once the rain returns. Insurers, hotel lenders and equipment suppliers are the most likely buyers of this data.">Hôtels, usines et exploitations agricoles ont besoin de jours d'autonomie quand l'eau est coupée ; les actifs finançables sont les citernes, les forages, les unités de traitement et les petites unités de dessalement. Le risque de crédit est des deux côtés : un emprunteur sans stockage perd du chiffre d'affaires en saison sèche, et un équipement acheté en pleine crise peut rester inutilisé une fois la pluie revenue. Assureurs, prêteurs de l'hôtellerie et fournisseurs d'équipement sont les acheteurs les plus probables de ces données.</p>
-      <small data-en="Hypothesis. Demand and willingness to pay have not been tested.">Hypothèse. La demande et la disposition à payer n'ont pas été testées.</small></div>
-  </section>
-
-  <section id="courant">
-    <h2>Power Cut Tracker</h2>
-    <p style="margin:6px 0 8px"><span class="v1">V1</span><span class="v1" data-en="Not calibrated">Non calibré</span></p>
-    <p class="chapeau" id="c-chapeau"></p>
-    <article class="res" style="border-top:0;padding-top:0"><h3 style="margin-bottom:10px" data-en="Notices per month">Avis par mois</h3><div class="gr" id="g-coupures"></div>
-    <div class="legende-mini cle"><span><b class="bd" style="background:var(--coupure)"></b><span data-en="Local notices">Avis locaux</span></span><span><b class="bd" style="background:#e3c9a4"></b><span data-en="Incomplete month: the list was not read every day">Mois incomplet : la liste n'a pas été lue tous les jours</span></span></div></article>
-    <article class="res"><h3 data-en="Announced, or already under way?">Annoncée, ou déjà en cours ?</h3><p><b id="c-apres"></b> <span data-en="of the notices for cuts starting between 10:00 and 22:00 appeared on the list after the cut had begun. Many are probably faults rather than planned works, although some planned cuts may simply be posted late. For a business, the difference matters: a planned cut can be prepared for, a fault cannot.">des avis pour des coupures commençant entre 10 h et 22 h sont apparus sur la liste après le début de la coupure. Beaucoup sont sans doute des pannes plutôt que des travaux programmés, même si certaines coupures programmées sont peut-être simplement publiées en retard. Pour une entreprise, la différence compte : une coupure programmée se prépare, une panne non.</span></p></article>
-    <article class="res"><h3><span data-en="By district,">Par district,</span> <span id="c-an"></span></h3><div id="c-dis"></div>
-    <p class="aide" style="margin-top:10px"><span data-en="Most listed localities on the main island:">Localités les plus citées sur l'île principale :</span> <span id="c-loc"></span>. <span data-en="A large town is listed more often because it has more streets.">Une grande ville est citée plus souvent parce qu'elle compte plus de rues.</span></p></article>
-    <article class="res"><h3 data-en="Official reliability, 2020 to 2024">Fiabilité officielle, 2020 à 2024</h3><p data-en="Average hours without power per customer and per year, <a href=&quot;https://ceb.mu/fact-sheets/kpi--reliability-of-supply&quot;>published by the Central Electricity Board</a>. All three regions were higher in 2024 than in 2020.">Nombre moyen d'heures sans courant par client et par an, <a href="https://ceb.mu/fact-sheets/kpi--reliability-of-supply">publié par le Central Electricity Board</a>. Les trois régions sont plus haut en 2024 qu'en 2020.</p><div class="defile"><table class="freq"><thead><tr><th data-en="Region">Région</th><th class="n">2020</th><th class="n">2021</th><th class="n">2022</th><th class="n">2023</th><th class="n">2024</th><th class="n" data-en="Cuts per customer, 2024">Coupures par client, 2024</th></tr></thead><tbody id="c-fiab"></tbody></table></div>
-      <p class="aide" style="margin-top:10px" data-en="These are averages: some streets are cut far more often. The figures for 2025 and 2026 had not been published on that page on 31 December 2026.">Ce sont des moyennes : certaines rues sont coupées bien plus souvent. Les chiffres 2025 et 2026 n'étaient pas publiés sur cette page au 31 décembre 2026.</p></article>
-    <article class="res"><h3 data-en="Pressure on the grid">Tension sur le réseau</h3><div class="defile"><table class="freq"><thead><tr><th>Date</th><th data-en="Event">Événement</th><th class="n" data-en="Demand">Demande</th><th class="n" data-en="Reserve">Réserve</th></tr></thead><tbody id="c-reseau"></tbody></table></div>
-      <p class="aide" style="margin-top:10px" data-en="Links lead to the press reports (in French) that give each figure.">Les liens mènent aux articles de presse qui donnent chaque chiffre.</p></article>
-    <div class="lecture"><h3 data-en="Business reading">Lecture économique</h3>
-      <p data-en="Hotels generally have their own generators or batteries, so their need is less about basic cover than about replacing diesel; small shops, cold rooms and lower-income homes are the most exposed. The financeable assets are batteries, solar with storage and generator replacement, since ordinary grid-connected panels stop working during a cut unless they have backup equipment. The credit risk differs by segment: hotels can pay but are already equipped, while the least protected can rarely pay, which points to public or development funding.">Les hôtels ont en général leurs propres groupes électrogènes ou batteries : leur besoin porte moins sur la couverture de base que sur le remplacement du diesel ; petits commerces, chambres froides et ménages modestes sont les plus exposés. Les actifs finançables sont les batteries, le solaire avec stockage et le remplacement des groupes, car des panneaux raccordés au réseau s'arrêtent pendant une coupure s'ils n'ont pas d'équipement de secours. Le risque de crédit diffère selon le segment : les hôtels peuvent payer mais sont déjà équipés, les moins protégés peuvent rarement payer, ce qui oriente vers des financements publics ou de développement.</p>
-      <small data-en="Hypothesis, partly based on field observation. Demand and willingness to pay have not been tested.">Hypothèse, en partie fondée sur des observations de terrain. La demande et la disposition à payer n'ont pas été testées.</small></div>
-  </section>
-
-  <section id="chantiers">
-    <h2>Build Tracker</h2>
-    <p style="margin:6px 0 8px"><span class="v1" data-en="Not calibrated">Non calibré</span></p>
-    <p class="chapeau" data-en="Each site sets public documents against what the images measure, then separates what is deduced from what is assumed. Works still visible after an announced date do not prove a delay: scope, contract or date may have changed.">Chaque fiche confronte les documents publics à ce que mesurent les images, puis sépare ce qui est déduit de ce qui est supposé. Des travaux encore visibles après une date annoncée ne prouvent pas un retard : le périmètre, le contrat ou la date ont pu changer.</p>
-    <div class="defile"><table class="freq" style="min-width:640px"><thead><tr><th data-en="Site">Chantier</th><th data-en="Announced">Annoncé</th><th data-en="Last clear image shows">La dernière image claire montre</th></tr></thead><tbody id="b-tab"></tbody></table></div>
-    <div id="sites"></div>
-    <div class="lecture"><h3 data-en="Business reading">Lecture économique</h3>
-      <p data-en="Lenders and suppliers need an independent view of progress between two site visits, and the financeable assets are the solar plants, their batteries, serviced land and construction equipment. The credit risk is timing: interest runs from the first drawdown, while revenue starts only at commissioning. Project lenders, equipment lessors, material suppliers and construction insurers are the most likely buyers.">Prêteurs et fournisseurs ont besoin d'une vue indépendante de l'avancement entre deux visites de chantier ; les actifs finançables sont les centrales solaires, leurs batteries, les terrains viabilisés et les engins. Le risque de crédit tient au calendrier : les intérêts courent dès le premier tirage, alors que les revenus ne commencent qu'à la mise en service. Prêteurs de projets, loueurs d'engins, fournisseurs de matériaux et assureurs construction sont les acheteurs les plus probables.</p>
-      <small data-en="Hypothesis. Demand and willingness to pay have not been tested.">Hypothèse. La demande et la disposition à payer n'ont pas été testées.</small></div>
   </section>
 
   <section id="signaux">
-    <h2 data-en="Reading the signals">Lire les signaux</h2>
+<h2 data-en="Reading the signals together">Lire les signaux ensemble</h2>
     <p class="chapeau" data-en="Each measure stays separate: there is no overall score. The table links a signal to the question it should raise.">Chaque mesure reste séparée : il n'y a pas de note globale. Le tableau relie un signal à la question qu'il doit faire poser.</p>
     <div class="defile"><table class="freq sig" style="min-width:760px"><thead><tr><th data-en="Signal">Signal</th><th data-en="What it may mean">Ce qu'il peut signifier</th><th data-en="Check before acting">À vérifier avant d'agir</th><th data-en="Possible action">Action possible</th></tr></thead><tbody>
       <tr><td data-en="Storage under its 2015–2025 range and still falling">Réserves sous leur fourchette 2015-2025 et encore en baisse</td><td data-en="Longer supply restrictions for sites without their own reserve">Restrictions plus longues pour les sites sans réserve propre</td><td data-en="Local supply hours; days of water stored on site">Heures de distribution locales ; jours d'eau stockés sur le site</td><td data-en="Tank, borehole or treatment unit; new covenant on water reserve">Citerne, forage ou unité de traitement ; nouvel engagement sur la réserve d'eau</td></tr>
@@ -217,28 +68,14 @@
     <p class="aide" style="margin-top:12px" data-en="Hypothesis. These links are reasoning, not tested relationships, and no threshold has been validated.">Hypothèse. Ces liens sont un raisonnement, pas des relations testées, et aucun seuil n'a été validé.</p>
   </section>
 
-  <section id="methode">
-    <h2 data-en="Method and sources">Méthode et sources</h2>
-    <ul class="methode">
-      <li data-en="<b>One series, no gap.</b> Each month uses the official monthly average when it exists (to December 2025), then the average of the official bulletins found for that month. March 2026 is the only month without a bulletin giving these four reservoirs: its value comes from radar. Nothing is interpolated."><b>Une série, sans trou.</b> Chaque mois utilise la moyenne mensuelle officielle quand elle existe (jusqu'à décembre 2025), puis la moyenne des bulletins officiels trouvés pour ce mois. Mars 2026 est le seul mois sans bulletin donnant ces quatre réservoirs : sa valeur vient du radar. Rien n'est interpolé.</li>
-      <li data-en="<b>Radar.</b> Sentinel-1, 10 m, since May 2025. Calm water returns little signal, so its surface can be measured through clouds and at night. The surface is converted into a fill rate with a curve fitted on official levels."><b>Radar.</b> Sentinel-1, 10 m, depuis mai 2025. Une eau calme renvoie peu de signal : sa surface se mesure à travers les nuages et de nuit. La surface est convertie en taux de remplissage par une courbe ajustée sur les niveaux officiels.</li>
-      <li data-en="<b>Radar error.</b> Tested by hiding all data within 45 days of each pass. The typical gap is given for each reservoir. Because the curve is fitted on official levels, radar confirms their movement, not their absolute accuracy."><b>Erreur du radar.</b> Testée en masquant toutes les données à moins de 45 jours de chaque passage. L'écart type est donné pour chaque réservoir. Comme la courbe est ajustée sur les niveaux officiels, le radar confirme leur mouvement, pas leur exactitude absolue.</li>
-      <li data-en="<b>Pace.</b> The 20% date extends the change of the last weeks in a straight line. It is arithmetic, not a forecast: summer rain can reverse it quickly."><b>Rythme.</b> La date des 20 % prolonge en ligne droite l'évolution des dernières semaines. C'est de l'arithmétique, pas une prévision : les pluies d'été peuvent l'inverser vite.</li>
-      <li data-en="<b>Official levels.</b> Bulletins of the Water Resources Commission are read through the press. For 2020 and 2021, the published national total differs from the sum of the reservoirs by up to 7 points, so the range should be read with care."><b>Niveaux officiels.</b> Les bulletins de la Water Resources Commission sont lus dans la presse. Pour 2020 et 2021, le total national publié s'écarte de la somme des réservoirs de jusqu'à 7 points : la fourchette se lit avec prudence.</li>
-      <li data-en="<b>Rainfall.</b> Official values for the whole island. June 2026 was not found and is estimated from CHIRPS v3 satellite rainfall, scaled to official data (correlation 0.95 over 34 months)."><b>Pluie.</b> Valeurs officielles pour l'ensemble de l'île. Juin 2026 est introuvable et estimé à partir des pluies satellite CHIRPS v3, calées sur les données officielles (corrélation de 0,95 sur 34 mois).</li>
-      <li><span data-en="<b>Areas.</b> Each locality and hotel is assigned to one of 33 areas, by nearest centre or, for some names, by hand."><b>Zones.</b> Chaque localité et chaque hôtel est rattaché à l'une des 33 zones, au centre le plus proche ou, pour certains noms, à la main.</span> <span id="z-pl"></span> <span data-en="of the notices since 2023 could be placed. Boundaries are ours, not administrative.">des avis depuis 2023 ont pu être placés. Les limites sont les nôtres, pas des limites administratives.</span></li>
-      <li data-en="<b>Hotels.</b> The <a href=&quot;https://www.tourismauthority.mu/accomodation/&quot;>public list of the Tourism Authority</a>: 110 licensed hotels and 13,849 rooms, close to the 14,112 rooms in operation <a href=&quot;https://statsmauritius.govmu.org/Documents/Statistics/ESI/2026/EI1910/Tourism_Yr%2025_270226.pdf&quot;>counted by Statistics Mauritius</a> at the end of 2025. Guest houses and rentals are left out."><b>Hôtels.</b> La <a href="https://www.tourismauthority.mu/accomodation/">liste publique de la Tourism Authority</a> : 110 hôtels agréés et 13 849 chambres, proche des 14 112 chambres en activité <a href="https://statsmauritius.govmu.org/Documents/Statistics/ESI/2026/EI1910/Tourism_Yr%2025_270226.pdf">comptées par Statistics Mauritius</a> fin 2025. Chambres d'hôtes et locations sont exclues.</li>
-      <li data-en="<b>Water regime.</b> From notices of the Central Water Authority and press reports found on 31 December 2026, matched by region: north, east, south and Port Louis since 5 August 2026, Vacoas, Phoenix, Saint-Pierre and Curepipe since October 2026, and the rest of Plaines Wilhems and Moka since 17 June 2026. For Rivière Noire, the notices do not list every locality."><b>Régime de distribution.</b> D'après les avis de la Central Water Authority et des articles de presse relevés le 31 décembre 2026, rapprochés par région : nord, est, sud et Port-Louis depuis le 5 août 2026, Vacoas, Phoenix, Saint-Pierre et Curepipe depuis octobre 2026, le reste des Plaines Wilhems et Moka depuis le 17 juin 2026. Pour Rivière Noire, les avis ne citent pas toutes les localités.</li>
-      <li data-en="<b>Lasting ranking.</b> Average of 2023 to 2025 against 2026, on the seven months fully covered in every year. Part of the stability comes from town size."><b>Classement durable.</b> Moyenne 2023-2025 contre 2026, sur les sept mois couverts en entier chaque année. Une partie de la stabilité vient de la taille des villes.</li>
-      <li data-en="<b>Power cuts.</b> One notice is one locality and one time slot, so a single fault can produce several notices. Not every cut is listed, and short faults at night are probably missed: on the night of 23 December 2026, the press reported cuts in several regions while the list shows very few. The list was not read for most of mid-April to mid-June 2025 and on several days of October and November 2026. Times are those announced, not actual restoration times."><b>Coupures.</b> Un avis correspond à une localité et un créneau : une seule panne peut produire plusieurs avis. Toutes les coupures ne sont pas listées, et les pannes courtes de nuit échappent sans doute au relevé : la nuit du 23 décembre 2026, la presse a signalé des coupures dans plusieurs régions alors que la liste en montre très peu. La liste n'a pas été lue la plupart du temps entre mi-avril et mi-juin 2025, ni plusieurs jours en octobre et novembre 2026. Les horaires sont ceux annoncés, pas ceux du rétablissement réel.</li>
-      <li data-en="<b>Comparing years.</b> The increase is calculated on January to March, July to September and December only. More notices can mean more cuts, or better reporting; the data cannot separate the two."><b>Comparer les années.</b> La hausse est calculée sur janvier à mars, juillet à septembre et décembre seulement. Plus d'avis peut signifier plus de coupures, ou une meilleure publication ; les données ne permettent pas de trancher.</li>
-      <li data-en="<b>District rates.</b> Population estimates for 2021, and 2025 for Rodrigues."><b>Taux par district.</b> Estimations de population 2021, et 2025 pour Rodrigues.</li>
-      <li data-en="<b>Dating a site.</b> Milestones are read by eye on clear images. The change happened between the date shown and the previous clear image. Vegetation indices are not used to judge progress: harvests, and grass growing under solar panels, give false signals."><b>Dater un chantier.</b> Les jalons sont lus à l'œil sur les images claires. Le changement a eu lieu entre la date indiquée et l'image claire précédente. Les indices de végétation ne servent pas à juger l'avancement : les récoltes, et l'herbe qui pousse sous les panneaux, donnent de faux signaux.</li>
-      <li data-en="<b>Construction sites.</b> Areas are read on the image and rounded; expect an error of about 10%. No ground check has been made yet."><b>Chantiers.</b> Les surfaces sont lues sur l'image et arrondies : compter environ 10 % d'erreur. Aucun contrôle sur le terrain n'a encore été fait.</li>
-      <li data-en="<b>Known limits.</b> Wind can roughen the water and disturb a radar pass. Sentinel-2 images are often blocked by clouds, which is why they no longer drive the water series."><b>Limites connues.</b> Le vent peut rider l'eau et perturber un passage radar. Les images Sentinel-2 sont souvent masquées par les nuages : c'est pourquoi elles ne pilotent plus la série de l'eau.</li>
-      <li data-en="<b>Credits.</b> Contains modified Copernicus Sentinel data 2023–2026, accessed through Earth Search and Microsoft Planetary Computer. Official statistics: Water Resources Commission, Statistics Mauritius, Mauritius Meteorological Services. Rainfall estimates: CHIRPS v3, Climate Hazards Center, UC Santa Barbara. Press bulletins located with an <a href=&quot;https://github.com/MrSunshyne/mauritius-dataset-reservoirs&quot;>open index</a>. Power cut notices: Central Electricity Board, collected by an <a href=&quot;https://github.com/MrSunshyne/mauritius-dataset-electricity&quot;>open project</a> not affiliated with it. Locality positions: <a href=&quot;https://www.openstreetmap.org/copyright&quot;>© OpenStreetMap contributors</a>. Coastline: Natural Earth. Official figures belong to their producers; CastorQ publishes its own calculations from them."><b>Crédits.</b> Contains modified Copernicus Sentinel data 2023–2026, via Earth Search et Microsoft Planetary Computer. Statistiques officielles : Water Resources Commission, Statistics Mauritius, Mauritius Meteorological Services. Estimations de pluie : CHIRPS v3, Climate Hazards Center, UC Santa Barbara. Bulletins de presse repérés grâce à un <a href="https://github.com/MrSunshyne/mauritius-dataset-reservoirs">index ouvert</a>. Avis de coupure : Central Electricity Board, collectés par un <a href="https://github.com/MrSunshyne/mauritius-dataset-electricity">projet ouvert</a> qui ne lui est pas affilié. Positions des localités : <a href="https://www.openstreetmap.org/copyright">© contributeurs OpenStreetMap</a>. Contour de l'île : Natural Earth. Les chiffres officiels appartiennent à leurs producteurs ; CastorQ publie ses propres calculs à partir d'eux.</li>
-    </ul>
-    <p class="liens"><a href="../donnees-methode/#frontier" data-en="Data &amp; Methodology › Frontier">Données et méthode › Frontier</a></p>
+  <section id="geographie">
+    <h2 data-en="Geography">Géographie</h2>
+    <div class="geo">
+      <div class="on"><span class="tag" style="color:var(--frontier)" data-en="Live">En ligne</span><h3 data-en="Mauritius">Maurice</h3><p data-en="First island covered. Four products in V1.">Première île couverte. Quatre produits en V1.</p></div>
+      <div><span class="tag" style="color:var(--texte-2)" data-en="Candidate">Candidat</span><h3>La Réunion</h3><p data-en="French open data can be reused directly, close to the Mauritius method.">Les données ouvertes françaises se réutilisent directement, au plus près de la méthode mauricienne.</p></div>
+      <div><span class="tag" style="color:var(--texte-2)" data-en="Candidate">Candidat</span><h3>Kenya</h3><p data-en="Online register of security interests in movable assets: a direct link to asset finance.">Registre en ligne des sûretés mobilières : un lien direct avec le financement d'actifs.</p></div>
+    </div>
+    <p class="liens"><a href="../donnees-methode/#frontier" data-en="Sources, method and limits of each product: Data &amp; Methodology">Sources, méthode et limites de chaque produit : Données et méthode</a></p>
   </section>
 
   <footer>
@@ -248,9 +85,9 @@
 <div class="bulle" id="bulle" role="tooltip"></div>
 <script src="../assets/langue.js?v=ee2d2d89"></script>
 <script src="../assets/dico_en.js?v=7a4e4872"></script>
-<script src="../assets/entete.js?v=af169a29"></script>
+<script src="../assets/entete.js?v=6752df8a"></script>
 <script src="../assets/commun.js?v=49739142"></script>
 <script src="../assets/composants.js?v=fe1c666d"></script>
-<script src="../assets/frontier.js?v=3c92583c"></script>
+<script src="../assets/frontier.js?v=adf48a82"></script>
 </body>
 </html>

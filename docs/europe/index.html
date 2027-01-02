@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-en="Europe: countries covered and research sections — CastorQ Research">Europe : pays couverts et parties de la recherche — CastorQ Research</title>
+<meta name="description" content="Carte des pays couverts par CastorQ Research en Europe : la France en entier (défaillances, garanties, financement, prix), le Royaume-Uni en 2027, les prix pour 29 autres pays." data-en="Map of the countries CastorQ Research covers in Europe: France in full (defaults, collateral, financing, prices), the United Kingdom in 2027, prices for 29 other countries.">
+<link rel="stylesheet" href="../assets/castorq.css?v=f442caf0">
+</head>
+<body>
+<div class="page">
+  <div class="nav">
+    <a class="logo" href="../">CastorQ Research</a>
+    <nav aria-label="Rubriques du site"><a href="../">Accueil</a><a href="../europe/">Europe</a><a href="../frontier/">Frontier</a><a href="../donnees-methode/">Données et méthode</a></nav>
+  </div>
+  <header>
+    <nav class="fil" aria-label="Fil d'Ariane" data-en-aria-label="Breadcrumb"><ol><li><a href="../" data-en="Home">Accueil</a></li><li aria-current="page">Europe</li></ol></nav>
+    <div class="marque" data-en="Europe · Public registers">Europe · Registres publics</div>
+    <h1 data-en="Public registers, read for credit">Les registres publics, lus pour le crédit</h1>
+    <p class="sous-titre" data-en="France is covered in full: defaults, collateral, financing and prices, every month since 2015. The United Kingdom follows in 2027. For 29 other countries, only consumer prices are tracked for now.">La France est couverte en entier : défaillances, garanties, financement et prix, chaque mois depuis 2015. Le Royaume-Uni suit en 2027. Pour 29 autres pays, seuls les prix à la consommation sont suivis à ce stade.</p>
+  </header>
+
+  <section class="eu" aria-labelledby="eu-titre">
+    <h2 id="eu-titre" class="visuellement-cache" data-en="Map of countries covered">Carte des pays couverts</h2>
+    <div class="eu-legende" id="eu-legende"></div>
+    <div class="eu-grille">
+      <div class="eu-carte">
+        <svg id="eu-svg" role="group" aria-label="Carte de l'Europe : survolez ou choisissez un pays" data-en-aria-label="Map of Europe: hover or choose a country"></svg>
+        <p class="eu-aide" data-en="Hover over a country to see its sections; click to keep it selected.">Survolez un pays pour voir ses parties ; cliquez pour le garder sélectionné.</p>
+      </div>
+      <aside class="eu-panneau" aria-live="polite">
+        <label class="choix"><span data-en="Country">Pays</span> <select id="eu-choix"></select></label>
+        <div id="eu-fiche"></div>
+      </aside>
+    </div>
+  </section>
+
+  <section id="parties">
+    <h2 data-en="France, part by part">La France, partie par partie</h2>
+    <p class="chapeau" data-en="Each part answers one question. Figures and charts are on the part's own page.">Chaque partie répond à une question. Les chiffres détaillés et les graphiques sont sur sa page.</p>
+    <div class="parties">
+      <a class="partie" href="../indice1/"><span class="kick">Credit Monitor</span><h3 data-en="Where do businesses fail, and which ones?">Où les entreprises font-elles défaut, et lesquelles ?</h3><p data-en="Default rates by sector, department and age, survival of each generation, and what happens after the judgment.">Taux de défaillance par secteur, département et âge, survie de chaque génération, suites des procédures.</p><span class="ouvrir" data-en="Open">Ouvrir</span></a>
+      <a class="partie" href="../actifs/"><span class="kick">Collateral &amp; Recovery</span><h3 data-en="What is collateral worth once the borrower has failed?">Que vaut une garantie quand l'emprunteur a fait défaut ?</h3><p data-en="Goodwill sold in liquidation: discount, share sold, time to sale. Other asset classes as their data arrive.">Fonds de commerce vendus en liquidation : décote, part vendue, délai. Les autres classes d'actifs à l'arrivée de leurs données.</p><span class="ouvrir" data-en="Open">Ouvrir</span></a>
+      <a class="partie" href="../marches/financement/"><span class="kick">Financing Conditions</span><h3 data-en="Where does credit lag behind activity?">Où le crédit suit-il mal l'activité ?</h3><p data-en="Activity, bank lending and defaults side by side for each sector, to spot stress and candidate funding gaps.">Activité, crédit bancaire et défaillances côte à côte pour chaque secteur, pour repérer tensions et écarts de financement candidats.</p><span class="ouvrir" data-en="Open">Ouvrir</span></a>
+      <a class="partie" href="../ipch/"><span class="kick">Price Observatory</span><h3 data-en="Which prices move against inflation?">Quels prix s'écartent de l'inflation ?</h3><p data-en="Detailed consumer prices in 30 European countries: the items rising or falling fastest, and baskets by theme.">Prix détaillés à la consommation dans 30 pays européens : les postes qui montent ou baissent le plus, et des paniers par thème.</p><span class="ouvrir" data-en="Open">Ouvrir</span></a>
+      <a class="partie secondaire" href="../marches/"><span class="kick" data-en="Markets dashboard">Tableau de bord des marchés</span><h3 data-en="Everything on one screen">Tout sur un écran</h3><p data-en="Defaults, financing, prices, then rates and credit as context.">Défaillances, financement, prix, puis taux et crédit en contexte.</p><span class="ouvrir" data-en="Open">Ouvrir</span></a>
+      <div class="partie bientot"><span class="kick">Tax Anticipation Signals</span><h3 data-en="Who moves assets ahead of a tax change?">Qui déplace ses actifs avant un changement fiscal ?</h3><p data-en="Holdings, head-office transfers and prime property. Method fixed before 5 April 2027.">Holdings, transferts de siège et immobilier haut de gamme. Méthode figée avant le 5 avril 2027.</p><span class="ouvrir" data-en="April 2027">Avril 2027</span></div>
+    </div>
+  </section>
+
+  <section id="verticales">
+    <h2 data-en="ABF verticals">Verticales ABF</h2>
+    <p class="chapeau" id="vert-chapeau" data-en="The sectors tracked, grouped by the type of collateral that asset-based lenders finance. The rate is the 12-month default rate of commercial companies in the borrower sectors linked to each vertical, in France: a reading of borrower stress, not the performance of an ABF portfolio.">Les secteurs suivis, regroupés selon le type de garantie que financent les prêteurs adossés à des actifs. Le taux est celui des défaillances sur 12 mois des sociétés commerciales des secteurs emprunteurs liés à chaque verticale, en France : une lecture du stress des emprunteurs, pas la performance d'un portefeuille ABF.</p>
+    <div class="verticales" id="verticales-liste"></div>
+    <p class="aide" id="vert-note"></p>
+  </section>
+
+  <section id="suite">
+    <h2 data-en="Next countries">Prochains pays</h2>
+    <ol class="etapes">
+      <li><span class="mono" data-en="January 2027">Janvier 2027</span><p data-en="United Kingdom: monthly archive of insolvency and company aggregates begins.">Royaume-Uni : début de l'archivage mensuel des agrégats de défaillances et d'entreprises.</p></li>
+      <li><span class="mono" data-en="Q2 2027">T2 2027</span><p data-en="United Kingdom, in the lab: default rates and the Companies House register of charges (who lends against what).">Royaume-Uni, au labo : taux de défaillance et registre des sûretés de Companies House (qui prête contre quoi).</p></li>
+      <li><span class="mono" data-en="H2 2027">S2 2027</span><p data-en="Publication if the test holds, then choice of a third country: it must have bulk, reusable data that can be linked to a sector.">Publication si le test est concluant, puis choix d'un troisième pays : il doit offrir des données en masse, réutilisables et reliables à un secteur.</p></li>
+    </ol>
+    <p class="liens"><a href="../donnees-methode/" data-en="Sources, method and controls: Data &amp; Methodology">Sources, méthode et contrôles : Données et méthode</a></p>
+  </section>
+
+  <footer>
+    <p><span data-en="CastorQ Research publishes measures for information and research purposes. This site is not investment advice.">CastorQ Research publie des mesures à des fins d'information et de recherche. Ce site ne constitue pas un conseil en investissement.</span> <span data-en="Map: Natural Earth (public domain).">Carte : Natural Earth (domaine public).</span> <span data-en="Code under MIT licence">Code sous licence MIT</span> · <a href="https://github.com/castorq/castorq-research" data-en="Source code">Code source</a></p>
+  </footer>
+</div>
+<div class="bulle" id="bulle" role="tooltip"></div>
+<script src="../assets/langue.js?v=ee2d2d89"></script>
+<script src="../assets/dico_en.js?v=7a4e4872"></script>
+<script src="../assets/entete.js?v=6752df8a"></script>
+<script src="../assets/commun.js?v=49739142"></script>
+<script src="../assets/composants.js?v=fe1c666d"></script>
+<script src="../assets/europe.js?v=ffeea22f"></script>
+</body>
+</html>

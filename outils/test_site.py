@@ -53,6 +53,13 @@ ANCIENNES = {
     "indice1/#methode": "donnees-methode/#defaillances",
     "ipch/#methode": "ipch/#methode",
     "actifs/fonds-de-commerce/#titre-decote": "actifs/fonds-de-commerce/#titre-decote",
+    # Page Frontier unique (janvier 2027) découpée en une page par produit
+    "frontier/#eau": "frontier/eau/",
+    "frontier/#courant": "frontier/coupures/",
+    "frontier/#chantiers": "frontier/chantiers/",
+    "frontier/#zones": "frontier/zones/",
+    "frontier/#mare-aux-vacoas": "frontier/eau/#mare-aux-vacoas",
+    "frontier/#methode": "donnees-methode/#frontier",
 }
 SERIES = ["defaillances", "financement", "prix", "contexte"]
 THEMES = ["Vue d'ensemble", "Défaillances", "Financement", "Prix", "Taux contexte", "Crédit contexte"]

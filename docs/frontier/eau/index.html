@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-en="Frontier · Water Stress Index · Mauritius (V1) — CastorQ Research">Frontier · Water Stress Index · Maurice (V1) — CastorQ Research</title>
+<meta name="description" content="Niveau officiel de quatre réservoirs et du total national, estimation radar entre deux bulletins, pluie et heures de distribution au robinet." data-en="Official level of four reservoirs and the national total, radar estimate between bulletins, rainfall and supply hours at the tap.">
+<link rel="stylesheet" href="../../assets/castorq.css?v=f442caf0">
+<link rel="stylesheet" href="../../assets/frontier.css?v=ea6fe4be">
+</head>
+<body class="frontier">
+<div class="page">
+  <div class="nav">
+    <a class="logo" href="../../">CastorQ Research</a>
+    <nav aria-label="Rubriques du site"><a href="../../">Accueil</a><a href="../../europe/">Europe</a><a href="../../frontier/">Frontier</a><a href="../../donnees-methode/">Données et méthode</a></nav>
+  </div>
+  <header>
+    <nav class="fil" aria-label="Fil d'Ariane" data-en-aria-label="Breadcrumb"><ol><li><a href="../../" data-en="Home">Accueil</a></li><li><a href="../">Frontier</a></li><li aria-current="page">Water Stress Index</li></ol></nav>
+    <div class="marque" style="color:var(--frontier)" data-en="Frontier · Mauritius · Water Stress Index">Frontier · Maurice · Water Stress Index</div>
+    <h1 data-en="Mauritius reservoirs, month by month">Les réservoirs de Maurice, mois par mois</h1>
+    <p class="sous-titre" data-en="Official level of four reservoirs and the national total, radar estimate between bulletins, rainfall and supply hours at the tap.">Niveau officiel de quatre réservoirs et du total national, estimation radar entre deux bulletins, pluie et heures de distribution au robinet.</p>
+    <p class="meta"><span class="v1">V1</span><span id="maj" data-en="Loading data…">Chargement des données…</span> Contains modified Copernicus Sentinel data 2023–2026.</p>
+  </header>
+  <nav class="themes" aria-label="Produits Frontier" data-en-aria-label="Frontier products">
+    <a href="../" data-en="Overview">Présentation</a>
+    <a href="../eau/" aria-current="page">Water Stress Index</a>
+    <a href="../coupures/">Power Cut Tracker</a>
+    <a href="../chantiers/">Build Tracker</a>
+    <a href="../zones/">Area Exposure</a>
+  </nav>
+
+  <section id="eau" class="produit">
+<p class="chapeau" id="eau-chapeau"></p>
+    <article class="res" style="border-top:0;padding-top:0"><h3 style="margin-bottom:10px" data-en="All seven reservoirs">Les sept réservoirs</h3><div class="gr" id="g-total"></div></article>
+    <div class="legende-mini cle"><span><i style="border-color:var(--off)"></i><span data-en="Official level, monthly">Niveau officiel, mensuel</span></span><span><b class="pt"></b><span data-en="Radar estimate, about every 12 days">Estimation radar, environ tous les 12 jours</span></span><span><b class="pt" style="background:none;border:2px solid var(--sat);width:13px;height:13px"></b><span data-en="Month filled by radar">Mois complété par le radar</span></span><span><b class="bd"></b><span data-en="Range of the same month, 2015 to 2025">Fourchette du même mois, 2015 à 2025</span></span></div>
+    <div class="duo-img" id="lac" style="margin-top:34px"></div>
+    <p class="aller" style="margin-bottom:30px" data-en="Mare aux Vacoas, the largest reservoir. The yellow line marks the largest extent observed since 2023.">Mare aux Vacoas, le plus grand réservoir. La ligne jaune marque la plus grande étendue observée depuis 2023.</p>
+    <div id="res"></div>
+    <article class="res" id="pluie"><h3 data-en="Rainfall">Pluie</h3><p data-en="Rain over the whole island, as a share of the 1991 to 2020 average. In 2026, nine of the ten months with an official figure were below average. August was the exception, at 127%: national storage held steady that month, then fell again from October.">Pluie sur l'ensemble de l'île, en part de la moyenne 1991-2020. En 2026, neuf des dix mois pour lesquels un chiffre officiel existe sont sous la moyenne. Août fait exception, à 127 % : les réserves nationales se sont maintenues ce mois-là, puis ont de nouveau baissé à partir d'octobre.</p><div class="gr" id="g-pluie"></div>
+    <div class="legende-mini cle"><span><b class="bd" style="background:#2f6bc4"></b><span data-en="Official">Officiel</span></span><span><b class="bd" style="background:#a8c6e5"></b><span data-en="Satellite estimate, official figure not found (June 2026)">Estimation satellite, chiffre officiel introuvable (juin 2026)</span></span></div></article>
+    <article class="res"><h3 data-en="Hours of supply">Heures de distribution</h3><p data-en="What restrictions mean at the tap, according to the notices of the Central Water Authority found on 31 December 2026.">Ce que les restrictions signifient au robinet, d'après les avis de la Central Water Authority relevés le 31 décembre 2026.</p><div class="defile"><table class="freq"><thead><tr><th data-en="Region">Région</th><th data-en="Supply hours">Heures de distribution</th><th data-en="Since">Depuis</th></tr></thead><tbody>
+      <tr><td>Vacoas, Phoenix, Saint-Pierre, Curepipe, Forest-Side, Floréal</td><td data-en="Every other day, 03:00–08:00">Un jour sur deux, 3 h – 8 h</td><td><a href="https://cwa.govmu.org/cwa/" data-en="October 2026">Octobre 2026</a></td></tr>
+      <tr><td data-en="North, East">Nord, Est</td><td data-en="04:00–07:00 and 16:00–19:00">4 h – 7 h et 16 h – 19 h</td><td><a href="https://cwa.govmu.org/cwa/wp-content/uploads/2026/08/HORAIRES-5-1.pdf" data-en="5 August 2026">5 août 2026</a></td></tr>
+      <tr><td data-en="South">Sud</td><td data-en="05:00–08:00 and 17:00–19:00">5 h – 8 h et 17 h – 19 h</td><td data-en="5 August 2026">5 août 2026</td></tr>
+      <tr><td>Port-Louis</td><td data-en="04:00–08:00 and 16:00–20:00">4 h – 8 h et 16 h – 20 h</td><td data-en="5 August 2026">5 août 2026</td></tr></tbody></table></div>
+      <p class="aide" style="margin-top:10px" data-en="Actual hours vary by locality: the August notice gives 6 to 20 hours a day outside Port Louis. Check the latest notice before relying on these times.">Les heures réelles varient selon la localité : l'avis d'août donne de 6 à 20 heures par jour hors Port-Louis. Vérifier le dernier avis avant de s'appuyer sur ces horaires.</p></article>
+    <article class="res"><h3 data-en="Data refresh">Fraîcheur des données</h3><div class="defile"><table class="freq"><thead><tr><th>Source</th><th data-en="Published">Publication</th><th data-en="Role here">Rôle ici</th></tr></thead><tbody>
+      <tr><td>Water Resources Commission</td><td data-en="Several times a week, relayed by the press">Plusieurs fois par semaine, relayée par la presse</td><td data-en="Current level">Niveau actuel</td></tr>
+      <tr><td>Statistics Mauritius</td><td data-en="Once a year, monthly averages">Une fois par an, moyennes mensuelles</td><td data-en="History since 2015">Historique depuis 2015</td></tr>
+      <tr><td data-en="Sentinel-1 radar">Radar Sentinel-1</td><td data-en="About every 12 days, through clouds">Environ tous les 12 jours, à travers les nuages</td><td data-en="Cross-check, fills missing months">Contrôle croisé, complète les mois manquants</td></tr>
+      <tr><td data-en="Sentinel-2 optical">Optique Sentinel-2</td><td data-en="Every few days, clear skies only">Tous les quelques jours, par ciel dégagé seulement</td><td data-en="Shoreline images">Images des rives</td></tr>
+      <tr><td>Meteorological Services</td><td data-en="Twice a month">Deux fois par mois</td><td data-en="Rainfall">Pluie</td></tr>
+      <tr><td>Tourism Authority</td><td data-en="List updated irregularly">Liste mise à jour irrégulièrement</td><td data-en="Licensed hotels and rooms">Hôtels agréés et chambres</td></tr>
+      <tr><td>Central Electricity Board</td><td data-en="Continuously; list read hourly from 10:00 to 22:00">En continu ; liste lue toutes les heures de 10 h à 22 h</td><td data-en="Power cut notices">Avis de coupure</td></tr></tbody></table></div></article>
+    <div class="lecture"><h3 data-en="Business reading">Lecture économique</h3>
+      <p data-en="Hotels, factories and farms need days of autonomy when supply is cut, and the financeable assets are storage tanks, boreholes, treatment units and small desalination plants. The credit risk sits on both sides: a borrower without storage loses revenue in a dry season, and equipment bought in a crisis may stand idle once the rain returns. Insurers, hotel lenders and equipment suppliers are the most likely buyers of this data.">Hôtels, usines et exploitations agricoles ont besoin de jours d'autonomie quand l'eau est coupée ; les actifs finançables sont les citernes, les forages, les unités de traitement et les petites unités de dessalement. Le risque de crédit est des deux côtés : un emprunteur sans stockage perd du chiffre d'affaires en saison sèche, et un équipement acheté en pleine crise peut rester inutilisé une fois la pluie revenue. Assureurs, prêteurs de l'hôtellerie et fournisseurs d'équipement sont les acheteurs les plus probables de ces données.</p>
+      <small data-en="Hypothesis. Demand and willingness to pay have not been tested.">Hypothèse. La demande et la disposition à payer n'ont pas été testées.</small></div>
+  </section>
+
+  <section class="voir-aussi">
+    <h2 data-en="Read alongside">À lire avec</h2>
+    <div class="parties deux"><a class="partie" href="../zones/"><span class="kick">Area Exposure</span><p data-en="Water, power cuts and hotel rooms for 33 areas.">Eau, coupures et chambres d'hôtel pour 33 zones.</p><span class="ouvrir" data-en="Open">Ouvrir</span></a><a class="partie" href="../coupures/"><span class="kick">Power Cut Tracker</span><p data-en="Power cut notices by month, district and locality.">Avis de coupure par mois, district et localité.</p><span class="ouvrir" data-en="Open">Ouvrir</span></a></div>
+    <p class="liens"><a href="../../donnees-methode/#frontier-eau" data-en="Method, sources and limits of this product: Data &amp; Methodology">Méthode, sources et limites de ce produit : Données et méthode</a></p>
+  </section>
+
+  <footer>
+    <p><span data-en="CastorQ Research publishes measures for information and research purposes. This site is not investment advice, and no judgement is made on any company or authority.">CastorQ Research publie des mesures à des fins d'information et de recherche. Ce site ne constitue pas un conseil en investissement, et aucun jugement n'est porté sur une entreprise ou une autorité.</span> <span data-en="Code under MIT licence">Code sous licence MIT</span> · <a href="https://github.com/castorq/castorq-research" data-en="Source code">Code source</a></p>
+  </footer>
+</div>
+<div class="bulle" id="bulle" role="tooltip"></div>
+<script src="../../assets/langue.js?v=ee2d2d89"></script>
+<script src="../../assets/dico_en.js?v=7a4e4872"></script>
+<script src="../../assets/entete.js?v=6752df8a"></script>
+<script src="../../assets/commun.js?v=49739142"></script>
+<script src="../../assets/composants.js?v=fe1c666d"></script>
+<script src="../../assets/frontier.js?v=adf48a82"></script>
+</body>
+</html>

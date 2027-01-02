@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title data-en="Business failures and survival in France — CastorQ Research">Défaillances et survie des entreprises en France — CastorQ Research</title>
 <meta name="description" content="Indice mensuel des défaillances d'entreprises par secteur et par département, et survie des entreprises par génération. Données ouvertes BODACC et Sirene." data-en="Monthly index of business failures by sector and department, and business survival by cohort. BODACC and Sirene open data.">
-<link rel="stylesheet" href="../assets/castorq.css?v=2bbd8a21">
+<link rel="stylesheet" href="../assets/castorq.css?v=f442caf0">
 <script>
 // Anciennes adresses : ces deux onglets ont changé de page le 22 décembre 2026
 const DEPLACEES = { "#tendances": "../marches/financement/", "#methode": "../donnees-methode/#defaillances" };
@@ -19,16 +19,11 @@ suivreAncienneAdresse();
 <div class="page">
   <div class="nav">
     <a class="logo" href="../">CastorQ Research</a>
-    <nav aria-label="Rubriques du site">
-      <a href="../">Accueil</a>
-      <a href="../actifs/">Actifs et garanties</a>
-      <a href="../marches/" aria-current="page">Marchés</a>
-      <a href="../donnees-methode/">Données et méthode</a>
-    </nav>
+    <nav aria-label="Rubriques du site"><a href="../">Accueil</a><a href="../europe/">Europe</a><a href="../frontier/">Frontier</a><a href="../donnees-methode/">Données et méthode</a></nav>
   </div>
   <header>
-    <nav class="fil" aria-label="Fil d'Ariane" data-en-aria-label="Breadcrumb"><ol><li><a href="../" data-en="Home">Accueil</a></li><li><a href="../marches/" data-en="Markets">Marchés</a></li><li aria-current="page" data-en="Defaults">Défaillances</li></ol></nav>
-    <div class="marque">Europe · Credit Monitor</div>
+    <nav class="fil" aria-label="Fil d'Ariane" data-en-aria-label="Breadcrumb"><ol><li><a href="../" data-en="Home">Accueil</a></li><li><a href="../europe/">Europe</a></li><li aria-current="page">Credit Monitor</li></ol></nav>
+    <div class="marque">Europe · France · Credit Monitor</div>
     <h1 data-en="Business failures and survival in France">Défaillances et survie des entreprises en France</h1>
     <p class="sous-titre" data-en="Each month, the share of businesses entering insolvency proceedings, by sector and department, and business survival by year of creation.">Chaque mois, la part des entreprises placées en procédure collective, par secteur et par département, et la survie des entreprises par année de création.</p>
     <p class="meta" id="meta" data-en="Loading data…">Chargement des données…</p>
@@ -178,8 +173,8 @@ suivreAncienneAdresse();
     </div>
     <div id="graph-grands" style="margin-top:12px"></div>
 
-    <h3 class="sous-titre-bloc" data-en="Focus: tracked sectors">Zoom : les secteurs suivis</h3>
-    <p class="chapeau" data-en="The sectors tracked by CastorQ: those where goodwill serves as collateral (restaurants, bakeries), those whose value rests on rights or recurring revenue (media, publishing, telecoms, software) and those built on physical assets (rented equipment, energy, infrastructure, ships, aircraft). Click a sector marked ▸ to see its detail. A rate is shown only from 20 defaults over 12 months. The grey line marks the whole economy.">Les secteurs suivis par CastorQ : ceux où le fonds de commerce sert de garantie (restauration, boulangerie), ceux dont la valeur tient à des droits ou des revenus récurrents (médias, édition, télécoms, logiciels) et ceux qui reposent sur des actifs physiques (matériel loué, énergie, infrastructures, navires, avions). Cliquez sur un secteur marqué ▸ pour voir son détail. Un taux n'est affiché qu'à partir de 20 défaillances sur 12 mois. Le trait gris indique l'ensemble de l'économie.</p>
+    <h3 class="sous-titre-bloc" data-en="Focus: tracked sectors, by ABF vertical">Zoom : les secteurs suivis, par verticale ABF</h3>
+    <p class="chapeau" data-en="The sectors tracked by CastorQ, ordered by the type of collateral asset-based lenders finance: equipment and fleets, aircraft and ships, media rights and IP, digital infrastructure, energy and infrastructure, goodwill. Click a sector marked ▸ to see its detail. A rate is shown only from 20 defaults over 12 months. The grey line marks the whole economy. &lt;a href=&quot;../europe/#verticales&quot;&gt;All ABF verticals&lt;/a&gt;">Les secteurs suivis par CastorQ, rangés selon le type de garantie que financent les prêteurs adossés à des actifs : équipements et flottes, avions et navires, droits et PI, infrastructures numériques, énergie et infrastructures, fonds de commerce. Cliquez sur un secteur marqué ▸ pour voir son détail. Un taux n'est affiché qu'à partir de 20 défaillances sur 12 mois. Le trait gris indique l'ensemble de l'économie. <a href="../europe/#verticales">Toutes les verticales ABF</a></p>
     <label class="choix"><span data-en="Sector">Secteur</span> <select id="choix-secteur"></select></label><br>
     <div class="barre-locale bascule" id="bascule-mesure" role="group" aria-label="Mesure" data-en-aria-label="Measure">
       <button type="button" data-mesure="nombre" aria-pressed="true" data-en="By number of businesses">En nombre d'entreprises</button>
@@ -293,7 +288,7 @@ suivreAncienneAdresse();
 
 <script src="../assets/langue.js?v=ee2d2d89"></script>
 <script src="../assets/dico_en.js?v=7a4e4872"></script>
-<script src="../assets/entete.js?v=af169a29"></script>
+<script src="../assets/entete.js?v=6752df8a"></script>
 <script src="../assets/commun.js?v=49739142"></script>
 <script src="../assets/composants.js?v=fe1c666d"></script>
 <script>
@@ -573,14 +568,28 @@ function dessinerGrandsSecteurs() {
   }) });
 }
 
+// Verticale ABF principale de chaque secteur suivi : la première qui le contient
+function verticaleDe(secteur) {
+  const v = CQ_ENTETE.VERTICALES.find(x => x.composants && x.composants.some(c => c[0] === secteur));
+  return v ? v.id : "zz";
+}
+function groupesABF() {
+  const principaux = etat.donnees.secteurs.filter(s => s.niveau === "secteur");
+  return CQ_ENTETE.VERTICALES.filter(v => v.composants).map(v => [tr(v.fr, v.en), principaux.filter(s => verticaleDe(s.secteur) === v.id)]).filter(g => g[1].length);
+}
+const rangABF = s => CQ_ENTETE.VERTICALES.findIndex(v => v.id === verticaleDe(s.secteur));
+
 function dessinerSecteurs() {
   const choix = document.getElementById("choix-secteur");
   if (!choix.options.length) {
-    choix.innerHTML = `<option value="">${tr("Tous les secteurs suivis", "All tracked sectors")}</option>` + etat.donnees.secteurs.filter(s => s.niveau === "secteur").map(s => `<option value="${s.secteur}">${lbl(s.nom)}</option>`).join("");
+    // Secteurs suivis rangés par verticale ABF (définies dans entete.js)
+    choix.innerHTML = `<option value="">${tr("Tous les secteurs suivis", "All tracked sectors")}</option>` + groupesABF().map(([v, l]) =>
+      `<optgroup label="${v}">${l.map(s => `<option value="${s.secteur}">${lbl(s.nom)}</option>`).join("")}</optgroup>`).join("");
     choix.value = etat.secteur || ""; choix.addEventListener("change", () => choisirSecteur(choix.value));
   }
   const per = etat.perimetre, enEmplois = etat.mesure === "emplois";
-  const tous = etat.donnees.secteurs.filter(s => s[per] && s[per].taux_12m != null && (!enEmplois || s[per].emplois));
+  const tous = etat.donnees.secteurs.filter(s => s[per] && s[per].taux_12m != null && (!enEmplois || s[per].emplois))
+    .map((s, i) => [s, i]).sort((x, y) => rangABF(x[0]) - rangABF(y[0]) || x[1] - y[1]).map(x => x[0]);   // groupés par verticale ABF
   const lignes = [];
   for (const s of tous) {
     if (s.niveau !== "secteur") continue;

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title data-en="Business failures and survival in France — CastorQ Research">Défaillances et survie des entreprises en France — CastorQ Research</title>
 <meta name="description" content="Indice mensuel des défaillances d'entreprises par secteur et par département, et survie des entreprises par génération. Données ouvertes BODACC et Sirene." data-en="Monthly index of business failures by sector and department, and business survival by cohort. BODACC and Sirene open data.">
-<link rel="stylesheet" href="../assets/castorq.css?v=d1455958">
+<link rel="stylesheet" href="../assets/castorq.css?v=5fed527a">
 <script>
 // Anciennes adresses : ces deux onglets ont changé de page le 22 décembre 2026
 const DEPLACEES = { "#tendances": "../marches/financement/", "#methode": "../donnees-methode/#defaillances" };
@@ -22,8 +22,8 @@ suivreAncienneAdresse();
     <nav aria-label="Rubriques du site"><a href="../">Accueil</a><a href="../europe/">Europe</a><a href="../frontier/">Frontier</a><a href="../donnees-methode/">Données et méthode</a></nav>
   </div>
   <header>
-    <nav class="fil" aria-label="Fil d'Ariane" data-en-aria-label="Breadcrumb"><ol><li><a href="../" data-en="Home">Accueil</a></li><li><a href="../europe/">Europe</a></li><li aria-current="page">Credit Monitor</li></ol></nav>
-    <div class="marque">Europe · France · Credit Monitor</div>
+    <nav class="fil" aria-label="Fil d'Ariane" data-en-aria-label="Breadcrumb"><ol><li><a href="../" data-en="Home">Accueil</a></li><li><a href="../europe/">Europe</a></li><li aria-current="page"><span data-en="Credit Monitor">Observatoire des défaillances</span></li></ol></nav>
+    <div class="marque">Europe · France · <span data-en="Credit Monitor">Observatoire des défaillances</span></div>
     <h1 data-en="Business failures and survival in France">Défaillances et survie des entreprises en France</h1>
     <p class="sous-titre" data-en="Each month, the share of businesses entering insolvency proceedings, by sector and department, and business survival by year of creation.">Chaque mois, la part des entreprises placées en procédure collective, par secteur et par département, et la survie des entreprises par année de création.</p>
     <p class="meta" id="meta" data-en="Loading data…">Chargement des données…</p>
@@ -173,9 +173,9 @@ suivreAncienneAdresse();
     </div>
     <div id="graph-grands" style="margin-top:12px"></div>
 
-    <h3 class="sous-titre-bloc" data-en="Focus: tracked sectors, by ABF vertical">Zoom : les secteurs suivis, par verticale ABF</h3>
-    <p class="chapeau" data-en="The sectors tracked by CastorQ, ordered by the type of collateral asset-based lenders finance: equipment and fleets, aircraft and ships, media rights and IP, digital infrastructure, energy and infrastructure, goodwill. Click a sector marked ▸ to see its detail. A rate is shown only from 20 defaults over 12 months. The grey line marks the whole economy. &lt;a href=&quot;../europe/#verticales&quot;&gt;All ABF verticals&lt;/a&gt;">Les secteurs suivis par CastorQ, rangés selon le type de garantie que financent les prêteurs adossés à des actifs : équipements et flottes, avions et navires, droits et PI, infrastructures numériques, énergie et infrastructures, fonds de commerce. Cliquez sur un secteur marqué ▸ pour voir son détail. Un taux n'est affiché qu'à partir de 20 défaillances sur 12 mois. Le trait gris indique l'ensemble de l'économie. <a href="../europe/#verticales">Toutes les verticales ABF</a></p>
-    <label class="choix"><span data-en="Sector">Secteur</span> <select id="choix-secteur"></select></label><br>
+    <h3 class="sous-titre-bloc" id="zoom-secteurs" data-en="Focus: tracked sectors">Zoom : les secteurs suivis</h3>
+    <p class="chapeau" data-en="Eight sectors grouped by the assets that secure their borrowing: equipment and fleets, aircraft and ships, rights and catalogues, networks, energy, goodwill, receivables, property. Click a sector marked ▸ to see the activities it covers. A rate is shown only from 20 defaults over 12 months. The grey line marks the whole economy.">Huit secteurs regroupés selon les actifs qui garantissent leur financement : équipements et flottes, avions et navires, droits et catalogues, réseaux, énergie, fonds de commerce, créances, immobilier. Cliquez sur un secteur marqué ▸ pour voir les activités qu'il couvre. Un taux n'est affiché qu'à partir de 20 défaillances sur 12 mois. Le trait gris indique l'ensemble de l'économie.</p>
+    <label class="choix"><span data-en="Activity">Activité</span> <select id="choix-secteur"></select></label><br>
     <div class="barre-locale bascule" id="bascule-mesure" role="group" aria-label="Mesure" data-en-aria-label="Measure">
       <button type="button" data-mesure="nombre" aria-pressed="true" data-en="By number of businesses">En nombre d'entreprises</button>
       <button type="button" data-mesure="emplois" aria-pressed="false" data-en="By jobs">En emplois</button>
@@ -187,7 +187,7 @@ suivreAncienneAdresse();
   <section id="anciennete">
     <h2 data-en="By age of business">Selon l'âge de l'entreprise</h2>
     <p class="chapeau" data-en="12-month default rate by the age of the business at the time of the judgment. Risk is low in the first year, peaks between 2 and 5 years, then falls again.">Taux de défaillance sur 12 mois selon l'ancienneté de l'entreprise au moment du jugement. Le risque est faible la première année, culmine entre 2 et 5 ans, puis redescend.</p>
-    <label class="choix"><span data-en="Sector">Secteur</span> <select id="choix-age"></select></label>
+    <label class="choix"><span data-en="Activity">Activité</span> <select id="choix-age"></select></label>
     <div id="graph-age" style="margin-top:12px"></div>
   </section>
   </div>
@@ -203,9 +203,9 @@ suivreAncienneAdresse();
     </div>
   </section>
   <section id="secteur-departements">
-    <h2 data-en="One sector, by department">Un secteur, par département</h2>
-    <p class="chapeau" data-en="Choose a tracked sector: 12-month default rate in each department. A department appears only if it has at least 1,000 businesses in the sector; among commercial companies, many sectors reach that level in only a few departments.">Choisissez un secteur suivi : taux de défaillance sur 12 mois dans chaque département. Un département n'apparaît que s'il compte au moins 1&nbsp;000 entreprises du secteur ; en sociétés commerciales, beaucoup de secteurs n'en ont que dans quelques départements.</p>
-    <label class="choix"><span data-en="Sector">Secteur</span> <select id="choix-secteur-dep"></select></label>
+    <h2 data-en="One activity, by department">Une activité, par département</h2>
+    <p class="chapeau" data-en="Choose an activity: 12-month default rate in each department. A department appears only if it has at least 1,000 businesses in the activity; among commercial companies, many activities reach that level in only a few departments.">Choisissez une activité : taux de défaillance sur 12 mois dans chaque département. Un département n'apparaît que s'il compte au moins 1&nbsp;000 entreprises de l'activité ; en sociétés commerciales, beaucoup d'activités n'en ont que dans quelques départements.</p>
+    <label class="choix"><span data-en="Activity">Activité</span> <select id="choix-secteur-dep"></select></label>
     <div id="graph-secteur-dep"></div>
     <p class="note" id="note-secteur-dep"></p>
   </section>
@@ -288,7 +288,7 @@ suivreAncienneAdresse();
 
 <script src="../assets/langue.js?v=ee2d2d89"></script>
 <script src="../assets/dico_en.js?v=7a4e4872"></script>
-<script src="../assets/entete.js?v=50328a3a"></script>
+<script src="../assets/entete.js?v=4c6a3eb2"></script>
 <script src="../assets/commun.js?v=49739142"></script>
 <script src="../assets/composants.js?v=fe1c666d"></script>
 <script>
@@ -520,7 +520,7 @@ function fiche(code) {
 function secteurDeps() {
   const sd = etat.donnees.secteurs_departements || {}, sel = document.getElementById("choix-secteur-dep"), per = etat.perimetre;
   if (!sel.options.length) {
-    sel.innerHTML = Object.entries(sd).map(([c, v]) => `<option value="${c}">${lbl(v.nom)}</option>`).join("");
+    sel.innerHTML = groupesActivites().map(([v, l]) => `<optgroup label="${v}">${l.filter(s => sd[s.secteur]).map(s => `<option value="${s.secteur}">${lbl(sd[s.secteur].nom)}</option>`).join("")}</optgroup>`).join("");
     if (etat.secteur) sel.value = etat.secteur;
     sel.addEventListener("change", () => choisirSecteur(sel.value));
   }
@@ -540,7 +540,7 @@ function secteurDeps() {
 // Le secteur choisi pilote les trois blocs de la page et l'adresse
 function choisirSecteur(code) {
   etat.secteur = code && code !== "ensemble" ? code : null; CQ.adresse.ecrire({ secteur: etat.secteur });
-  if (etat.secteur) etat.ouverts.add(etat.secteur);
+  if (etat.secteur) { etat.ouverts.add(etat.secteur); if (groupeDe(etat.secteur)) etat.ouverts.add("g:" + groupeDe(etat.secteur)); }
   document.getElementById("choix-secteur").value = etat.secteur || "";
   document.getElementById("choix-age").value = etat.secteur || "ensemble";
   if (etat.secteur) document.getElementById("choix-secteur-dep").value = etat.secteur;
@@ -568,51 +568,74 @@ function dessinerGrandsSecteurs() {
   }) });
 }
 
-// Verticale ABF principale de chaque secteur suivi : la première qui le contient
-function verticaleDe(secteur) {
-  const v = CQ_ENTETE.VERTICALES.find(x => x.composants && x.composants.some(c => c[0] === secteur));
-  return v ? v.id : "zz";
+// Secteurs suivis (définis une seule fois dans entete.js : CQ_ENTETE.VERTICALES).
+// Chaque secteur suivi regroupe des activités (les séries de secteurs.py) ou des grands secteurs NAF.
+const GROUPES = CQ_ENTETE.VERTICALES;
+// Secteur suivi auquel appartient une activité : le premier qui la contient
+function groupeDe(activite) {
+  const v = GROUPES.find(x => x.composants && x.composants.some(c => c[0] === activite));
+  return v ? v.id : null;
 }
-function groupesABF() {
-  const principaux = etat.donnees.secteurs.filter(s => s.niveau === "secteur");
-  return CQ_ENTETE.VERTICALES.filter(v => v.composants).map(v => [tr(v.fr, v.en), principaux.filter(s => verticaleDe(s.secteur) === v.id)]).filter(g => g[1].length);
+function groupesActivites() {
+  const activites = etat.donnees.secteurs.filter(s => s.niveau === "secteur");
+  return GROUPES.filter(v => v.composants).map(v => [tr(v.fr, v.en), activites.filter(s => groupeDe(s.secteur) === v.id)]).filter(g => g[1].length);
 }
-const rangABF = s => CQ_ENTETE.VERTICALES.findIndex(v => v.id === verticaleDe(s.secteur));
 
 function dessinerSecteurs() {
   const choix = document.getElementById("choix-secteur");
   if (!choix.options.length) {
-    // Secteurs suivis rangés par verticale ABF (définies dans entete.js)
-    choix.innerHTML = `<option value="">${tr("Tous les secteurs suivis", "All tracked sectors")}</option>` + groupesABF().map(([v, l]) =>
+    choix.innerHTML = `<option value="">${tr("Toutes les activités", "All activities")}</option>` + groupesActivites().map(([v, l]) =>
       `<optgroup label="${v}">${l.map(s => `<option value="${s.secteur}">${lbl(s.nom)}</option>`).join("")}</optgroup>`).join("");
     choix.value = etat.secteur || ""; choix.addEventListener("change", () => choisirSecteur(choix.value));
   }
-  const per = etat.perimetre, enEmplois = etat.mesure === "emplois";
-  const tous = etat.donnees.secteurs.filter(s => s[per] && s[per].taux_12m != null && (!enEmplois || s[per].emplois))
-    .map((s, i) => [s, i]).sort((x, y) => rangABF(x[0]) - rangABF(y[0]) || x[1] - y[1]).map(x => x[0]);   // groupés par verticale ABF
+  const per = etat.perimetre, enEmplois = etat.mesure === "emplois", D = etat.donnees;
+  const publiable = v => v && v.taux_12m != null && (!enEmplois || v.emplois);
+  const sansDont = n => lbl(n).replace(/^(dont|of which) /, "");
+  // Niveau 1 : les secteurs suivis ; niveau 2 : leurs activités (ou grands secteurs) ; niveau 3 : le détail d'une activité
   const lignes = [];
-  for (const s of tous) {
-    if (s.niveau !== "secteur") continue;
-    const details = tous.filter(x => x.secteur === s.secteur && x.niveau === "detail");
-    const ouvert = etat.ouverts.has(s.secteur);
-    lignes.push({ ...s, nom: lbl(s.nom), ouvrable: details.length > 0, ouvert });
-    if (ouvert) details.forEach(x => lignes.push({ ...x, nom: lbl(x.nom) }));
+  for (const g of GROUPES) {
+    if (!g.composants && !g.sections) continue;
+    const agr = CQ_ENTETE.agreger(g, D, per);
+    if (!publiable(agr)) continue;
+    const cle = "g:" + g.id, ouvert = etat.ouverts.has(cle);
+    lignes.push({ cle, groupe: g.id, nom: tr(g.fr, g.en), niveau: "secteur", [per]: agr, ouvrable: true, ouvert });
+    if (!ouvert) continue;
+    if (g.sections) {
+      for (const c of g.sections) { const x = D.grands_secteurs.find(y => y.code === c); if (x && publiable(x[per])) lignes.push({ ...x, groupe: g.id, nom: lbl(x.nom), niveau: "detail" }); }
+      continue;
+    }
+    for (const [sect, sous] of g.composants) {
+      if (sous) {
+        const nomAct = sansDont(D.secteurs.find(y => y.secteur === sect && y.sous_secteur === "total").nom);
+        for (const x of D.secteurs.filter(y => y.secteur === sect && sous.includes(y.sous_secteur)))
+          if (publiable(x[per])) lignes.push({ ...x, groupe: g.id, nom: `${nomAct} : ${sansDont(x.nom)}`.replace(" : ", tr(" : ", ": ")), niveau: "detail" });
+        continue;
+      }
+      const tot = D.secteurs.find(y => y.secteur === sect && y.sous_secteur === "total");
+      if (!tot || !publiable(tot[per])) continue;
+      const details = D.secteurs.filter(y => y.secteur === sect && y.niveau === "detail" && publiable(y[per]));
+      const ouvertAct = etat.ouverts.has(sect);
+      lignes.push({ ...tot, cle: sect, groupe: g.id, nom: sansDont(tot.nom), niveau: "detail", ouvrable: details.length > 0, ouvert: ouvertAct });
+      if (ouvertAct) details.forEach(x => lignes.push({ ...x, groupe: g.id, nom: "– " + sansDont(x.nom), niveau: "detail" }));
+    }
   }
-  const fr = etat.donnees.france[per], ens = enEmplois && fr.emplois ? fr.emplois.taux_12m : fr.taux_12m;
-  const b = etat.donnees.banque_de_france_encours;
+  const fr = D.france[per], ens = enEmplois && fr.emplois ? fr.emplois.taux_12m : fr.taux_12m;
+  const b = D.banque_de_france_encours;
   document.getElementById("note-emplois").innerHTML = enEmplois && fr.emplois
     ? tr(`En emplois : part des salariés du secteur employés par une entreprise entrée en procédure sur 12 mois (effectif Sirene, en général de l'année N-2 : les emplois exposés avant les difficultés ; milieu de tranche : ${ent(fr.emplois.emplois_12m)} emplois pour l'ensemble, ${ent(fr.emplois.emplois_bas_12m)} au plancher). Pour le poids des défaillances dans le crédit bancaire, voir la série de la Banque de France${b && b.valeur_pct != null ? ` (${nf(b.valeur_pct)} % des encours à fin ${moisFr(b.mois)})` : ""} : <a href="${b ? b.lien : "https://www.banque-france.fr/fr/statistiques/entreprises/defaillances-dentreprises"}">Stat Info « Les défaillances d'entreprises »</a>.`,
          `By jobs: share of the sector's employees working for a business that entered proceedings over 12 months (Sirene headcount, usually from year N-2: the jobs exposed before the difficulties; band midpoint: ${ent(fr.emplois.emplois_12m)} jobs in total, ${ent(fr.emplois.emplois_bas_12m)} at the floor). For the weight of defaults in bank lending, see the Banque de France series${b && b.valeur_pct != null ? ` (${pc(b.valeur_pct)} of outstanding loans at end ${moisFr(b.mois)})` : ""}: <a href="${b ? b.lien : "https://www.banque-france.fr/fr/statistiques/entreprises/defaillances-dentreprises"}">Stat Info “Business failures” (in French)</a>.`)
     : "";
+  const gChoisi = etat.secteur ? groupeDe(etat.secteur) : null;
+  const actif = gChoisi ? l => l.niveau === "secteur" ? l.groupe === gChoisi : l.secteur === etat.secteur : null;
   bloc1("graph-secteurs", { titre: tr(`Défaillances des secteurs suivis, ${NOMS_PERIMETRE[per]}, ${enEmplois ? "part des emplois touchés" : "taux sur 12 mois"}`, `Defaults in tracked sectors, ${NOMS_PERIMETRE[per]}, ${enEmplois ? "share of jobs affected" : "12-month rate"}`),
     colonnes: [...COLONNES_TAUX({ t: tr("Secteur", "Sector"), v: l => l.nom }), { t: tr("Taux en emplois", "Rate by jobs"), v: l => l.v.emplois ? l.v.emplois.taux_12m : null, d: 2, u: " %" }],
-    lignes: tous.filter(s => s.niveau === "secteur" || etat.ouverts.has(s.secteur)).map(s => ({ nom: lbl(s.nom), v: s[per], actif: s.secteur === etat.secteur })), graphique: z => barres(z, lignes, {
-    actif: etat.secteur ? s => s.secteur === etat.secteur : null,
-    valeur: s => enEmplois ? s[per].emplois.taux_12m : s[per].taux_12m,
+    lignes: lignes.map(l => ({ nom: l.nom, v: l[per], actif: actif ? actif(l) : false })), graphique: z => barres(z, lignes, {
+    actif,
+    valeur: l => enEmplois ? l[per].emplois.taux_12m : l[per].taux_12m,
     etiquette: pct,
-    bulleHtml: s => bulleSecteur(s, per) + (s.ouvrable ? `<br><i>${tr(`Cliquez pour ${s.ouvert ? "masquer" : "voir"} le détail`, `Click to ${s.ouvert ? "hide" : "show"} the detail`)}</i>` : ""),
+    bulleHtml: l => bulleSecteur(l, per) + (l.ouvrable ? `<br><i>${tr(`Cliquez pour ${l.ouvert ? "masquer" : "voir"} le détail`, `Click to ${l.ouvert ? "hide" : "show"} the detail`)}</i>` : ""),
     reference: { valeur: ens, texte: `${tr("Ensemble", "All")} ${pc(ens)}` },
-    clic: s => { etat.ouverts.has(s.secteur) ? etat.ouverts.delete(s.secteur) : etat.ouverts.add(s.secteur); dessinerSecteurs(); },
+    clic: l => { etat.ouverts.has(l.cle) ? etat.ouverts.delete(l.cle) : etat.ouverts.add(l.cle); dessinerSecteurs(); },
   }) });
 }
 
@@ -622,7 +645,9 @@ function dessinerSecteurs() {
 function dessinerAnciennete() {
   const choix = document.getElementById("choix-age");
   if (!choix.options.length) {
-    etat.donnees.anciennete.forEach(a => choix.add(new Option(lbl(a.nom), a.secteur)));
+    const ens = etat.donnees.anciennete.find(a => a.secteur === "ensemble");
+    choix.innerHTML = (ens ? `<option value="ensemble">${lbl(ens.nom)}</option>` : "") + groupesActivites().map(([v, l]) =>
+      `<optgroup label="${v}">${l.filter(s => etat.donnees.anciennete.some(a => a.secteur === s.secteur)).map(s => `<option value="${s.secteur}">${lbl(s.nom)}</option>`).join("")}</optgroup>`).join("");
     if (etat.secteur) choix.value = etat.secteur;
     choix.addEventListener("change", () => choisirSecteur(choix.value));
   }
@@ -934,10 +959,13 @@ Promise.all([fetch("../donnees/indice1.json").then(r => r.json()), fetch("../ass
     document.getElementById("meta").innerHTML = CQ.badge("indice1", donnees.mois_definitif) + tr(` ${moisFr(donnees.mois_provisoire)} : estimation. Mis à jour le ${maj}.`, ` ${moisFr(donnees.mois_provisoire)}: estimate. Updated on ${maj}.`);
     // Vue demandée par l'adresse ; une valeur inconnue est ignorée
     const s = CQ.adresse.lire("secteur"), dep = CQ.adresse.lire("departement");
-    if (donnees.secteurs.some(x => x.secteur === s)) { etat.secteur = s; etat.ouverts.add(s); }
+    if (donnees.secteurs.some(x => x.secteur === s)) { etat.secteur = s; etat.ouverts.add(s); if (groupeDe(s)) etat.ouverts.add("g:" + groupeDe(s)); }
     if (donnees.departements[dep]) etat.depActif = dep;
+    const grp = CQ.adresse.lire("groupe");                  // ?groupe=… : un secteur suivi déplié
+    if (CQ_ENTETE.VERTICALES.some(v => v.id === grp)) etat.ouverts.add("g:" + grp);
     document.querySelectorAll("#bascule-perimetre button").forEach(b => b.setAttribute("aria-pressed", b.dataset.perimetre === etat.perimetre));
     afficherVue(); bascules(); toutDessiner(); dessinerHistorique(); dessinerReperes();
+    if (CQ_ENTETE.VERTICALES.some(v => v.id === grp) && location.hash === "#secteurs") requestAnimationFrame(() => document.getElementById("zoom-secteurs").scrollIntoView());
     fetch("../donnees/procedures.json").then(r => r.json()).then(dessinerProcedures)
       .catch(() => { document.getElementById("proc-chapeau").textContent = tr("La liste n'a pas pu être chargée.", "The list could not be loaded."); });
   })
